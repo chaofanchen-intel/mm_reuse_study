@@ -1,0 +1,70 @@
+% 附录：配置与版本、开关与补丁规模、复现命令
+\setpart{附录}
+
+\begin{frame}[t]{附录 A：BAGEL 实验配置}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.3cm} p{5.6cm} Y}
+\toprule
+\rowcolor{Mist}
+机器 & \textcolor{Teal}{M*} & \textcolor{Orange}{vLLM-Omni} \\
+\midrule
+5880 & 基线 2c8ffde8 加研究补丁；\code{bagel\_mstar\_i2t.yaml}（\code{gpu\_memory\_fraction} 0.85） & v0.34.0；\code{bagel\_vllm\_omni\_audit.yaml}（前缀缓存开 / 关）；DiT 在第二张卡 \\
+B70 & v0.3.0（f63242ff）加补丁，\code{mstar\_rust} 0.2.0；\code{bagel\_mstar\_xpu\_i2t.yaml}（单卡，\code{xpu\_paged}，eager，KV 384 页 $\times$ 64 token） & v0.34.0；\code{bagel\_vllm\_omni\_xpu\_audit.yaml}（阶段 0 显存 0.98，eager；DiT 在第二张卡） \\
+\bottomrule
+\end{tabularx}
+\takeaway{两台机器的 M* 版本不同，绝对值不直接对照。B70 上只使用指定的两张卡。}
+\end{frame}
+
+\begin{frame}[t]{附录 A（续）：Qwen3-Omni 与采样参数}
+\footnotesize
+\begin{itemize}\setlength\itemsep{4pt}
+  \item \kw{摄像头流与多会话（5880）}：M* 使用 \code{qwen3omni\_mstar\_thinker\_tp2\_bigstep} 系列（编码器放置与 C2 各对应一个配置）；vLLM-Omni 使用 \code{qwen3omni\_vllm\_omni\_thinker.yaml}（2 卡，thinker-only，TP2）。
+  \item \kw{采样}：temperature 为 0。vLLM-Omni 的部署默认值为 temperature 0.4 与 repetition\_penalty 1.05，测量时显式设为 0。
+  \item \kw{对齐}：两边显式传同一系统提示，并记录图像 token 数。请求串行发送，多会话实验除外。
+  \item \kw{平台限制}：B70 上只有 BAGEL 可以运行；M* 的 Qwen3-Omni 在 XPU 上暂不可用。
+\end{itemize}
+\takeaway{5880 上的服务由脚本启动，运行结束后停止；配置的完整定义在仓库的 configs/ 目录。}
+\end{frame}
+
+\begin{frame}[t]{附录 B：开关与补丁规模}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.6cm} Y p{2.4cm}}
+\toprule
+\rowcolor{Mist}
+编号 & 开关（默认关，关时与上游相同） & 改动行数 \\
+\midrule
+M1 & \code{MSTAR\_ENCODER\_CACHE\_MB} $>$ 0 & 226 \\
+M3 & \code{MSTAR\_GROUP\_IMAGES=N}（默认 Thinker 步预算下 N $\leq$ 3） & 107 \\
+M3b & \code{MSTAR\_PREPROCESS\_CACHE\_MB} $>$ 0 & 78 \\
+M4 & \code{MSTAR\_MEDIA\_KEYS=1}（文件记忆需要 M3b 缓存） & 111 \\
+C1 & \code{MSTAR\_C1=1} & 211 \\
+C2 & \code{MSTAR\_C2=1}，配置 \code{..\_enc2\_c2.yaml} & 110 \\
+C3 & \code{node\_groups}（配置，无补丁） & -- \\
+C4 & \code{MSTAR\_C4=1}；客户端 \code{bench/stream.py --c4} & 136 \\
+V1 & \code{VLLM\_OMNI\_AUDIO\_WARMUP=1} & vLLM-Omni 补丁 \\
+W & 客户端（\code{bench/} 中的客户端，不改框架） & -- \\
+\bottomrule
+\end{tabularx}
+\takeaway{另有 M0（语音节点 eager 启动修复）与诊断补丁，表中未列出。补丁系列按序号叠加，可逐项复现。}
+\end{frame}
+
+\begin{frame}[t]{附录 C：复现命令与结果位置}
+\tiny\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.6cm} Y}
+\toprule
+\rowcolor{Mist}
+内容 & 命令或路径 \\
+\midrule
+拉取上游并应用补丁 & \code{scripts/fetch\_externals.sh}；\code{git -C external/mstar apply ../../patches/mstar-v0.3.0-study.patch} \\
+启动 M* 服务（5880） & \code{scripts/serve\_mstar\_cuda.sh --name mstar-bagel --model bagel --config configs/bagel\_mstar\_i2t.yaml --gpus 1 --port 18301 --out <目录> --wait} \\
+BAGEL（B70） & \code{scripts/run\_g1\_bagel\_xpu.sh}；\code{scripts/run\_g4\_bagel\_upload\_xpu.sh} \\
+摄像头流与多会话（5880） & \code{scripts/run\_g3\_stream\_cuda.sh}；\code{scripts/run\_e2\_multi\_cuda.sh} \\
+汇总 & \code{python3 -m bench.summarize <records.jsonl>}；\code{bench/stream\_summary.py}；\code{bench/stream\_multi\_summary.py} \\
+结果 & \code{results/g1/B70/summary.md}；\code{results/g4-bagel-upload/B70/summary.md}；\code{results/g3-stream/5880/summary-c4.md}；\code{results/e2-multi/5880/summary.md} \\
+\bottomrule
+\end{tabularx}
+\takeaway{设计与补丁说明见 docs/DESIGN.md 与 patches/README.md；每个实验目录的 NOTES.md 记录有效性。}
+\end{frame}

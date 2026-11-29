@@ -1,0 +1,33 @@
+% 总览：结论与阅读指南
+\setpart{总览}
+
+\begin{frame}[t]{结论：复用收益取决于框架把复用放在哪层}
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item \kw{到达即计算收益最大}：BAGEL 先上传后提问，第 1 问 TTFT 降低 \textbf{62--90\%}；摄像头流中 M* 的预热提问 TTFT 为 \textbf{112--130 ms}。
+  \item \kw{编码器复用需要框架支持}：M* 加入 M1 后，BAGEL 重复提问的视觉编码由 8/8 次降为 0；B70 上 980 分辨率的重复提问由 320 ms 降到 199 ms。
+  \item \kw{图调度让局部改动容易}：M1 用于 BAGEL 视觉编码约 30 行；提前编码只增加一个分区（C2）；编码器放置是一行配置（C3）。
+  \item \kw{跨 walk 的剪枝较难}：C1 需同时改引擎、KV 管理器与调度器；每个 walk 的固定开销约 12--25 ms（5880），B70 上约 50 ms。
+  \item \kw{M* 唯一明确领先的是编码器放置}：3 个摄像头会话同时运行时，每 token 时间由 25.3 ms 降到 11.3 ms；vLLM-Omni 为 13.3 ms。
+\end{itemize}
+\takeaway{M* 改动后，复用机制与 vLLM-Omni 基本对齐；剩余差距主要来自每个 walk 的固定开销，而非复用机制本身。}
+\end{frame}
+
+\begin{frame}[t]{阅读指南：编号、臂与机器}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.9cm} Y}
+\toprule
+\rowcolor{Mist}
+项目 & 含义 \\
+\midrule
+\textcolor{Teal}{M*} / \textcolor{Orange}{vLLM-Omni} & 图调度（节点与 walk）/ 阶段流水线。M* 为 v0.3.0 加研究补丁；vLLM-Omni 为 v0.34.0 \\
+5880 / B70 & CUDA 机器 / Intel Arc Pro B70（XPU）。两台机器的结果分开报告 \\
+M1 至 C4、V1、W & 改动编号，见第 2 部分。W 为客户端预热，不是框架改动 \\
+S1--S4 & BAGEL 图生文情形。S1 同图不同问题（前缀覆盖图像）；S2 同图不同系统提示（前缀不覆盖）；S3 每次新图；S4 多轮（前缀完全覆盖） \\
+Q 臂 / W 臂 & Q：提问时才发送图像。W：上传或到达时先预热，提问时直接使用 \\
+TTFT & 首个文本 token 的到达时间，为主指标；中位数，单位 ms \\
+\bottomrule
+\end{tabularx}
+\takeaway{归因只在同一框架内做；跨框架只比较各自的节省量与当前的绝对延迟。}
+\end{frame}

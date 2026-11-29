@@ -20,6 +20,7 @@
 | `configs/` | 服务配置（5880 与 B70 各一套，B70 的文件名带 `xpu`） | 是 |
 | `scripts/audit_vo/` | vLLM-Omni 测量 shim（环境变量开启，不改框架代码） | 是 |
 | `results/` | 实验输出，按 `<实验名>/<机器>/<框架>/` 存放；每个实验的 `NOTES.md` 写有效性与结论 | 是 |
+| `report/` | 汇报文档（16:9 Beamer，版式同 `mstar_xpu/report`）；编译与数字来源见 `report/README.md` | 是 |
 
 ## 快速开始
 

@@ -1,0 +1,25 @@
+% 未决问题与后续工作
+\setpart{后续}
+
+\begin{frame}[t]{待做}
+\footnotesize
+\begin{itemize}\setlength\itemsep{4pt}
+  \item \kw{5880 上 v0.3.0 的整轮复测}：目前只完成了正确性与启动验证。若要引用到 v0.3.0，需要重跑 G3 一轮。B70 上的 G1、G4 已在 v0.3.0 上测得。
+  \item \kw{C4 完整版（M2）}：请求内流式追加帧，需要帧流与提问流、循环结构，以及滑动窗口的 KV 删除与位置重设。目前由 C4 轻量版代替。
+  \item \kw{多会话下的 C2、C4}：E2 只测了 M1、M3、M3b、M4 与编码器放置，C2 与 C4 尚未在多会话下测量。
+  \item \kw{prefill 单独的步预算}：多会话时 p99 ITL 为 100--115 ms，由其他会话的 prefill 步插入。给 prefill 较小的步预算，可以换取 decode 平滑。
+\end{itemize}
+\takeaway{未做或放弃：M2（完整流式会话）、C5（只编码不 prefill）、V2（语音提问分块音频）与并发实验。理由见设计文档第 10 节。}
+\end{frame}
+
+\begin{frame}[t]{未决问题}
+\footnotesize
+\begin{itemize}\setlength\itemsep{4pt}
+  \item \kw{3 会话的正确率}：编码器独占卡时为 11/18。错答均为本会话更早的颜色，未见串扰；但原因尚未确定。
+  \item \kw{KV 池满时的半页}：图像结束处的半页只在池有空闲页时缓存。可改为淘汰最旧的整页来保存半页，未做。
+  \item \kw{BAGEL 980 的剩余差距}：M1 之后仍有约 35 ms 未拆分，候选为视觉输出拷回、预处理与传输。
+  \item \kw{原型通道}：C1 的覆盖数经 \code{/dev/shm} 传递，C4 的帧存放无淘汰。正式做法是覆盖数随 Thinker 步报告给调度器，并为帧存放设定上限。
+  \item \kw{GPU 时间指标}：\code{mstar\_step\_seconds} 是否包含设备同步，尚未确认，因此 GPU 时间指标是否可靠未定。
+\end{itemize}
+\takeaway{引用本轮 E2 结论前，需要先完成 3 会话正确率的排查与 5880 上 v0.3.0 的复测。}
+\end{frame}

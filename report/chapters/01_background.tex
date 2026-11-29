@@ -1,0 +1,53 @@
+% 背景：问题、可复用的机会、两个框架的执行结构
+\setpart{背景}
+
+\begin{frame}[t]{问题：哪些工作可以提前或复用}
+\footnotesize
+\begin{itemize}\setlength\itemsep{3pt}
+  \item \kw{问题}：多模态请求中，请求之间不变或可以提前得到的部分（图像编码、KV 前缀、到达前的输入），能省下多少延迟与 GPU 时间？
+  \item \kw{缺口}：哪些已由现有机制取得，哪些仍是缺口？
+  \item \kw{比较对象}：M*（图调度，v0.3.0）与 vLLM-Omni（阶段流水线，v0.34.0）。
+  \item \kw{模型}：BAGEL-7B-MoT（图生文，5880 与 B70）；Qwen3-Omni（摄像头流与多会话，仅 5880）。B70 上 M* 的 Qwen3-Omni 暂不可用。
+\end{itemize}
+\takeaway{本研究关注 R1、R1′、R2 与 L1；R3 因为近似，不在范围内。}
+\end{frame}
+
+\begin{frame}[t]{可复用的机会：五类机制}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.6cm} Y p{2.6cm} p{2.9cm}}
+\toprule
+\rowcolor{Mist}
+类别 & 含义 & \textcolor{Orange}{vLLM-Omni} & \textcolor{Teal}{M*（研究之后）} \\
+\midrule
+R1 编码器输出复用 & 同一图像的视觉编码结果按内容键复用 & 内置 & M1 \\
+R1′ 前缀覆盖时不编码 & 图像所在的 KV 已由前缀缓存提供 & 内置 & M1 缓存行；C1 整组跳过 \\
+R2 前缀 KV 复用 & 前缀一致时复用 KV & 内置 & 已有 \\
+R3 非前缀 KV 复用 & 固定段在可变段之后，需要近似位置 & 不在范围内 & 不在范围内 \\
+L1 到达即计算 & 输入未全部到达时先做能做的部分，不减少计算量 & 仅视频流 & W 臂预热；C4 \\
+\bottomrule
+\end{tabularx}
+\takeaway{L1 收益最大，两边实现不同：vLLM-Omni 在视频端点内置，M* 通过客户端预热与 C4 实现。}
+\end{frame}
+
+\begin{frame}[t]{两个框架的执行结构}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % vLLM-Omni 行
+  \node[anchor=center,text width=2.2cm,align=center,font=\scriptsize\bfseries,text=Orange] at (1.1,3.1) {vLLM-Omni\\{\tiny 阶段流水线}};
+  \node[box=Orange,text width=3.4cm,minimum height=1.0cm] (a1) at (4.3,3.1) {\footnotesize 调度器\\{\tiny 组批；缓存与前缀判断在此}};
+  \node[box=Orange,text width=3.4cm,minimum height=1.0cm] (a2) at (8.3,3.1) {\footnotesize 模型运行器\\{\tiny 编码器与 Thinker 同一步}};
+  \node[box=Orange,text width=3.4cm,minimum height=1.0cm] (a3) at (12.3,3.1) {\footnotesize 阶段 1：DiT\\{\tiny 图像生成（BAGEL）}};
+  \draw[flow] (a1)--(a2); \draw[flow] (a2)--(a3);
+
+  % M* 行
+  \node[anchor=center,text width=2.2cm,align=center,font=\scriptsize\bfseries,text=Teal] at (1.1,0.9) {M*\\{\tiny 节点图，按 walk 执行}};
+  \node[box=Teal,text width=3.4cm,minimum height=1.0cm] (b1) at (4.3,0.9) {\footnotesize 视觉节点（ViT）\\{\tiny 输出按图像键缓存（M1）}};
+  \node[box=Teal,text width=3.4cm,minimum height=1.0cm] (b2) at (8.3,0.9) {\footnotesize Thinker prefill\\{\tiny 前缀覆盖的图由 C1 跳过}};
+  \node[box=Teal,text width=3.4cm,minimum height=1.0cm] (b3) at (12.3,0.9) {\footnotesize 解码\\{\tiny 每个 walk 有固定开销}};
+  \draw[flow] (b1)--(b2); \draw[flow] (b2)--(b3);
+
+  % 说明
+  \node[anchor=west,text width=13.8cm,font=\scriptsize,align=left] at (0,-0.5) {vLLM-Omni 的复用由调度器决定；M* 的复用粒度由模型图与配置决定。};
+\end{tikzpicture}
+\takeaway{两者都做前缀与编码器复用；差别在于复用的粒度由调度器决定，还是由模型图决定。}
+\end{frame}

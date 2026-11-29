@@ -1,0 +1,82 @@
+% 改动与方法：三层结构、改动一览、测量方法
+\setpart{改动与方法}
+
+\begin{frame}[t]{M* 的改动分三层}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{Teal}}p{2.5cm} p{4.6cm} Y}
+\toprule
+\rowcolor{Mist}
+层 & 改动（编号） & 修改范围 \\
+\midrule
+节点层 \newline {\tiny 单个节点内} & M1 视觉编码器输出缓存；M3b / M4 预处理缓存与媒体键 & 视觉节点与引擎的缓存服务行；BAGEL 的 ViT 约 30 行 \\
+walk 层 \newline {\tiny 跨节点、跨 walk} & M3 相邻图像合成一个 walk；C1 前缀已覆盖的图不编码、不传；C2 编码提前 & M3 为模型参数；C2 模型约 40 行；C1 需改引擎、KV 管理器与调度器 \\
+会话与放置 & C3 编码器独占一卡；C4 摄像头帧引用与合组预热；V1 音频会话 warmup（vLLM-Omni） & C3 为一行配置；C4 为服务端数据通路与客户端 \\
+客户端 \newline {\tiny 两边通用} & W 客户端预热：缓冲变化且空闲时发 max\_tokens=1 的前缀请求 & 客户端，不改框架代码 \\
+\bottomrule
+\end{tabularx}
+\takeaway{每项改动都有开关，默认关时与上游一致。局部改动不触及其他节点；跨 walk 的改动要同时改多处。}
+\end{frame}
+
+\begin{frame}[t]{改动一览：M* 节点与 walk 层}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{Teal}}p{1.9cm} p{4.6cm} Y}
+\toprule
+\rowcolor{Mist}
+编号 & 作用 & 实测效果（摘要） \\
+\midrule
+M1 & 编码器输出缓存；覆盖行直接路由缓存输出，不跑前向 & BAGEL 重复提问的视觉编码 8/8 次降为 0；B70 980 重复提问 320 $\to$ 199 ms \\
+M3 & 相邻图像合成一个 walk，每组最多 N 张 & Thinker prefill 合并，耗时降低 40--60\%；N $>$ 3 需要大步预算配置 \\
+M3b / M4 & 预处理缓存；媒体键随请求发送；同一文件跳过解码 & 48 帧全缓存请求 830 $\to$ 约 300 ms（与 M3(16) 合计）；输出逐字相同 \\
+C1 & 前缀已覆盖的图不编码、不传 & 48 帧全缓存：进入调度到首 token 162--179 $\to$ 120--145 ms；卡间传输 400 $\to$ 5 MB \\
+C2 & 编码提前：VisionAhead 分区与第二个 ViT 节点 & 48 帧冷请求 2.64 $\to$ 1.90 s（同时把编码器放到 rank 2） \\
+\bottomrule
+\end{tabularx}
+\takeaway{依赖关系：M4 需 M1、M3；C1 需 M4；C2 需 M1、C1。开关与补丁行数见附录。}
+\end{frame}
+
+\begin{frame}[t]{改动一览：会话、放置与 vLLM-Omni}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{Teal}}p{1.9cm} p{4.6cm} Y}
+\toprule
+\rowcolor{Mist}
+编号 & 作用 & 实测效果（摘要） \\
+\midrule
+C3 & 编码器独占一卡（node\_groups 配置） & 3 个会话：每 token 时间 25.3 $\to$ 11.3 ms \\
+C4 & 摄像头帧以引用发送；预热过的帧合成一组，由 C1 跳过 & W 臂 48 帧 232 $\to$ 120 ms；请求体 4.8 MB $\to$ 7 KB \\
+\textcolor{Orange}{\bfseries V1} & 音频输出的会话也做 warmup（只跑文本） & 首音频延迟降低 64--80\%；文本逐字相同 \\
+\textcolor{Gold}{\bfseries W} & 客户端预热（两边通用） & vLLM-Omni 的 TTFT 降低 6--18 倍；M* 降低 2--8 倍 \\
+\bottomrule
+\end{tabularx}
+\takeaway{W 是两边最大的单项收益，但它是客户端方法，不改框架代码。}
+\end{frame}
+
+\begin{frame}[t]{测量方法：实验与指标}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.2cm} Y}
+\toprule
+\rowcolor{Mist}
+项目 & 内容 \\
+\midrule
+实验 & G1：BAGEL 图生文 S1--S4（5880、B70）。G4：先上传后提问（5880、B70）。G3：Qwen3-Omni 摄像头流（5880）。E2：3 个会话与编码器放置（5880） \\
+指标 & 主指标为 TTFT。工作量：编码器调用次数与耗时、前缀命中 token 数、每请求 GPU 时间。E2 另计每 token 时间与 ITL \\
+运行模式 & timing：真实节奏，只报告 TTFT 与端到端。audit：提问前暂停送帧并等待计数器稳定，核对前缀命中与编码器调用 \\
+统计 & 每格 8--40 次；1 s 以下的格子至少 30 次。报告中位数与 IQR；会话按臂交错执行 \\
+\bottomrule
+\end{tabularx}
+\takeaway{归因只在同一框架内做；两台机器的绝对值不直接对照。}
+\end{frame}
+
+\begin{frame}[t]{测量方法：正确性与闸门}
+\footnotesize
+\begin{itemize}\setlength\itemsep{4pt}
+  \item \kw{正确性}：temperature 为 0；每项改动与未改动的服务逐字比较（探针 \code{eq\_frames}、\code{eq\_c4}）。
+  \item \kw{答案可判定}：颜色问题有确定答案，正确率按可判定的提问计。
+  \item \kw{闸门（测量前写定）}：延迟上界 / TTFT $\geq$ 5\% 且上界 $\geq$ 10 ms；吞吐上界 / 每请求 GPU 时间 $\geq$ 5\%。M1 通过；之后的改动以测量结果为准。
+  \item \kw{版本}：5880 基线为 M* 2c8ffde8 加补丁；B70 为 M* v0.3.0（f63242ff）加补丁；vLLM-Omni 为 v0.34.0。
+\end{itemize}
+\takeaway{5880 上的 v0.3.0 尚未整轮复测，见第 6 部分。}
+\end{frame}
