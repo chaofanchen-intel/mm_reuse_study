@@ -395,10 +395,10 @@ index 000000000..4959a395d
 +        pass
 diff --git a/mstar/model/components/encoder_output_cache.py b/mstar/model/components/encoder_output_cache.py
 new file mode 100644
-index 000000000..9a7b46d23
+index 000000000..406ac9238
 --- /dev/null
 +++ b/mstar/model/components/encoder_output_cache.py
-@@ -0,0 +1,176 @@
+@@ -0,0 +1,183 @@
 +"""Per-item encoder-output cache for packed vision encoders (mm_reuse_study prototype M1).
 +
 +Opt-in: ``MSTAR_ENCODER_CACHE_MB`` > 0 enables it with that byte cap (LRU).
@@ -565,10 +565,17 @@ index 000000000..9a7b46d23
 +            n = plan.tokens[i]
 +            item = [t[start:start + n] for t in fresh]
 +            per_item[i] = item
-+            self._put(plan.keys[i], [t.to("cpu").pin_memory() if t.is_cuda else t.clone() for t in item])
++            self._put(plan.keys[i], [_to_host(t) for t in item])
 +            start += n
 +        assert start == fresh[0].shape[0], (start, fresh[0].shape)
 +        return per_item_cat(per_item)
++
++
++def _to_host(t: torch.Tensor) -> torch.Tensor:
++    """Copy one output to pinned host memory (CUDA or XPU); host tensors are cloned."""
++    if t.device.type == "cpu":
++        return t.clone()
++    return t.to("cpu").pin_memory(t.device)
 +
 +
 +def per_item_cat(per_item: list[list[torch.Tensor]]) -> list[torch.Tensor]:

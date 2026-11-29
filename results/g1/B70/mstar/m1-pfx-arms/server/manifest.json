@@ -1,0 +1,41 @@
+{
+  "name": "g1-ms-m1-pfx-arms",
+  "framework": "mstar",
+  "machine": "B70",
+  "platform": "xpu",
+  "host": "edgeaihost15",
+  "port": 18301,
+  "base_url": "http://localhost:18301",
+  "gpus": "1",
+  "gpu_info": [
+    "1"
+  ],
+  "config": "configs/bagel_mstar_xpu_i2t.yaml",
+  "config_sha256": "7ae77a354b51dd1062802c388491c7065265493fdeb8f335800e6fadc28c22e9",
+  "shim_mode": "off",
+  "framework_commit": "f63242ff2c2852d562909b74632d9866ec634a59",
+  "framework_dirty": true,
+  "framework_diff_sha256": "aae5f45959528ea039e9ff2c296685b47656a5b88bb809474b2e57d91570d8b8",
+  "framework_untracked": 2,
+  "study_env": {
+    "MSTAR_ENCODER_CACHE_LOG": "/home/chaofan/workspaces/mm_reuse_study/results/g1/B70/mstar/m1-pfx-arms/server/encoder_cache.log",
+    "MSTAR_ENCODER_CACHE_MB": "1024"
+  },
+  "device_env": {
+    "ZE_AFFINITY_MASK": "1"
+  },
+  "command": [
+    "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/bin/mstar",
+    "serve",
+    "bagel",
+    "--config",
+    "configs/bagel_mstar_xpu_i2t.yaml",
+    "--port",
+    "18301",
+    "--enable-metrics"
+  ],
+  "cwd": "/mnt/models/chaofan/mm_reuse_study",
+  "pid": 1369734,
+  "started_at": "2026-11-29T10:28:42+0000",
+  "log": "results/g1/B70/mstar/m1-pfx-arms/server/server.log"
+}

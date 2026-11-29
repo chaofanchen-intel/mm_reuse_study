@@ -14,4 +14,5 @@ case "$_gpu_name" in
 esac
 export MM_MACHINE="${MM_MACHINE:-${_machine_default:-5880}}"
 export MM_CUDA_ARCH="${MM_CUDA_ARCH:-${_gpu_arch:-8.9}}"
+export MM_PLATFORM=cuda
 unset _ENV_CUDA_ROOT _gpu_name _gpu_arch _machine_default

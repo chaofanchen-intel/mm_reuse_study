@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# serve_*.sh 共用的函数。不要直接运行，由 serve_mstar_cuda.sh / serve_vllm_omni_cuda.sh source。
+# serve_*.sh 共用的函数。不要直接运行，由 serve_{mstar,vllm_omni}_{cuda,xpu}.sh source。
+# 平台由 MM_PLATFORM 决定（env_cuda.sh 设 cuda，env_xpu.sh 设 xpu）：查询显存用 nvidia-smi 或 xpu-smi。
 #
 # 约定：
 # - 每个服务有一个名字 NAME；PID 文件在 run/NAME.pid（进程组 ID，setsid 启动，停止时整组结束）。
@@ -35,12 +36,31 @@ except OSError:
 EOF
 }
 
+gpu_used_mib() {  # gpu_used_mib IDX → 该卡已用显存（MiB），读不到时输出空
+  case "${MM_PLATFORM:-cuda}" in
+    xpu) timeout -s KILL 20 xpu-smi stats -d "$1" 2>/dev/null |
+           awk -F'|' '/GPU Memory Used/ {gsub(/ /,"",$3); print $3}' ;;
+    *) nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i "$1" | tr -d ' ' ;;
+  esac
+}
+
+gpu_info() {  # gpu_info GPUS → 每卡一行（编号、型号、驱动或 PCI 地址），写进启动清单
+  local g
+  case "${MM_PLATFORM:-cuda}" in
+    xpu) for g in ${1//,/ }; do
+           timeout -s KILL 20 xpu-smi discovery -d "$g" 2>/dev/null |
+             awk -F'|' -v g="$g" '/Device Name|PCI BDF|Driver Version/ {gsub(/^ +| +$/,"",$3); v=v", "$3} END {print g v}'
+         done ;;
+    *) nvidia-smi --query-gpu=index,name,driver_version --format=csv,noheader -i "$1" ;;
+  esac
+}
+
 check_gpus_free() {
   local gpus="$1" allow="$2" g used
   [[ "$allow" == 1 ]] && return 0
   IFS=',' read -ra arr <<< "$gpus"
   for g in "${arr[@]}"; do
-    used="$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i "$g" | tr -d ' ')"
+    used="$(gpu_used_mib "$g")"
     [[ -n "$used" ]] || die "读不到 GPU $g 的显存"
     if (( used > GPU_BUSY_MIB )); then
       die "GPU $g 已用 ${used} MiB（阈值 ${GPU_BUSY_MIB}）；换卡或加 --allow-busy-gpu"
@@ -53,6 +73,7 @@ write_manifest() {
   local out="$1" name="$2" fw="$3" port="$4" gpus="$5" config="$6" shim="$7" pid="$8"; shift 9
   local ext="$ROOT/external/$fw"
   [[ "$fw" == "mstar" ]] || ext="$ROOT/external/vllm-omni"
+  MM_GPU_INFO="$(gpu_info "$gpus")" \
   python3 - "$out" "$name" "$fw" "$port" "$gpus" "$config" "$shim" "$pid" "$ext" "${MM_MACHINE:-unknown}" "$@" <<'EOF'
 import hashlib, json, os, socket, subprocess, sys, time
 out, name, fw, port, gpus, config, shim, pid, ext, machine, *cmd = sys.argv[1:]
@@ -62,10 +83,10 @@ def git(*a):
     except Exception:
         return None
 sha = hashlib.sha256(open(config, "rb").read()).hexdigest() if config and os.path.isfile(config) else None
-gpu_names = subprocess.run(["nvidia-smi", "--query-gpu=index,name,driver_version", "--format=csv,noheader", "-i", gpus],
-                           capture_output=True, text=True).stdout.strip().splitlines()
+gpu_names = os.environ.get("MM_GPU_INFO", "").strip().splitlines()
 manifest = {
-    "name": name, "framework": fw, "machine": machine, "host": socket.gethostname(),
+    "name": name, "framework": fw, "machine": machine, "platform": os.environ.get("MM_PLATFORM", "cuda"),
+    "host": socket.gethostname(),
     "port": int(port), "base_url": f"http://localhost:{port}", "gpus": gpus, "gpu_info": gpu_names,
     "config": config, "config_sha256": sha, "shim_mode": shim,
     "framework_commit": git("rev-parse", "HEAD"), "framework_dirty": bool(git("status", "--porcelain")),
@@ -73,6 +94,7 @@ manifest = {
     "framework_diff_sha256": hashlib.sha256((git("diff", "HEAD") or "").encode()).hexdigest(),
     "framework_untracked": (git("status", "--porcelain", "--untracked-files=all") or "").count("??"),
     "study_env": {k: v for k, v in os.environ.items() if k.startswith(("MSTAR_", "VO_AUDIT_", "VLLM_OMNI_")) and k != "MSTAR_SERVER_BIN"},
+    "device_env": {k: os.environ[k] for k in ("CUDA_VISIBLE_DEVICES", "ZE_AFFINITY_MASK") if k in os.environ},
     "command": cmd, "cwd": os.getcwd(), "pid": int(pid),
     "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "log": os.path.join(out, "server.log"),
 }

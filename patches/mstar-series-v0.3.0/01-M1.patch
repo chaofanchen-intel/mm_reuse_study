@@ -1,6 +1,6 @@
-From 5f3962326d329febd1c6adb43afeeaf68c18ad9c Mon Sep 17 00:00:00 2001
+From 646d1ef3afa7e7aca0ad3eabd672c587aef4366a Mon Sep 17 00:00:00 2001
 From: mm_reuse_study <study@localhost>
-Date: Sun, 29 Nov 2026 00:38:50 +0800
+Date: Sun, 29 Nov 2026 09:18:05 +0000
 Subject: [PATCH] =?UTF-8?q?mm=5Freuse=5Fstudy=20M1:=20=E7=BC=96=E7=A0=81?=
  =?UTF-8?q?=E5=99=A8=E8=BE=93=E5=87=BA=E7=BC=93=E5=AD=98=EF=BC=9AQwen3-Omn?=
  =?UTF-8?q?i=20=E8=A7=86=E8=A7=89=E7=BC=96=E7=A0=81=E5=99=A8=E4=B8=8E=20BA?=
@@ -12,9 +12,9 @@ Content-Transfer-Encoding: 8bit
 ---
  mstar/engine/engine.py                        |  11 ++
  mstar/model/bagel/submodules.py               |  24 +++
- .../model/components/encoder_output_cache.py  | 149 ++++++++++++++++++
+ .../model/components/encoder_output_cache.py  | 156 ++++++++++++++++++
  mstar/model/qwen3_omni/submodules.py          |  34 +++-
- 4 files changed, 216 insertions(+), 2 deletions(-)
+ 4 files changed, 223 insertions(+), 2 deletions(-)
  create mode 100644 mstar/model/components/encoder_output_cache.py
 
 diff --git a/mstar/engine/engine.py b/mstar/engine/engine.py
@@ -121,10 +121,10 @@ index 85445d4ad..8cc87a0c8 100644
      """A guided prompt writes two labels from one input, as `_skip_cached_prefix` refuses."""
 diff --git a/mstar/model/components/encoder_output_cache.py b/mstar/model/components/encoder_output_cache.py
 new file mode 100644
-index 000000000..d85843958
+index 000000000..a7331007e
 --- /dev/null
 +++ b/mstar/model/components/encoder_output_cache.py
-@@ -0,0 +1,149 @@
+@@ -0,0 +1,156 @@
 +"""Per-item encoder-output cache for packed vision encoders (mm_reuse_study prototype M1).
 +
 +Opt-in: ``MSTAR_ENCODER_CACHE_MB`` > 0 enables it with that byte cap (LRU).
@@ -264,10 +264,17 @@ index 000000000..d85843958
 +            n = plan.tokens[i]
 +            item = [t[start:start + n] for t in fresh]
 +            per_item[i] = item
-+            self._put(plan.keys[i], [t.to("cpu").pin_memory() if t.is_cuda else t.clone() for t in item])
++            self._put(plan.keys[i], [_to_host(t) for t in item])
 +            start += n
 +        assert start == fresh[0].shape[0], (start, fresh[0].shape)
 +        return per_item_cat(per_item)
++
++
++def _to_host(t: torch.Tensor) -> torch.Tensor:
++    """Copy one output to pinned host memory (CUDA or XPU); host tensors are cloned."""
++    if t.device.type == "cpu":
++        return t.clone()
++    return t.to("cpu").pin_memory(t.device)
 +
 +
 +def per_item_cat(per_item: list[list[torch.Tensor]]) -> list[torch.Tensor]:

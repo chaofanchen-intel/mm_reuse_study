@@ -14,7 +14,8 @@
 | BAGEL 的 extra | `.[bagel]` | `.[bagel_xpu]`（含 `vllm-xpu-kernels==0.1.15.4`） |
 | 视频/音频解码 | TorchCodec（CUDA） | TorchCodec `0.16.0+cpu` + `torchcodec-xpu==0.16.0`；需要 FFmpeg（`envs/ffmpeg-xpu`） |
 | 两阶段连接器 | 未对比 | Mooncake 可用（TCP）；**NIXL 不可用**（UCX 不能注册 XPU 显存） |
-| 部署配置 | `configs/bagel_single_gpu_smoke.yaml`（单卡） | `external/mstar/configs/bagel_xpu_tp2.yaml`（3 张卡：卡 0 编码器与解码器，卡 1–2 张量并行 LLM） |
+| 部署配置 | `configs/bagel_single_gpu_smoke.yaml`（单卡） | 上游 `external/mstar/configs/bagel_xpu_tp2.yaml`（3 张卡）；image→text 对照用 `configs/bagel_mstar_xpu_i2t.yaml`（M\*，单卡）与 `configs/bagel_vllm_omni_xpu_audit*.yaml`（vLLM-Omni，2 卡） |
+| 服务与实验脚本 | `scripts/serve_*_cuda.sh`、`run_*_cuda.sh` | `scripts/serve_mstar_xpu.sh`、`serve_vllm_omni_xpu.sh`、`run_g1_bagel_xpu.sh`、`run_g4_bagel_upload_xpu.sh`（`--gpus` 为 xpu-smi 设备编号，写入 `ZE_AFFINITY_MASK`） |
 | 模型缓存 | `models/` → `Inference_Engine_Investigation_Repo/models` | `models/` → `~/workspaces/models`（缓存在 `models/cache`） |
 
 ## 路线选择
@@ -50,7 +51,7 @@ scripts/check_envs_xpu.sh       # 检查
 
 `setup_envs_xpu.sh` 记录的是实际执行过的命令，要点：
 
-- **envs/mstar**：`torch==2.13.0+xpu` 等（`--torch-backend=xpu`，`--overrides` 覆盖 M\* pyproject 中的 `torch<2.13`）；`-e external/mstar[bagel_xpu]`；`external/mstar/rust`（`mstar_rust`）；`cargo build --release --locked` 编译 `mstar-server`，装入 `envs/mstar/bin`；`ffmpeg=6.1`（conda-forge，`envs/ffmpeg-xpu`）。
+- **envs/mstar**：`torch==2.13.0+xpu` 等（`--torch-backend=xpu`，`--overrides` 覆盖 M\* pyproject 中的 `torch<2.13`）；`-e external/mstar[bagel_xpu,metrics]`（`metrics` 提供 `prometheus-client`，`mstar serve --enable-metrics` 需要）与 `pytest`；`external/mstar/rust`（`mstar_rust`）；`cargo build --release --locked` 编译 `mstar-server`，装入 `envs/mstar/bin`；`ffmpeg=6.1`（conda-forge，`envs/ffmpeg-xpu`）。
 - **envs/vllm-omni**：`vllm==0.34.0+xpu`（从 `wheels.vllm.ai/0.34.0/xpu` 安装，`--index-strategy unsafe-best-match`）；`external/vllm-omni/requirements/xpu.txt`；`VLLM_OMNI_TARGET_DEVICE=xpu` 可编辑安装 vLLM-Omni（`--no-deps`，依赖已由上一步装好）；`mooncake-transfer-engine-non-cuda`。未装 NIXL。
 - 每个环境的完整冻结列表写到 `envs/<name>.freeze.txt`（git 忽略）。
 
@@ -82,8 +83,11 @@ source scripts/env_xpu_vllm_omni.sh    # vLLM-Omni：PATH
 4. **共享机器**：这台机器的卡可能被其他用户占用（例如 2026-11-22 有 root 进程占用 xpu0 约 30 GiB）。跑任何 GPU 负载前先检查空闲卡，只用空闲卡；空闲卡不够就不运行。`setup`/`check` 不占用显存。
 5. **flash-attn**：不存在 XPU 版本，`bagel` 的 ViT 注意力回退到 SDPA（功能正常，较慢）。
 6. **FFmpeg**：`torchcodec_xpu` 自动加载依赖 FFmpeg。`envs/ffmpeg-xpu` 不存在时 `check` 会给 WARN。`mstar_xpu` 的经验是：装上 FFmpeg 6.1 后三卡 M\* 服务能正常初始化；如果暂时不装，可设置 `TORCHCODEC_DEVICE_BACKEND_AUTOLOAD=0` 绕过（该变量未在本仓库验证）。
-7. **vLLM-Omni 在 XPU 上未经上游正式验收**（上游文档写明 "XPU runtime acceptance remains pending"）。BAGEL 在 vLLM-Omni 的 XPU 上能否跑通，要在 smoke 中确认。
+7. **vLLM-Omni 在 XPU 上未经上游正式验收**（上游文档写明 "XPU runtime acceptance remains pending"）。本仓库已在 B70 上跑通 BAGEL image→text（2026-11-29，`results/smoke/B70/vllm-omni/i2t-pfx1/`）。阶段 0 权重 27.4 GiB，`gpu_memory_utilization` 0.95 时 KV 为 0 无法启动，0.98 时 KV 0.35 GiB（6592 token）。
 8. **oneCCL 警告**：`MPI launcher` 环境变量缺失、PCIe 拓扑 warning 不影响三卡 TP2 初始化，可忽略。
+9. **M1（编码器输出缓存）在 XPU 上**：缓存放在锁页主存，`pin_memory(device)` 在 XPU 上可用；原补丁按 `t.is_cuda` 判断，XPU 张量会留在显存，已改为按设备类型判断（补丁 01-M1）。
+10. **卡的编号**：服务脚本的 `--gpus` 是 xpu-smi 的设备编号（0 = `18:00.0`，1 = `54:00.0`，2 = `cc:00.0`）。M\* 用 `ZE_AFFINITY_MASK` 限定可见卡；vLLM-Omni v0.34.0 把阶段的 `devices` 当作 `ZE_AFFINITY_MASK` 中的逻辑序号（与 CUDA 的 `CUDA_VISIBLE_DEVICES` 相同）。另有一个 PCI 设备 `36:00.0`（同型号）不在 xpu-smi 与 torch 的列表中，本研究不使用。
+11. **共卡检查**：`xpu-smi ps` 看不到其他用户的进程，`bench/gpu_guard.py` 在 XPU 上改为核对显存：卡上已用显存减去服务进程组的显存，差值超过 1 GiB 记为共卡。
 
 ## 基线与参考
 
@@ -103,10 +107,10 @@ source scripts/env_xpu_vllm_omni.sh    # vLLM-Omni：PATH
 | 机器 | B70（本机）：Linux `6.17.0-1009-intel`，x86_64，Python 3.12.3（系统 `/usr/bin/python3`） |
 | GPU | 3 × Intel(R) Arc(TM) Pro B70 Graphics（`0000:18:00.0`、`0000:54:00.0`、`0000:cc:00.0`） |
 | 路线 | 原生（uv）。Docker 未使用 |
-| `envs/mstar` | Python 3.12；torch `2.13.0+xpu`、torchvision `0.28.0+xpu`、torchaudio `2.11.0+xpu`；torchcodec `0.16.0+cpu`、torchcodec-xpu `0.16.0`；vllm-xpu-kernels `0.1.15.4`；transformers `5.24.1`；mstar 源码 `2c8ffde8`（editable）；`mstar-server` 已编译；冻结列表 `envs/mstar.freeze.txt` |
+| `envs/mstar` | Python 3.12；torch `2.13.0+xpu`、torchvision `0.28.0+xpu`、torchaudio `2.11.0+xpu`；torchcodec `0.16.0+cpu`、torchcodec-xpu `0.16.0`；vllm-xpu-kernels `0.1.15.4`；transformers `5.24.1`；mstar 源码 `v0.3.0`（`f63242ff`，editable，加本研究补丁 `patches/mstar-v0.3.0-study.patch`）；`mstar_rust` `0.2.0`；`mstar-server` 于 2026-11-29 按 v0.3.0 重新编译；prometheus-client `0.26.0`；冻结列表 `envs/mstar.freeze.txt` |
 | `envs/vllm-omni` | Python 3.12；vllm `0.34.0+xpu`；torch `2.15.0+xpu`、triton-xpu `3.9.0`、vllm-xpu-kernels `0.1.17`；vllm-omni 源码 `v0.34.0`（`06a28821`，editable）；mooncake-transfer-engine-non-cuda `0.3.14`；冻结列表 `envs/vllm-omni.freeze.txt` |
 | `envs/ffmpeg-xpu` | ffmpeg 6.1（conda-forge） |
-| 检查 | `scripts/check_envs_xpu.sh` 通过（2026-11-25）：xpu-smi 3 卡；M\* 与 vLLM-Omni 导入成功；`xpu_available True`，各环境可见 3 张卡；`mstar-server` 存在；TorchCodec 导入成功 |
-| 未做 | 未启动任何服务或推理（smoke 待做）；未验证 TorchCodec 的音视频解码；未验证 vLLM-Omni 上的 BAGEL |
+| 检查 | `scripts/check_envs_xpu.sh` 通过（2026-11-25；v0.3.0 加补丁后 2026-11-29 复查通过）：xpu-smi 3 卡；M\* 与 vLLM-Omni 导入成功；`xpu_available True`，各环境可见 3 张卡；`mstar-server` 存在；TorchCodec 导入成功 |
+| 服务验证 | 2026-11-29：M\*（单卡，含 M1）与 vLLM-Omni（2 卡，前缀开）的 BAGEL image→text 都能启动并正确回答 S1–S4（`results/smoke/B70/`）；之后跑了 G4 与 G1（`results/g4-bagel-upload/B70/`、`results/g1/B70/`）。未验证：TorchCodec 的音视频解码、图像生成与编辑 |
 
-以上 `envs/mstar` 检查记录对应旧源码 commit `2c8ffde8`，不是当前 pin。B70 上检出 `v0.3.0` 后需运行 `scripts/setup_envs_xpu.sh` 和 `scripts/check_envs_xpu.sh` 更新并重新记录；本次未在 B70 主机执行。
+`envs/mstar` 的记录已更新到 `v0.3.0`（2026-11-29）。

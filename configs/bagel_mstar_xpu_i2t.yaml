@@ -1,0 +1,32 @@
+# B70（XPU）上 BAGEL image→text 对照用：单卡（32 GiB），与 5880 的 configs/bagel_mstar_i2t.yaml 同一布局
+# （ViT、VAE、LLM 都在 rank 0）。与 5880 的差别都是 XPU 的必需项：
+# - attn 后端 xpu_paged（上游 configs/bagel_xpu_tp2.yaml 的设置）；
+# - accelerator_graph: false（32 GiB 卡上 BAGEL 捕获图失败或 OOM，见 envs/XPU.md）；
+# - KV 页数按 32 GiB 卡确定：384 页 × 64 = 24576 token（来自 ~/workspaces/mstar_xpu 的 bagel_cfgpar_2gpu.yaml，
+#   同样是整份 LLM + ViT/VAE 放在一张 B70 上）。
+# 不用于图像生成或编辑。
+model: "bagel"
+model_kwargs:
+  accelerator_graph: false
+max_seq_len: 8192
+
+resources:
+  kv:
+    max_seq_len: 8192
+    page_size: 64
+    max_num_pages: 384
+  attn:
+    backend: "xpu_paged"
+
+node_groups:
+  - node_names:
+      - vit_encoder
+      - vae_encoder
+      - vae_decoder
+    ranks:
+      - 0
+
+  - node_names:
+      - LLM
+    ranks:
+      - 0

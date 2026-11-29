@@ -1,0 +1,317 @@
+[12:01:21] g1-vo-pfx0：等待 2 张稳定空闲的卡（第 1 次）
+[12:02:32] g1-vo-pfx0：GPU 1,2
+serve: g1-vo-pfx0 已启动（PID 1621398，GPU 1,2，端口 18401，shim count，日志 results/g1/B70/vllm-omni/pfx0/server/server.log）
+serve: g1-vo-pfx0 就绪（http://localhost:18401/health）
+   0 W warmup r0 s0  512  ttft   545.0  e2e   572.4  enc 1/miss  pfx 0/1396 none  'White' ok
+   1 W warmup r0 s1  512  ttft   270.4  e2e   297.3  enc 1/miss  pfx 0/1396 none  'Red' ok
+   2 W warmup r0 s2  512  ttft   262.6  e2e   290.0  enc 1/miss  pfx 0/1396 none  'Black' ok
+   3 W warmup r0 s0  980  ttft   836.3  e2e   862.4  enc 1/miss  pfx 0/4927 none  'Green' ok
+   4 W warmup r0 s1  980  ttft   872.2  e2e   898.1  enc 1/miss  pfx 0/4927 none  'Yellow' ok
+   5 W warmup r0 s2  980  ttft   838.4  e2e   864.3  enc 1/miss  pfx 0/4927 none  'Purple' ok
+   6   s3 r0 s0  512  ttft   275.7  e2e   304.1  enc 1/miss  pfx 0/1396 none  'Green' ok
+   7   s3 r0 s1  512  ttft   277.8  e2e   304.6  enc 1/miss  pfx 0/1396 none  'Blue' ok
+   8   s3 r0 s2  512  ttft   274.7  e2e   302.1  enc 1/miss  pfx 0/1396 none  'Red' ok
+   9   s3 r0 s3  512  ttft   277.1  e2e   303.5  enc 1/miss  pfx 0/1396 none  'Blue' ok
+  10   s3 r0 s4  512  ttft   274.5  e2e   301.6  enc 1/miss  pfx 0/1396 none  'Blue' ok
+  11   s1 r0 s0  980  ttft   871.5  e2e   898.2  enc 1/miss  pfx 0/4927 none  'Blue' ok
+  12   s1 r0 s1  980  ttft   625.3  e2e  1082.2  enc 0/hit  pfx 0/4926 none  'Yes, the image is predominantl'
+  13   s1 r0 s2  980  ttft   624.2  e2e   893.2  enc 0/hit  pfx 0/4920 none  'Solid blue background, no obje'
+  14   s1 r0 s3  980  ttft   627.2  e2e   682.4  enc 0/hit  pfx 0/4926 none  'No.'
+  15   s1 r0 s4  980  ttft   624.6  e2e   731.6  enc 0/hit  pfx 0/4920 none  '"Blue Sky"'
+  16   s3 r0 s0  980  ttft   873.8  e2e   900.0  enc 1/miss  pfx 0/4927 none  'Orange' ok
+  17   s3 r0 s1  980  ttft   876.0  e2e   900.9  enc 1/miss  pfx 0/4927 none  'Purple' ok
+  18   s3 r0 s2  980  ttft   819.8  e2e   846.7  enc 1/miss  pfx 0/4927 none  'Purple' ok
+  19   s3 r0 s3  980  ttft   873.8  e2e   900.8  enc 1/miss  pfx 0/4927 none  'black' ok
+  20   s3 r0 s4  980  ttft   804.9  e2e   832.0  enc 1/miss  pfx 0/4927 none  'Green' ok
+  21   s2 r0 s0  512  ttft   267.5  e2e   295.4  enc 1/miss  pfx 0/1396 none  'Green' ok
+  22   s2 r0 s1  512  ttft   222.5  e2e   250.8  enc 0/hit  pfx 0/1399 none  'Green' ok
+  23   s2 r0 s2  512  ttft   219.4  e2e   247.3  enc 0/hit  pfx 0/1400 none  'Green' ok
+  24   s2 r0 s3  512  ttft   222.1  e2e   249.3  enc 0/hit  pfx 0/1400 none  'Green' ok
+  25   s2 r0 s4  512  ttft   222.4  e2e   249.6  enc 0/hit  pfx 0/1400 none  'Green' ok
+  26   s1 r0 s0  512  ttft   274.5  e2e   301.4  enc 1/miss  pfx 0/1396 none  'Blue' ok
+  27   s1 r0 s1  512  ttft   227.7  e2e   631.4  enc 0/hit  pfx 0/1395 none  'Yes, the image is predominantl'
+  28   s1 r0 s2  512  ttft   226.0  e2e   441.3  enc 0/hit  pfx 0/1389 none  'Solid blue background, no obje'
+  29   s1 r0 s3  512  ttft   229.9  e2e   259.1  enc 0/hit  pfx 0/1395 none  'No'
+  30   s1 r0 s4  512  ttft   229.8  e2e   339.9  enc 0/hit  pfx 0/1389 none  '"Blue Sky"'
+  31   s2 r0 s0  980  ttft   873.4  e2e   901.7  enc 1/miss  pfx 0/4927 none  'black' ok
+  32   s2 r0 s1  980  ttft   630.4  e2e   658.6  enc 0/hit  pfx 0/4930 none  'Black' ok
+  33   s2 r0 s2  980  ttft   631.2  e2e   658.0  enc 0/hit  pfx 0/4931 none  'Black' ok
+  34   s2 r0 s3  980  ttft   632.2  e2e   659.3  enc 0/hit  pfx 0/4931 none  'Black' ok
+  35   s2 r0 s4  980  ttft   630.3  e2e   657.0  enc 0/hit  pfx 0/4931 none  'black' ok
+  36   s4 r0 s0  980  ttft   875.3  e2e   903.2  enc 1/miss  pfx 0/4927 none  'Green' ok
+  37   s4 r0 s1  980  ttft   630.5  e2e   657.8  enc 0/hit  pfx 0/4946 none  'Cool'
+  38   s4 r0 s2  980  ttft   630.8  e2e   684.5  enc 0/hit  pfx 0/4960 none  'Grass'
+  39   s4 r0 s3  980  ttft   635.9  e2e   663.2  enc 0/hit  pfx 0/4981 none  'Green' ok
+  40   s4 r0 s0  512  ttft   275.9  e2e   303.1  enc 1/miss  pfx 0/1396 none  'Yellow' ok
+  41   s4 r0 s1  512  ttft   231.8  e2e   259.1  enc 0/hit  pfx 0/1415 none  'Warm'
+  42   s4 r0 s2  512  ttft   227.9  e2e   283.0  enc 0/hit  pfx 0/1429 none  'Banana'
+  43   s4 r0 s3  512  ttft   230.4  e2e   258.3  enc 0/hit  pfx 0/1450 none  'Yellow' ok
+  44   s1 r1 s0  980  ttft   878.1  e2e   904.1  enc 1/miss  pfx 0/4927 none  'Purple' ok
+  45   s1 r1 s1  980  ttft   632.1  e2e   900.9  enc 0/hit  pfx 0/4926 none  'Yes, the image is mostly a sin'
+  46   s1 r1 s2  980  ttft   623.8  e2e   892.4  enc 0/hit  pfx 0/4920 none  'Solid purple background, no ob'
+  47   s1 r1 s3  980  ttft   622.1  e2e   650.2  enc 0/hit  pfx 0/4926 none  'No'
+  48   s1 r1 s4  980  ttft   623.1  e2e   813.1  enc 0/hit  pfx 0/4920 none  '"Vibrant Purple Background"'
+  49   s1 r1 s0  512  ttft   275.7  e2e   302.7  enc 1/miss  pfx 0/1396 none  'Blue' ok
+  50   s1 r1 s1  512  ttft   226.7  e2e   682.7  enc 0/hit  pfx 0/1395 none  'Yes, the image is predominantl'
+  51   s1 r1 s2  512  ttft   227.5  e2e   443.5  enc 0/hit  pfx 0/1389 none  'Solid blue background, no obje'
+  52   s1 r1 s3  512  ttft   228.3  e2e   255.6  enc 0/hit  pfx 0/1395 none  'No'
+  53   s1 r1 s4  512  ttft   229.5  e2e   337.9  enc 0/hit  pfx 0/1389 none  '"Blue Sky"'
+  54   s3 r1 s0  512  ttft   274.2  e2e   301.5  enc 1/miss  pfx 0/1396 none  'Yellow' ok
+  55   s3 r1 s1  512  ttft   278.7  e2e   306.2  enc 1/miss  pfx 0/1396 none  'Black' ok
+  56   s3 r1 s2  512  ttft   278.1  e2e   306.3  enc 1/miss  pfx 0/1396 none  'Blue' ok
+  57   s3 r1 s3  512  ttft   275.0  e2e   302.6  enc 1/miss  pfx 0/1396 none  'Red' ok
+  58   s3 r1 s4  512  ttft   273.7  e2e   301.5  enc 1/miss  pfx 0/1396 none  'Yellow' ok
+  59   s3 r1 s0  980  ttft   870.4  e2e   897.0  enc 1/miss  pfx 0/4927 none  'Green' ok
+  60   s3 r1 s1  980  ttft   879.2  e2e   905.3  enc 1/miss  pfx 0/4927 none  'Blue' ok
+  61   s3 r1 s2  980  ttft   872.0  e2e   898.6  enc 1/miss  pfx 0/4927 none  'Orange' ok
+  62   s3 r1 s3  980  ttft   879.1  e2e   903.7  enc 1/miss  pfx 0/4927 none  'Red' ok
+  63   s3 r1 s4  980  ttft   877.9  e2e   904.7  enc 1/miss  pfx 0/4927 none  'Orange' ok
+  64   s2 r1 s0  980  ttft   878.4  e2e   904.5  enc 1/miss  pfx 0/4927 none  'Green' ok
+  65   s2 r1 s1  980  ttft   632.0  e2e   658.7  enc 0/hit  pfx 0/4930 none  'Green' ok
+  66   s2 r1 s2  980  ttft   632.1  e2e   658.9  enc 0/hit  pfx 0/4931 none  'Green' ok
+  67   s2 r1 s3  980  ttft   630.2  e2e   656.1  enc 0/hit  pfx 0/4931 none  'Green' ok
+  68   s2 r1 s4  980  ttft   631.0  e2e   656.7  enc 0/hit  pfx 0/4931 none  'Green' ok
+  69   s2 r1 s0  512  ttft   274.1  e2e   301.9  enc 1/miss  pfx 0/1396 none  'Orange' ok
+  70   s2 r1 s1  512  ttft   230.0  e2e   257.0  enc 0/hit  pfx 0/1399 none  'Orange' ok
+  71   s2 r1 s2  512  ttft   229.7  e2e   258.2  enc 0/hit  pfx 0/1400 none  'Orange' ok
+  72   s2 r1 s3  512  ttft   229.0  e2e   257.2  enc 0/hit  pfx 0/1400 none  'Orange' ok
+  73   s2 r1 s4  512  ttft   228.0  e2e   254.6  enc 0/hit  pfx 0/1400 none  'Orange' ok
+  74   s4 r1 s0  980  ttft   876.0  e2e   902.7  enc 1/miss  pfx 0/4927 none  'black' ok
+  75   s4 r1 s1  980  ttft   632.5  e2e   659.1  enc 0/hit  pfx 0/4946 none  'cool'
+  76   s4 r1 s2  980  ttft   627.2  e2e   653.2  enc 0/hit  pfx 0/4960 none  'space'
+  77   s4 r1 s3  980  ttft   627.7  e2e   655.4  enc 0/hit  pfx 0/4980 none  'black' ok
+  78   s4 r1 s0  512  ttft   278.2  e2e   305.1  enc 1/miss  pfx 0/1396 none  'Blue' ok
+  79   s4 r1 s1  512  ttft   229.2  e2e   258.5  enc 0/hit  pfx 0/1415 none  'Cool'
+  80   s4 r1 s2  512  ttft   230.2  e2e   257.8  enc 0/hit  pfx 0/1429 none  'Sky'
+  81   s4 r1 s3  512  ttft   234.1  e2e   260.9  enc 0/hit  pfx 0/1449 none  'Blue' ok
+  82   s3 r2 s0  980  ttft   878.9  e2e   905.6  enc 1/miss  pfx 0/4927 none  'Blue' ok
+  83   s3 r2 s1  980  ttft   885.1  e2e   913.4  enc 1/miss  pfx 0/4927 none  'Red' ok
+  84   s3 r2 s2  980  ttft   878.3  e2e   905.3  enc 1/miss  pfx 0/4927 none  'Red' ok
+  85   s3 r2 s3  980  ttft   842.3  e2e   870.3  enc 1/miss  pfx 0/4927 none  'Purple' ok
+  86   s3 r2 s4  980  ttft   877.3  e2e   904.1  enc 1/miss  pfx 0/4927 none  'White' ok
+  87   s3 r2 s0  512  ttft   277.0  e2e   306.0  enc 1/miss  pfx 0/1396 none  'Black' ok
+  88   s3 r2 s1  512  ttft   274.9  e2e   302.3  enc 1/miss  pfx 0/1396 none  'Orange' ok
+  89   s3 r2 s2  512  ttft   273.7  e2e   301.2  enc 1/miss  pfx 0/1396 none  'Purple' ok
+  90   s3 r2 s3  512  ttft   271.7  e2e   299.0  enc 1/miss  pfx 0/1396 none  'Orange' ok
+  91   s3 r2 s4  512  ttft   271.9  e2e   298.6  enc 1/miss  pfx 0/1396 none  'Orange' ok
+  92   s2 r2 s0  980  ttft   869.8  e2e   897.0  enc 1/miss  pfx 0/4927 none  'Green' ok
+  93   s2 r2 s1  980  ttft   633.6  e2e   660.7  enc 0/hit  pfx 0/4930 none  'Green' ok
+  94   s2 r2 s2  980  ttft   634.8  e2e   661.9  enc 0/hit  pfx 0/4931 none  'Green' ok
+  95   s2 r2 s3  980  ttft   633.1  e2e   660.2  enc 0/hit  pfx 0/4931 none  'Green' ok
+  96   s2 r2 s4  980  ttft   632.3  e2e   659.0  enc 0/hit  pfx 0/4931 none  'Green' ok
+  97   s4 r2 s0  512  ttft   276.0  e2e   303.5  enc 1/miss  pfx 0/1396 none  'Green' ok
+  98   s4 r2 s1  512  ttft   227.1  e2e   255.1  enc 0/hit  pfx 0/1415 none  'Cool'
+  99   s4 r2 s2  512  ttft   230.4  e2e   285.0  enc 0/hit  pfx 0/1429 none  'Grass'
+ 100   s4 r2 s3  512  ttft   232.1  e2e   260.4  enc 0/hit  pfx 0/1450 none  'Green' ok
+ 101   s1 r2 s0  512  ttft   273.7  e2e   302.3  enc 1/miss  pfx 0/1396 none  'White' ok
+ 102   s1 r2 s1  512  ttft   227.2  e2e   495.4  enc 0/hit  pfx 0/1395 none  'Yes, the image is mostly a sin'
+ 103   s1 r2 s2  512  ttft   226.6  e2e   442.3  enc 0/hit  pfx 0/1389 none  'Blank white background, no vis'
+ 104   s1 r2 s3  512  ttft   228.3  e2e   255.6  enc 0/hit  pfx 0/1395 none  'No'
+ 105   s1 r2 s4  512  ttft   230.7  e2e   284.8  enc 0/hit  pfx 0/1389 none  'Blank Image'
+ 106   s1 r2 s0  980  ttft   877.3  e2e   903.3  enc 1/miss  pfx 0/4927 none  'Green' ok
+ 107   s1 r2 s1  980  ttft   628.1  e2e   897.8  enc 0/hit  pfx 0/4926 none  'Yes, the image is mostly a sin'
+ 108   s1 r2 s2  980  ttft   616.7  e2e   884.9  enc 0/hit  pfx 0/4920 none  'Solid green background, no obj'
+ 109   s1 r2 s3  980  ttft   630.8  e2e   658.1  enc 0/hit  pfx 0/4926 none  'No'
+ 110   s1 r2 s4  980  ttft   624.3  e2e   731.5  enc 0/hit  pfx 0/4920 none  '"Green Background"'
+ 111   s4 r2 s0  980  ttft   877.6  e2e   905.5  enc 1/miss  pfx 0/4927 none  'Purple' ok
+ 112   s4 r2 s1  980  ttft   632.6  e2e   658.4  enc 0/hit  pfx 0/4946 none  'Cool'
+ 113   s4 r2 s2  980  ttft   624.8  e2e   704.9  enc 0/hit  pfx 0/4960 none  'Grapes'
+ 114   s4 r2 s3  980  ttft   633.4  e2e   660.6  enc 0/hit  pfx 0/4982 none  'Purple' ok
+ 115   s2 r2 s0  512  ttft   277.0  e2e   304.9  enc 1/miss  pfx 0/1396 none  'Red' ok
+ 116   s2 r2 s1  512  ttft   228.2  e2e   255.8  enc 0/hit  pfx 0/1399 none  'Red' ok
+ 117   s2 r2 s2  512  ttft   230.7  e2e   257.9  enc 0/hit  pfx 0/1400 none  'Red' ok
+ 118   s2 r2 s3  512  ttft   227.8  e2e   255.0  enc 0/hit  pfx 0/1400 none  'Red' ok
+ 119   s2 r2 s4  512  ttft   226.0  e2e   254.3  enc 0/hit  pfx 0/1400 none  'Red' ok
+ 120   s2 r3 s0  980  ttft   881.3  e2e   908.6  enc 1/miss  pfx 0/4927 none  'white' ok
+ 121   s2 r3 s1  980  ttft   637.6  e2e   663.3  enc 0/hit  pfx 0/4930 none  'White' ok
+ 122   s2 r3 s2  980  ttft   630.3  e2e   657.5  enc 0/hit  pfx 0/4931 none  'White' ok
+ 123   s2 r3 s3  980  ttft   629.6  e2e   656.5  enc 0/hit  pfx 0/4931 none  'White' ok
+ 124   s2 r3 s4  980  ttft   636.4  e2e   664.6  enc 0/hit  pfx 0/4931 none  'White' ok
+ 125   s4 r3 s0  980  ttft   880.2  e2e   906.9  enc 1/miss  pfx 0/4927 none  'Red' ok
+ 126   s4 r3 s1  980  ttft   635.9  e2e   661.9  enc 0/hit  pfx 0/4946 none  'Warm'
+ 127   s4 r3 s2  980  ttft   633.7  e2e   659.8  enc 0/hit  pfx 0/4960 none  'Apple'
+ 128   s4 r3 s3  980  ttft   626.2  e2e   653.6  enc 0/hit  pfx 0/4980 none  'Red' ok
+ 129   s1 r3 s0  980  ttft   877.9  e2e   903.2  enc 1/miss  pfx 0/4927 none  'Green' ok
+ 130   s1 r3 s1  980  ttft   630.4  e2e   898.4  enc 0/hit  pfx 0/4926 none  'Yes, the image is mostly a sin'
+ 131   s1 r3 s2  980  ttft   624.3  e2e   894.7  enc 0/hit  pfx 0/4920 none  'Solid green background, no obj'
+ 132   s1 r3 s3  980  ttft   632.8  e2e   660.7  enc 0/hit  pfx 0/4926 none  'No'
+ 133   s1 r3 s4  980  ttft   627.8  e2e   761.4  enc 0/hit  pfx 0/4920 none  '"Green Background Image"'
+ 134   s2 r3 s0  512  ttft   279.2  e2e   306.0  enc 1/miss  pfx 0/1396 none  'Green' ok
+ 135   s2 r3 s1  512  ttft   230.4  e2e   257.9  enc 0/hit  pfx 0/1399 none  'Green' ok
+ 136   s2 r3 s2  512  ttft   226.8  e2e   254.5  enc 0/hit  pfx 0/1400 none  'Green' ok
+ 137   s2 r3 s3  512  ttft   228.4  e2e   255.6  enc 0/hit  pfx 0/1400 none  'Green' ok
+ 138   s2 r3 s4  512  ttft   227.8  e2e   255.3  enc 0/hit  pfx 0/1400 none  'Green' ok
+ 139   s4 r3 s0  512  ttft   277.4  e2e   305.9  enc 1/miss  pfx 0/1396 none  'Purple' ok
+ 140   s4 r3 s1  512  ttft   228.0  e2e   255.3  enc 0/hit  pfx 0/1415 none  'Cool'
+ 141   s4 r3 s2  512  ttft   232.5  e2e   314.3  enc 0/hit  pfx 0/1429 none  'Grapes'
+ 142   s4 r3 s3  512  ttft   233.9  e2e   261.5  enc 0/hit  pfx 0/1451 none  'Purple' ok
+ 143   s3 r3 s0  980  ttft   877.2  e2e   904.2  enc 1/miss  pfx 0/4927 none  'purple' ok
+ 144   s3 r3 s1  980  ttft   879.1  e2e   907.6  enc 1/miss  pfx 0/4927 none  'White' ok
+ 145   s3 r3 s2  980  ttft   883.2  e2e   910.5  enc 1/miss  pfx 0/4927 none  'Orange' ok
+ 146   s3 r3 s3  980  ttft   879.8  e2e   906.5  enc 1/miss  pfx 0/4927 none  'White' ok
+ 147   s3 r3 s4  980  ttft   882.7  e2e   908.8  enc 1/miss  pfx 0/4927 none  'Yellow' ok
+ 148   s1 r3 s0  512  ttft   276.0  e2e   303.1  enc 1/miss  pfx 0/1396 none  'yellow' ok
+ 149   s1 r3 s1  512  ttft   230.5  e2e   499.1  enc 0/hit  pfx 0/1395 none  'Yes, the image is mostly a sin'
+ 150   s1 r3 s2  512  ttft   227.7  e2e   470.3  enc 0/hit  pfx 0/1389 none  'Yellow background, solid color'
+ 151   s1 r3 s3  512  ttft   229.3  e2e   257.0  enc 0/hit  pfx 0/1395 none  'No'
+ 152   s1 r3 s4  512  ttft   229.2  e2e   337.8  enc 0/hit  pfx 0/1389 none  '"Golden Horizon"'
+ 153   s3 r3 s0  512  ttft   275.1  e2e   302.2  enc 1/miss  pfx 0/1396 none  'Red' ok
+ 154   s3 r3 s1  512  ttft   272.3  e2e   300.4  enc 1/miss  pfx 0/1396 none  'Purple' ok
+ 155   s3 r3 s2  512  ttft   271.7  e2e   299.4  enc 1/miss  pfx 0/1396 none  'Yellow' ok
+ 156   s3 r3 s3  512  ttft   269.9  e2e   298.6  enc 1/miss  pfx 0/1396 none  'Purple' ok
+ 157   s3 r3 s4  512  ttft   272.6  e2e   300.4  enc 1/miss  pfx 0/1396 none  'White' ok
+ 158   s1 r4 s0  512  ttft   275.8  e2e   304.6  enc 1/miss  pfx 0/1396 none  'Black' ok
+ 159   s1 r4 s1  512  ttft   229.2  e2e   498.3  enc 0/hit  pfx 0/1395 none  'Yes, the image is mostly a sin'
+ 160   s1 r4 s2  512  ttft   228.2  e2e   418.1  enc 0/hit  pfx 0/1389 none  'Black background, no visible c'
+ 161   s1 r4 s3  512  ttft   226.9  e2e   254.5  enc 0/hit  pfx 0/1395 none  'No'
+ 162   s1 r4 s4  512  ttft   228.4  e2e   417.4  enc 0/hit  pfx 0/1389 none  'Black background with no visib'
+ 163   s4 r4 s0  512  ttft   274.2  e2e   301.9  enc 1/miss  pfx 0/1396 none  'Blue' ok
+ 164   s4 r4 s1  512  ttft   228.2  e2e   256.9  enc 0/hit  pfx 0/1415 none  'Cool'
+ 165   s4 r4 s2  512  ttft   228.8  e2e   256.4  enc 0/hit  pfx 0/1429 none  'Sky'
+ 166   s4 r4 s3  512  ttft   232.2  e2e   259.2  enc 0/hit  pfx 0/1449 none  'Blue' ok
+ 167   s4 r4 s0  980  ttft   868.7  e2e   895.6  enc 1/miss  pfx 0/4927 none  'Red' ok
+ 168   s4 r4 s1  980  ttft   630.3  e2e   658.0  enc 0/hit  pfx 0/4946 none  'Warm'
+ 169   s4 r4 s2  980  ttft   626.2  e2e   653.4  enc 0/hit  pfx 0/4960 none  'Apple'
+ 170   s4 r4 s3  980  ttft   623.5  e2e   650.2  enc 0/hit  pfx 0/4980 none  'Red' ok
+ 171   s1 r4 s0  980  ttft   877.7  e2e   902.3  enc 1/miss  pfx 0/4927 none  'Blue' ok
+ 172   s1 r4 s1  980  ttft   631.0  e2e  1088.7  enc 0/hit  pfx 0/4926 none  'Yes, the image is predominantl'
+ 173   s1 r4 s2  980  ttft   627.8  e2e   896.7  enc 0/hit  pfx 0/4920 none  'Solid blue background, no obje'
+ 174   s1 r4 s3  980  ttft   627.6  e2e   682.2  enc 0/hit  pfx 0/4926 none  'No.'
+ 175   s1 r4 s4  980  ttft   624.2  e2e   734.6  enc 0/hit  pfx 0/4920 none  '"Blue Sky"'
+ 176   s3 r4 s0  512  ttft   275.7  e2e   303.2  enc 1/miss  pfx 0/1396 none  'Blue' ok
+ 177   s3 r4 s1  512  ttft   279.4  e2e   308.6  enc 1/miss  pfx 0/1396 none  'Blue' ok
+ 178   s3 r4 s2  512  ttft   271.5  e2e   299.5  enc 1/miss  pfx 0/1396 none  'Red' ok
+ 179   s3 r4 s3  512  ttft   278.7  e2e   305.9  enc 1/miss  pfx 0/1396 none  'Green' ok
+ 180   s3 r4 s4  512  ttft   275.3  e2e   303.6  enc 1/miss  pfx 0/1396 none  'Green' ok
+ 181   s2 r4 s0  512  ttft   274.0  e2e   301.4  enc 1/miss  pfx 0/1396 none  'White' ok
+ 182   s2 r4 s1  512  ttft   225.1  e2e   251.7  enc 0/hit  pfx 0/1399 none  'White' ok
+ 183   s2 r4 s2  512  ttft   225.8  e2e   254.3  enc 0/hit  pfx 0/1400 none  'White' ok
+ 184   s2 r4 s3  512  ttft   228.7  e2e   257.5  enc 0/hit  pfx 0/1400 none  'White' ok
+ 185   s2 r4 s4  512  ttft   228.6  e2e   256.0  enc 0/hit  pfx 0/1400 none  'white' ok
+ 186   s2 r4 s0  980  ttft   873.8  e2e   900.8  enc 1/miss  pfx 0/4927 none  'purple' ok
+ 187   s2 r4 s1  980  ttft   628.7  e2e   656.7  enc 0/hit  pfx 0/4930 none  'Purple' ok
+ 188   s2 r4 s2  980  ttft   630.4  e2e   657.2  enc 0/hit  pfx 0/4931 none  'Purple' ok
+ 189   s2 r4 s3  980  ttft   633.2  e2e   659.2  enc 0/hit  pfx 0/4931 none  'Purple' ok
+ 190   s2 r4 s4  980  ttft   630.0  e2e   655.5  enc 0/hit  pfx 0/4931 none  'purple' ok
+ 191   s3 r4 s0  980  ttft   874.4  e2e   900.8  enc 1/miss  pfx 0/4927 none  'Purple' ok
+ 192   s3 r4 s1  980  ttft   876.8  e2e   904.0  enc 1/miss  pfx 0/4927 none  'black' ok
+ 193   s3 r4 s2  980  ttft   876.3  e2e   902.7  enc 1/miss  pfx 0/4927 none  'Purple' ok
+ 194   s3 r4 s3  980  ttft   872.6  e2e   899.8  enc 1/miss  pfx 0/4927 none  'Red' ok
+ 195   s3 r4 s4  980  ttft   873.7  e2e   901.0  enc 1/miss  pfx 0/4927 none  'White' ok
+ 196   s1 r5 s0  980  ttft   879.5  e2e   905.3  enc 1/miss  pfx 0/4927 none  'Blue' ok
+ 197   s1 r5 s1  980  ttft   629.1  e2e  1112.6  enc 0/hit  pfx 0/4926 none  'Yes, the image is predominantl'
+ 198   s1 r5 s2  980  ttft   630.0  e2e   898.4  enc 0/hit  pfx 0/4920 none  'Solid blue background, no obje'
+ 199   s1 r5 s3  980  ttft   629.5  e2e   683.1  enc 0/hit  pfx 0/4926 none  'No.'
+ 200   s1 r5 s4  980  ttft   626.9  e2e   736.5  enc 0/hit  pfx 0/4920 none  '"Blue Sky"'
+ 201   s2 r5 s0  980  ttft   868.5  e2e   897.7  enc 1/miss  pfx 0/4927 none  'Blue' ok
+ 202   s2 r5 s1  980  ttft   631.5  e2e   659.1  enc 0/hit  pfx 0/4930 none  'Blue' ok
+ 203   s2 r5 s2  980  ttft   630.2  e2e   657.5  enc 0/hit  pfx 0/4931 none  'Blue' ok
+ 204   s2 r5 s3  980  ttft   633.0  e2e   660.4  enc 0/hit  pfx 0/4931 none  'Blue' ok
+ 205   s2 r5 s4  980  ttft   638.0  e2e   663.7  enc 0/hit  pfx 0/4931 none  'blue' ok
+ 206   s3 r5 s0  980  ttft   880.6  e2e   907.7  enc 1/miss  pfx 0/4927 none  'Black' ok
+ 207   s3 r5 s1  980  ttft   879.2  e2e   905.3  enc 1/miss  pfx 0/4927 none  'Blue' ok
+ 208   s3 r5 s2  980  ttft   879.6  e2e   905.4  enc 1/miss  pfx 0/4927 none  'Purple' ok
+ 209   s3 r5 s3  980  ttft   875.9  e2e   902.1  enc 1/miss  pfx 0/4927 none  'white' ok
+ 210   s3 r5 s4  980  ttft   875.8  e2e   902.5  enc 1/miss  pfx 0/4927 none  'Orange' ok
+ 211   s1 r5 s0  512  ttft   271.8  e2e   299.2  enc 1/miss  pfx 0/1396 none  'Red' ok
+ 212   s1 r5 s1  512  ttft   227.5  e2e   497.2  enc 0/hit  pfx 0/1395 none  'Yes, the image is mostly a sin'
+ 213   s1 r5 s2  512  ttft   228.1  e2e   442.4  enc 0/hit  pfx 0/1389 none  'Solid red background, no objec'
+ 214   s1 r5 s3  512  ttft   225.5  e2e   253.9  enc 0/hit  pfx 0/1395 none  'No'
+ 215   s1 r5 s4  512  ttft   230.4  e2e   338.4  enc 0/hit  pfx 0/1389 none  '"Red Background"'
+ 216   s2 r5 s0  512  ttft   276.9  e2e   304.7  enc 1/miss  pfx 0/1396 none  'Red' ok
+ 217   s2 r5 s1  512  ttft   229.1  e2e   257.0  enc 0/hit  pfx 0/1399 none  'Red' ok
+ 218   s2 r5 s2  512  ttft   227.6  e2e   254.6  enc 0/hit  pfx 0/1400 none  'Red' ok
+ 219   s2 r5 s3  512  ttft   228.4  e2e   257.2  enc 0/hit  pfx 0/1400 none  'Red' ok
+ 220   s2 r5 s4  512  ttft   227.1  e2e   255.4  enc 0/hit  pfx 0/1400 none  'Red' ok
+ 221   s3 r5 s0  512  ttft   273.8  e2e   303.7  enc 1/miss  pfx 0/1396 none  'Red' ok
+ 222   s3 r5 s1  512  ttft   274.9  e2e   301.8  enc 1/miss  pfx 0/1396 none  'Blue' ok
+ 223   s3 r5 s2  512  ttft   271.2  e2e   299.3  enc 1/miss  pfx 0/1396 none  'Green' ok
+ 224   s3 r5 s3  512  ttft   275.0  e2e   303.0  enc 1/miss  pfx 0/1396 none  'Yellow' ok
+ 225   s3 r5 s4  512  ttft   276.9  e2e   304.7  enc 1/miss  pfx 0/1396 none  'Purple' ok
+ 226   s4 r5 s0  512  ttft   275.6  e2e   303.3  enc 1/miss  pfx 0/1396 none  'White' ok
+ 227   s4 r5 s1  512  ttft   229.7  e2e   256.3  enc 0/hit  pfx 0/1415 none  'Cool'
+ 228   s4 r5 s2  512  ttft   230.3  e2e   284.1  enc 0/hit  pfx 0/1429 none  'Clouds'
+ 229   s4 r5 s3  512  ttft   231.2  e2e   259.6  enc 0/hit  pfx 0/1450 none  'White' ok
+ 230   s4 r5 s0  980  ttft   873.7  e2e   900.7  enc 1/miss  pfx 0/4927 none  'Green' ok
+ 231   s4 r5 s1  980  ttft   633.6  e2e   661.5  enc 0/hit  pfx 0/4946 none  'Cool'
+ 232   s4 r5 s2  980  ttft   625.2  e2e   677.0  enc 0/hit  pfx 0/4960 none  'Grass'
+ 233   s4 r5 s3  980  ttft   629.3  e2e   655.9  enc 0/hit  pfx 0/4981 none  'Green' ok
+ 234   s2 r6 s0  512  ttft   269.0  e2e   296.7  enc 1/miss  pfx 0/1396 none  'Green' ok
+ 235   s2 r6 s1  512  ttft   230.1  e2e   257.6  enc 0/hit  pfx 0/1399 none  'Green' ok
+ 236   s2 r6 s2  512  ttft   228.5  e2e   255.1  enc 0/hit  pfx 0/1400 none  'Green' ok
+ 237   s2 r6 s3  512  ttft   226.0  e2e   254.4  enc 0/hit  pfx 0/1400 none  'Green' ok
+ 238   s2 r6 s4  512  ttft   228.4  e2e   255.1  enc 0/hit  pfx 0/1400 none  'Green' ok
+ 239   s3 r6 s0  512  ttft   274.4  e2e   301.4  enc 1/miss  pfx 0/1396 none  'Yellow' ok
+ 240   s3 r6 s1  512  ttft   273.2  e2e   300.4  enc 1/miss  pfx 0/1396 none  'Blue' ok
+ 241   s3 r6 s2  512  ttft   272.9  e2e   300.7  enc 1/miss  pfx 0/1396 none  'Red' ok
+ 242   s3 r6 s3  512  ttft   275.2  e2e   302.0  enc 1/miss  pfx 0/1396 none  'White' ok
+ 243   s3 r6 s4  512  ttft   280.6  e2e   307.7  enc 1/miss  pfx 0/1396 none  'yellow' ok
+ 244   s4 r6 s0  980  ttft   868.2  e2e   894.6  enc 1/miss  pfx 0/4927 none  'Orange' ok
+ 245   s4 r6 s1  980  ttft   631.5  e2e   659.6  enc 0/hit  pfx 0/4946 none  'Warm'
+ 246   s4 r6 s2  980  ttft   625.4  e2e   652.9  enc 0/hit  pfx 0/4960 none  'Orange'
+ 247   s4 r6 s3  980  ttft   626.0  e2e   652.0  enc 0/hit  pfx 0/4980 none  'Orange' ok
+ 248   s4 r6 s0  512  ttft   276.1  e2e   303.8  enc 1/miss  pfx 0/1396 none  'Blue' ok
+ 249   s4 r6 s1  512  ttft   230.6  e2e   257.5  enc 0/hit  pfx 0/1415 none  'Cool'
+ 250   s4 r6 s2  512  ttft   232.0  e2e   260.1  enc 0/hit  pfx 0/1429 none  'Sky'
+ 251   s4 r6 s3  512  ttft   232.0  e2e   258.5  enc 0/hit  pfx 0/1449 none  'Blue' ok
+ 252   s1 r6 s0  512  ttft   272.8  e2e   300.2  enc 1/miss  pfx 0/1396 none  'White' ok
+ 253   s1 r6 s1  512  ttft   230.8  e2e   258.3  enc 0/hit  pfx 0/1395 none  'Yes'
+ 254   s1 r6 s2  512  ttft   226.5  e2e   441.7  enc 0/hit  pfx 0/1389 none  'Blank white background, no vis'
+ 255   s1 r6 s3  512  ttft   226.2  e2e   253.1  enc 0/hit  pfx 0/1395 none  'No'
+ 256   s1 r6 s4  512  ttft   226.3  e2e   281.0  enc 0/hit  pfx 0/1389 none  'Blank Image'
+ 257   s2 r6 s0  980  ttft   874.2  e2e   900.6  enc 1/miss  pfx 0/4927 none  'Orange' ok
+ 258   s2 r6 s1  980  ttft   625.9  e2e   652.2  enc 0/hit  pfx 0/4930 none  'Orange' ok
+ 259   s2 r6 s2  980  ttft   629.2  e2e   656.4  enc 0/hit  pfx 0/4931 none  'Orange' ok
+ 260   s2 r6 s3  980  ttft   634.1  e2e   661.7  enc 0/hit  pfx 0/4931 none  'Orange' ok
+ 261   s2 r6 s4  980  ttft   633.2  e2e   659.8  enc 0/hit  pfx 0/4931 none  'orange' ok
+ 262   s3 r6 s0  980  ttft   877.2  e2e   903.0  enc 1/miss  pfx 0/4927 none  'white' ok
+ 263   s3 r6 s1  980  ttft   873.9  e2e   900.9  enc 1/miss  pfx 0/4927 none  'Blue' ok
+ 264   s3 r6 s2  980  ttft   841.8  e2e   869.6  enc 1/miss  pfx 0/4927 none  'Green' ok
+ 265   s3 r6 s3  980  ttft   831.1  e2e   857.8  enc 1/miss  pfx 0/4927 none  'Green' ok
+ 266   s3 r6 s4  980  ttft   814.8  e2e   842.4  enc 1/miss  pfx 0/4927 none  'Green' ok
+ 267   s1 r6 s0  980  ttft   870.3  e2e   896.5  enc 1/miss  pfx 0/4927 none  'black' ok
+ 268   s1 r6 s1  980  ttft   629.6  e2e   896.8  enc 0/hit  pfx 0/4926 none  'Yes, the image is mostly a sin'
+ 269   s1 r6 s2  980  ttft   626.3  e2e   814.5  enc 0/hit  pfx 0/4920 none  'Black background, no visible c'
+ 270   s1 r6 s3  980  ttft   631.6  e2e   657.6  enc 0/hit  pfx 0/4926 none  'No'
+ 271   s1 r6 s4  980  ttft   627.6  e2e   737.0  enc 0/hit  pfx 0/4920 none  '"Black Background"'
+ 272   s2 r7 s0  980  ttft   871.2  e2e   896.3  enc 1/miss  pfx 0/4927 none  'White' ok
+ 273   s2 r7 s1  980  ttft   630.4  e2e   658.7  enc 0/hit  pfx 0/4930 none  'White' ok
+ 274   s2 r7 s2  980  ttft   633.1  e2e   659.8  enc 0/hit  pfx 0/4931 none  'White' ok
+ 275   s2 r7 s3  980  ttft   632.0  e2e   658.1  enc 0/hit  pfx 0/4931 none  'White' ok
+ 276   s2 r7 s4  980  ttft   631.1  e2e   659.3  enc 0/hit  pfx 0/4931 none  'White' ok
+ 277   s2 r7 s0  512  ttft   276.5  e2e   303.8  enc 1/miss  pfx 0/1396 none  'Blue' ok
+ 278   s2 r7 s1  512  ttft   230.1  e2e   257.1  enc 0/hit  pfx 0/1399 none  'Blue' ok
+ 279   s2 r7 s2  512  ttft   226.8  e2e   254.9  enc 0/hit  pfx 0/1400 none  'Blue' ok
+ 280   s2 r7 s3  512  ttft   228.2  e2e   256.3  enc 0/hit  pfx 0/1400 none  'Blue' ok
+ 281   s2 r7 s4  512  ttft   227.1  e2e   255.5  enc 0/hit  pfx 0/1400 none  'Blue' ok
+ 282   s4 r7 s0  512  ttft   277.3  e2e   304.8  enc 1/miss  pfx 0/1396 none  'Blue' ok
+ 283   s4 r7 s1  512  ttft   231.3  e2e   259.3  enc 0/hit  pfx 0/1415 none  'Cool'
+ 284   s4 r7 s2  512  ttft   227.5  e2e   255.3  enc 0/hit  pfx 0/1429 none  'Sky'
+ 285   s4 r7 s3  512  ttft   229.8  e2e   255.5  enc 0/hit  pfx 0/1449 none  'Blue' ok
+ 286   s3 r7 s0  512  ttft   276.7  e2e   304.1  enc 1/miss  pfx 0/1396 none  'Blue' ok
+ 287   s3 r7 s1  512  ttft   277.7  e2e   304.5  enc 1/miss  pfx 0/1396 none  'Purple' ok
+ 288   s3 r7 s2  512  ttft   275.6  e2e   303.3  enc 1/miss  pfx 0/1396 none  'Red' ok
+ 289   s3 r7 s3  512  ttft   275.8  e2e   303.2  enc 1/miss  pfx 0/1396 none  'Black' ok
+ 290   s3 r7 s4  512  ttft   275.6  e2e   303.3  enc 1/miss  pfx 0/1396 none  'Red' ok
+ 291   s1 r7 s0  980  ttft   878.0  e2e   902.1  enc 1/miss  pfx 0/4927 none  'Green' ok
+ 292   s1 r7 s1  980  ttft   631.3  e2e   902.0  enc 0/hit  pfx 0/4926 none  'Yes, the image is mostly a sin'
+ 293   s1 r7 s2  980  ttft   628.6  e2e   897.6  enc 0/hit  pfx 0/4920 none  'Solid green background, no obj'
+ 294   s1 r7 s3  980  ttft   629.2  e2e   655.6  enc 0/hit  pfx 0/4926 none  'No'
+ 295   s1 r7 s4  980  ttft   625.6  e2e   733.9  enc 0/hit  pfx 0/4920 none  '"Green Background"'
+ 296   s1 r7 s0  512  ttft   275.1  e2e   302.7  enc 1/miss  pfx 0/1396 none  'Green' ok
+ 297   s1 r7 s1  512  ttft   225.6  e2e   979.8  enc 0/hit  pfx 0/1395 none  'Yes, the image is predominantl'
+ 298   s1 r7 s2  512  ttft   228.8  e2e   444.2  enc 0/hit  pfx 0/1389 none  'Solid green background, no obj'
+ 299   s1 r7 s3  512  ttft   229.6  e2e   256.9  enc 0/hit  pfx 0/1395 none  'No'
+ 300   s1 r7 s4  512  ttft   227.0  e2e   308.2  enc 0/hit  pfx 0/1389 none  'Green Screen Background'
+ 301   s4 r7 s0  980  ttft   874.5  e2e   900.7  enc 1/miss  pfx 0/4927 none  'Red' ok
+ 302   s4 r7 s1  980  ttft   631.4  e2e   659.8  enc 0/hit  pfx 0/4946 none  'Warm'
+ 303   s4 r7 s2  980  ttft   627.6  e2e   654.6  enc 0/hit  pfx 0/4960 none  'Apple'
+ 304   s4 r7 s3  980  ttft   625.7  e2e   653.6  enc 0/hit  pfx 0/4980 none  'Red' ok
+ 305   s3 r7 s0  980  ttft   874.8  e2e   902.0  enc 1/miss  pfx 0/4927 none  'Yellow' ok
+ 306   s3 r7 s1  980  ttft   882.9  e2e   914.5  enc 1/miss  pfx 0/4927 none  'black' ok
+ 307   s3 r7 s2  980  ttft   879.5  e2e   906.5  enc 1/miss  pfx 0/4927 none  'White' ok
+ 308   s3 r7 s3  980  ttft   882.2  e2e   906.9  enc 1/miss  pfx 0/4927 none  'black' ok
+ 309   s3 r7 s4  980  ttft   875.7  e2e   903.3  enc 1/miss  pfx 0/4927 none  'Orange' ok
+wrote results/g1/B70/vllm-omni/pfx0/records.jsonl
+stop: g1-vo-pfx0 已停止
+[12:34:02] 汇总：results/g1/B70/summary.md

@@ -10,7 +10,7 @@
 
 **结论**（截至 2026-11-29）：
 
-1. **差别在于谁拿到这项复用。** vLLM-Omni 的调度器内置了编码器输出缓存，以及"前缀覆盖图像时不跑编码器"。M\* 原先两者都没有，改动后（M1、C1）BAGEL 在 512 上与 vLLM-Omni 持平，980 上仍慢约 35 ms；Qwen3-Omni 的预热提问在 7 个点中 6 个更快（4.2、4.3）。
+1. **差别在于谁拿到这项复用。** vLLM-Omni 的调度器内置了编码器输出缓存，以及"前缀覆盖图像时不跑编码器"。M\* 原先两者都没有，改动后（M1、C1）BAGEL 在 5880 的 512 上与 vLLM-Omni 持平，980 上仍慢约 35 ms（B70 上分别慢约 32 / 100 ms，主要是 eager 下每个 walk 约 50 ms 的固定开销与 KV 池满时多出的图像尾部 walk，4.2）；Qwen3-Omni 的预热提问在 7 个点中 6 个更快（4.2、4.3）。
 2. **到达即计算是最大的一项，两边都依赖它。** 帧或图像到达时就预先处理（客户端预热，W 臂）。BAGEL 第 1 问 TTFT 降低 62–90%（4.2）；Qwen3-Omni 的 W 臂提问 TTFT 从 156–237 ms 降到 112–130 ms（4.3，C4）。
 3. **图调度让局部改动容易，让跨 walk 的改动变难。** 单个节点的复用只要几十行（M1 对 BAGEL 的 ViT 只改 30 行）；提前编码只需多声明一个分区（C2）；放置是配置（C3）。代价是每个 walk 的固定开销（约 12–25 ms）以及前缀判断与视觉节点不通信（5.2）。
 4. **唯一明确超过 vLLM-Omni 的是编码器放置**（C3，4.4）：3 个会话同时运行时，每 token 时间从 25.3 ms 降到 11.3 ms，vLLM-Omni 为 13.3 ms。在本研究的 Qwen3-Omni 配置里，vLLM-Omni 的编码器与 Thinker 同一步、同一卡，不能这样分开。
@@ -32,7 +32,7 @@
 |---|---|---|---|---|
 | 一致 | 完全覆盖 | 不需要 | 不跑编码器 | 缓存服务，不跑前向 |
 | 一致 | 部分覆盖（命中停在图像内） | 需要 | 编码器缓存命中 | 缓存服务 |
-| 分叉（系统提示或历史不同） | 不覆盖 | 需要 | 编码器缓存命中 | 缓存服务（G1 的 S2 未重测，见 9） |
+| 分叉（系统提示或历史不同） | 不覆盖 | 需要 | 编码器缓存命中 | 缓存服务（B70 的 G1 实测，4.1） |
 
 ## 3. 改动一览
 
@@ -41,7 +41,7 @@
 | 编号 | 框架 | 改动 | 开关 | 补丁（行数） | 实测结果 |
 |---|---|---|---|---|---|
 | M0 | M\* | Talker/Code2Wav 不建 CUDA graph（5880 上共享内存不足，否则启动失败；文本输出不用这两个节点） | `MSTAR_SPEECH_NODES_EAGER=1` | 00-M0（10） | 启动修复，文本输出不变 |
-| M1 | M\* | 编码器输出缓存（Qwen3-Omni 视觉与 BAGEL ViT）；一行的图像全部命中时由引擎直接路由缓存输出，不跑前向 | `MSTAR_ENCODER_CACHE_MB` | 01-M1（219） | BAGEL 重复提问 ViT 8/8 次 → 0，980 时 173 → 140 ms（4.2）；摄像头流 W 臂提问编码 0 帧，TTFT 降 49–55% |
+| M1 | M\* | 编码器输出缓存（Qwen3-Omni 视觉与 BAGEL ViT）；一行的图像全部命中时由引擎直接路由缓存输出，不跑前向 | `MSTAR_ENCODER_CACHE_MB` | 01-M1（226） | BAGEL 重复提问 ViT 8/8 次 → 0，980 时 173 → 140 ms（5880）、320 → 199 ms（B70）（4.2）；摄像头流 W 臂提问编码 0 帧，TTFT 降 49–55%；XPU 上同样拷到锁页主存 |
 | M3 | M\* | 相邻图像合成一个 walk（每组最多 N 张） | `MSTAR_GROUP_IMAGES=N` | 02-M3（107） | Q 臂 Thinker prefill 合并，−40–60%；N > 3 需要大步预算配置（7.1） |
 | M3b | M\* | 图像预处理输出缓存；data worker 计时 | `MSTAR_PREPROCESS_CACHE_MB`，`MSTAR_PREPROCESS_LOG` | 03-M3b（78） | 与 M4 合计见下 |
 | M4 | M\* | 媒体键随图发送；像素以 bf16 发送；不存解码图；同一文件跳过解码 | `MSTAR_MEDIA_KEYS=1` | 04-M4（111） | 48 帧全缓存请求 830 → 约 300 ms（与 M3(16) 合计），输出逐字相同 |
@@ -59,7 +59,7 @@
 
 ## 4. 结果
 
-### 4.1 BAGEL image→text（G1，5880，512 / 980）
+### 4.1 BAGEL image→text（G1，5880 与 B70，512 / 980）
 
 TTFT 中位数（ms）；M\* 为 M1 之前的基线。
 
@@ -72,7 +72,21 @@ TTFT 中位数（ms）；M\* 为 M1 之前的基线。
 
 闸门（8.2）通过：M\* 中覆盖时浪费的 ViT 为 24–59 ms（占 TTFT 23–36%）；vLLM-Omni 的编码器缓存在前缀不覆盖时省 40 / 170 ms（16%）。可判定的颜色问题正确率 100%。来源：`results/g1/5880/NOTES.md`。
 
-### 4.2 BAGEL 先上传图像、稍后提问（G4，5880）
+B70 上的重复，加测 M\* M1（TTFT 中位数 ms，512 / 980）：
+
+| 情形 | M\* 基线 | M\* M1 | vLLM-Omni |
+|---|---|---|---|
+| S1 前缀覆盖到图像内 | 186 / 332（ViT 38 / 142 ms 浪费） | 150 / 203 | 85 / 119 |
+| S4 前缀完全覆盖 | 132 / 278（ViT 37 / 144 ms 浪费） | 100 / 146 | 84 / 120 |
+| S2 前缀不覆盖 | 354 / 916 | 缓存 329 / 789；编码器运行 370 / 931 | 缓存 229 / 631；编码器运行 276 / 875 |
+| S3 每次新图 | 359 / 919 | 364 / 950 | 275 / 873 |
+
+- 闸门在 B70 上同样通过：覆盖时浪费的 ViT 占 TTFT 20–52%；前缀不覆盖时编码器缓存省 vLLM-Omni 47 / 244 ms、M\* M1 41 / 142 ms。
+- **M1 在前缀分叉（S2）上有效**：这是第一次测量（5880 未测，9 未决 8）。
+- M1 的冷请求代价在 B70 上可见：S3 慢 5 / 31 ms（输出拷到主存与登记）。
+- 1860 条记录全部有效，正确率 100%。来源：`results/g1/B70/NOTES.md`。
+
+### 4.2 BAGEL 先上传图像、稍后提问（G4，5880 与 B70）
 
 单图上传后连问 3 个问题。W 臂在上传时发一个预热请求（图像 + 固定文本 "Look at this image."，与第 1 问的 token 前缀一致）。TTFT 中位数（ms）。
 
@@ -87,7 +101,22 @@ TTFT 中位数（ms）；M\* 为 M1 之前的基线。
 
 - 第 1 问 TTFT：W 臂比冷请求低 62–90%（三个变体，两种分辨率）；代价是上传时多一次预热（用户不等待）。
 - M1 去掉了 M\* 重复提问时的 ViT（8/8 次 → 0），重复提问 980 时 173 → 140 ms；980 时剩余约 35 ms 未拆分（9）。
-- 来源：`results/g4-bagel-upload/5880/NOTES.md`。B70 上的重复尚未做（9）。
+- 来源：`results/g4-bagel-upload/5880/NOTES.md`。
+
+B70 上的重复（同一参数；M\* 单卡 eager，KV 页 64 token；vLLM-Omni 阶段 0 与 DiT 各一卡）：
+
+| 分辨率 | 请求 | M\* 基线 | M\* + M1 | vLLM-Omni |
+|---|---|---|---|---|
+| 512 | Q 第 1 问（冷） | 354 | 362 | 274 |
+| 512 | Q 第 2、3 问 | 120–126 | 94–100 | 63–65 |
+| 512 | W 第 1 问 | 124 | 98 | 67 |
+| 980 | Q 第 1 问（冷） | 915 | 968 | 872 |
+| 980 | Q 第 2、3 问 | 316–325 | 195–203 | 93–97 |
+| 980 | W 第 1 问 | 322 | 197 | 96 |
+
+- 结论与 5880 一致：W 臂第 1 问比冷请求低 65–89%；M1 去掉重复提问的 ViT（8/8 → 0），980 时 320 → 199 ms（−38%）。
+- M1 之后与 vLLM-Omni 的差距比 5880 大（512 约 32 ms，980 约 100 ms）。两个来源：每个 walk 的固定开销约 50 ms（eager，16 token 的文本 prefill 也要 56 ms；5880 为 12–25 ms）；980 时前缀命中停在页边界（4864 而不是 4919），图像最后 55 个 token 多一个 walk（同一服务上命中半页时 258 ms，停在页边界时 325 ms）。后者是 KV 池满时 M\* 不缓存"图像结束处的半页"所致（9，未决 9）。
+- 来源：`results/g4-bagel-upload/B70/NOTES.md`。
 
 ### 4.3 Qwen3-Omni 摄像头流（G3，5880）
 
@@ -177,9 +206,9 @@ TTFT 中位数（ms）；M\* 为 M1 之前的基线。
 ### 6.5 版本与复现
 
 - `externals.pins`：M\* 为 **v0.3.0**，vLLM-Omni 为 v0.34.0。
-- **测量基线是 2c8ffde8**：第 4 节的所有结果，服务清单（`framework_commit`）都记录为 2c8ffde8 加本研究的补丁。补丁系列现以 v0.3.0 为基（`patches/mstar-series-v0.3.0/`，总补丁 `mstar-v0.3.0-study.patch`）；它与 2c8ffde8 的系列逐行相同，只差基线提交。
-- **v0.3.0 与基线只差一个提交**（`f63242ff`，发布准备：打包、文档、测试）。运行时代码的差别只有一行：`mstar/communication/communicator.py` 中 `EXPECTED_MSTAR_RUST_VERSION` 从 0.1.1 改为 0.2.0，即要求 `mstar_rust` 扩展为 0.2.0。`rust/src` 最后一次改动在 11-13，早于所有测量；所有已测运行使用的扩展都是 0.1.1（服务日志 2026-11-26、11-28），0.2.0 扩展于 11-29 00:39 安装，之后没有测量运行。
-- **验证（2026-11-29）**：v0.3.0 的补丁系列与总补丁，在干净的 v0.3.0 上都逐字节还原工作树；服务在 0.2.0 扩展上启动，版本检查通过；C4 的逐字对照 16/16 与参照一致（`results/smoke/5880/mstar/c4-profile/v030/`）。性能没有在 v0.3.0 上整轮复测。改动的代码路径相同，所以第 4 节的结果沿用，但若要引用到 v0.3.0，需要重跑 G3 的一轮。
+- **5880 的测量基线是 2c8ffde8**：第 4 节中 5880 的所有结果，服务清单（`framework_commit`）都记录为 2c8ffde8 加本研究的补丁。**B70 的结果（G1、G4，2026-11-29）在 v0.3.0（`f63242ff`）加补丁、`mstar_rust` 0.2.0 上测得**。补丁系列现以 v0.3.0 为基（`patches/mstar-series-v0.3.0/`，总补丁 `mstar-v0.3.0-study.patch`）；它与 2c8ffde8 的系列逐行相同，只差基线提交。
+- **v0.3.0 与基线只差一个提交**（`f63242ff`，发布准备：打包、文档、测试）。运行时代码的差别只有一行：`mstar/communication/communicator.py` 中 `EXPECTED_MSTAR_RUST_VERSION` 从 0.1.1 改为 0.2.0，即要求 `mstar_rust` 扩展为 0.2.0。`rust/src` 最后一次改动在 11-13，早于所有测量；所有已测运行使用的扩展都是 0.1.1（服务日志 2026-11-26、11-28），0.2.0 扩展于 11-29 00:39 安装，之后 5880 上没有测量运行。
+- **验证（2026-11-29）**：v0.3.0 的补丁系列与总补丁，在干净的 v0.3.0 上都逐字节还原工作树；服务在 0.2.0 扩展上启动，版本检查通过；C4 的逐字对照 16/16 与参照一致（`results/smoke/5880/mstar/c4-profile/v030/`）。5880 上性能没有在 v0.3.0 上整轮复测（B70 的 G1、G4 是 v0.3.0 上的整轮测量，但机器不同，不直接对照）。改动的代码路径相同，所以第 4 节的结果沿用，但若要引用到 v0.3.0，需要重跑 G3 的一轮。
 - 每次服务启动写入清单：启动命令、配置哈希、GPU 编号、框架 commit、补丁的 diff 哈希与未跟踪文件数、study 环境变量。结果可以对回补丁版本。
 
 ### 6.6 闸门（决策记录）
@@ -202,6 +231,8 @@ TTFT 中位数（ms）；M\* 为 M1 之前的基线。
 | `configs/qwen3omni_mstar_thinker_tp2_bigstep_enc2_c2.yaml` | 同上，加 C2 的 `VisionAhead` 分区（C1 + C2 + C4 的摄像头流实验用此配置） |
 | `configs/bagel_mstar_i2t.yaml` | M\* BAGEL image→text（上游单卡配置 + `gpu_memory_fraction: 0.85`） |
 | `configs/bagel_vllm_omni_audit.yaml`，`..._noprefix.yaml` | vLLM-Omni BAGEL 的前缀开/关（DiT 阶段在第二张卡，阶段 0 显存 0.85） |
+| `configs/bagel_mstar_xpu_i2t.yaml` | B70 上的 M\* BAGEL（单卡，`xpu_paged`，`accelerator_graph: false`，KV 384 页 × 64 token） |
+| `configs/bagel_vllm_omni_xpu_audit.yaml`，`..._noprefix.yaml` | B70 上的 vLLM-Omni BAGEL（阶段 0 显存 0.98——0.95 时 KV 为 0；`enforce_eager`；DiT 在第二张卡） |
 | `configs/qwen3omni_vllm_omni_thinker.yaml` | vLLM-Omni Qwen3-Omni（2 卡，thinker-only，由 `qwen3_omni_moe_thinking.yaml` 改得） |
 
 - 采样参数逐请求覆盖：vLLM-Omni 部署默认 temperature 0.4、repetition_penalty 1.05，测量时显式设为 0。
@@ -212,7 +243,7 @@ TTFT 中位数（ms）；M\* 为 M1 之前的基线。
 
 - 5880 的 8 张卡与其他用户共享（edgeai、yey 等）。服务只用 `scripts/serve_*.sh` 启动，它们拒绝占用中的卡；不与他人共卡。
 - 运行结束后停止本研究启动的服务（`scripts/stop_serve.sh`），不停止其他用户的进程。
-- B70（Intel XPU）：只有 BAGEL 能跑（M\* 的 Qwen3-Omni 在 XPU 上暂不可用）。
+- B70（Intel XPU）：只有 BAGEL 能跑（M\* 的 Qwen3-Omni 在 XPU 上暂不可用）。3 张卡中卡 0 由其他用户占用，本研究只用卡 1、2（`ALLOWED_GPUS=1,2`）。XPU 上没有按进程的显存归属，共卡检查改为比较整卡已用显存与本服务进程组的显存（`bench/gpu_guard.py`）；B70 的所有记录检查为空。环境与已知问题见 `envs/XPU.md`。
 
 ## 8. 代码与工具
 
@@ -230,9 +261,11 @@ bench/
   audit/g0_bagel_gen.py       # t2i 与编辑的审计；audit/legacy/ 为早期脚本，只作出处
 scripts/
   serve_mstar_cuda.sh, serve_vllm_omni_cuda.sh, stop_serve.sh   # 启动、清单、停止
+  serve_mstar_xpu.sh, serve_vllm_omni_xpu.sh                    # B70（ZE_AFFINITY_MASK 选卡）
   run_g1_bagel_cuda.sh, run_g3_stream_cuda.sh, run_g4_bagel_upload_cuda.sh, run_e2_multi_cuda.sh
+  run_g1_bagel_xpu.sh, run_g4_bagel_upload_xpu.sh
   patches/split_mstar_series.py   # 从工作树生成按改动拆分的补丁系列，并验证逐字节一致
-  probes/                     # eq_frames.py、eq_c4.py（逐字对照）、cached_frames_prof.py、placement_fwd.sh、c4_hint.sh
+  probes/                     # eq_frames.py、eq_c4.py（逐字对照）、cached_frames_prof.py、placement_fwd.sh、c4_hint.sh、image_end_pool.sh
 results/<实验>/<机器>/<框架>/<臂>/server/     # 服务清单、日志；records.jsonl 在同级
 patches/                      # 补丁系列与 README（每项的开关与依赖）
 docs/DESIGN.md                # 本文件
@@ -245,8 +278,7 @@ docs/DESIGN.md                # 本文件
 ## 9. 待做与未决
 
 **待做**
-- **B70 上的 BAGEL 运行**：G4 的 XPU 重复（需要 `serve_*_xpu.sh`；M1 的锁页内存在 XPU 上改为 `pin_memory(device="xpu")` 或普通主存）；以及 BAGEL 的 S1–S4 与 G1。
-- **v0.3.0 上的整轮复测**：目前只做了正确性与启动验证（6.5）。
+- **5880 上 v0.3.0 的整轮复测**：5880 只做了正确性与启动验证；B70 的 G1、G4 已在 v0.3.0 上测（6.5）。
 - **C4 的完整版（M2）**：一个请求内流式追加帧，需要 Qwen3-Omni 的帧流与提问流，循环结构，滑动窗口的 KV 删除与位置重设。未做，目前由 C4 轻量版代替。
 
 **未决**
@@ -257,7 +289,8 @@ docs/DESIGN.md                # 本文件
 5. E2 中 p99 ITL 在 100–115 ms（别的会话的 prefill 步插入）：可以给 prefill 单独的步预算（`can_override_mixed_max_tokens`），用更小的 prefill 块换 decode 平滑。未测。
 6. C1 的覆盖数通道（`/dev/shm` 文件）与 C4 的帧存放（`/dev/shm/mstar_c4_frames`，无淘汰，服务重启时清空）都是原型。正式做法：覆盖数随 Thinker 步报告交给调度器；帧存放设上限与淘汰。
 7. C4 的提示由客户端给出，服务端只校验（不成立则报错，客户端整帧重发一次）。服务端自己推断覆盖范围是否值得做，未评估。
-8. M1 在前缀分叉（S2，同图不同系统提示）上没有重测；G1 的 S2 数字是 M1 之前的基线。
+8. M1 在前缀分叉（S2，同图不同系统提示）上 5880 没有重测；B70 的 G1 已测（4.1）。
+9. **M\* 的"图像结束处的半页"只在 KV 池有空闲页时缓存**（`kv/manager.py` 的 `_cache_image_end` 不为它淘汰整页）。池满后重复提问的前缀命中停在页边界，图像尾部多一个 walk：B70 上 980 时 +67 ms（258 → 325 ms），512 时约 +50 ms。B70 的池只有 2.5 万 token，G4 的 980 与 G1 都在池满状态下测得；5880 的 G1 后半段也是。探针：`results/smoke/B70/mstar/image-end-pool/NOTES.md`。可改为淘汰最旧的整页来放半页，未做。
 
 ## 10. 考虑过、未采用或已被替代
 

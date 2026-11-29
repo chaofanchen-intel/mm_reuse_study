@@ -1,0 +1,44 @@
+{
+  "name": "g1-vo-pfx0",
+  "framework": "vllm-omni",
+  "machine": "B70",
+  "platform": "xpu",
+  "host": "edgeaihost15",
+  "port": 18401,
+  "base_url": "http://localhost:18401",
+  "gpus": "1,2",
+  "gpu_info": [
+    "1, Device Name: Intel(R) Arc(TM) Pro B70 Graphics, Driver Version: E3C9808155FEF5AE5721170, PCI BDF Address: 0000:cc:00.0",
+    "2"
+  ],
+  "config": "configs/bagel_vllm_omni_xpu_audit_noprefix.yaml",
+  "config_sha256": "c942952f8f716163ac804b805bcaaf10b80874edf81af4f713bfebd625ca2d27",
+  "shim_mode": "count",
+  "framework_commit": "06a28821a7f72bdb436c3df656b10f67fded0846",
+  "framework_dirty": true,
+  "framework_diff_sha256": "3f66f8e78ad4e358026dbd797bfff83dfbf9a5d5cb08a17860e7fa97e388b042",
+  "framework_untracked": 0,
+  "study_env": {
+    "VO_AUDIT_LOG": "/home/chaofan/workspaces/mm_reuse_study/results/g1/B70/vllm-omni/pfx0/server/shim.log",
+    "VO_AUDIT_MODE": "count"
+  },
+  "device_env": {
+    "ZE_AFFINITY_MASK": "1,2"
+  },
+  "command": [
+    "/home/chaofan/workspaces/mm_reuse_study/envs/vllm-omni/bin/vllm",
+    "serve",
+    "/home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b",
+    "--omni",
+    "--port",
+    "18401",
+    "--deploy-config",
+    "configs/bagel_vllm_omni_xpu_audit_noprefix.yaml",
+    "--served-model-name",
+    "bagel"
+  ],
+  "cwd": "/mnt/models/chaofan/mm_reuse_study",
+  "pid": 1621398,
+  "started_at": "2026-11-29T12:02:36+0000",
+  "log": "results/g1/B70/vllm-omni/pfx0/server/server.log"
+}

@@ -27,7 +27,7 @@ $UV pip install --python envs/mstar/bin/python --torch-backend=xpu \
   --overrides <(printf 'torch==%s\n' "$TORCH_XPU") \
   "torch==$TORCH_XPU" 'torchvision==0.28.0+xpu' 'torchaudio==2.11.0+xpu' \
   'torchcodec==0.16.0+cpu' 'torchcodec-xpu==0.16.0' \
-  -e 'external/mstar[bagel_xpu]' ./external/mstar/rust \
+  -e 'external/mstar[bagel_xpu,metrics]' ./external/mstar/rust pytest \
   msgspec blake3 py-cpuinfo compressed_tensors gguf partial_json_parser tabulate
 # Rust HTTP 服务端 mstar-server（需要 cargo）；装进 envs/mstar/bin，与 CUDA 环境一致
 (

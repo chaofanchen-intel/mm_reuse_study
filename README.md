@@ -12,14 +12,14 @@
 | `externals.pins` | 上游源码固定版本（M\*、vLLM-Omni） | 是 |
 | `scripts/fetch_externals.sh` | 按 pins 拉取并检出 `external/` | 是 |
 | `external/` | 上游源码检出（由脚本生成） | 否 |
-| `bench/` | 实验矩阵、结果格式、G0 审计脚本（统一客户端与适配器待建立，见 DESIGN 第 13 节） | 是 |
+| `bench/` | 统一客户端与适配器、实验矩阵、各实验的运行与汇总（见 DESIGN 第 8 节） | 是 |
 | `scenarios/` | 场景描述与输入夹具 | 是 |
-| `patches/` | 对上游的改动（待建立） | 是 |
+| `patches/` | 对上游的改动：M\* 补丁系列与总补丁、vLLM-Omni 补丁（见 `patches/README.md`） | 是 |
 | `envs/` | 本机 Python 环境（5880 与 B70 各自不同） | 否 |
 | `models/` | 模型权重（符号链接到本机路径） | 否 |
-| `configs/` | 服务配置（smoke 与审计用，非性能配置） | 是 |
+| `configs/` | 服务配置（5880 与 B70 各一套，B70 的文件名带 `xpu`） | 是 |
 | `scripts/audit_vo/` | vLLM-Omni 测量 shim（环境变量开启，不改框架代码） | 是 |
-| `results/` | 实验输出，按 `<实验名>/<机器>/<框架>/` 存放（G0 的早期目录尚未迁移） | 否 |
+| `results/` | 实验输出，按 `<实验名>/<机器>/<框架>/` 存放；每个实验的 `NOTES.md` 写有效性与结论 | 是 |
 
 ## 快速开始
 
@@ -45,6 +45,6 @@ scripts/stop_serve.sh mstar-bagel
 ## 两台机器
 
 - 5880（CUDA）：BAGEL 先在这里做 G0 与 image→text 对照；Qwen3-Omni 只在这里做。
-- B70（Intel XPU）：BAGEL 的同样审计与对照，结果与 5880 分开，不合并结论。
+- B70（Intel XPU）：BAGEL 的 G1 与 G4（`scripts/run_g1_bagel_xpu.sh`、`run_g4_bagel_upload_xpu.sh`，服务脚本 `serve_*_xpu.sh`），结果与 5880 分开，不合并结论。
 
 环境搭建与检查：`envs/README.md` 为总览，平台细节分别见 `envs/CUDA.md` 与 `envs/XPU.md`。

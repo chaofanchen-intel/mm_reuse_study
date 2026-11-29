@@ -1,22 +1,37 @@
 # 实验脚本共用：等待空闲卡、带重试地启动服务、退出时停止本脚本启动的服务。由 run_*.sh source。
 # 需要调用方先设置：WAIT_HOURS、GPU_BUSY_MIB；可用数组 STARTED 记录已启动的服务名。
+# 只在 ALLOWED_GPUS（逗号分隔，空 = 不限）中挑卡。
 STARTED=()
 log() { echo "[$(date +%H:%M:%S)] $*"; }
 cleanup() { for n in "${STARTED[@]}"; do [[ -n "$n" ]] && scripts/stop_serve.sh "$n" >/dev/null 2>&1 && log "已停止 $n"; done; }
 trap cleanup EXIT
 
-free_gpus() {  # 打印空闲卡（逗号分隔）
+free_gpus() {  # 打印空闲卡（逗号分隔）；MM_PLATFORM=xpu 时用 xpu-smi
+  if [[ "${MM_PLATFORM:-cuda}" == xpu ]]; then
+    local i used out=()
+    for i in $(timeout -s KILL 20 xpu-smi discovery 2>/dev/null | awk -F'|' '/Device Name/ {gsub(/ /,"",$2); print $2}'); do
+      used="$(timeout -s KILL 20 xpu-smi stats -d "$i" 2>/dev/null | awk -F'|' '/GPU Memory Used/ {gsub(/ /,"",$3); print $3}')"
+      [[ -n "$used" ]] && (( used < GPU_BUSY_MIB )) && out+=("$i")
+    done
+    (IFS=,; echo "${out[*]}")
+    return 0
+  fi
   nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits |
     awk -F', *' -v t="$GPU_BUSY_MIB" '$2 < t {print $1}' | paste -sd, -
+}
+
+allowed() {  # allowed LIST → LIST 与 ALLOWED_GPUS 的交集（ALLOWED_GPUS 为空时原样输出）
+  [[ -z "${ALLOWED_GPUS:-}" ]] && { echo "$1"; return; }
+  comm -12 <(tr ',' '\n' <<< "$1" | sort) <(tr ',' '\n' <<< "$ALLOWED_GPUS" | sort) | sort -n | paste -sd, -
 }
 
 wait_gpus() {  # wait_gpus N → 打印 N 张"连续 3 次检查（间隔 30 s）都空闲"的卡
   local n="$1" deadline=$(( $(date +%s) + WAIT_HOURS * 3600 )) f k
   while true; do
-    f="$(free_gpus)"; k=0
+    f="$(allowed "$(free_gpus)")"; k=0
     while (( k < 2 )) && [[ -n "$f" ]]; do
       sleep 30
-      f="$(comm -12 <(tr ',' '\n' <<< "$f" | sort) <(free_gpus | tr ',' '\n' | sort) | paste -sd, -)"
+      f="$(comm -12 <(tr ',' '\n' <<< "$f" | sort) <(allowed "$(free_gpus)" | tr ',' '\n' | sort) | paste -sd, -)"
       k=$(( k + 1 ))
     done
     if [[ -n "$f" ]] && (( $(tr ',' '\n' <<< "$f" | wc -l) >= n )); then

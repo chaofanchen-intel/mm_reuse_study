@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `mstar-v0.3.0-study.patch` | M0 | Qwen3-Omni 的 Talker/Code2Wav 不建 CUDA graph（5880 共享内存 100 KB，Talker 的 Triton 核要 144 KB，启动失败；文本输出不用这两个节点） | `MSTAR_SPEECH_NODES_EAGER=1` |
 | 同上 | M1 | 编码器输出缓存：Qwen3-Omni 视觉编码器按图像缓存输出（键：像素 xxh3-128 + 网格 + dtype；存放在锁页主存，命中时拷回 GPU——M* 的显存规划不知道这块缓存，放在 GPU 上 2 GB 时 rank 0 OOM）；一行的图像全部命中时，引擎把该行当作"缓存服务"，不跑前向，直接路由缓存的输出（`engine.py` 中标 "mm_reuse_study M1" 的三处） | `MSTAR_ENCODER_CACHE_MB` > 0；`MSTAR_ENCODER_CACHE_LOG` 记录每行的图像数/命中/编码数（缓存关时也记录） |
-| 同上 | M1（BAGEL） | 同一缓存用于 BAGEL 的 ViT（键另含预处理参数）；缓存的主机侧方法加 `torch.compiler.disable`（BAGEL 的 ViT 在 torch.compile 内调用它们，Dynamo 不支持 `pin_memory`） | 同上 |
+| 同上 | M1（BAGEL） | 同一缓存用于 BAGEL 的 ViT（键另含预处理参数）；缓存的主机侧方法加 `torch.compiler.disable`（BAGEL 的 ViT 在 torch.compile 内调用它们，Dynamo 不支持 `pin_memory`）；拷到主存按设备类型判断（`_to_host`：CUDA 与 XPU 都拷到锁页主存，`pin_memory(device)`），原先只判断 `is_cuda`，XPU 上的输出留在显存 | 同上 |
 | 同上 | M3 | Qwen3-Omni 相邻图像（中间无文本）最多 N 张合成一个 walk：一次视觉编码、Thinker 一行内依次排布每张图的哨兵、位置与 deepstack（与逐图 walk 的位置和 KV 相同）；每张图仍有自己的前缀键 | `MSTAR_GROUP_IMAGES=N`。默认 Thinker 每步预算 1024 token 时 N ≤ 3：更大的组超过预算被分块 prefill，分块 + 前缀缓存 + TP2 出错（第二次请求 0 命中，随后 "TP ranks diverged"）。用 `configs/qwen3omni_mstar_thinker_tp2_bigstep.yaml`（预算 16384）时 N = 16 已验证；N = 48 时视觉编码一次 5.8 万 patch，GPU 0 OOM |
 | 同上 | M3b | 图像预处理缓存：HF image processor 的输出按解码后像素的 xxh3-128 缓存（主存 LRU） | `MSTAR_PREPROCESS_CACHE_MB`；`MSTAR_PREPROCESS_LOG` 记录每个 prompt 的图像数、命中数与耗时，以及 data worker 每请求的解码 / prompt 处理 / 键 / 存张量耗时与字节数 |
 | 同上 | M4 | 已缓存媒体不再搬数据：data worker 给每张图算一次键（解码像素的 xxh3-128）随图发出，视觉编码器的 M1 查找不再读、不再哈希像素；像素以 bf16 发送（patch embed 本来就转 bf16，结果逐字相同）；不再存放 Qwen3-Omni 无节点读取的解码图像（每帧 3.7 MB fp32）；同一文件字节（xxh3-128）第二次出现时跳过 JPEG 解码与处理 | `MSTAR_MEDIA_KEYS=1`（需要 `MSTAR_PREPROCESS_CACHE_MB` > 0 才有文件记忆） |

@@ -1,0 +1,45 @@
+# B70（XPU）上 vLLM-Omni BAGEL image→text 对照用（前缀缓存 关）。
+# 与 5880 的 configs/bagel_vllm_omni_audit_noprefix.yaml 同一拓扑：阶段 0（Thinker：ViT + LLM）在第一张卡，
+# 阶段 1（DiT）在第二张卡；devices 是 ZE_AFFINITY_MASK（serve_vllm_omni_xpu.sh 的 --gpus）中的逻辑序号。
+# 与 5880 的差别都是 32 GiB 卡的必需项：
+# - 阶段 0 的 gpu_memory_utilization 0.98：Thinker 权重 27.4 GiB，0.95 时 KV 为 0（实测）；
+# - max_model_len 6144：KV 只剩 0.35 GiB，6592 token（980 的请求约 4.9k token，S4 第三轮约 5.1k）；
+# - max_num_seqs 1（并发 1 的测量）；enforce_eager（与 M* 的 accelerator_graph: false 一致）。
+async_chunk: false
+
+stages:
+  - stage_id: 0
+    max_num_batched_tokens: 6144
+    max_num_seqs: 1
+    max_model_len: 6144
+    gpu_memory_utilization: 0.98
+    enforce_eager: true
+    trust_remote_code: true
+    enable_prefix_caching: false
+    devices: "0"
+    default_sampling_params:
+      temperature: 0.4
+      top_p: 0.9
+      top_k: 1
+      max_tokens: 2048
+      seed: 52
+      detokenize: true
+      repetition_penalty: 1.05
+
+  - stage_id: 1
+    max_num_batched_tokens: 8192
+    max_num_seqs: 1
+    max_model_len: 8192
+    gpu_memory_utilization: 0.9
+    enforce_eager: true
+    trust_remote_code: true
+    enable_prefix_caching: false
+    devices: "1"
+    input_connectors:
+      from_stage_0: shared_memory_connector
+    default_sampling_params:
+      seed: 52
+
+connectors:
+  shared_memory_connector:
+    name: SharedMemoryConnector

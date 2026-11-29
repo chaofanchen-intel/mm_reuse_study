@@ -1,0 +1,786 @@
+W1129 11:47:40.637000 1573051 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1129 11:47:40.637000 1573051 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1129 11:47:40.638000 1573051 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[0;36m(MainProcess pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[serve.py:369][0m Detected diffusion model: /home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b
+[0;36m(MainProcess pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[logo.py:52][0m        [97m█     █     █▄   ▄█[0m    [34m   ▄▀▀[38;5;208m▀▀▄ [0m[97m█▄   ▄█ █▄    █ ▀█▀ [0m
+[0;36m(MainProcess pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[logo.py:52][0m  [38;5;208m▄▄[0m [34m▄█[0m [97m█     █     █ ▀▄▀ █[0m[97m  ▄▄▄ [0m[34m █    [38;5;208m█ [0m[97m█ ▀▄▀ █ █ ▀▄  █  █  [0m
+[0;36m(MainProcess pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[logo.py:52][0m   [38;5;208m█[0m[34m▄█▀[0m [97m█     █     █     █[0m[97m      [0m[34m █    [38;5;208m█ [0m[97m█     █ █   ▀▄█  █  [0m
+[0;36m(MainProcess pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[logo.py:52][0m    [34m▀▀[0m  [97m▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀[0m      [35m  ▀▀▀▀  [0m[97m▀     ▀ ▀     ▀ ▀▀▀ [0m
+[0;36m(MainProcess pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[logo.py:52][0m 
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[startup.py:38][0m vLLM server version 0.34.0, serving model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[startup.py:96][0m non-default args: {'model_tag': '/home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b', 'port': 18401, 'model': '/home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b', 'served_model_name': ['bagel']}
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[omni_base.py:217][0m [AsyncOmni] Initializing with model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[omni_engine_base.py:206][0m [OmniEngine] Initializing with model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[omni_engine_base.py:368][0m [OmniEngine] Launching Orchestrator thread with 2 stages
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[initialization.py:452][0m Loaded OmniTransferConfig with 1 connector configurations
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[model.py:761][0m Resolved architecture: OmniBagelForConditionalGeneration
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:49[0m [90m[model.py:2214][0m Using max model len 6144
+[0;36m(APIServer pid=1573051)[0;0m [33mWARNING[0m [90m11-29 11:47:49[0m [90m[model.py:1136][0m Model does not support mm_device_do_normalize, forcing mm_device_do_normalize = False.
+[0;36m(APIServer pid=1573051)[0;0m [33mWARNING[0m [90m11-29 11:47:49[0m [90m[ring_globals.py:92][0m FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:50[0m [90m[scheduler.py:354][0m Chunked prefill is enabled with max_num_batched_tokens=6144.
+[0;36m(APIServer pid=1573051)[0;0m [33mWARNING[0m [90m11-29 11:47:50[0m [90m[vllm.py:1709][0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+[0;36m(APIServer pid=1573051)[0;0m [33mWARNING[0m [90m11-29 11:47:50[0m [90m[vllm.py:1733][0m Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:50[0m [90m[kernel.py:517][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:50[0m [90m[vllm.py:1917][0m Cudagraph is disabled under eager mode
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:50[0m [90m[xpu.py:470][0m XPU platform: set server shutdown_timeout=5.
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:50[0m [90m[compilation.py:393][0m Enabled custom fusions: norm_quant, act_quant
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:50[0m [90m[stage_utils.py:178][0m Stage 0 logical-to-physical device mapping: 0->1
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:47:50[0m [90m[stage_utils.py:178][0m Stage 1 logical-to-physical device mapping: 1->2
+W1129 11:47:51.589000 1574055 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1129 11:47:51.589000 1574055 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1129 11:47:51.590000 1574055 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+[transformers] You are using a model of type `bagel` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Attempted to load weight vae.decoder.conv_in.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.conv_in.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.conv_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.conv_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.norm.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.proj_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.proj_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.attn_1.v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_2.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_2.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_2.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_2.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_2.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_2.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_2.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.mid.block_2.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.norm_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.norm_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.nin_shortcut.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.nin_shortcut.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.2.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.2.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.2.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.2.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.2.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.2.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.2.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.0.block.2.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.nin_shortcut.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.nin_shortcut.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.2.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.2.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.2.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.2.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.2.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.2.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.2.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.block.2.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.upsample.conv.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.1.upsample.conv.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.2.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.2.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.2.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.2.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.2.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.2.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.2.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.block.2.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.upsample.conv.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.2.upsample.conv.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.2.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.2.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.2.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.2.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.2.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.2.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.2.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.block.2.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.upsample.conv.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.decoder.up.3.upsample.conv.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.conv_in.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.conv_in.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.conv_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.conv_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.downsample.conv.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.0.downsample.conv.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.nin_shortcut.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.nin_shortcut.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.downsample.conv.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.1.downsample.conv.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.nin_shortcut.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.nin_shortcut.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.downsample.conv.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.2.downsample.conv.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.down.3.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.norm.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.proj_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.proj_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.attn_1.v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_2.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_2.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_2.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_2.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_2.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_2.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_2.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.mid.block_2.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.norm_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+Attempted to load weight vae.encoder.norm_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+Multi-thread loading shards: 100% Completed | 2/2 [00:05<00:00,  2.52s/it]
+Multi-thread loading shards: 100% Completed | 2/2 [00:05<00:00,  2.52s/it]
+
+NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:11[0m [90m[stage_diffusion_client.py:140][0m [StageDiffusionClient] stage-1 [rep-0] initialized (owns_process=True)
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:11[0m [90m[stage_runtime.py:1452][0m [StageRuntime] Stage 1 replica 0 initialized (diffusion)
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:11[0m [90m[stage_utils.py:178][0m Stage 0 logical-to-physical device mapping: 0->1
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:11[0m [90m[numa_utils.py:575][0m Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1129 11:48:12.854000 1574953 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1129 11:48:12.855000 1574953 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1129 11:48:12.855000 1574953 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:20[0m [90m[core.py:153][0m Initializing a V1 LLM engine (v0.34.0) with config: model='/home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b', speculative_config=None, tokenizer='/home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=6144, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=xpu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=bagel, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [6144], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:20[0m [90m[parallel_state.py:1935][0m world_size=1 rank=0 local_rank=0 distributed_init_method=file:///home/chaofan/workspaces/.tmp/vllm_dist_7383e7e8bda04ce68fbb258bb9313407 backend=xccl
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:20[0m [90m[parallel_state.py:2394][0m rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:20[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:20[0m [90m[xpu_ar_worker.py:20][0m Using MR v2 XPUOmniARModelRunner.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:21[0m [90m[ring_globals.py:92][0m FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:21[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:21[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:21[0m [90m[model_runner.py:412][0m Loading model from scratch...
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:21[0m [90m[xpu.py:270][0m Using Flash Attention backend.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:21[0m [90m[flash_attn.py:1131][0m Using FlashAttention version 2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[bagel.py:373][0m Overriding vit_config.num_hidden_layers from 27 to 26 to match the Bagel model checkpoint.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[bagel.py:379][0m Setting vit_config.vision_use_head to False as it is not present in the Bagel model checkpoint.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:22[0m [90m[xpu.py:304][0m Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:22[0m [90m[mm_encoder_attention.py:372][0m Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+[transformers] You are using a model of type `bagel` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:22[0m [90m[base_loader.py:95][0m Initializing model took 1.450431 seconds
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:22[0m [90m[weight_utils.py:1154][0m Filesystem type for checkpoints: EXT4. Checkpoint size: 27.52 GiB. Available RAM: 228.80 GiB.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:22[0m [90m[weight_utils.py:1177][0m Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00, 112.81it/s]
+
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.conv_in.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.conv_in.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.conv_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.conv_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.downsample.conv.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.0.downsample.conv.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.nin_shortcut.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.nin_shortcut.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.downsample.conv.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.1.downsample.conv.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.nin_shortcut.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.nin_shortcut.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.downsample.conv.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.2.downsample.conv.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.0.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.0.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.0.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.0.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.0.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.0.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.0.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.0.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.down.3.block.1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.k.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.k.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.norm.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.proj_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.proj_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.q.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.q.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.v.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.attn_1.v.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_1.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_1.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_1.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_1.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_1.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_1.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_1.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_1.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_2.conv1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_2.conv1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_2.conv2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_2.conv2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_2.norm1.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_2.norm1.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_2.norm2.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.mid.block_2.norm2.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.norm_out.bias with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:22[0m [90m[utils.py:345][0m Attempted to load weight vae.encoder.norm_out.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:26[0m [90m[default_loader.py:543][0m Loading weights took 3.62 seconds
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:27[0m [90m[model_runner.py:441][0m Model loading took 27.37 GiB memory and 6.593360 seconds
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:27[0m [90m[topk_topp_sampler.py:152][0m Using the fused XPU kernel for top-p & top-k sampling.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:27[0m [90m[torch_utils.py:301][0m Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:28[0m [90m[utils.py:419][0m Using LBNHC KV cache layout.
+[transformers] `OmniBagelProcessor` defines `image_processor_class = 'SiglipImageProcessor'`, which is deprecated. Register the correct mapping in `AutoImageProcessor` instead.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:30[0m [90m[encoder_runner.py:131][0m Encoder cache will be initialized with a budget of 8625 tokens, and profiled with 1 img2img items of the maximum feature size.
+/mnt/models/chaofan/mm_reuse_study/external/vllm-omni/vllm_omni/diffusion/models/bagel/bagel_transformer.py:1254: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  return self.pos_embed[position_ids]
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:35[0m [90m[base.py:402][0m Available KV cache memory: 0.35 GiB (device-level profiling)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:35[0m [90m[kv_cache_utils.py:1168][0m XPU KV cache size: 6,592 tokens, Maximum concurrency for 6,144 tokens per request: 1.07x
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:35[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:35[0m [90m[gpu_worker.py:1175][0m Free memory on device (29.87/30.3 GiB) on startup. Desired GPU memory utilization is (0.98, 29.69 GiB). Actual usage is 28.19 GiB for consumed memory (weights + non-torch), 1.25 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=110552454` (0.1 GiB) to fit into requested memory, or `--kv-cache-memory=305713664` (0.28 GiB) to fully utilize gpu memory. Current kv cache memory in use is 0.35 GiB.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:36[0m [90m[core.py:458][0m init engine (profile, create kv cache, warmup model) took 8.32 s
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:36[0m [90m[scheduler.py:282][0m Using custom scheduler class vllm_omni.core.sched.omni_ar_scheduler.OmniARAsyncScheduler. This scheduler interface is not public and compatibility may not be maintained. If you have subclassed Scheduler instead of AsyncScheduler, you will see degraded performance due to async scheduling being disabled.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:36[0m [90m[fast_allocate.py:95][0m Decode allocate_slots fast path enabled (block_size=64)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:36[0m [90m[vllm.py:1709][0m Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [33mWARNING[0m [90m11-29 11:48:36[0m [90m[vllm.py:1733][0m Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:36[0m [90m[stage_engine_core_client.py:196][0m [StageEngineCoreClient] stage-0 [rep-0] initializing EngineCore
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:36[0m [90m[kernel.py:517][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['native'])
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:36[0m [90m[vllm.py:1917][0m Cudagraph is disabled under eager mode
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:48:36[0m [90m[compilation.py:393][0m Enabled custom fusions: norm_quant, act_quant
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:36[0m [90m[stage_engine_core_client.py:256][0m [StageEngineCoreClient] stage-0 [rep-0] EngineCore running
+[transformers] `OmniBagelProcessor` defines `image_processor_class = 'SiglipImageProcessor'`, which is deprecated. Register the correct mapping in `AutoImageProcessor` instead.
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:40[0m [90m[orchestrator.py:620][0m [Orchestrator] Starting event loop
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:40[0m [90m[orchestrator.py:1586][0m [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 1 LLM replica readers, 1 diffusion pollers
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:40[0m [90m[omni_engine_base.py:401][0m [OmniEngine] Orchestrator ready with 2 stages
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:40[0m [90m[omni_base.py:238][0m [AsyncOmni] AsyncOmniEngine initialized in 50.93 seconds
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:40[0m [90m[omni_base.py:257][0m [AsyncOmni] Initialized with 2 stages for model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:40[0m [90m[factories.py:105][0m Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:40[0m [90m[api_server.py:1041][0m Supported tasks: {'generate', 'x2i'}
+[0;36m(APIServer pid=1573051)[0;0m [33mWARNING[0m [90m11-29 11:48:40[0m [90m[model.py:1931][0m Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:40[0m [90m[hf.py:743][0m Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[base.py:283][0m Multi-modal warmup completed in 5.024s
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[serving.py:108][0m Robot OpenPI serving disabled for model bagel
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[api_server.py:558][0m Starting vLLM API server 0 on http://0.0.0.0:18401
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:188][0m Available routes are:
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /openapi.json, Methods: HEAD, GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /docs, Methods: HEAD, GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /docs/oauth2-redirect, Methods: HEAD, GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /redoc, Methods: HEAD, GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /load, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /version, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /kv_event_sources, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /metrics, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /tokenize, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /detokenize, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/systemone, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/decisions, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /ping, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /ping, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /invocations, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/responses, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/responses/{response_id}, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/responses/{response_id}/cancel, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/completions, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/messages, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/messages/count_tokens, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /generative_scoring, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /scale_elastic_ep, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /is_scaling_elastic_ep, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/chat/completions/render, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/messages/render, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/completions/render, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/responses/render, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/chat/completions/derender, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/completions/derender, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /inference/v1/generate, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /inference/v1/abort_requests, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/chat/completions, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/chat/completions/batch, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/audio/speech, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/audio/speech/batch, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/audio/generate, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/audio/voices, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/audio/voices, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/audio/voices/{name}, Methods: DELETE
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /health, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/models, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/images/generations, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/images/edits, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/images/segmentations, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/videos/segmentations, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/videos/depth, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/videos, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/videos/sync, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/videos, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/videos/{video_id}, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/videos/{video_id}, Methods: DELETE
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/videos/{video_id}/content, Methods: GET
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/omni/sleep, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/omni/wakeup, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:197][0m Route: /v1/run, Methods: POST
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:208][0m Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:208][0m Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:208][0m Route: /v1/realtime/video, Endpoint: streaming_video_output
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:208][0m Route: /v1/realtime, Endpoint: realtime_websocket
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:208][0m Route: /v1/duplex, Endpoint: duplex_websocket
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:45[0m [90m[launcher.py:208][0m Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [1573051]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:35940 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35956 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35962 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:47[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b3f67f2d7150e976-bc4343b2 total=0.52s preprocess=0.00s engine=0.52s stages=[0:0.52s]
+INFO:     127.0.0.1:46146 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46160 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:52[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a26f463c283233ba-bd3ee56a total=0.26s preprocess=0.00s engine=0.26s stages=[0:0.26s]
+INFO:     127.0.0.1:55742 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55746 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:48:58[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ac44ccb9514bf43b-abb14a7b total=0.26s preprocess=0.00s engine=0.26s stages=[0:0.27s]
+INFO:     127.0.0.1:55748 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55758 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:05[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ae895e2f117f7b26-8ce3cf98 total=0.82s preprocess=0.00s engine=0.82s stages=[0:0.82s]
+INFO:     127.0.0.1:38418 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:11[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-95885ca5805022a1-8066e1a6 total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:38428 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:17[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-aa537ceee718afdb-b4319c43 total=0.79s preprocess=0.00s engine=0.79s stages=[0:0.79s]
+INFO:     127.0.0.1:38612 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:22[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b50f34c59f5f00c1-8dc8fade total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:45528 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45532 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:28[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9cc59425502c3f7f-8224f547 total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:45540 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45544 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:33[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-aabe3f06901f94d8-b09096b4 total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:46926 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:39[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b5a01e1ed8f8e015-9fba3012 total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:46946 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:44[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-98ce17e19a4d15d5-b5ce19cf total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:46758 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46760 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:51[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a6922a328013ff0f-a9c28d22 total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:46764 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:49:57[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8a73ff94b2dc4a10-a868e04b total=1.04s preprocess=0.00s engine=1.04s stages=[0:1.04s]
+INFO:     127.0.0.1:56380 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56388 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:03[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b3a04f2da75519f7-9c9131c8 total=0.85s preprocess=0.00s engine=0.85s stages=[0:0.85s]
+INFO:     127.0.0.1:36230 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:09[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9cbdc716b32b202a-b209f35a total=0.64s preprocess=0.00s engine=0.64s stages=[0:0.64s]
+INFO:     127.0.0.1:36244 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:15[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b12cccd79edc4a3b-b119ba08 total=0.69s preprocess=0.00s engine=0.69s stages=[0:0.69s]
+INFO:     127.0.0.1:48938 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:21[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9a0c27b0a9e96d0e-a97d1a4a total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:48956 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:28[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-aeaccde69ca72279-83325a88 total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:46424 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:34[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-87c7eb990328b5b5-973b0919 total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:54378 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54384 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:41[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8466c551eb96762c-b1d14f2c total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:54398 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54412 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:47[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b163a3d06fbdac67-a814c05f total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:60272 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:53[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8bed9fd23b327e06-b755a1f0 total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:34582 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:50:58[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bca651ee4e50273f-8c6c4309 total=0.24s preprocess=0.00s engine=0.24s stages=[0:0.24s]
+INFO:     127.0.0.1:34596 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:04[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8ded37743a15e489-bea7739c total=0.23s preprocess=0.00s engine=0.23s stages=[0:0.23s]
+INFO:     127.0.0.1:54274 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54284 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:09[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-801742a509c4280d-a0c74e1a total=0.24s preprocess=0.00s engine=0.24s stages=[0:0.24s]
+INFO:     127.0.0.1:54294 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:15[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9963bcdcf42529d8-8d6649c4 total=0.23s preprocess=0.00s engine=0.23s stages=[0:0.23s]
+INFO:     127.0.0.1:58300 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58308 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:20[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b6996fb26d3561d0-b78c5486 total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:58322 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58332 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:26[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a31b9dcc273fa09d-b2598b66 total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:53802 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53806 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:32[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-893f7b29f5466159-a00325f1 total=0.42s preprocess=0.00s engine=0.42s stages=[0:0.42s]
+INFO:     127.0.0.1:53816 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53830 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:37[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b0d6defe7205df78-a133666b total=0.24s preprocess=0.00s engine=0.24s stages=[0:0.24s]
+INFO:     127.0.0.1:56902 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:43[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-915c71bbd3d1785d-b373b114 total=0.32s preprocess=0.00s engine=0.32s stages=[0:0.32s]
+INFO:     127.0.0.1:33564 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33576 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:49[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-90aeb00f11cad4a3-966a96fa total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:33592 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33604 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:51:55[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bf94953ad1ceabf7-9b0721cb total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:33780 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33784 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:01[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b912b71f2a78f0fa-b14354eb total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:33794 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33802 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:07[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-81d6477be41c4ea2-a7158a9f total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:56548 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:13[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8a55f79a90f38a1c-ab0ece1a total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:35484 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:20[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b4edef9c413ed501-b7f5df82 total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:35506 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35516 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:26[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b213481dd969bb65-86b43877 total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:40394 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40396 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:32[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8758506629360809-82040bb7 total=0.64s preprocess=0.00s engine=0.64s stages=[0:0.64s]
+INFO:     127.0.0.1:40412 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:38[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a553383e2cd3f202-ae5cc09f total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:40460 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40472 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:43[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b92fdeff107898dc-86533cea total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:56604 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56614 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:49[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8cf94b0bee40d550-b1b1d08c total=0.24s preprocess=0.00s engine=0.24s stages=[0:0.24s]
+INFO:     127.0.0.1:56620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:52:54[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b4b52ee50d9a080f-893a77e8 total=0.26s preprocess=0.00s engine=0.26s stages=[0:0.26s]
+INFO:     127.0.0.1:53918 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53930 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:00[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b7ba0a070f3fd11b-a93ed8c0 total=0.24s preprocess=0.00s engine=0.24s stages=[0:0.24s]
+INFO:     127.0.0.1:53942 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:06[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a4d102667afd1148-963af8cb total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:33068 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33080 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:12[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bd7d72e72af41ecd-af1d4748 total=0.85s preprocess=0.00s engine=0.85s stages=[0:0.85s]
+INFO:     127.0.0.1:43718 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43722 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:18[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bc32551c07038c19-a8bbce40 total=0.85s preprocess=0.00s engine=0.85s stages=[0:0.85s]
+INFO:     127.0.0.1:43724 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43738 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:24[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ac8121effd869a5e-879cd48a total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:45592 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:30[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-80cc3673233571a2-a74b94d7 total=0.77s preprocess=0.00s engine=0.77s stages=[0:0.77s]
+INFO:     127.0.0.1:45614 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:36[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-948722c4632f24b4-b219278f total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:45226 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:42[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-85ed51bfd364fcbd-bb336895 total=0.66s preprocess=0.00s engine=0.66s stages=[0:0.66s]
+INFO:     127.0.0.1:45232 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:48[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-89502dbf15796963-9cad044b total=0.42s preprocess=0.00s engine=0.42s stages=[0:0.42s]
+INFO:     127.0.0.1:55282 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55284 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:53[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9436014006505e41-ba9f2220 total=0.24s preprocess=0.00s engine=0.24s stages=[0:0.24s]
+INFO:     127.0.0.1:34944 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:53:58[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-874196f2fd31ce37-aa346f8c total=0.32s preprocess=0.00s engine=0.32s stages=[0:0.32s]
+INFO:     127.0.0.1:34960 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34968 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:04[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-aed2f91f7405ff7f-83fe7c85 total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:34544 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34558 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:09[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b999cfeaa30997ac-be215181 total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:34572 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34586 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:15[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ae48254330ef335f-ae9161fc total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:51808 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51820 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:20[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a4c4fc502bb66345-996c83f2 total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+INFO:     127.0.0.1:51828 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51840 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:26[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b789c4f532cd8ee7-a206b774 total=0.26s preprocess=0.00s engine=0.26s stages=[0:0.26s]
+INFO:     127.0.0.1:45020 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45022 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:32[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8baafc9128201a54-b98c3574 total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:52828 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52834 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:39[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a832ac2e607e22d6-9db0c8cf total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:52840 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52844 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:45[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a3e67ba0103b6264-8c8bf5e2 total=0.80s preprocess=0.00s engine=0.79s stages=[0:0.80s]
+INFO:     127.0.0.1:41640 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41648 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:52[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a19365ed572b3a72-ad36b52a total=0.79s preprocess=0.00s engine=0.79s stages=[0:0.79s]
+INFO:     127.0.0.1:41658 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48348 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:54:58[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-931f29f472a4f63f-89bb478b total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:48356 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:05[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b32a5f779e633386-884998da total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:55576 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:11[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a8f0ddcadfaae931-9b352cfa total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:55606 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55614 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:17[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b51cfc469dde5394-b33805f8 total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:46120 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:23[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9cf5d8bcdbf7c181-bf77d6c1 total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:35412 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35416 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:29[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9b9aefe591c4a3a5-b26c6a68 total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:35432 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35434 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:34[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a2f03c02552fb5a7-9215df46 total=0.26s preprocess=0.00s engine=0.26s stages=[0:0.26s]
+INFO:     127.0.0.1:47088 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47090 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:40[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a64cee3689c0a937-9d1f812d total=0.24s preprocess=0.00s engine=0.24s stages=[0:0.24s]
+INFO:     127.0.0.1:47098 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47112 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:45[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9e028c1e05d37cbb-bc2115f9 total=0.23s preprocess=0.00s engine=0.23s stages=[0:0.23s]
+INFO:     127.0.0.1:37966 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:51[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8ebcbd889d66d1ff-9e2c9949 total=0.23s preprocess=0.00s engine=0.23s stages=[0:0.23s]
+INFO:     127.0.0.1:37988 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37996 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:55:56[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b0398341411543ff-adc53fbc total=0.23s preprocess=0.00s engine=0.23s stages=[0:0.23s]
+INFO:     127.0.0.1:41504 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:03[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-aa7a937086090220-86dfda37 total=0.80s preprocess=0.00s engine=0.80s stages=[0:0.80s]
+INFO:     127.0.0.1:49132 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49138 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:09[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-89bc39c0bee629a8-90181a0f total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:49146 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:15[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-88e31e583748dffc-99fc1a16 total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:44644 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:21[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a5e9fb41445c30a4-80409780 total=0.61s preprocess=0.00s engine=0.61s stages=[0:0.61s]
+INFO:     127.0.0.1:44652 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44664 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:26[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-99d9256e05aa06de-901c079d total=0.27s preprocess=0.00s engine=0.27s stages=[0:0.27s]
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[launcher.py:256][0m [shutdown] API server: shutdown triggered
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[xpu_worker.py:219][0m XPUWorker shutdown: cleaning up (rank=0, local_rank=0)
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[launcher.py:269][0m [shutdown] API server: stopping engine client mode=drain timeout=5s
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[omni_base.py:789][0m [AsyncOmni] Shutting down
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[omni_engine_base.py:992][0m [OmniEngine] Shutting down Orchestrator
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[orchestrator.py:817][0m [Orchestrator] Received shutdown signal
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[orchestrator.py:4006][0m [Orchestrator] Shutting down all 2 client(s)
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[core_client.py:822][0m [shutdown] MPClient: start timeout=5s
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[core_client.py:824][0m [shutdown] MPClient: stopping engine manager
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:30[0m [90m[utils.py:628][0m [shutdown] Process manager: send sigterm to process StageEngineCoreProc_stage0_replica0
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1574953)[0;0m [32mINFO[0m [90m11-29 11:56:31[0m [90m[xpu_worker.py:229][0m XPUWorker shutdown: done (rank=0, local_rank=0)
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:34[0m [90m[core_client.py:826][0m [shutdown] MPClient: engine manager stopped
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:34[0m [90m[core_client.py:827][0m [shutdown] MPClient: cleaning up background resources
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:34[0m [90m[core_client.py:829][0m [shutdown] MPClient: complete
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:34[0m [90m[stage_pool.py:2230][0m [StagePool] Stage 0 replica 0 shut down
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:34[0m [90m[stage_pool.py:2230][0m [StagePool] Stage 1 replica 0 shut down
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:34[0m [90m[launcher.py:278][0m [shutdown] API server: engine client stopped
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:34[0m [90m[launcher.py:281][0m [shutdown] API server: signalling HTTP server shutdown
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:34[0m [90m[launcher.py:304][0m [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+[0;36m(APIServer pid=1573051)[0;0m [32mINFO[0m [90m11-29 11:56:34[0m [90m[omni_base.py:789][0m [AsyncOmni] Shutting down
