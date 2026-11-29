@@ -1,0 +1,21 @@
+serve: c4-v030 已启动（PID 3250598，GPU 0,1,2，端口 18512，日志 results/smoke/5880/mstar/c4-profile/v030/server/server.log）
+serve: c4-v030 就绪（http://localhost:18512/metrics）
+serve rc=0
+eqA  3 full same 'Purple\nPurple\nYellow'
+eqA  3 c4   same 'Purple\nPurple\nYellow'
+eqA  3 full same 'There are 3 images. The last one is yellow.'
+eqA  3 c4   same 'There are 3 images. The last one is yellow.'
+eqB  8 full same 'Yellow\nYellow\nYellow\nYellow\nOrange\nOrange\nWhite\nWhite'
+eqB  8 c4   same 'Yellow\nYellow\nYellow\nYellow\nOrange\nOrange\nWhite\nWhite'
+eqB  8 full same 'There are 8 images. The last one is white.'
+eqB  8 c4   same 'There are 8 images. The last one is white.'
+eqC  8 full same 'Blue\nBlue\nYellow\nYellow\nBlack\nBlack\nGreen\nGreen'
+eqC  8 c4   same 'Blue\nBlue\nYellow\nYellow\nBlack\nBlack\nGreen\nGreen'
+eqC  8 full same 'There are 8 images. The last one is green.'
+eqC  8 c4   same 'There are 8 images. The last one is green.'
+eqD 20 full same 'Purple\nPurple\nBlue\nBlue\nOrange\nOrange\nYellow\nYellow\nOrange\nO'
+eqD 20 c4   same 'Purple\nPurple\nBlue\nBlue\nOrange\nOrange\nYellow\nYellow\nOrange\nO'
+eqD 20 full same 'There are 20 images. The last one is white.'
+eqD 20 c4   same 'There are 20 images. The last one is white.'
+probe rc=0
+stop: c4-v030 已停止
