@@ -1,0 +1,2632 @@
+============================================================
+ Request profile: chatcmpl-037c3b500f5544a2b567fed0daa9a135
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1     427.4 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       19.8 ms
+   preprocess done → conductor ingest            1.0 ms
+   conductor ingest → first chunk             7142.0 ms
+   first chunk → conductor done                848.4 ms
+   conductor done → last chunk                   0.4 ms
+   last chunk → finish                           1.9 ms
+   total                                      8013.4 ms
+   worker span (same-host clocks)             7978.9 ms
+   last chunk after last output read             0.4 ms
+   output postprocess (sum)                      1.3 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1         845.7 (  845.7)     842.6 (  842.6)      1.33 (   1.33)      1.71 (   1.71)
+     prefill_text n=2        3468.3 ( 1734.1)    3426.7 ( 1713.4)      38.8 (   19.4)      2.76 (   1.38)
+     prefill_vit  n=1        1183.4 ( 1183.4)    1181.6 ( 1181.6)      0.78 (   0.78)      1.10 (   1.10)
+   vit_encoder
+     prefill_vit  n=1        2330.8 ( 2330.8)    2327.2 ( 2327.2)      0.26 (   0.26)      3.33 (   3.33)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.73 ms  (x1)
+       text_inputs                 296 B      0.62 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.72 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      2.59 ms  (x1)
+       text_inputs.0               136 B      0.37 ms  (x1)
+       text_inputs.1               160 B      0.02 ms  (x1)
+     worker_0
+       new_token                    16 B      0.67 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-f9b422a8e6c649d3abd812e7ea655d14
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1     427.4 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.7 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → first chunk               59.5 ms
+   first chunk → conductor done                 39.8 ms
+   conductor done → last chunk                   1.4 ms
+   last chunk → finish                           0.6 ms
+   total                                       112.6 ms
+   worker span (same-host clocks)               85.6 ms
+   last chunk after last output read             0.4 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          39.0 (   39.0)      37.0 (   37.0)      0.55 (   0.55)      1.48 (   1.48)
+     prefill_text n=1          44.7 (   44.7)      42.3 (   42.3)      1.08 (   1.08)      1.36 (   1.36)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.60 ms  (x1)
+       text_inputs                 264 B      0.43 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.95 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.00 ms  (x1)
+       text_inputs.0               136 B      0.11 ms  (x1)
+       text_inputs.1               128 B      0.02 ms  (x1)
+     worker_0
+       new_token                    16 B      0.53 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-c4581efcb18d4c8a9de01dcb8dba7a0d
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1     427.4 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       11.7 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk               59.5 ms
+   first chunk → conductor done                 42.5 ms
+   conductor done → last chunk                   0.9 ms
+   last chunk → finish                           0.6 ms
+   total                                       115.7 ms
+   worker span (same-host clocks)               87.1 ms
+   last chunk after last output read             0.5 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          41.3 (   41.3)      38.4 (   38.4)      0.66 (   0.66)      2.21 (   2.21)
+     prefill_text n=1          43.9 (   43.9)      42.1 (   42.1)      1.29 (   1.29)      0.57 (   0.57)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.91 ms  (x1)
+       text_inputs                 296 B      0.34 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.47 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.09 ms  (x1)
+       text_inputs.0               136 B      0.11 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.67 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-885cf583d8fd4ecb8e1857a19bd1473a
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                        9.9 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → first chunk              306.8 ms
+   first chunk → conductor done                 39.8 ms
+   conductor done → last chunk                   0.2 ms
+   last chunk → finish                           1.0 ms
+   total                                       358.4 ms
+   worker span (same-host clocks)              340.7 ms
+   last chunk after last output read             0.1 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          39.1 (   39.1)      36.6 (   36.6)      0.52 (   0.52)      2.00 (   2.00)
+     prefill_text n=2          87.3 (   43.7)      81.5 (   40.7)      3.01 (   1.51)      2.83 (   1.42)
+     prefill_vit  n=1         174.2 (  174.2)     173.2 (  173.2)      0.70 (   0.70)      0.30 (   0.30)
+   vit_encoder
+     prefill_vit  n=1          27.2 (   27.2)      26.2 (   26.2)      0.14 (   0.14)      0.86 (   0.86)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.49 ms  (x1)
+       text_inputs                 296 B      0.68 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.39 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      0.83 ms  (x1)
+       text_inputs.0               136 B      0.08 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.86 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-592c88e57057450db7dda8bce4d00688
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.7 ms
+   preprocess done → conductor ingest            0.4 ms
+   conductor ingest → first chunk               62.6 ms
+   first chunk → conductor done                 41.5 ms
+   conductor done → last chunk                   1.3 ms
+   last chunk → finish                           0.5 ms
+   total                                       117.0 ms
+   worker span (same-host clocks)               90.7 ms
+   last chunk after last output read             0.3 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          41.0 (   41.0)      38.9 (   38.9)      0.61 (   0.61)      1.54 (   1.54)
+     prefill_text n=1          47.8 (   47.8)      44.6 (   44.6)      1.30 (   1.30)      1.94 (   1.94)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.84 ms  (x1)
+       text_inputs                 264 B      0.37 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.96 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.13 ms  (x1)
+       text_inputs.0               136 B      0.10 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.56 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-620c66c5989f47b88f6c0ab64d3ced2a
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                        9.1 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → first chunk               61.1 ms
+   first chunk → conductor done                 43.4 ms
+   conductor done → last chunk                   0.7 ms
+   last chunk → finish                           0.6 ms
+   total                                       115.6 ms
+   worker span (same-host clocks)               88.8 ms
+   last chunk after last output read             0.5 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          41.1 (   41.1)      38.8 (   38.8)      0.69 (   0.69)      1.67 (   1.67)
+     prefill_text n=1          45.2 (   45.2)      42.2 (   42.2)      1.32 (   1.32)      1.67 (   1.67)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.87 ms  (x1)
+       text_inputs                 296 B      0.37 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.28 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.15 ms  (x1)
+       text_inputs.0               136 B      0.12 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.57 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-5e83b85f44e244e29a43692612639724
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       11.3 ms
+   preprocess done → conductor ingest            0.8 ms
+   conductor ingest → first chunk              312.3 ms
+   first chunk → conductor done                 40.0 ms
+   conductor done → last chunk                   1.5 ms
+   last chunk → finish                           0.7 ms
+   total                                       366.7 ms
+   worker span (same-host clocks)              346.3 ms
+   last chunk after last output read             0.4 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          38.5 (   38.5)      36.7 (   36.7)      0.54 (   0.54)      1.32 (   1.32)
+     prefill_text n=2          91.6 (   45.8)      85.7 (   42.8)      3.73 (   1.86)      2.22 (   1.11)
+     prefill_vit  n=1         174.4 (  174.4)     173.3 (  173.3)      0.78 (   0.78)      0.25 (   0.25)
+   vit_encoder
+     prefill_vit  n=1          29.0 (   29.0)      27.5 (   27.5)      0.16 (   0.16)      1.27 (   1.27)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.82 ms  (x1)
+       text_inputs                 296 B      0.42 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.06 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.18 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.57 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-5d6bb881247843f18fde14482a114849
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       12.2 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk               72.2 ms
+   first chunk → conductor done                 44.7 ms
+   conductor done → last chunk                   1.2 ms
+   last chunk → finish                           0.4 ms
+   total                                       131.3 ms
+   worker span (same-host clocks)               97.9 ms
+   last chunk after last output read             0.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          42.3 (   42.3)      39.8 (   39.8)      0.71 (   0.71)      1.82 (   1.82)
+     prefill_text n=1          52.2 (   52.2)      48.6 (   48.6)      1.65 (   1.65)      1.97 (   1.97)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.03 ms  (x1)
+       text_inputs                 264 B      0.41 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.04 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.18 ms  (x1)
+       text_inputs.0               136 B      0.12 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.81 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-7c5d33f37ce54d079fa5fd768688b660
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                        9.9 ms
+   preprocess done → conductor ingest            0.9 ms
+   conductor ingest → first chunk               63.6 ms
+   first chunk → conductor done                 41.7 ms
+   conductor done → last chunk                   1.5 ms
+   last chunk → finish                           0.8 ms
+   total                                       118.4 ms
+   worker span (same-host clocks)               87.2 ms
+   last chunk after last output read             0.4 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          39.7 (   39.7)      37.8 (   37.8)      0.65 (   0.65)      1.31 (   1.31)
+     prefill_text n=1          45.1 (   45.1)      43.1 (   43.1)      1.43 (   1.43)      0.61 (   0.61)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.96 ms  (x1)
+       text_inputs                 296 B      0.48 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.99 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.31 ms  (x1)
+       text_inputs.0               136 B      0.12 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.83 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-d88a7a67977b43688ee5bed349321ce1
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                        9.6 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              310.8 ms
+   first chunk → conductor done                 40.0 ms
+   conductor done → last chunk                   0.9 ms
+   last chunk → finish                           0.8 ms
+   total                                       362.5 ms
+   worker span (same-host clocks)              345.7 ms
+   last chunk after last output read             0.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          39.0 (   39.0)      37.4 (   37.4)      0.50 (   0.50)      1.12 (   1.12)
+     prefill_text n=2          88.6 (   44.3)      84.4 (   42.2)      2.06 (   1.03)      2.17 (   1.09)
+     prefill_vit  n=1         174.9 (  174.9)     173.9 (  173.9)      0.71 (   0.71)      0.26 (   0.26)
+   vit_encoder
+     prefill_vit  n=1          29.4 (   29.4)      28.1 (   28.1)      0.12 (   0.12)      1.12 (   1.12)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.52 ms  (x1)
+       text_inputs                 296 B      0.37 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.49 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      0.76 ms  (x1)
+       text_inputs.0               136 B      0.08 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.66 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-f82b6f2c1f4946f89142f6372cfdd8e5
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       11.0 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → first chunk               66.4 ms
+   first chunk → conductor done                 46.5 ms
+   conductor done → last chunk                   0.9 ms
+   last chunk → finish                           0.6 ms
+   total                                       126.0 ms
+   worker span (same-host clocks)               96.3 ms
+   last chunk after last output read             0.6 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          46.2 (   46.2)      43.8 (   43.8)      0.87 (   0.87)      1.53 (   1.53)
+     prefill_text n=1          48.7 (   48.7)      45.8 (   45.8)      1.51 (   1.51)      1.40 (   1.40)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      0.93 ms  (x1)
+       text_inputs                 264 B      0.39 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.50 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.28 ms  (x1)
+       text_inputs.0               136 B      0.12 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.55 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-12644ceab80b405e9c613600b9d7b1ea
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.8 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → first chunk               73.7 ms
+   first chunk → conductor done                 52.1 ms
+   conductor done → last chunk                   1.3 ms
+   last chunk → finish                           0.8 ms
+   total                                       139.5 ms
+   worker span (same-host clocks)              106.7 ms
+   last chunk after last output read             0.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          50.5 (   50.5)      47.3 (   47.3)      0.96 (   0.96)      2.26 (   2.26)
+     prefill_text n=1          54.1 (   54.1)      50.9 (   50.9)      1.68 (   1.68)      1.54 (   1.54)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.05 ms  (x1)
+       text_inputs                 296 B      0.48 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.79 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.67 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.02 ms  (x1)
+     worker_0
+       new_token                    16 B      1.22 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-dba067e4f89043a2a17814a991e9fcae
+============================================================
+ Inputs:
+   text         x1          64 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x1           1 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       12.6 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → conductor done           349.0 ms
+   conductor done → first chunk                  1.2 ms
+   first chunk → last chunk                      0.0 ms
+   last chunk → finish                           0.5 ms
+   total                                       364.4 ms
+   worker span (same-host clocks)              341.8 ms
+   last chunk after last output read             1.0 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     prefill_text n=2         115.9 (   57.9)     109.2 (   54.6)      4.15 (   2.08)      2.50 (   1.25)
+     prefill_vit  n=1         176.7 (  176.7)     175.0 (  175.0)      1.18 (   1.18)      0.55 (   0.55)
+   vit_encoder
+     prefill_vit  n=1          33.5 (   33.5)      31.6 (   31.6)      0.21 (   0.21)      1.67 (   1.67)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.14 ms  (x1)
+       text_inputs                 224 B      0.64 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.42 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.31 ms  (x1)
+       text_inputs.0               136 B      0.15 ms  (x1)
+       text_inputs.1                88 B      0.01 ms  (x1)
+     worker_0
+       new_token                     8 B      0.21 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-4954b3084ed44c7cbe3502131577a4ac
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       12.6 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk               74.4 ms
+   first chunk → conductor done                 52.7 ms
+   conductor done → last chunk                   0.9 ms
+   last chunk → finish                           1.0 ms
+   total                                       142.2 ms
+   worker span (same-host clocks)              108.2 ms
+   last chunk after last output read             0.5 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          49.4 (   49.4)      46.7 (   46.7)      1.03 (   1.03)      1.64 (   1.64)
+     prefill_text n=1          54.3 (   54.3)      50.5 (   50.5)      1.63 (   1.63)      2.19 (   2.19)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.07 ms  (x1)
+       text_inputs                 296 B      0.81 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.38 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.24 ms  (x1)
+       text_inputs.0               136 B      0.12 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.42 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-b0c68f593aaa4d348da300fcc8d0e861
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       12.1 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk               79.2 ms
+   first chunk → conductor done                 55.0 ms
+   conductor done → last chunk                   2.3 ms
+   last chunk → finish                           1.1 ms
+   total                                       150.1 ms
+   worker span (same-host clocks)              116.2 ms
+   last chunk after last output read             1.5 ms
+   output postprocess (sum)                      1.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          53.2 (   53.2)      48.8 (   48.8)      1.64 (   1.64)      2.75 (   2.75)
+     prefill_text n=1          59.9 (   59.9)      56.5 (   56.5)      1.79 (   1.79)      1.67 (   1.67)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.09 ms  (x1)
+       text_inputs                 264 B      0.51 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.75 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.83 ms  (x1)
+       text_inputs.0               136 B      0.12 ms  (x1)
+       text_inputs.1               128 B      0.02 ms  (x1)
+     worker_0
+       new_token                    16 B      1.02 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-a3cbc9a4e8464cdfb45ced0de19f7da1
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       11.8 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → first chunk               75.2 ms
+   first chunk → conductor done                 55.1 ms
+   conductor done → last chunk                   0.9 ms
+   last chunk → finish                           0.9 ms
+   total                                       144.4 ms
+   worker span (same-host clocks)              110.2 ms
+   last chunk after last output read             0.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          52.8 (   52.8)      49.6 (   49.6)      1.19 (   1.19)      1.95 (   1.95)
+     prefill_text n=1          54.4 (   54.4)      51.7 (   51.7)      1.71 (   1.71)      1.04 (   1.04)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.08 ms  (x1)
+       text_inputs                 296 B      0.54 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.38 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.27 ms  (x1)
+       text_inputs.0               136 B      0.12 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.75 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-2feaf86f3b30440bab595cea5018cbd4
+============================================================
+ Inputs:
+   text         x1          64 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x1           2 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.2 ms
+   preprocess done → conductor ingest            0.8 ms
+   conductor ingest → conductor done           347.6 ms
+   conductor done → first chunk                  1.6 ms
+   first chunk → last chunk                      0.0 ms
+   last chunk → finish                           0.7 ms
+   total                                       361.0 ms
+   worker span (same-host clocks)              340.1 ms
+   last chunk after last output read             1.0 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     prefill_text n=2         115.2 (   57.6)     108.9 (   54.4)      3.61 (   1.81)      2.64 (   1.32)
+     prefill_vit  n=1         176.8 (  176.8)     175.2 (  175.2)      1.20 (   1.20)      0.42 (   0.42)
+   vit_encoder
+     prefill_vit  n=1          34.6 (   34.6)      33.0 (   33.0)      0.21 (   0.21)      1.38 (   1.38)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.09 ms  (x1)
+       text_inputs                 224 B      0.58 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.41 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.29 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1                88 B      0.01 ms  (x1)
+     worker_0
+       new_token                     8 B      0.42 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-99a1c48c7a78431680a094caa24929ca
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       11.0 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk               77.4 ms
+   first chunk → conductor done                 53.9 ms
+   conductor done → last chunk                   0.9 ms
+   last chunk → finish                           0.5 ms
+   total                                       144.3 ms
+   worker span (same-host clocks)              109.7 ms
+   last chunk after last output read             0.5 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          51.4 (   51.4)      47.9 (   47.9)      1.03 (   1.03)      2.52 (   2.52)
+     prefill_text n=1          54.6 (   54.6)      51.3 (   51.3)      1.70 (   1.70)      1.62 (   1.62)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.07 ms  (x1)
+       text_inputs                 296 B      0.50 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.78 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.26 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.04 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-4ec9c1a2384349d499618aeb334a80f6
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       12.8 ms
+   preprocess done → conductor ingest            0.9 ms
+   conductor ingest → first chunk               82.1 ms
+   first chunk → conductor done                 55.9 ms
+   conductor done → last chunk                   2.0 ms
+   last chunk → finish                           0.8 ms
+   total                                       154.5 ms
+   worker span (same-host clocks)              116.0 ms
+   last chunk after last output read             2.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          52.2 (   52.2)      49.3 (   49.3)      1.11 (   1.11)      1.79 (   1.79)
+     prefill_text n=1          60.3 (   60.3)      57.2 (   57.2)      1.73 (   1.73)      1.43 (   1.43)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.11 ms  (x1)
+       text_inputs                 264 B      0.52 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.59 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.36 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.80 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-9160809a40474fdd8df98961a63f3768
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       14.1 ms
+   preprocess done → conductor ingest            1.0 ms
+   conductor ingest → first chunk               75.9 ms
+   first chunk → conductor done                 53.3 ms
+   conductor done → last chunk                   1.3 ms
+   last chunk → finish                           0.8 ms
+   total                                       146.4 ms
+   worker span (same-host clocks)              108.0 ms
+   last chunk after last output read             0.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          51.0 (   51.0)      48.0 (   48.0)      1.01 (   1.01)      2.02 (   2.02)
+     prefill_text n=1          53.7 (   53.7)      50.8 (   50.8)      1.55 (   1.55)      1.38 (   1.38)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.05 ms  (x1)
+       text_inputs                 296 B      0.68 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.58 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.22 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               160 B      0.02 ms  (x1)
+     worker_0
+       new_token                    16 B      0.92 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-216527a48a584a2cac7ce146e6e634bf
+============================================================
+ Inputs:
+   text         x1          64 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x1           2 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       15.6 ms
+   preprocess done → conductor ingest            1.0 ms
+   conductor ingest → conductor done           341.9 ms
+   conductor done → first chunk                  1.8 ms
+   first chunk → last chunk                      0.0 ms
+   last chunk → finish                           1.2 ms
+   total                                       361.4 ms
+   worker span (same-host clocks)              333.3 ms
+   last chunk after last output read             1.3 ms
+   output postprocess (sum)                      0.8 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     prefill_text n=2         111.7 (   55.8)     106.1 (   53.0)      3.16 (   1.58)      2.40 (   1.20)
+     prefill_vit  n=1         177.2 (  177.2)     175.7 (  175.7)      1.06 (   1.06)      0.47 (   0.47)
+   vit_encoder
+     prefill_vit  n=1          31.8 (   31.8)      30.6 (   30.6)      0.23 (   0.23)      0.94 (   0.94)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.13 ms  (x1)
+       text_inputs                 224 B      0.77 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.40 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.25 ms  (x1)
+       text_inputs.0               136 B      0.28 ms  (x1)
+       text_inputs.1                88 B      0.02 ms  (x1)
+     worker_0
+       new_token                     8 B      0.24 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-2abda350599348d080a5e6026349cb04
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       14.4 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → first chunk               79.2 ms
+   first chunk → conductor done                 54.2 ms
+   conductor done → last chunk                   1.3 ms
+   last chunk → finish                           0.4 ms
+   total                                       150.3 ms
+   worker span (same-host clocks)              110.8 ms
+   last chunk after last output read             0.2 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          53.2 (   53.2)      49.0 (   49.0)      1.11 (   1.11)      3.06 (   3.06)
+     prefill_text n=1          54.6 (   54.6)      51.5 (   51.5)      1.70 (   1.70)      1.35 (   1.35)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.07 ms  (x1)
+       text_inputs                 296 B      0.72 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.94 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.19 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.02 ms  (x1)
+     worker_0
+       new_token                    16 B      0.88 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-af2bae2316c0419698acbee1adff3d7c
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       13.3 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → first chunk               82.2 ms
+   first chunk → conductor done                 56.2 ms
+   conductor done → last chunk                   2.4 ms
+   last chunk → finish                           0.8 ms
+   total                                       155.5 ms
+   worker span (same-host clocks)              120.6 ms
+   last chunk after last output read             0.4 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          53.6 (   53.6)      49.9 (   49.9)      1.19 (   1.19)      2.52 (   2.52)
+     prefill_text n=1          63.4 (   63.4)      56.0 (   56.0)      5.89 (   5.89)      1.49 (   1.49)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.06 ms  (x1)
+       text_inputs                 264 B      0.47 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.36 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.18 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.78 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-77ac85e0f11e4b93a09ed11a67988ca5
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.1 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk               71.2 ms
+   first chunk → conductor done                 52.1 ms
+   conductor done → last chunk                   1.6 ms
+   last chunk → finish                           0.7 ms
+   total                                       136.2 ms
+   worker span (same-host clocks)              105.9 ms
+   last chunk after last output read             0.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          50.8 (   50.8)      47.3 (   47.3)      1.09 (   1.09)      2.37 (   2.37)
+     prefill_text n=1          53.1 (   53.1)      50.4 (   50.4)      1.64 (   1.64)      1.08 (   1.08)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.09 ms  (x1)
+       text_inputs                 296 B      0.43 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.41 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.21 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.78 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-529ea55cd7334b328184b04e5c1babf3
+============================================================
+ Inputs:
+   text         x1          64 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x1           2 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.5 ms
+   preprocess done → conductor ingest            1.0 ms
+   conductor ingest → conductor done           348.9 ms
+   conductor done → first chunk                  1.3 ms
+   first chunk → last chunk                      0.0 ms
+   last chunk → finish                           1.1 ms
+   total                                       362.8 ms
+   worker span (same-host clocks)              340.4 ms
+   last chunk after last output read             0.9 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     prefill_text n=2         114.2 (   57.1)     106.5 (   53.2)      5.50 (   2.75)      2.24 (   1.12)
+     prefill_vit  n=1         179.3 (  179.3)     177.7 (  177.7)      1.16 (   1.16)      0.48 (   0.48)
+   vit_encoder
+     prefill_vit  n=1          32.7 (   32.7)      31.3 (   31.3)      0.21 (   0.21)      1.16 (   1.16)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.19 ms  (x1)
+       text_inputs                 224 B      0.67 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.28 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.25 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1                88 B      0.01 ms  (x1)
+     worker_0
+       new_token                     8 B      0.23 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-8b38dba519254973bf8dec8b25d68a5e
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       12.1 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → first chunk               78.6 ms
+   first chunk → conductor done                 54.7 ms
+   conductor done → last chunk                   1.8 ms
+   last chunk → finish                           0.8 ms
+   total                                       148.7 ms
+   worker span (same-host clocks)              113.0 ms
+   last chunk after last output read             1.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          51.5 (   51.5)      48.2 (   48.2)      0.96 (   0.96)      2.31 (   2.31)
+     prefill_text n=1          57.1 (   57.1)      51.8 (   51.8)      2.04 (   2.04)      3.26 (   3.26)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.08 ms  (x1)
+       text_inputs                 296 B      0.61 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.64 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.20 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.23 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-369d4ed9261c4292a734ed76e92e3a19
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                        9.8 ms
+   preprocess done → conductor ingest            0.8 ms
+   conductor ingest → first chunk               81.6 ms
+   first chunk → conductor done                 55.7 ms
+   conductor done → last chunk                   1.7 ms
+   last chunk → finish                           0.7 ms
+   total                                       150.3 ms
+   worker span (same-host clocks)              117.7 ms
+   last chunk after last output read             0.4 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          53.5 (   53.5)      49.7 (   49.7)      1.62 (   1.62)      2.21 (   2.21)
+     prefill_text n=1          60.5 (   60.5)      56.7 (   56.7)      1.62 (   1.62)      2.19 (   2.19)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.05 ms  (x1)
+       text_inputs                 264 B      0.50 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.28 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.19 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.12 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-f4850175c1074e7fb17de7e761e93bb1
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1     427.3 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.3 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → first chunk               74.3 ms
+   first chunk → conductor done                 53.8 ms
+   conductor done → last chunk                   1.8 ms
+   last chunk → finish                           1.4 ms
+   total                                       142.7 ms
+   worker span (same-host clocks)              109.6 ms
+   last chunk after last output read             0.9 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          51.8 (   51.8)      48.6 (   48.6)      1.04 (   1.04)      2.13 (   2.13)
+     prefill_text n=1          54.8 (   54.8)      51.0 (   51.0)      1.66 (   1.66)      2.16 (   2.16)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs              3.0 MiB      1.06 ms  (x1)
+       text_inputs                 296 B      0.53 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.79 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0            3.0 MiB      1.23 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.97 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-9bffec46253c41229883beab9c6e63d1
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       37.9 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → first chunk             1620.3 ms
+   first chunk → conductor done                 42.3 ms
+   conductor done → last chunk                   1.1 ms
+   last chunk → finish                           0.9 ms
+   total                                      1703.1 ms
+   worker span (same-host clocks)             1656.2 ms
+   last chunk after last output read             0.7 ms
+   output postprocess (sum)                      0.5 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          38.9 (   38.9)      36.9 (   36.9)      0.58 (   0.58)      1.44 (   1.44)
+     prefill_text n=2         101.1 (   50.6)      95.8 (   47.9)      3.54 (   1.77)      1.78 (   0.89)
+     prefill_vit  n=1        1191.3 ( 1191.3)    1189.1 ( 1189.1)      1.79 (   1.79)      0.45 (   0.45)
+   vit_encoder
+     prefill_vit  n=1         299.2 (  299.2)     284.5 (  284.5)      0.23 (   0.23)      14.5 (   14.5)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.69 ms  (x1)
+       text_inputs                 296 B      0.55 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.45 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      8.49 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.53 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-21c2f441f47a423e872536ccda189f25
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.7 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → first chunk               77.2 ms
+   first chunk → conductor done                 41.3 ms
+   conductor done → last chunk                   1.8 ms
+   last chunk → finish                           0.7 ms
+   total                                       155.5 ms
+   worker span (same-host clocks)               90.9 ms
+   last chunk after last output read             0.3 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          39.8 (   39.8)      38.1 (   38.1)      0.69 (   0.69)      0.92 (   0.92)
+     prefill_text n=1          48.7 (   48.7)      46.6 (   46.6)      1.55 (   1.55)      0.62 (   0.62)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.18 ms  (x1)
+       text_inputs                 264 B      0.45 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.01 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      6.12 ms  (x1)
+       text_inputs.0               136 B      0.16 ms  (x1)
+       text_inputs.1               128 B      0.02 ms  (x1)
+     worker_0
+       new_token                    16 B      0.47 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-96c0bc1a15e940b885e39d268a4ff66c
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       32.8 ms
+   preprocess done → conductor ingest            0.9 ms
+   conductor ingest → first chunk               76.8 ms
+   first chunk → conductor done                 42.1 ms
+   conductor done → last chunk                   1.8 ms
+   last chunk → finish                           0.5 ms
+   total                                       154.8 ms
+   worker span (same-host clocks)               90.7 ms
+   last chunk after last output read             0.3 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          40.5 (   40.5)      38.8 (   38.8)      0.78 (   0.78)      0.93 (   0.93)
+     prefill_text n=1          47.3 (   47.3)      44.1 (   44.1)      1.76 (   1.76)      1.45 (   1.45)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.98 ms  (x1)
+       text_inputs                 296 B      0.44 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.28 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.06 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.62 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-d16d9c659756490fa170a82561544e4d
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.9 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → first chunk              909.2 ms
+   first chunk → conductor done                146.6 ms
+   conductor done → last chunk                   1.1 ms
+   last chunk → finish                           0.7 ms
+   total                                      1092.6 ms
+   worker span (same-host clocks)             1046.9 ms
+   last chunk after last output read             0.9 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1         144.1 (  144.1)      49.3 (   49.3)      1.02 (   1.02)      93.8 (   93.8)
+     prefill_text n=2         114.4 (   57.2)     106.3 (   53.2)      4.56 (   2.28)      3.52 (   1.76)
+     prefill_vit  n=1         588.7 (  588.7)     587.0 (  587.0)      1.24 (   1.24)      0.47 (   0.47)
+   vit_encoder
+     prefill_vit  n=1         173.6 (  173.6)     170.7 (  170.7)      0.24 (   0.24)      2.59 (   2.59)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.11 ms  (x1)
+       text_inputs                 296 B      0.60 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.73 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.34 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      90.9 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-b2920874d08e4330b218700119494ada
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.8 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → first chunk              107.3 ms
+   first chunk → conductor done                 54.0 ms
+   conductor done → last chunk                   0.8 ms
+   last chunk → finish                           0.7 ms
+   total                                       197.7 ms
+   worker span (same-host clocks)              125.8 ms
+   last chunk after last output read             0.6 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          52.0 (   52.0)      49.1 (   49.1)      1.05 (   1.05)      1.83 (   1.83)
+     prefill_text n=1          70.6 (   70.6)      66.0 (   66.0)      2.30 (   2.30)      2.21 (   2.21)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.13 ms  (x1)
+       text_inputs                 264 B      1.14 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.41 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.04 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.85 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-775d32d4985240a3b4325176a6b75889
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       35.7 ms
+   preprocess done → conductor ingest            1.3 ms
+   conductor ingest → first chunk               88.7 ms
+   first chunk → conductor done                 54.1 ms
+   conductor done → last chunk                   1.4 ms
+   last chunk → finish                           0.6 ms
+   total                                       181.7 ms
+   worker span (same-host clocks)              112.6 ms
+   last chunk after last output read             0.3 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          53.4 (   53.4)      48.9 (   48.9)      1.03 (   1.03)      3.47 (   3.47)
+     prefill_text n=1          56.6 (   56.6)      53.0 (   53.0)      1.66 (   1.66)      1.90 (   1.90)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.93 ms  (x1)
+       text_inputs                 296 B      0.47 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.60 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.24 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.77 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-cde5ec3426bf44ba92d5d528a06a5d7c
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.7 ms
+   preprocess done → conductor ingest            0.8 ms
+   conductor ingest → first chunk              902.0 ms
+   first chunk → conductor done                 54.6 ms
+   conductor done → last chunk                   0.8 ms
+   last chunk → finish                           1.1 ms
+   total                                       993.0 ms
+   worker span (same-host clocks)              948.8 ms
+   last chunk after last output read             0.6 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          52.1 (   52.1)      49.3 (   49.3)      1.11 (   1.11)      1.75 (   1.75)
+     prefill_text n=2         111.2 (   55.6)     105.1 (   52.6)      3.25 (   1.62)      2.80 (   1.40)
+     prefill_vit  n=1         589.3 (  589.3)     587.4 (  587.4)      1.49 (   1.49)      0.40 (   0.40)
+   vit_encoder
+     prefill_vit  n=1         171.7 (  171.7)     168.4 (  168.4)      0.27 (   0.27)      3.03 (   3.03)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.21 ms  (x1)
+       text_inputs                 296 B      0.55 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.43 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.08 ms  (x1)
+       text_inputs.0               136 B      0.15 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.77 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-d34490da48c64c008d4b3086f09bb904
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       32.7 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → first chunk              175.7 ms
+   first chunk → conductor done                 57.8 ms
+   conductor done → last chunk                   1.3 ms
+   last chunk → finish                           0.6 ms
+   total                                       268.7 ms
+   worker span (same-host clocks)              206.9 ms
+   last chunk after last output read             0.8 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          55.1 (   55.1)      50.9 (   50.9)      1.90 (   1.90)      2.31 (   2.31)
+     prefill_text n=1          63.6 (   63.6)      60.8 (   60.8)      1.44 (   1.44)      1.41 (   1.41)
+     prefill_vit  n=1          80.3 (   80.3)      77.4 (   77.4)      1.98 (   1.98)      0.94 (   0.94)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.10 ms  (x1)
+       text_inputs                 264 B      0.52 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.47 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.10 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.10 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-3d963050adfa4e3eb89968685cd9f32a
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       34.9 ms
+   preprocess done → conductor ingest            0.8 ms
+   conductor ingest → first chunk              141.3 ms
+   first chunk → conductor done                 63.3 ms
+   conductor done → last chunk                   2.1 ms
+   last chunk → finish                           0.5 ms
+   total                                       242.9 ms
+   worker span (same-host clocks)              178.5 ms
+   last chunk after last output read             0.2 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          62.2 (   62.2)      59.1 (   59.1)      1.01 (   1.01)      2.04 (   2.04)
+     prefill_text n=1          55.9 (   55.9)      52.4 (   52.4)      1.43 (   1.43)      2.08 (   2.08)
+     prefill_vit  n=1          52.6 (   52.6)      50.1 (   50.1)      1.60 (   1.60)      0.93 (   0.93)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.07 ms  (x1)
+       text_inputs                 296 B      0.66 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.41 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.01 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.02 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-3bfa20612554468eacb5691e446c3d78
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       36.1 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              907.1 ms
+   first chunk → conductor done                 47.1 ms
+   conductor done → last chunk                   1.6 ms
+   last chunk → finish                           0.7 ms
+   total                                       993.0 ms
+   worker span (same-host clocks)              946.8 ms
+   last chunk after last output read             0.4 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          45.2 (   45.2)      42.9 (   42.9)      0.90 (   0.90)      1.39 (   1.39)
+     prefill_text n=2         112.8 (   56.4)     107.2 (   53.6)      3.07 (   1.54)      2.48 (   1.24)
+     prefill_vit  n=1         590.0 (  590.0)     588.0 (  588.0)      1.54 (   1.54)      0.48 (   0.48)
+   vit_encoder
+     prefill_vit  n=1         174.3 (  174.3)     171.6 (  171.6)      0.23 (   0.23)      2.46 (   2.46)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.36 ms  (x1)
+       text_inputs                 296 B      0.49 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.28 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.19 ms  (x1)
+       text_inputs.0               136 B      0.15 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.89 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-2d0dcef5394e470e945fa6f3c0885d31
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.8 ms
+   preprocess done → conductor ingest            0.4 ms
+   conductor ingest → first chunk              119.3 ms
+   first chunk → conductor done                 45.8 ms
+   conductor done → last chunk                   1.9 ms
+   last chunk → finish                           1.0 ms
+   total                                       202.3 ms
+   worker span (same-host clocks)              140.9 ms
+   last chunk after last output read             0.5 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          44.5 (   44.5)      41.4 (   41.4)      0.65 (   0.65)      2.47 (   2.47)
+     prefill_text n=1          45.5 (   45.5)      43.2 (   43.2)      0.87 (   0.87)      1.43 (   1.43)
+     prefill_vit  n=1          44.4 (   44.4)      42.3 (   42.3)      1.31 (   1.31)      0.79 (   0.79)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.65 ms  (x1)
+       text_inputs                 264 B      0.43 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.10 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      4.54 ms  (x1)
+       text_inputs.0               136 B      0.13 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.86 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-a903bf6ec9214b5badd011571db19706
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       26.1 ms
+   preprocess done → conductor ingest            0.4 ms
+   conductor ingest → first chunk              120.6 ms
+   first chunk → conductor done                 55.8 ms
+   conductor done → last chunk                   2.0 ms
+   last chunk → finish                           0.5 ms
+   total                                       205.5 ms
+   worker span (same-host clocks)              156.3 ms
+   last chunk after last output read             0.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          52.1 (   52.1)      48.2 (   48.2)      0.93 (   0.93)      2.93 (   2.93)
+     prefill_text n=1          50.6 (   50.6)      47.9 (   47.9)      1.22 (   1.22)      1.47 (   1.47)
+     prefill_vit  n=1          46.1 (   46.1)      44.0 (   44.0)      1.33 (   1.33)      0.79 (   0.79)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.13 ms  (x1)
+       text_inputs                 296 B      0.45 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.07 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      4.02 ms  (x1)
+       text_inputs.0               136 B      0.12 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.02 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-185f5f52a6964cddaa21c57343b12470
+============================================================
+ Inputs:
+   text         x1          64 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x1           1 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       36.3 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → conductor done           913.4 ms
+   conductor done → first chunk                  1.3 ms
+   first chunk → last chunk                      0.0 ms
+   last chunk → finish                           1.3 ms
+   total                                       952.9 ms
+   worker span (same-host clocks)              906.5 ms
+   last chunk after last output read             0.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     prefill_text n=2         118.3 (   59.1)     111.3 (   55.6)      3.46 (   1.73)      3.52 (   1.76)
+     prefill_vit  n=1         590.5 (  590.5)     588.4 (  588.4)      1.60 (   1.60)      0.48 (   0.48)
+   vit_encoder
+     prefill_vit  n=1         174.0 (  174.0)     170.9 (  170.9)      0.22 (   0.22)      2.87 (   2.87)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.13 ms  (x1)
+       text_inputs                 224 B      0.71 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.22 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.07 ms  (x1)
+       text_inputs.0               136 B      0.34 ms  (x1)
+       text_inputs.1                88 B      0.02 ms  (x1)
+     worker_0
+       new_token                     8 B      0.46 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-df896bf8f0054c5c977dffe2543910e5
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       34.3 ms
+   preprocess done → conductor ingest            0.8 ms
+   conductor ingest → first chunk              140.9 ms
+   first chunk → conductor done                 59.7 ms
+   conductor done → last chunk                   1.5 ms
+   last chunk → finish                           0.8 ms
+   total                                       238.1 ms
+   worker span (same-host clocks)              173.4 ms
+   last chunk after last output read             0.7 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          58.1 (   58.1)      55.0 (   55.0)      0.98 (   0.98)      2.14 (   2.14)
+     prefill_text n=1          54.5 (   54.5)      50.7 (   50.7)      1.69 (   1.69)      2.14 (   2.14)
+     prefill_vit  n=1          53.8 (   53.8)      50.4 (   50.4)      2.96 (   2.96)      0.42 (   0.42)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.47 ms  (x1)
+       text_inputs                 296 B      0.45 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.56 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.20 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.97 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-1cc15048cd544a588f8d655ac347f199
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       32.6 ms
+   preprocess done → conductor ingest            0.9 ms
+   conductor ingest → first chunk              149.1 ms
+   first chunk → conductor done                 53.8 ms
+   conductor done → last chunk                   0.5 ms
+   last chunk → finish                           1.2 ms
+   total                                       238.0 ms
+   worker span (same-host clocks)              174.4 ms
+   last chunk after last output read             0.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          51.3 (   51.3)      48.0 (   48.0)      0.96 (   0.96)      2.40 (   2.40)
+     prefill_text n=1          64.1 (   64.1)      59.8 (   59.8)      2.46 (   2.46)      1.93 (   1.93)
+     prefill_vit  n=1          50.2 (   50.2)      47.9 (   47.9)      1.48 (   1.48)      0.84 (   0.84)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.01 ms  (x1)
+       text_inputs                 264 B      0.67 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.38 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.55 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.83 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-d15a317783d94987b677bdb3552d767b
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       32.6 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → first chunk              144.2 ms
+   first chunk → conductor done                 56.7 ms
+   conductor done → last chunk                   1.2 ms
+   last chunk → finish                           1.1 ms
+   total                                       236.4 ms
+   worker span (same-host clocks)              172.8 ms
+   last chunk after last output read             0.9 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          54.0 (   54.0)      51.4 (   51.4)      1.20 (   1.20)      1.41 (   1.41)
+     prefill_text n=1          56.1 (   56.1)      53.0 (   53.0)      2.01 (   2.01)      1.07 (   1.07)
+     prefill_vit  n=1          54.5 (   54.5)      52.0 (   52.0)      1.66 (   1.66)      0.88 (   0.88)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.98 ms  (x1)
+       text_inputs                 296 B      0.53 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.63 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.28 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.74 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-db84e9d278e24a208f1f2ba472cff091
+============================================================
+ Inputs:
+   text         x1          64 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x1           3 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       35.8 ms
+   preprocess done → conductor ingest            0.9 ms
+   conductor ingest → conductor done           908.2 ms
+   conductor done → first chunk                  1.9 ms
+   first chunk → last chunk                      0.0 ms
+   last chunk → finish                           0.9 ms
+   total                                       947.7 ms
+   worker span (same-host clocks)              900.9 ms
+   last chunk after last output read             0.4 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     prefill_text n=2         114.1 (   57.0)     107.3 (   53.6)      3.90 (   1.95)      2.90 (   1.45)
+     prefill_vit  n=1         589.9 (  589.9)     587.9 (  587.9)      1.53 (   1.53)      0.47 (   0.47)
+   vit_encoder
+     prefill_vit  n=1         175.6 (  175.6)     172.8 (  172.8)      0.23 (   0.23)      2.56 (   2.56)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.14 ms  (x1)
+       text_inputs                 224 B      0.53 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      1.07 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      6.50 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1                88 B      0.01 ms  (x1)
+     worker_0
+       new_token                     8 B      0.25 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-1a03c00340164a298eb459df75cea7e8
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       37.5 ms
+   preprocess done → conductor ingest            1.2 ms
+   conductor ingest → first chunk              137.8 ms
+   first chunk → conductor done                 57.7 ms
+   conductor done → last chunk                   2.0 ms
+   last chunk → finish                           1.2 ms
+   total                                       237.3 ms
+   worker span (same-host clocks)              167.6 ms
+   last chunk after last output read             1.3 ms
+   output postprocess (sum)                      0.3 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          55.0 (   55.0)      50.9 (   50.9)      2.02 (   2.02)      2.15 (   2.15)
+     prefill_text n=1          54.1 (   54.1)      50.8 (   50.8)      1.31 (   1.31)      2.04 (   2.04)
+     prefill_vit  n=1          50.7 (   50.7)      48.2 (   48.2)      1.56 (   1.56)      0.91 (   0.91)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.15 ms  (x1)
+       text_inputs                 296 B      0.47 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.01 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.17 ms  (x1)
+       text_inputs.0               136 B      0.15 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.60 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-45d37eb7770a4877b7873983fd1d062f
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.7 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → first chunk              145.1 ms
+   first chunk → conductor done                 53.4 ms
+   conductor done → last chunk                   2.6 ms
+   last chunk → finish                           0.4 ms
+   total                                       236.3 ms
+   worker span (same-host clocks)              173.6 ms
+   last chunk after last output read             0.5 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          52.1 (   52.1)      49.0 (   49.0)      1.28 (   1.28)      1.83 (   1.83)
+     prefill_text n=1          62.7 (   62.7)      58.9 (   58.9)      1.57 (   1.57)      2.22 (   2.22)
+     prefill_vit  n=1          51.0 (   51.0)      48.6 (   48.6)      1.59 (   1.59)      0.78 (   0.78)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.88 ms  (x1)
+       text_inputs                 264 B      0.45 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.45 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.28 ms  (x1)
+       text_inputs.0               136 B      0.15 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.87 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-c48af7f1f6a6430fa16f22267f548323
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       35.0 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → first chunk              141.9 ms
+   first chunk → conductor done                 55.6 ms
+   conductor done → last chunk                   2.3 ms
+   last chunk → finish                           1.3 ms
+   total                                       237.2 ms
+   worker span (same-host clocks)              166.5 ms
+   last chunk after last output read             1.2 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          53.6 (   53.6)      49.6 (   49.6)      1.73 (   1.73)      2.29 (   2.29)
+     prefill_text n=1          53.9 (   53.9)      50.9 (   50.9)      1.45 (   1.45)      1.58 (   1.58)
+     prefill_vit  n=1          51.6 (   51.6)      49.0 (   49.0)      1.65 (   1.65)      0.89 (   0.89)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.86 ms  (x1)
+       text_inputs                 296 B      0.47 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.77 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.17 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.97 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-1b6b7ddcfed640a3aa82e89c96ed08d0
+============================================================
+ Inputs:
+   text         x1          64 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x1           3 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.7 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → conductor done           920.6 ms
+   conductor done → first chunk                  1.2 ms
+   first chunk → last chunk                      0.0 ms
+   last chunk → finish                           1.3 ms
+   total                                       957.5 ms
+   worker span (same-host clocks)              913.6 ms
+   last chunk after last output read             0.8 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     prefill_text n=2         126.1 (   63.1)     119.4 (   59.7)      3.48 (   1.74)      3.26 (   1.63)
+     prefill_vit  n=1         591.1 (  591.1)     589.1 (  589.1)      1.55 (   1.55)      0.50 (   0.50)
+   vit_encoder
+     prefill_vit  n=1         175.8 (  175.8)     173.1 (  173.1)      0.23 (   0.23)      2.49 (   2.49)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.08 ms  (x1)
+       text_inputs                 224 B      0.51 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.41 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.72 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1                88 B      0.01 ms  (x1)
+     worker_0
+       new_token                     8 B      0.28 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-42d2abefc30f47c09d87ac11e63ba7f1
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.3 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → first chunk              140.9 ms
+   first chunk → conductor done                 53.0 ms
+   conductor done → last chunk                   1.8 ms
+   last chunk → finish                           0.9 ms
+   total                                       231.0 ms
+   worker span (same-host clocks)              167.9 ms
+   last chunk after last output read             1.0 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          50.5 (   50.5)      47.8 (   47.8)      0.98 (   0.98)      1.69 (   1.69)
+     prefill_text n=1          54.9 (   54.9)      50.7 (   50.7)      2.63 (   2.63)      1.64 (   1.64)
+     prefill_vit  n=1          53.5 (   53.5)      51.1 (   51.1)      1.56 (   1.56)      0.89 (   0.89)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.89 ms  (x1)
+       text_inputs                 296 B      0.55 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.83 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.43 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.60 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-3e272987cdf845588728ce4ffce367bd
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       34.3 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → first chunk              146.4 ms
+   first chunk → conductor done                 54.5 ms
+   conductor done → last chunk                   1.8 ms
+   last chunk → finish                           1.0 ms
+   total                                       239.1 ms
+   worker span (same-host clocks)              175.2 ms
+   last chunk after last output read             1.2 ms
+   output postprocess (sum)                      0.6 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          51.6 (   51.6)      48.4 (   48.4)      0.98 (   0.98)      2.16 (   2.16)
+     prefill_text n=1          59.5 (   59.5)      56.3 (   56.3)      1.35 (   1.35)      1.86 (   1.86)
+     prefill_vit  n=1          55.2 (   55.2)      52.8 (   52.8)      1.54 (   1.54)      0.88 (   0.88)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.98 ms  (x1)
+       text_inputs                 264 B      0.48 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.64 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.11 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.76 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-12f57162181645dba14a6534bf97495d
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       34.0 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → first chunk              137.0 ms
+   first chunk → conductor done                 56.8 ms
+   conductor done → last chunk                   1.9 ms
+   last chunk → finish                           0.9 ms
+   total                                       231.6 ms
+   worker span (same-host clocks)              166.0 ms
+   last chunk after last output read             1.1 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          54.9 (   54.9)      49.7 (   49.7)      1.89 (   1.89)      3.35 (   3.35)
+     prefill_text n=1          54.2 (   54.2)      51.2 (   51.2)      1.55 (   1.55)      1.51 (   1.51)
+     prefill_vit  n=1          50.5 (   50.5)      48.4 (   48.4)      1.64 (   1.64)      0.41 (   0.41)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.86 ms  (x1)
+       text_inputs                 296 B      0.46 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.72 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.25 ms  (x1)
+       text_inputs.0               136 B      0.16 ms  (x1)
+       text_inputs.1               160 B      0.02 ms  (x1)
+     worker_0
+       new_token                    16 B      1.66 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-9d63a1e212f045a6b21db68aec1d0151
+============================================================
+ Inputs:
+   text         x1          64 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x1           2 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.6 ms
+   preprocess done → conductor ingest            0.9 ms
+   conductor ingest → conductor done           925.8 ms
+   conductor done → first chunk                  2.0 ms
+   first chunk → last chunk                      0.0 ms
+   last chunk → finish                           1.0 ms
+   total                                       963.4 ms
+   worker span (same-host clocks)              918.0 ms
+   last chunk after last output read             1.2 ms
+   output postprocess (sum)                      0.7 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     prefill_text n=2         116.0 (   58.0)     110.3 (   55.2)      3.14 (   1.57)      2.54 (   1.27)
+     prefill_vit  n=1         590.6 (  590.6)     588.6 (  588.6)      1.49 (   1.49)      0.45 (   0.45)
+   vit_encoder
+     prefill_vit  n=1         187.1 (  187.1)     184.3 (  184.3)      0.25 (   0.25)      2.56 (   2.56)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.10 ms  (x1)
+       text_inputs                 224 B      0.60 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.46 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.33 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1                88 B      0.01 ms  (x1)
+     worker_0
+       new_token                     8 B      0.26 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-75bd003b86fd420ead027e7093040e1f
+============================================================
+ Inputs:
+   text         x1         104 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       36.5 ms
+   preprocess done → conductor ingest            1.1 ms
+   conductor ingest → first chunk              139.5 ms
+   first chunk → conductor done                 55.5 ms
+   conductor done → last chunk                   2.2 ms
+   last chunk → finish                           0.8 ms
+   total                                       235.7 ms
+   worker span (same-host clocks)              167.0 ms
+   last chunk after last output read             0.6 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          52.9 (   52.9)      48.8 (   48.8)      0.98 (   0.98)      3.17 (   3.17)
+     prefill_text n=1          53.9 (   53.9)      50.9 (   50.9)      1.38 (   1.38)      1.66 (   1.66)
+     prefill_vit  n=1          51.3 (   51.3)      48.5 (   48.5)      1.63 (   1.63)      1.20 (   1.20)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.08 ms  (x1)
+       text_inputs                 296 B      0.50 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      1.40 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.16 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.12 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-8be2ff2f1218430cb952aa6c87f62f81
+============================================================
+ Inputs:
+   text         x1          96 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.3 ms
+   preprocess done → conductor ingest            0.8 ms
+   conductor ingest → first chunk              149.1 ms
+   first chunk → conductor done                 55.9 ms
+   conductor done → last chunk                   1.9 ms
+   last chunk → finish                           1.1 ms
+   total                                       242.2 ms
+   worker span (same-host clocks)              177.7 ms
+   last chunk after last output read             1.1 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          53.5 (   53.5)      50.2 (   50.2)      1.77 (   1.77)      1.59 (   1.59)
+     prefill_text n=1          62.5 (   62.5)      59.4 (   59.4)      1.33 (   1.33)      1.74 (   1.74)
+     prefill_vit  n=1          53.3 (   53.3)      50.7 (   50.7)      1.77 (   1.77)      0.87 (   0.87)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      3.30 ms  (x1)
+       text_inputs                 264 B      0.49 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.79 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.23 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               128 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      0.58 ms  (x2)
+============================================================
+============================================================
+ Request profile: chatcmpl-4125a9d06c554b96a2c3dc54a837655c
+============================================================
+ Inputs:
+   text         x1         102 B
+   image        x1       1.5 MiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.2 ms
+   preprocess done → conductor ingest            0.8 ms
+   conductor ingest → first chunk              138.5 ms
+   first chunk → conductor done                 54.8 ms
+   conductor done → last chunk                   1.1 ms
+   last chunk → finish                           0.6 ms
+   total                                       228.9 ms
+   worker span (same-host clocks)              165.7 ms
+   last chunk after last output read             0.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                 all                 fwd                 pre                post*        
+   LLM
+     decode       n=1          52.4 (   52.4)      48.3 (   48.3)      1.46 (   1.46)      2.62 (   2.62)
+     prefill_text n=1          54.5 (   54.5)      50.9 (   50.9)      1.43 (   1.43)      2.16 (   2.16)
+     prefill_vit  n=1          50.5 (   50.5)      47.8 (   47.8)      1.88 (   1.88)      0.83 (   0.83)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_inputs             11.0 MiB      2.94 ms  (x1)
+       text_inputs                 296 B      0.51 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                  16 B      0.55 ms  (x2)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_inputs.0           11.0 MiB      5.32 ms  (x1)
+       text_inputs.0               136 B      0.14 ms  (x1)
+       text_inputs.1               160 B      0.01 ms  (x1)
+     worker_0
+       new_token                    16 B      1.46 ms  (x2)
+============================================================

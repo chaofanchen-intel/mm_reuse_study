@@ -1,0 +1,45 @@
+{
+  "name": "g5-graph-diag",
+  "framework": "mstar",
+  "machine": "B70",
+  "platform": "xpu",
+  "host": "edgeaihost15",
+  "port": 18701,
+  "base_url": "http://localhost:18701",
+  "gpus": "1",
+  "gpu_info": [
+    "1"
+  ],
+  "config": "configs/bagel_mstar_xpu_i2t_graph.yaml",
+  "config_sha256": "9909da96dca67e27a98c43d8b6ada566a59fd8583d0da1fe0513e47ec79a9e8b",
+  "shim_mode": "off",
+  "framework_commit": "f63242ff2c2852d562909b74632d9866ec634a59",
+  "framework_dirty": true,
+  "framework_diff_sha256": "1c4db6904576b7a5fe0cd132e176efed535fb901456247c72c618b9049234bae",
+  "framework_untracked": 2,
+  "study_env": {
+    "MSTAR_BAGEL_GRAPH_BATCH_SIZES": "1",
+    "MSTAR_FWD_LOG": "/mnt/models/chaofan/mm_reuse_study/results/g5-walk/B70/mstar/graph-diag/server/fwd.log",
+    "MSTAR_ENCODER_CACHE_LOG": "/mnt/models/chaofan/mm_reuse_study/results/g5-walk/B70/mstar/graph-diag/server/encoder_cache.log",
+    "MSTAR_ENCODER_CACHE_MB": "1024",
+    "MSTAR_PHASE_TIMING": "20",
+    "MSTAR_BAGEL_GRAPH_PREFILL_TOKENS": "128"
+  },
+  "device_env": {
+    "ZE_AFFINITY_MASK": "1"
+  },
+  "command": [
+    "/mnt/models/chaofan/mm_reuse_study/envs/mstar/bin/mstar",
+    "serve",
+    "bagel",
+    "--config",
+    "configs/bagel_mstar_xpu_i2t_graph.yaml",
+    "--port",
+    "18701",
+    "--enable-metrics"
+  ],
+  "cwd": "/mnt/models/chaofan/mm_reuse_study",
+  "pid": 2036132,
+  "started_at": "2026-11-30T11:15:19+0000",
+  "log": "results/g5-walk/B70/mstar/graph-diag/server/server.log"
+}

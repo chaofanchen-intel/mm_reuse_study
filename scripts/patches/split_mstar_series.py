@@ -1,6 +1,6 @@
 """把 external/mstar 的本研究改动拆成按顺序叠加的系列补丁（patches/mstar-series-<tag>/NN-<编号>.patch）。
 
-从当前工作树（全部改动）出发，按倒序逐项剥离：诊断 → C4 → C2 → C1 → M4 → M3b → M3 → M1 → M0。
+从当前工作树（全部改动）出发，按倒序逐项剥离：G → 诊断 → C4 → C2 → C1 → M4 → M3b → M3 → M1 → M0。
 每一步都是精确替换（每处必须恰好命中一次），并检查 Python 能编译。全部剥完必须与上游 HEAD 逐字节相同，
 否则说明有改动没归到任何一项。然后在临时 git worktree 里按正序提交每个快照，format-patch 导出。
 
@@ -44,7 +44,8 @@ STAGES = [
     ("05", "C1", "前缀租约已覆盖的图不编码、不传（MSTAR_C1）"),
     ("06", "C2", "编码提前：VisionAhead 分区与第二个 ViT 节点（MSTAR_C2）"),
     ("07", "C4", "摄像头会话：已上传的帧发引用、预热组整组跳过（MSTAR_C4）"),
-    ("08", "diag", "诊断日志：Thinker prefill 步计时（MSTAR_FWD_LOG）、C1 登记（MSTAR_C1_LOG）"),
+    ("08", "diag", "诊断日志：Thinker prefill / BAGEL LLM 步计时（MSTAR_FWD_LOG）、C1 登记（MSTAR_C1_LOG）"),
+    ("09", "G", "BAGEL XPU 图：只捕获指定 batch 与 prefill 桶（MSTAR_BAGEL_GRAPH_BATCH_SIZES / _PREFILL_TOKENS）"),
 ]
 
 
@@ -75,9 +76,27 @@ class Tree:
 
 # ---------------------------------------------------------------------------- 各项的剥离（从后往前）
 
+BAGEL = "mstar/model/bagel/submodules.py"
+
+
+def strip_g(t: Tree) -> None:   # 与 mstar_xpu 的 scripts/patches/mstar_xpu_bagel_graph_bs.patch 相同
+    t.cut(BAGEL, "    @staticmethod\n    def _env_ints(", "    def get_accelerator_graph_configs(")
+    t.cut(BAGEL, "        # MSTAR_BAGEL_GRAPH_BATCH_SIZES limits", "        return [\n            BatchedAcceleratorGraphConfig(")
+    t.r(BAGEL, '''                capture_graph_walk="decode",
+                capture_batch_sizes=decode_bs,
+''', '''                capture_graph_walk="decode",
+''')
+    t.r(BAGEL, '''                additional_key_info=True,
+                capture_batch_sizes=decode_bs,
+''', '''                additional_key_info=True,
+''')
+    t.r(BAGEL, "capture_token_lengths=list(prefill_tokens),", "capture_token_lengths=list(self.PREFILL_TEXT_TOKEN_BUCKETS),")
+    t.r(BAGEL, "capture_batch_sizes=prefill_bs,", "capture_batch_sizes=self.PREFILL_TEXT_CAPTURE_BATCH_SIZES,")
+
+
 def strip_diag(t: Tree) -> None:
     t.r(ENG, '_FWD_LOG = os.environ.get("MSTAR_FWD_LOG")   # mm_reuse_study diagnostic\n')
-    t.cut(ENG, '        if _FWD_LOG and batch.node_name == "Thinker"',
+    t.cut(ENG, '        if _FWD_LOG and (',
           '        if lease is not None:\n            ctx = batch.step_context\n            if ctx.resident',
           new='')
     t.r(ENG, '''            if os.environ.get("MSTAR_C1_LOG"):
@@ -460,7 +479,7 @@ def strip_m0(t: Tree) -> None:
     t.f[SUB] = text.replace(block, "")
 
 
-STRIPS = {"diag": strip_diag, "C4": strip_c4, "C2": strip_c2, "C1": strip_c1, "M4": strip_m4,
+STRIPS = {"G": strip_g, "diag": strip_diag, "C4": strip_c4, "C2": strip_c2, "C1": strip_c1, "M4": strip_m4,
           "M3b": strip_m3b, "M3": strip_m3, "M1": strip_m1, "M0": strip_m0}
 
 
