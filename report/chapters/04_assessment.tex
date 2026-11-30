@@ -1,0 +1,55 @@
+% 评价：图调度在“复用”这件事上容易在哪、难在哪；后续工作与未决问题
+\setpart{评价与后续}
+
+\begin{frame}[t]{图调度做复用：局部改动容易，跨 walk 改动难}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+\begin{nbox}{Teal}{容易：只改一处}
+\scriptsize\begin{itemize}\setlength\itemsep{2pt}\setbeamerfont{itemize/enumerate body}{size=\scriptsize}
+  \item \textbf{加缓存不动模型图}：M1 不加节点，只在已有视觉节点里加查表，引擎加 11 行通用代码；BAGEL 的 ViT 再接 24 行。
+  \item \textbf{粒度由模型决定}：几张图合成一个 walk（M3、C4）是模型参数；vLLM-Omni 由调度器的 token 预算决定。
+  \item \textbf{提前计算只加一个分区}：C2 多声明一个分区与 ViT 节点，引擎与调度器不改。
+  \item \textbf{放置是配置}：编码器放哪张卡是一行（C3），唯一明确超过 vLLM-Omni 的一项。
+\end{itemize}
+\end{nbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{nbox}{Red}{难：要跨节点、跨 walk}
+\scriptsize\begin{itemize}\setlength\itemsep{2pt}\setbeamerfont{itemize/enumerate body}{size=\scriptsize}
+  \item \textbf{walk 有固定开销}：约 17 ms（5880）/ 50 ms（B70），不算不传也要；复用越彻底占比越大。
+  \item \textbf{前缀判断与视觉节点不通信}：C1 要同时改引擎、KV 管理器、调度器，并借一个原型通道。
+  \item \textbf{粒度受上游限制}：组太大被分块后与前缀缓存、TP2 一起出错；48 张一次编码显存不足。
+  \item \textbf{整段跳过不是局部改动}：要改 Thinker 的 KV 游标与位置推进。
+\end{itemize}
+\end{nbox}
+\end{column}
+\end{columns}
+\takeaway{vLLM-Omni 的复用“开箱即用但不可定制”；M* 的复用“要逐项补但可定制”。补齐之后，walk 的固定开销是两者剩下的主要差别。}
+\end{frame}
+
+\begin{frame}[t]{后续工作与未决问题}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+\begin{nbox}{Teal}{待做（按价值排序）}
+\begin{enumerate}\setlength\itemsep{3pt}
+  \item 已覆盖的 walk 整段不进调度；KV 池满时缓存图像尾部半页（第 3 部分末页）。
+  \item B70 上开启加速图，重测 walk 开销。
+  \item 多会话下测 C2、C4，并试 prefill 单独的步预算。
+  \item 5880 上用 v0.3.0 整轮复测一次摄像头流（只差一个发布提交，运行时只改了版本检查；启动与逐字核对已通过）。
+  \item 完整的流式会话（请求内追加帧，M2）；目前由 C4 代替。
+\end{enumerate}
+\end{nbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{nbox}{Orange}{未决}
+\begin{itemize}\setlength\itemsep{3pt}
+  \item 3 路摄像头、编码器在卡 2 时正确率 11/18：错答都是本会话更早画面的颜色，未见会话间串扰，原因未定。
+  \item BAGEL 980 在 5880 上剩余约 35 ms 未拆分。
+  \item C1 的覆盖数通道（/dev/shm 文件）与 C4 的帧存放（无淘汰）是原型。
+  \item \code{mstar\_step\_seconds} 是否含设备同步未确认，GPU 时间指标暂不引用。
+\end{itemize}
+\end{nbox}
+\end{column}
+\end{columns}
+\takeaway{引用多会话结论之前，先查清 11/18 的正确率问题。}
+\end{frame}

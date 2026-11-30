@@ -1,53 +1,100 @@
-% 背景：问题、可复用的机会、两个框架的执行结构
+% 背景：要解决的问题（可复用的部分）；两个框架怎样执行一个请求；场景与术语
 \setpart{背景}
+\tikzset{tok/.style={draw=#1,fill=#1!12,minimum height=.62cm,inner sep=1pt,font=\scriptsize,align=center,line width=.6pt},
+  lab/.style={font=\scriptsize,align=left,anchor=west,text width=4.3cm}}
 
-\begin{frame}[t]{问题：哪些工作可以提前或复用}
-\footnotesize
-\begin{itemize}\setlength\itemsep{3pt}
-  \item \kw{问题}：多模态请求中，请求之间不变或可以提前得到的部分（图像编码、KV 前缀、到达前的输入），能省下多少延迟与 GPU 时间？
-  \item \kw{缺口}：哪些已由现有机制取得，哪些仍是缺口？
-  \item \kw{比较对象}：M*（图调度，v0.3.0）与 vLLM-Omni（阶段流水线，v0.34.0）。
-  \item \kw{模型}：BAGEL-7B-MoT（图生文，5880 与 B70）；Qwen3-Omni（摄像头流与多会话，仅 5880）。B70 上 M* 的 Qwen3-Omni 暂不可用。
-\end{itemize}
-\takeaway{本研究关注 R1、R1′、R2 与 L1；R3 因为近似，不在范围内。}
+\begin{frame}[t]{要解决的问题：多模态请求里有大量重复的工作}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % 请求 1
+  \node[anchor=east,font=\scriptsize\bfseries] at (-0.1,2.9) {第 1 问};
+  \node[tok=Muted,minimum width=1.8cm,anchor=west] (s1) at (0,2.9) {系统提示};
+  \node[tok=Teal,minimum width=3.6cm,anchor=west] (i1) at (s1.east) {图像（约 1400--4900 token）};
+  \node[tok=Orange,minimum width=1.6cm,anchor=west] (q1) at (i1.east) {问题 1};
+  % 视觉编码
+  \node[sbox=Teal,anchor=south,font=\tiny] (v1) at ([yshift=.35cm]i1.north) {视觉编码器：像素 $\to$ 图像向量};
+  \draw[flow] (v1) -- (i1);
+  % 请求 2
+  \node[anchor=east,font=\scriptsize\bfseries] at (-0.1,1.4) {第 2 问};
+  \node[tok=Muted,minimum width=1.8cm,anchor=west] (s2) at (0,1.4) {系统提示};
+  \node[tok=Teal,minimum width=3.6cm,anchor=west] (i2) at (s2.east) {同一张图};
+  \node[tok=Orange,minimum width=1.6cm,anchor=west] (q2) at (i2.east) {问题 2};
+  % 前缀括号
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},Teal,line width=.8pt] ([yshift=-.08cm]s2.south west) -- ([yshift=-.08cm]i2.south east)
+    node[midway,below=5pt,font=\scriptsize,text=Teal,xshift=-.4cm] {与第 1 问相同的前缀：KV 直接复用，图也不必再编码};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},Orange,line width=.8pt] ([yshift=-.08cm]q2.south west) -- ([yshift=-.08cm]q2.south east)
+    node[midway,below=5pt,font=\scriptsize\bfseries,text=Orange,xshift=.5cm] {只算这里};
+  % 时间轴：预热
+  \draw[->,Muted,line width=.7pt] (0,-0.75) -- (7.2,-0.75) node[right,font=\tiny,text=Muted] {时间};
+  \fill[Teal] (0.6,-0.75) circle (2pt) node[below=2pt,font=\tiny,text=Ink] {图到达};
+  \fill[Orange] (5.6,-0.75) circle (2pt) node[below=2pt,font=\tiny,text=Ink] {用户提问};
+  \draw[Teal,line width=2.2pt] (0.7,-0.6) -- (3.2,-0.6);
+  \node[font=\tiny,text=Teal,above] at (1.95,-0.58) {空闲时先算图像部分};
+
+  % 右侧：四类机会
+  \node[lab] at (9.0,3.2) {\textbf{\textcolor{Teal}{R1 编码结果复用}}\\同一张图再出现，用缓存的视觉编码结果};
+  \node[lab] at (9.0,2.2) {\textbf{\textcolor{Teal}{R1′ 前缀已覆盖就不编码}}\\图所在的 KV 已缓存，编码结果根本用不上};
+  \node[lab] at (9.0,1.2) {\textbf{\textcolor{Teal}{R2 前缀 KV 复用}}\\开头相同的部分不再 prefill（两边原本都有）};
+  \node[lab] at (9.0,0.0) {\textbf{\textcolor{Teal}{L1 到达即计算（预热）}}\\提问前空闲的时间先把图算掉，提问时只算问题};
+\end{tikzpicture}
+\takeaway{前三类省“算多少”，第四类省“等多久”。本研究测这四类在 M* 与 vLLM-Omni 上各自拿到多少，以及缺口在哪。}
 \end{frame}
 
-\begin{frame}[t]{可复用的机会：五类机制}
+\begin{frame}[t]{两个框架怎样执行一个请求：walk 与 step}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % vLLM-Omni
+  \node[anchor=west,font=\footnotesize\bfseries,text=Orange] at (0,3.75) {vLLM-Omni：阶段流水线};
+  \node[anchor=west,font=\tiny,text=Muted] at (4.2,3.75) {调度器每一步收集所有请求“还没算的 token”，一次前向算完};
+  \node[box=Orange,minimum width=6.6cm,minimum height=.7cm,anchor=west] (vs) at (0,3.05) {一步：编码未命中的图 + prefill 未命中的 token};
+  \node[box=Muted,minimum width=1.6cm,minimum height=.7cm,anchor=west] (vd) at ([xshift=.35cm]vs.east) {解码};
+  \draw[flow] (vs) -- (vd);
+  \node[anchor=west,font=\scriptsize] at ([xshift=.3cm]vd.east) {前缀已命中的部分自动不算，图也不编码};
+
+  % M*
+  \node[anchor=west,font=\footnotesize\bfseries,text=Teal] at (0,2.0) {M*：图调度};
+  \node[anchor=west,font=\tiny,text=Muted] at (2.4,2.0) {模型写成节点图；一个请求按提示的结构拆成若干 walk（子图），依次执行。下图以“系统提示 + 图 + 问题”为例};
+  \node[wk=Teal,minimum width=1.9cm,anchor=west] (w1) at (0,1.3) {walk 1\\系统提示};
+  \node[wk=Teal,minimum width=2.6cm,anchor=west] (w2) at ([xshift=.55cm]w1.east) {walk 2\\视觉编码 $\to$ LLM prefill};
+  \node[wk=Teal,minimum width=1.9cm,anchor=west] (w3) at ([xshift=.55cm]w2.east) {walk 3\\问题};
+  \node[box=Muted,minimum width=1.6cm,minimum height=.62cm,anchor=west] (md) at ([xshift=.55cm]w3.east) {解码};
+  \foreach \a/\b in {w1/w2,w2/w3,w3/md}{
+    \draw[flow,Red] (\a) -- (\b);
+    \node[font=\tiny,text=Red,above=1pt] at ($(\a.east)!.5!(\b.west)$) {往返};
+  }
+  \node[anchor=west,font=\scriptsize,text width=4.6cm] at ([xshift=.3cm]md.east) {每张图一个 walk：48 帧画面就是 48 个 walk（合并之前）};
+
+  % 往返说明
+  \node[panel,anchor=north west,text width=13.6cm,align=left,font=\scriptsize,inner sep=5pt] at (0,0.45) {%
+  \textbf{\textcolor{Red}{往返}}：一个 walk 做完后，节点向调度器汇报，调度器再下发下一个 walk。即使这个 walk 全部命中缓存、什么都不算也不传，往返仍要
+  \textbf{约 17 ms}（5880，CUDA graph）/ \textbf{约 50 ms}（B70，eager）。这是 M* 比 vLLM-Omni 慢的主要来源，第 3 部分细说。};
+\end{tikzpicture}
+\takeaway{复用在 vLLM-Omni 里由调度器统一判断；在 M* 里落在各个节点与 walk 上，所以要逐个 walk 去补。}
+\end{frame}
+
+\begin{frame}[t]{实验场景与术语}
 \scriptsize\def\codesize{\relax}
-\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{>{\bfseries}p{3.6cm} Y p{2.6cm} p{2.9cm}}
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} p{2.2cm} Y}
 \toprule
 \rowcolor{Mist}
-类别 & 含义 & \textcolor{Orange}{vLLM-Omni} & \textcolor{Teal}{M*（研究之后）} \\
+场景 & 模型 / 机器 & 怎么测 \\
 \midrule
-R1 编码器输出复用 & 同一图像的视觉编码结果按内容键复用 & 内置 & M1 \\
-R1′ 前缀覆盖时不编码 & 图像所在的 KV 已由前缀缓存提供 & 内置 & M1 缓存行；C1 整组跳过 \\
-R2 前缀 KV 复用 & 前缀一致时复用 KV & 内置 & 已有 \\
-R3 非前缀 KV 复用 & 固定段在可变段之后，需要近似位置 & 不在范围内 & 不在范围内 \\
-L1 到达即计算 & 输入未全部到达时先做能做的部分，不减少计算量 & 仅视频流 & W 臂预热；C4 \\
+同图连续提问（G1） & BAGEL / 5880、B70 & 同一张图问不同问题（S1）、多轮（S4）、换系统提示（S2）、每次新图（S3）；分辨率 512 与 980 \\
+先上传后提问（G4） & BAGEL / 5880、B70 & 每个会话一张新图，连问 3 个问题；Q：提问时才发图；W：上传时先预热 \\
+摄像头流（G3） & Qwen3-Omni / 5880 & 640x480，每秒 2 帧，缓冲最多 50 帧；在 16--48 帧时提问；Q 与 W 同上 \\
+3 路摄像头（E2） & Qwen3-Omni / 5880 & 3 个会话同时运行，比较编码器放在哪张卡 \\
 \bottomrule
 \end{tabularx}
-\takeaway{L1 收益最大，两边实现不同：vLLM-Omni 在视频端点内置，M* 通过客户端预热与 C4 实现。}
-\end{frame}
-
-\begin{frame}[t]{两个框架的执行结构}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  % vLLM-Omni 行
-  \node[anchor=center,text width=2.2cm,align=center,font=\scriptsize\bfseries,text=Orange] at (1.1,3.1) {vLLM-Omni\\{\tiny 阶段流水线}};
-  \node[box=Orange,text width=3.4cm,minimum height=1.0cm] (a1) at (4.3,3.1) {\footnotesize 调度器\\{\tiny 组批；缓存与前缀判断在此}};
-  \node[box=Orange,text width=3.4cm,minimum height=1.0cm] (a2) at (8.3,3.1) {\footnotesize 模型运行器\\{\tiny 编码器与 Thinker 同一步}};
-  \node[box=Orange,text width=3.4cm,minimum height=1.0cm] (a3) at (12.3,3.1) {\footnotesize 阶段 1：DiT\\{\tiny 图像生成（BAGEL）}};
-  \draw[flow] (a1)--(a2); \draw[flow] (a2)--(a3);
-
-  % M* 行
-  \node[anchor=center,text width=2.2cm,align=center,font=\scriptsize\bfseries,text=Teal] at (1.1,0.9) {M*\\{\tiny 节点图，按 walk 执行}};
-  \node[box=Teal,text width=3.4cm,minimum height=1.0cm] (b1) at (4.3,0.9) {\footnotesize 视觉节点（ViT）\\{\tiny 输出按图像键缓存（M1）}};
-  \node[box=Teal,text width=3.4cm,minimum height=1.0cm] (b2) at (8.3,0.9) {\footnotesize Thinker prefill\\{\tiny 前缀覆盖的图由 C1 跳过}};
-  \node[box=Teal,text width=3.4cm,minimum height=1.0cm] (b3) at (12.3,0.9) {\footnotesize 解码\\{\tiny 每个 walk 有固定开销}};
-  \draw[flow] (b1)--(b2); \draw[flow] (b2)--(b3);
-
-  % 说明
-  \node[anchor=west,text width=13.8cm,font=\scriptsize,align=left] at (0,-0.5) {vLLM-Omni 的复用由调度器决定；M* 的复用粒度由模型图与配置决定。};
-\end{tikzpicture}
-\takeaway{两者都做前缀与编码器复用；差别在于复用的粒度由调度器决定，还是由模型图决定。}
+\vspace{6pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} Y}
+\toprule
+\rowcolor{Mist}
+术语 & 含义 \\
+\midrule
+TTFT & 提问到第一个输出 token 的时间，主指标；表中都是中位数（ms） \\
+walk & M* 中一个请求的一段子图执行（例如“一张图的编码 + prefill”）；两个 walk 之间要经过调度器 \\
+M1 至 C4 & M* 上的改动编号（第 2 部分末页一览）；每项都有开关，关掉时与上游一致 \\
+5880 / B70 & NVIDIA RTX 5880（CUDA）/ Intel Arc Pro B70（XPU）；两台机器的数字分开看 \\
+\bottomrule
+\end{tabularx}
+\takeaway{版本：M* v0.3.0 + 研究补丁（5880 的数据在只差一个发布提交的 2c8ffde8 上测得）；vLLM-Omni v0.34.0。temperature 0，输出逐字核对。}
 \end{frame}

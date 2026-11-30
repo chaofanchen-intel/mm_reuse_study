@@ -1,0 +1,215 @@
+% 附录：完整数据表、测量方法、配置、开关与复现
+\setpart{附录}
+
+
+\begin{frame}[t]{附录 A1：BAGEL 图生文 S1--S4（B70）}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{5.6cm} p{2.0cm} p{2.2cm} Y}
+\toprule
+\rowcolor{Mist}
+情形 & \textcolor{Teal}{M*} 基线 & \textcolor{Teal}{M*} + M1 & \textcolor{Orange}{vLLM-Omni} \\
+\midrule
+S1 同图不同问题，前缀覆盖到图像内 & 186 / 332 & 150 / 203 & 85 / 119 \\
+S4 多轮，前缀完全覆盖 & 132 / 278 & 100 / 146 & 84 / 120 \\
+S2 前缀不覆盖：编码器运行 & 354 / 916 & 370 / 931 & 276 / 875 \\
+S2 前缀不覆盖：编码器缓存命中 & -- & 329 / 789 & 229 / 631 \\
+S3 每次新图 & 359 / 919 & 364 / 950 & 275 / 873 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{itemize}\scriptsize\setlength\itemsep{0pt}
+  \item TTFT 中位数（ms），格式为 512 / 980。M* 基线未加 M1，没有编码器缓存行。
+\end{itemize}
+\takeaway{M* 基线在前缀已覆盖图像时仍运行 ViT，M1 去掉了这部分；两框架的编码器缓存在 S2 中都有效。}
+\end{frame}
+
+\begin{frame}[t]{附录 A2：BAGEL 先上传后提问（5880 / B70）}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.3cm} p{3.2cm} Y Y Y}
+\toprule
+\rowcolor{Mist}
+分辨率 & 请求 & \textcolor{Teal}{M*} 基线 & \textcolor{Teal}{M*} + M1 & \textcolor{Orange}{vLLM-Omni} \\
+\midrule
+512 & Q 第 1 问（冷） & 282 / 354 & 284 / 362 & 263 / 274 \\
+512 & Q 第 2--3 问 & 101--104 / 120--126 & 65--71 / 94--100 & 67--69 / 63--65 \\
+512 & W 第 1 问（预热后） & 107 / 124 & 81 / 98 & 71 / 67 \\
+980 & Q 第 1 问（冷） & 851 / 915 & 877 / 968 & 1052 / 872 \\
+980 & Q 第 2--3 问 & 172--175 / 316--325 & 137--142 / 195--203 & 104--105 / 93--97 \\
+980 & W 第 1 问（预热后） & 171 / 322 & 139 / 197 & 106 / 96 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{itemize}\scriptsize\setlength\itemsep{0pt}
+  \item TTFT 中位数（ms），格式为 5880 / B70。每格 8 个会话，每个会话一张新图，连问 3 个不同的问题。W 臂的预热在上传时完成，不计入提问延迟。
+\end{itemize}
+\takeaway{W 臂第 1 问比冷请求低 62--90\%；M1 将 B70 上 980 的重复提问由 320 降到 199 ms。}
+\end{frame}
+
+\begin{frame}[t]{附录 A3：摄像头流全部提问（5880）}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.9cm} p{0.9cm} Y Y}
+\toprule
+\rowcolor{Mist}
+变体 & 臂 & grow：16 / 32 / 48 帧 & slide：40 / 31 / 47 / 38 帧 \\
+\midrule
+\textcolor{Orange}{vLLM-Omni} & W & 105 / 124 / 152 & 130 / 120 / 140 / 134 \\
+\textcolor{Blue}{M* M4+C1+C2} & W & 156 / 183 / 232 & 205 / 184 / 237 / 206 \\
+\textcolor{Teal}{M* M4+C1+C2+C4} & W & \textbf{126 / 112 / 120} & \textbf{123 / 116 / 118 / 130} \\
+\midrule
+\textcolor{Orange}{vLLM-Omni} & Q & 915 / 999 / 1046 & 2336 / 1233 / 1064 / 1404 \\
+\textcolor{Blue}{M* M4+C1+C2} & Q & 851 / 960 / 1081 & \textbf{1697} / 1154 / 962 / 1305 \\
+\textcolor{Teal}{M* M4+C1+C2+C4} & Q & 878 / 984 / 1075 & 1694 / 1182 / 1008 / 1262 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{itemize}\scriptsize\setlength\itemsep{0pt}
+  \item grow：缓冲只增。slide：缓冲满后丢弃最旧的一半。W 臂为提问前已预热的提问，Q 臂为未预热的提问。每格 4 个会话的中位数；粗体为各组最优。
+\end{itemize}
+\takeaway{Q 臂两者接近，因为提问时的帧大多是新的。vLLM-Omni 首个满窗（2336 ms）高于其后各点，原因未核实。}
+\end{frame}
+
+\begin{frame}[t]{附录 A4：3 路摄像头与编码器放置（5880）}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.4cm} p{1.0cm} Y Y Y Y}
+\toprule
+\rowcolor{Mist}
+变体（卡数） & 会话 & TTFT 中位 / p90 & 每 token（ms） & ITL p90 / p99 & 正确 \\
+\midrule
+\textcolor{Orange}{vLLM-Omni}（2） & 1 & 105 / 141 & 8.6 & 9.3 / 10.5 & 4/6 \\
+\textcolor{Orange}{vLLM-Omni}（2） & 3 & 108 / 143 & 13.3 & 15.5 / 112 & 16/18 \\
+\textcolor{Teal}{M* 编码器与 Thinker 同卡}（3） & 1 & 189 / 288 & 6.5 & 6.9 / 9.3 & 5/6 \\
+\textcolor{Teal}{M* 编码器与 Thinker 同卡}（3） & 3 & 315 / 618 & 25.3 & 83 / 114 & 16/18 \\
+\textcolor{Teal}{M* 编码器在卡 2}（3） & 1 & 227 / 294 & 6.7 & 6.8 / 10.0 & 6/6 \\
+\textcolor{Teal}{M* 编码器在卡 2}（3） & 3 & 287 / 471 & \textbf{11.3} & \textbf{20 / 102} & 11/18 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{itemize}\scriptsize\setlength\itemsep{0pt}
+  \item 3 个会话错开 2.7 s 开始；W 臂，grow，2 fps，回答最多 64 token。每格 6（1 个会话）或 18（3 个会话）个提问。M* 两个变体只差一行 node\_groups 配置。
+  \item 错答均为本会话更早的颜色，未见其他会话的颜色，即未见会话间串扰。
+\end{itemize}
+\takeaway{编码器移到卡 2 后 ITL p90 由 83 降到 20 ms；TTFT 仍为 vLLM-Omni 的 2--3 倍。该变体 3 会话的正确率为 11/18，需要排查。}
+\end{frame}
+
+\begin{frame}[t]{附录 A5：同一框架内的节省量}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.4cm} p{4.4cm} Y Y}
+\toprule
+\rowcolor{Mist}
+复用机制 & 场景（机器，分辨率） & \textcolor{Teal}{M*} 节省 & \textcolor{Orange}{vLLM-Omni} 节省 \\
+\midrule
+编码器缓存（前缀不覆盖） & 图生文 S2，B70，512 / 980 & 41 / 142 ms & 47 / 244 ms \\
+覆盖时不跑视觉编码 & 图生文 S1，B70，512 / 980 & 36 / 129 ms & 未单独测基线 \\
+到达即计算（第 1 问） & 先上传后提问，B70，512 / 980 & 230 / 593 ms & 207 / 776 ms \\
+重复提问去掉视觉编码 & Q 第 2--3 问，B70，512 / 980 & 26 / 121 ms & 已内置 \\
+编码器移出 Thinker 的卡 & 3 个会话，5880，每 token 时间 & 14.0 ms & 无法分卡（对照 13.3 ms） \\
+流式合组预热（C4） & 摄像头 W 臂，5880，48 帧 & 112 ms & 无对应项 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{itemize}\scriptsize\setlength\itemsep{0pt}
+  \item 节省量为同一框架内“基线 $-$ 复用后”的差值，数值来自前几部分的表格。跨框架不比较基线的绝对值。
+\end{itemize}
+\takeaway{两框架的复用节省量同量级。M* 独有的收益是编码器放置（每 token 14.0 ms）；C4 的 112 ms 是在抵消 M* 自身的 walk 开销。}
+\end{frame}
+
+\begin{frame}[t]{附录 B1：测量方法}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.2cm} Y}
+\toprule
+\rowcolor{Mist}
+项目 & 内容 \\
+\midrule
+实验 & G1：BAGEL 图生文 S1--S4（5880、B70）。G4：先上传后提问（5880、B70）。G3：Qwen3-Omni 摄像头流（5880）。E2：3 个会话与编码器放置（5880） \\
+指标 & 主指标为 TTFT。工作量：编码器调用次数与耗时、前缀命中 token 数、每请求 GPU 时间。E2 另计每 token 时间与 ITL \\
+运行模式 & timing：真实节奏，只报告 TTFT 与端到端。audit：提问前暂停送帧并等待计数器稳定，核对前缀命中与编码器调用 \\
+统计 & 每格 8--40 次；1 s 以下的格子至少 30 次。报告中位数与 IQR；会话按臂交错执行 \\
+\bottomrule
+\end{tabularx}
+\takeaway{归因只在同一框架内做；两台机器的绝对值不直接对照。}
+\end{frame}
+
+\begin{frame}[t]{附录 B2：正确性与闸门}
+\footnotesize
+\begin{itemize}\setlength\itemsep{4pt}
+  \item \kw{正确性}：temperature 为 0；每项改动与未改动的服务逐字比较（探针 \code{eq\_frames}、\code{eq\_c4}）。
+  \item \kw{答案可判定}：颜色问题有确定答案，正确率按可判定的提问计。
+  \item \kw{闸门（测量前写定）}：延迟上界 / TTFT $\geq$ 5\% 且上界 $\geq$ 10 ms；吞吐上界 / 每请求 GPU 时间 $\geq$ 5\%。M1 通过；之后的改动以测量结果为准。
+  \item \kw{版本}：5880 基线为 M* 2c8ffde8 加补丁；B70 为 M* v0.3.0（f63242ff）加补丁；vLLM-Omni 为 v0.34.0。
+\end{itemize}
+\takeaway{5880 上的 v0.3.0 尚未整轮复测，见“后续工作与未决问题”。}
+\end{frame}
+
+\begin{frame}[t]{附录 C1：BAGEL 实验配置}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.3cm} p{5.6cm} Y}
+\toprule
+\rowcolor{Mist}
+机器 & \textcolor{Teal}{M*} & \textcolor{Orange}{vLLM-Omni} \\
+\midrule
+5880 & 基线 2c8ffde8 加研究补丁；\code{bagel\_mstar\_i2t.yaml}（\code{gpu\_memory\_fraction} 0.85） & v0.34.0；\code{bagel\_vllm\_omni\_audit.yaml}（前缀缓存开 / 关）；DiT 在第二张卡 \\
+B70 & v0.3.0（f63242ff）加补丁，\code{mstar\_rust} 0.2.0；\code{bagel\_mstar\_xpu\_i2t.yaml}（单卡，\code{xpu\_paged}，eager，KV 384 页 $\times$ 64 token） & v0.34.0；\code{bagel\_vllm\_omni\_xpu\_audit.yaml}（阶段 0 显存 0.98，eager；DiT 在第二张卡） \\
+\bottomrule
+\end{tabularx}
+\takeaway{两台机器的 M* 版本不同，绝对值不直接对照。B70 上只使用指定的两张卡。}
+\end{frame}
+
+\begin{frame}[t]{附录 C2：Qwen3-Omni 与采样参数}
+\footnotesize
+\begin{itemize}\setlength\itemsep{4pt}
+  \item \kw{摄像头流与多会话（5880）}：M* 使用 \code{qwen3omni\_mstar\_thinker\_tp2\_bigstep} 系列（编码器放置与 C2 各对应一个配置）；vLLM-Omni 使用 \code{qwen3omni\_vllm\_omni\_thinker.yaml}（2 卡，thinker-only，TP2）。
+  \item \kw{采样}：temperature 为 0。vLLM-Omni 的部署默认值为 temperature 0.4 与 repetition\_penalty 1.05，测量时显式设为 0。
+  \item \kw{对齐}：两边显式传同一系统提示，并记录图像 token 数。请求串行发送，多会话实验除外。
+  \item \kw{平台限制}：B70 上只有 BAGEL 可以运行；M* 的 Qwen3-Omni 在 XPU 上暂不可用。
+\end{itemize}
+\takeaway{5880 上的服务由脚本启动，运行结束后停止；配置的完整定义在仓库的 configs/ 目录。}
+\end{frame}
+
+\begin{frame}[t]{附录 C3：开关与补丁规模}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.6cm} Y p{2.4cm}}
+\toprule
+\rowcolor{Mist}
+编号 & 开关（默认关，关时与上游相同） & 改动行数 \\
+\midrule
+M1 & \code{MSTAR\_ENCODER\_CACHE\_MB} $>$ 0 & 226 \\
+M3 & \code{MSTAR\_GROUP\_IMAGES=N}（默认 Thinker 步预算下 N $\leq$ 3） & 107 \\
+M3b & \code{MSTAR\_PREPROCESS\_CACHE\_MB} $>$ 0 & 78 \\
+M4 & \code{MSTAR\_MEDIA\_KEYS=1}（文件记忆需要 M3b 缓存） & 111 \\
+C1 & \code{MSTAR\_C1=1} & 211 \\
+C2 & \code{MSTAR\_C2=1}，配置 \code{..\_enc2\_c2.yaml} & 110 \\
+C3 & \code{node\_groups}（配置，无补丁） & -- \\
+C4 & \code{MSTAR\_C4=1}；客户端 \code{bench/stream.py --c4} & 136 \\
+V1 & \code{VLLM\_OMNI\_AUDIO\_WARMUP=1} & vLLM-Omni 补丁 \\
+W & 客户端（\code{bench/} 中的客户端，不改框架） & -- \\
+\bottomrule
+\end{tabularx}
+\takeaway{另有 M0（语音节点 eager 启动修复）与诊断补丁，表中未列出。补丁系列按序号叠加，可逐项复现。}
+\end{frame}
+
+\begin{frame}[t]{附录 C4：复现命令与结果位置}
+\tiny\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.6cm} Y}
+\toprule
+\rowcolor{Mist}
+内容 & 命令或路径 \\
+\midrule
+拉取上游并应用补丁 & \code{scripts/fetch\_externals.sh}；\code{git -C external/mstar apply ../../patches/mstar-v0.3.0-study.patch} \\
+启动 M* 服务（5880） & \code{scripts/serve\_mstar\_cuda.sh --name mstar-bagel --model bagel --config configs/bagel\_mstar\_i2t.yaml --gpus 1 --port 18301 --out <目录> --wait} \\
+BAGEL（B70） & \code{scripts/run\_g1\_bagel\_xpu.sh}；\code{scripts/run\_g4\_bagel\_upload\_xpu.sh} \\
+摄像头流与多会话（5880） & \code{scripts/run\_g3\_stream\_cuda.sh}；\code{scripts/run\_e2\_multi\_cuda.sh} \\
+汇总 & \code{python3 -m bench.summarize <records.jsonl>}；\code{bench/stream\_summary.py}；\code{bench/stream\_multi\_summary.py} \\
+结果 & \code{results/g1/B70/summary.md}；\code{results/g4-bagel-upload/B70/summary.md}；\code{results/g3-stream/5880/summary-c4.md}；\code{results/e2-multi/5880/summary.md} \\
+\bottomrule
+\end{tabularx}
+\takeaway{设计与补丁说明见 docs/DESIGN.md 与 patches/README.md；每个实验目录的 NOTES.md 记录有效性。}
+\end{frame}

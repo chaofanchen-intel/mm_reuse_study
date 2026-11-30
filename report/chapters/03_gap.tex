@@ -1,0 +1,223 @@
+% 为什么 M* 仍比 vLLM-Omni 慢：差距总览；一次重复提问的时间线；多出的 walk 从哪来；一个 walk 的开销；怎么去掉
+\setpart{M* 为什么仍慢}
+
+% ---------------------------------------------------------------- 差距总览
+\begin{frame}[t]{差距总览：复用命中的场景里，M* 与 vLLM-Omni 逐点对比}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % x：0--300 ms 对应 6.6 cm，起点 4.4
+  \def\X{4.4}\def\S{0.022}
+  \foreach \v in {0,100,200,300}{
+    \draw[Line,line width=.3pt] (\X+\v*\S,-0.25) -- (\X+\v*\S,4.75);
+    \node[anchor=north,text=Muted,font=\tiny] at (\X+\v*\S,-0.27) {\v};
+  }
+  \node[anchor=north,text=Muted,font=\tiny] at (\X+150*\S,-0.55) {TTFT（ms，中位数）};
+  \node[anchor=west,font=\tiny\bfseries,text=Muted] at (11.3,4.95) {差值与主要原因};
+  \foreach \i/\name/\m/\v/\why in {
+      0/{BAGEL 重复提问 · 5880 · 512}/68/68/{持平},
+      1/{BAGEL 重复提问 · 5880 · 980}/140/104/{M* 慢 36：walk 往返等，未拆分},
+      2/{BAGEL 重复提问 · B70 · 512}/97/64/{M* 慢 33：问题 walk 56 ms（eager）},
+      3/{BAGEL 重复提问 · B70 · 980}/199/95/{M* 慢 104：+ 图像尾部多一个 walk},
+      4/{摄像头预热后提问 · 16 帧}/126/105/{M* 慢 21：3 个 walk},
+      5/{摄像头预热后提问 · 48 帧}/120/152/{M* 快 32},
+      6/{3 路摄像头同时 · 首 token}/287/108/{M* 慢 179：排队 + 每次重发全部帧}}{
+    \pgfmathsetmacro{\yy}{4.5-\i*0.72}
+    \node[anchor=east,text=Ink] at (\X-0.15,\yy) {\name};
+    \draw[Muted!60,line width=1.6pt] (\X+\m*\S,\yy) -- (\X+\v*\S,\yy);
+    \fill[white] (\X+\v*\S,\yy) circle (3.2pt); \fill[Orange] (\X+\v*\S,\yy) circle (2.5pt);
+    \fill[white] (\X+\m*\S,\yy) circle (3.2pt); \fill[Teal] (\X+\m*\S,\yy) circle (2.5pt);
+    \node[anchor=west,text=Ink,font=\tiny,text width=3.6cm] at (11.3,\yy) {\why};
+  }
+  % 图例
+  \fill[Teal] (\X+0.1,5.05) circle (2.5pt); \node[anchor=west] at (\X+0.2,5.05) {M*（全部改动后）};
+  \fill[Orange] (\X+3.0,5.05) circle (2.5pt); \node[anchor=west] at (\X+3.1,5.05) {vLLM-Omni};
+\end{tikzpicture}
+\takeaway{凡是 M* 慢的点，多出的时间都能对应到“多走了几个 walk”或“walk 本身更贵（B70 eager）”；48 帧时 C4 把 walk 压到 3 个，M* 反而更快。}
+\end{frame}
+
+% ---------------------------------------------------------------- 时间线
+\begin{frame}[t]{一次重复提问的时间都花在哪（BAGEL，B70，980 分辨率）}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  \def\S{0.034}  % cm / ms
+  \def\X{2.6}
+  \foreach \v in {0,100,200,300}{
+    \draw[Line,line width=.3pt] (\X+\v*\S,0.45) -- (\X+\v*\S,3.4);
+    \node[anchor=north,text=Muted,font=\tiny] at (\X+\v*\S,0.43) {\v\ ms};
+  }
+  % 行：vLLM-Omni
+  \node[anchor=east,font=\scriptsize\bfseries,text=Orange] at (\X-.15,3.0) {vLLM-Omni};
+  \fill[Orange,rounded corners=1pt] (\X,2.78) rectangle ++(95*\S,.44);
+  \node[anchor=west,font=\scriptsize] at (\X+95*\S+.1,3.0) {\textbf{95}：一步只算问题的 token，编码器不调度};
+  % 行：M* 改动前
+  \node[anchor=east,font=\scriptsize\bfseries,text=Ink] at (\X-.15,1.95) {M* 改动前};
+  \def\y{1.73}
+  \fill[Blue,rounded corners=1pt] (\X,\y) rectangle ++(137*\S-.04,.44);
+  \node[text=white,font=\tiny\bfseries] at (\X+68*\S,\y+.22) {视觉编码 137（结果不用）};
+  \fill[Teal!45,rounded corners=1pt] (\X+137*\S,\y) rectangle ++(54*\S-.04,.44);
+  \node[font=\tiny\bfseries] at (\X+164*\S,\y+.22) {尾部 walk 54};
+  \fill[Teal,rounded corners=1pt] (\X+191*\S,\y) rectangle ++(57*\S-.04,.44);
+  \node[text=white,font=\tiny\bfseries] at (\X+219*\S,\y+.22) {问题 walk 57};
+  \fill[Line,rounded corners=1pt] (\X+248*\S,\y) rectangle ++(74*\S,.44);
+  \node[font=\tiny] at (\X+285*\S,\y+.22) {其余 74};
+  \node[anchor=west,font=\scriptsize\bfseries] at (\X+322*\S+.1,\y+.22) {322};
+  % 行：M* + M1
+  \node[anchor=east,font=\scriptsize\bfseries,text=Ink] at (\X-.15,0.9) {M* + M1};
+  \def\y{0.68}
+  \fill[Teal!45,rounded corners=1pt] (\X,\y) rectangle ++(54*\S-.04,.44);
+  \node[font=\tiny\bfseries] at (\X+27*\S,\y+.22) {尾部 walk 54};
+  \fill[Teal,rounded corners=1pt] (\X+54*\S,\y) rectangle ++(56*\S-.04,.44);
+  \node[text=white,font=\tiny\bfseries] at (\X+82*\S,\y+.22) {问题 walk 56};
+  \fill[Line,rounded corners=1pt] (\X+110*\S,\y) rectangle ++(88*\S,.44);
+  \node[font=\tiny] at (\X+154*\S,\y+.22) {其余 88};
+  \node[anchor=west,font=\scriptsize\bfseries] at (\X+198*\S+.1,\y+.22) {198};
+  % 差距括号
+  \draw[decorate,decoration={brace,amplitude=4pt},Red,line width=.8pt] (\X+95*\S,1.2) -- (\X+198*\S,1.2) node[midway,above=4pt,font=\tiny\bfseries,text=Red] {差 104 ms};
+\end{tikzpicture}
+
+\vspace{-2pt}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.33\textwidth}
+\begin{nbox}{Teal}{问题 walk 56 ms}
+只有约 16 个 token，56 ms 基本是 walk 的固定开销（B70 为 eager；5880 上 12--25 ms）。
+\end{nbox}
+\end{column}
+\begin{column}{0.33\textwidth}
+\begin{nbox}{Red}{尾部 walk 54 ms：本不该有}
+图像结尾的半页只在 KV 池有空闲页时才缓存；B70 的池小，用满后每次多一个 walk 重算最后 55 个 token。池有空闲时 325 $\to$ 258 ms。
+\end{nbox}
+\end{column}
+\begin{column}{0.31\textwidth}
+\begin{nbox}{Muted}{其余（未逐项拆分）}
+接入与预处理、图像 walk 的往返、首 token 采样等；M1 后多出的可能是缓存结果拷回 GPU。
+\end{nbox}
+\end{column}
+\end{columns}
+\takeaway{M1 之后多出的 104 ms 与两个 walk（54 + 56 ms）相当，视觉编码已不在其中。节点耗时为中位数，每格 40 个提问。}
+\end{frame}
+
+% ---------------------------------------------------------------- walk 从哪来
+\begin{frame}[t]{多出的 walk 从哪来：同一个 48 帧提问在各版本下的 walk}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny,
+  w/.style={draw=Teal,fill=Teal!14,rounded corners=1.5pt,minimum height=.42cm,inner sep=1pt,align=center,line width=.6pt},
+  ws/.style={draw=Teal,fill=white,dashed,rounded corners=1.5pt,minimum height=.42cm,inner sep=1pt,align=center,line width=.6pt}]
+  \def\X{2.9}
+  % vLLM-Omni
+  \node[anchor=east,font=\scriptsize\bfseries,text=Orange] at (\X-.15,4.4) {vLLM-Omni};
+  \node[draw=Orange,fill=Orange!14,rounded corners=1.5pt,minimum height=.42cm,minimum width=3.0cm,anchor=west,font=\tiny] at (\X,4.4) {1 步：只算未命中的 token};
+  \node[anchor=west,font=\scriptsize\bfseries] at (12.2,4.4) {1};
+  % 上游
+  \node[anchor=east,font=\scriptsize\bfseries] at (\X-.15,3.6) {M* 上游};
+  \foreach \i in {0,...,47}{\fill[Teal!14,draw=Teal,line width=.3pt] (\X+\i*0.18,3.39) rectangle ++(.13,.42);}
+  \node[anchor=west,font=\scriptsize\bfseries] at (12.2,3.6) {48};
+  % M3
+  \node[anchor=east,font=\scriptsize\bfseries] at (\X-.15,2.8) {+ M3（16 帧一组）};
+  \node[w,minimum width=2.4cm,anchor=west] (a1) at (\X,2.8) {系统提示 + 帧 1--16};
+  \node[w,minimum width=2.1cm,anchor=west] (a2) at ([xshift=.12cm]a1.east) {帧 17--32};
+  \node[w,minimum width=2.4cm,anchor=west] (a3) at ([xshift=.12cm]a2.east) {帧 33--48 + 问题};
+  \node[anchor=west,font=\scriptsize\bfseries] at (12.2,2.8) {3};
+  % C1
+  \node[anchor=east,font=\scriptsize\bfseries] at (\X-.15,2.0) {+ C1（跳过已覆盖）};
+  \node[w,minimum width=1.3cm,anchor=west,fill=Red!12,draw=Red] (b0) at (\X,2.0) {系统提示};
+  \node[ws,minimum width=1.9cm,anchor=west] (b1) at ([xshift=.12cm]b0.east) {帧 1--16（跳过）};
+  \node[ws,minimum width=1.9cm,anchor=west] (b2) at ([xshift=.12cm]b1.east) {帧 17--32（跳过）};
+  \node[w,minimum width=2.4cm,anchor=west] (b3) at ([xshift=.12cm]b2.east) {帧 33--48 + 问题};
+  \node[anchor=west,font=\scriptsize\bfseries] at (12.2,2.0) {4};
+  % C4
+  \node[anchor=east,font=\scriptsize\bfseries] at (\X-.15,1.2) {+ C4（预热帧合组）};
+  \node[w,minimum width=1.3cm,anchor=west,fill=Red!12,draw=Red] (c0) at (\X,1.2) {系统提示};
+  \node[ws,minimum width=3.9cm,anchor=west] (c1) at ([xshift=.12cm]c0.east) {已预热的帧 1--47（1 组，跳过）};
+  \node[w,minimum width=2.0cm,anchor=west] (c2) at ([xshift=.12cm]c1.east) {新帧 + 问题};
+  \node[anchor=west,font=\scriptsize\bfseries] at (12.2,1.2) {3};
+  \node[anchor=south,font=\tiny\bfseries,text=Muted] at (12.35,4.75) {walk 数};
+  % 图例
+  \node[w,minimum width=.5cm,anchor=west] at (\X,0.45) {};
+  \node[anchor=west] at (\X+.6,0.45) {要计算的 walk};
+  \node[ws,minimum width=.5cm,anchor=west] at (\X+2.5,0.45) {};
+  \node[anchor=west] at (\X+3.1,0.45) {整段命中、不计算，仍要一次往返（约 17 ms）};
+  \node[w,minimum width=.5cm,anchor=west,fill=Red!12,draw=Red] at (\X+8.1,0.45) {};
+  \node[anchor=west] at (\X+8.7,0.45) {C1 加的一步};
+\end{tikzpicture}
+\vspace{2pt}
+
+\scriptsize
+\begin{tabularx}{\textwidth}{>{\bfseries}p{4.0cm} Y}
+\toprule
+\rowcolor{Mist}
+walk 的来源 & 说明 \\
+\midrule
+① 模型图按附件切分（上游设计） & 每个附件连同它前面的文本一个 walk；BAGEL 的系统提示、图、问题各一个 walk \\
+② 本研究的 C1 多加一步 & 为了在编码任何图之前拿到前缀租约，开头文本单独一步 \\
+③ KV 池满时图像尾部重算 & 图像结尾的半页没缓存，重复提问多一个 walk（BAGEL，B70：+54--67 ms） \\
+④ 超过每步 token 预算时分块 & 默认每步 1024 token，16 帧一组（约 4900 token）会被切成多步；因此改用 16384 的大步预算 \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ---------------------------------------------------------------- 一个 walk 的开销
+\begin{frame}[t]{一个 walk 的固定开销有多大、由什么组成}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.50\textwidth}
+\textbf{\footnotesize 一个整段命中的 walk（5880，什么都不算、不传）}\par\vspace{4pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \def\S{0.36}
+  \fill[Blue,rounded corners=1pt] (0,1.2) rectangle ++(3.5*\S,.5);
+  \fill[Teal,rounded corners=1pt] (3.5*\S+.04,1.2) rectangle ++(14*\S,.5);
+  \node[text=white,font=\tiny\bfseries] at (7*\S+1.27,1.45) {13--15 ms};
+  \node[anchor=north,align=center] at (1.75*\S,1.15) {编码器 $\to$\\Thinker\\3--4 ms};
+  \node[anchor=north,align=center,text width=4cm] at (3.5*\S+7*\S,1.15) {Thinker 两个 rank 走一步（整段命中）\\$\to$ 汇报调度器 $\to$ 调度器下发下一步};
+  \draw[decorate,decoration={brace,amplitude=4pt},Ink] (0,1.8) -- (17.5*\S,1.8) node[midway,above=4pt,font=\scriptsize\bfseries] {17--18 ms};
+\end{tikzpicture}
+\vspace{4pt}
+
+\scriptsize
+\begin{itemize}\setlength\itemsep{3pt}
+  \item 来自 C1 的时间戳日志（48 帧全部已缓存）；仍发像素时 20--25 ms。
+  \item B70（eager）：约 16 token 的文本 walk 要 \textbf{56 ms}。
+  \item 整段跳过 walk 要改 Thinker 的 KV 游标与位置推进。
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{\footnotesize 改动前：48 帧全部已缓存的一次请求（830 ms）用在哪}\par\vspace{4pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \def\S{0.0078}
+  \foreach \lab/\v/\col/\txt [count=\i] in {
+      解码 JPEG/112/Line/Ink,
+      处理提示（缓存已命中）/124/Line/Ink,
+      写共享内存 531 MB/121/Line/Ink,
+      16 个视觉 walk 依次调度/408/Teal/white,
+      GPU 实际计算/57/Orange/white}{
+    \pgfmathsetmacro{\yy}{2.9-\i*0.55}
+    \node[anchor=east,font=\tiny] at (2.6,\yy) {\lab};
+    \fill[\col,rounded corners=1pt] (2.7,\yy-.18) rectangle ++(\v*\S,.36);
+    \node[anchor=west,font=\tiny\bfseries] at (2.7+\v*\S+.05,\yy) {\v};
+  }
+  \draw[Muted,line width=.5pt] (2.7,-0.45) -- (2.7,2.6);
+  \node[anchor=west,font=\tiny,text=Muted,text width=5.6cm] at (0,-0.75) {灰色：数据进程（M3b、M4 后约 70 ms）；蓝色：walk（M3 并组后 3 个，C4 后已预热部分 1 个）；橙色：GPU。各段取测得区间的中点（ms）。};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\takeaway{全部命中时 GPU 只忙 57 ms；其余是搬数据（已由 M3b/M4 解决）和逐个调度 walk（M3/C4 减少了个数，单个的开销还在）。}
+\end{frame}
+
+% ---------------------------------------------------------------- 怎么去掉
+\begin{frame}[t]{剩余开销能怎么去掉}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{4.6cm} p{3.6cm} Y p{0.9cm}}
+\toprule
+\rowcolor{Mist}
+方向 & 去掉什么 & 需要改什么 & 状态 \\
+\midrule
+合并 walk（16 帧一组、预热帧合一组） & walk 的个数 & 模型参数（M3）；数据进程与客户端（C4） & \textcolor{Teal}{\textbf{已做}} \\
+已覆盖的 walk 整段不进调度 & 每个约 17 ms & Thinker 的 KV 游标与位置推进、调度器 & 未做 \\
+覆盖数随 Thinker 步报告给调度器 & C1 多出的一步与原型通道 & 调度器与 Thinker 的步报告 & 未做 \\
+KV 池满时为图像尾部半页淘汰一个旧页 & B70 980 每次 +54--67 ms & KV 管理器（\code{\_cache\_image\_end}） & 未做 \\
+B70 上开启加速图 & 每个 walk 约 50 ms（5880 为 12--25 ms） & 依赖 XPU 上图捕获的支持 & 未测 \\
+多会话：prefill 单独的步预算 & p99 ITL 100--115 ms & 配置 & 未测 \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+\begin{nbox}{Orange}{vLLM-Omni 为什么没有这部分开销}
+调度器每步把所有请求未计算的 token 拼成一批，编码器只为未命中的图运行，命中部分不产生任何步。代价是模型无法控制粒度与放置（编码器不能放到另一张卡）。
+\end{nbox}
+\takeaway{第一项已经证明有效（48 帧 232 $\to$ 120 ms）；第二、四项是让单图场景追平 vLLM-Omni 的关键，预计各省一个 walk。}
+\end{frame}

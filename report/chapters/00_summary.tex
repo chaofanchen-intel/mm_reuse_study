@@ -1,33 +1,30 @@
-% 总览：结论与阅读指南
+% 总览：一页看懂（场景 → 做了什么 → 效果 → 与 vLLM-Omni 比），以及四条结论
 \setpart{总览}
 
-\begin{frame}[t]{结论：复用收益取决于框架把复用放在哪层}
-\footnotesize
-\begin{itemize}\setlength\itemsep{2pt}
-  \item \kw{到达即计算收益最大}：BAGEL 先上传后提问，第 1 问 TTFT 降低 \textbf{62--90\%}；摄像头流中 M* 的预热提问 TTFT 为 \textbf{112--130 ms}。
-  \item \kw{编码器复用需要框架支持}：M* 加入 M1 后，BAGEL 重复提问的视觉编码由 8/8 次降为 0；B70 上 980 分辨率的重复提问由 320 ms 降到 199 ms。
-  \item \kw{图调度让局部改动容易}：M1 用于 BAGEL 视觉编码约 30 行；提前编码只增加一个分区（C2）；编码器放置是一行配置（C3）。
-  \item \kw{跨 walk 的剪枝较难}：C1 需同时改引擎、KV 管理器与调度器；每个 walk 的固定开销约 12--25 ms（5880），B70 上约 50 ms。
-  \item \kw{M* 唯一明确领先的是编码器放置}：3 个摄像头会话同时运行时，每 token 时间由 25.3 ms 降到 11.3 ms；vLLM-Omni 为 13.3 ms。
-\end{itemize}
-\takeaway{M* 改动后，复用机制与 vLLM-Omni 基本对齐；剩余差距主要来自每个 walk 的固定开销，而非复用机制本身。}
-\end{frame}
-
-\begin{frame}[t]{阅读指南：编号、臂与机器}
+\begin{frame}[t]{一页看懂：四个场景、做了什么、效果如何}
 \scriptsize\def\codesize{\relax}
-\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{>{\bfseries}p{2.9cm} Y}
+\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} p{3.3cm} p{3.9cm} Y}
 \toprule
 \rowcolor{Mist}
-项目 & 含义 \\
+场景（模型） & 在 M* 上做了什么 & 效果（M* 自身，TTFT） & 与 \textcolor{Orange}{vLLM-Omni} 比 \\
 \midrule
-\textcolor{Teal}{M*} / \textcolor{Orange}{vLLM-Omni} & 图调度（节点与 walk）/ 阶段流水线。M* 为 v0.3.0 加研究补丁；vLLM-Omni 为 v0.34.0 \\
-5880 / B70 & CUDA 机器 / Intel Arc Pro B70（XPU）。两台机器的结果分开报告 \\
-M1 至 C4、V1、W & 改动编号，见第 2 部分。W 为客户端预热，不是框架改动 \\
-S1--S4 & BAGEL 图生文情形。S1 同图不同问题（前缀覆盖图像）；S2 同图不同系统提示（前缀不覆盖）；S3 每次新图；S4 多轮（前缀完全覆盖） \\
-Q 臂 / W 臂 & Q：提问时才发送图像。W：上传或到达时先预热，提问时直接使用 \\
-TTFT & 首个文本 token 的到达时间，为主指标；中位数，单位 ms \\
+同一张图连续提问 \newline {\tiny\color{Muted} BAGEL 图生文} & 视觉编码结果缓存（M1）：前缀已命中时不再重跑视觉编码 & 980 分辨率重复提问 \newline 5880：173 $\to$ \hl{140} ms；B70：320 $\to$ \hl{199} ms & 5880 上 512 持平；980 仍慢 35 ms（5880）/ 100 ms（B70）\\
+先上传图、稍后提问 \newline {\tiny\color{Muted} BAGEL 图生文} & 上传时先预热（客户端做法，两边通用） & 第 1 问降低 \hl{62--90\%} & 两边都受益；vLLM-Omni 仍快 10--100 ms \\
+摄像头画面流、随时提问 \newline {\tiny\color{Muted} Qwen3-Omni} & 6 项改动：缓存、合并 walk、不搬已缓存的数据、跳过已覆盖的图、提前编码、帧引用 & 48 帧时预热后提问 \newline 2819 $\to$ \hl{120} ms & 7 个提问点中 \hl{6 个更快} \\
+3 路摄像头同时运行 \newline {\tiny\color{Muted} Qwen3-Omni} & 视觉编码器移出 Thinker 所在的卡（一行配置） & 每输出 token 25.3 $\to$ \hl{11.3} ms & 每 token \hl{更快}（对 13.3 ms）；首 token 仍慢 2--3 倍 \\
 \bottomrule
 \end{tabularx}
-\takeaway{归因只在同一框架内做；跨框架只比较各自的节省量与当前的绝对延迟。}
+\takeaway{复用机制补齐后，M* 在流式场景已追上或超过 vLLM-Omni；剩下的差距集中在“每个 walk 的固定开销”，见第 3 部分。}
+\end{frame}
+
+\begin{frame}[t]{四条结论}
+\footnotesize
+\begin{enumerate}\setlength\itemsep{5pt}
+  \item \kw{最大的收益来自“输入一到就先算”}（预热）：两边都适用。BAGEL 第 1 问 TTFT 降 62--90\%；摄像头流中提问 TTFT 降 7--18 倍（vLLM-Omni）与 7--14 倍（M*，全部改动后）。
+  \item \kw{M* 原本缺两项 vLLM-Omni 已内置的复用}：视觉编码结果缓存、前缀已覆盖时不跑视觉编码。补上后（M1、C1）同类场景的节省量与 vLLM-Omni 同量级。
+  \item \kw{M* 剩下的差距来自 walk}：M* 把一个请求拆成多个 walk（每张图一个），每个 walk 即使什么都不算也要约 17 ms（5880）/ 约 50 ms（B70）。vLLM-Omni 每步把一个请求所有未命中的 token 一起算，没有这一项。
+  \item \kw{图调度的长处在“局部”}：加缓存（不动模型图）、提前编码、换卡放置都只改一处（几十行或一行配置），其中编码器换卡是唯一明确超过 vLLM-Omni 的项；短处在“跨 walk”：跳过已覆盖的 walk 要同时改引擎、KV 管理和调度器。
+\end{enumerate}
+\takeaway{下一步最值得做的是减少 walk 的数量或单个 walk 的开销（第 3 部分末页）。}
 \end{frame}

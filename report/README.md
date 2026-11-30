@@ -8,14 +8,12 @@ report/
 ├── main.tex                 封面与章节顺序
 ├── common.tex / deck.tex    共用的字体、配色、宏 / 幻灯片版式（与 mstar_xpu/report 相同）
 ├── chapters/
-│   ├── 00_summary.tex       结论；阅读指南（编号、臂与机器）
-│   ├── 01_background.tex    问题与比较对象；五类可复用机制；两个框架的执行结构
-│   ├── 02_changes.tex       M* 改动的三层结构；改动一览；测量方法与闸门
-│   ├── 03_bagel.tex         BAGEL 图生文 S1–S4（B70）；先上传后提问（5880 / B70）
-│   ├── 04_stream.tex        摄像头流 TTFT 图与数据（G3）；多会话与编码器放置（E2）
-│   ├── 05_analysis.tex      同框架节省量；各场景表现与原因；图调度的容易与代价
-│   ├── 06_next.tex          待做；未决问题
-│   └── 07_appendix.tex      A 配置与版本；B 开关与补丁规模；C 复现命令与结果位置
+│   ├── 00_summary.tex       一页看懂（场景 → 改动 → 效果 → 与 vLLM-Omni 比）；四条结论
+│   ├── 01_background.tex    要解决的问题（可复用的部分，示意图）；walk 与 step（两框架执行结构图）；场景与术语
+│   ├── 02_scenarios.tex     每个场景“问题 → 改动 → 效果图”，每项改动一页改动前后对比图（M1、W、M3、M3b/M4、C1、C2、C4；C3 在 3 路摄像头页）；改动一览
+│   ├── 03_gap.tex           M* 为什么仍慢：差距总览（哑铃图）、一次重复提问的时间线、多出的 walk 从哪来、一个 walk 的开销、怎么去掉
+│   ├── 04_assessment.tex    图调度做复用的容易与难；后续工作与未决问题
+│   └── 05_appendix.tex      A 全部数据表；B 测量方法与闸门；C 配置、开关、补丁规模、复现命令
 ├── build.sh                 用 Tectonic（或 latexmk + XeLaTeX）编译 main.pdf
 └── main.pdf                 编译产物
 ```
@@ -33,6 +31,10 @@ bash report/build.sh        # 需要 tectonic（~/.local/bin/tectonic）或 late
 | 幻灯片 | 来源 |
 |---|---|
 | 结论、节省量、场景分析 | `docs/DESIGN.md` 第 1、4、5 节；节省量为同一表格的差值 |
+| 摄像头流逐项改动（48 帧 W 臂） | `results/g3-stream/5880/summary-wfix.md`（上游、M1）、`summary-m4.md`、`NOTES.md` 的 C1 / C2 / C4 轮 |
+| 一次重复提问的时间线 | `results/g4-bagel-upload/B70/NOTES.md`（节点耗时中位数）；`results/smoke/B70/mstar/image-end-pool/NOTES.md` |
+| 一个 walk 的开销、830 ms 拆分 | `results/smoke/5880/mstar/c1-profile/NOTES.md`；`results/smoke/5880/mstar/m4-profile/NOTES.md`（各段取区间中点） |
+| walk 的来源 | `external/mstar/mstar/model/qwen3_omni/qwen3_omni_model.py` 的 `_thinker_steps`；`bagel/bagel_model.py` 文件头 |
 | 改动一览、开关与补丁行数 | `docs/DESIGN.md` 第 3 节；`patches/README.md` |
 | BAGEL S1–S4（B70） | `results/g1/B70/summary.md`（中位数 TTFT，列 `enc0-pfx1`、`m1-pfx1`、`vllm-omni/pfx1`） |
 | BAGEL 先上传后提问 | `results/g4-bagel-upload/5880/summary.md`、`results/g4-bagel-upload/B70/summary.md` |
@@ -46,3 +48,5 @@ bash report/build.sh        # 需要 tectonic（~/.local/bin/tectonic）或 late
 - 数字写作“中位数（ms）”；分辨率格式为 512 / 980；两台机器的数字用 5880 / B70 分开写。
 - 不在正文中写同事的任务、其他用户占用的卡、显存数字或内部的修订过程。
 - 错误或有争议的数据在正文中说明原因（例如错答的颜色、KV 池满），不使用“作废”一类的判断词。
+- 配色：M* 改动后为 Teal（0054AE），M* 改动前为 Blue（0092C2），vLLM-Omni 为 Orange（D9730D）。原紫色 6515AD 与 Teal 在红绿色弱下无法区分，已替换；三色经色觉校验通过。
+- 图表用 TikZ 直接绘制，柱状图从 0 起；超出范围的柱截断并标数值，不用对数轴画柱。

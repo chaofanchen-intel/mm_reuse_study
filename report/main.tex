@@ -7,23 +7,21 @@
 \input{deck}
 
 \title{多模态输入复用：M* 与 vLLM-Omni 的实测对比}
-\date{2026-11-29}
+\date{2026-11-30}
 \hypersetup{pdftitle={多模态输入复用：M* 与 vLLM-Omni 的实测对比}}
 
 \begin{document}
 
 \deckcover{多模态输入复用：M* 与 vLLM-Omni 的实测对比}%
   {BAGEL 图生文 · Qwen3-Omni 摄像头流 · 多会话编码器放置}%
-  {问题与框架结构 · 复用机制的改动 · 实测结果 · 分析与后续工作}%
+  {场景、改动与效果 · M* 为什么仍慢（walk 的开销） · 评价与后续}%
   {结果汇报\quad|\quad 5880（CUDA）与 B70（Intel XPU）\\版本：M* v0.3.0 + 研究补丁（5880 基线 2c8ffde8）· vLLM-Omni v0.34.0}
 
 \input{chapters/00_summary}
 \input{chapters/01_background}
-\input{chapters/02_changes}
-\input{chapters/03_bagel}
-\input{chapters/04_stream}
-\input{chapters/05_analysis}
-\input{chapters/06_next}
-\input{chapters/07_appendix}
+\input{chapters/02_scenarios}
+\input{chapters/03_gap}
+\input{chapters/04_assessment}
+\input{chapters/05_appendix}
 
 \end{document}
