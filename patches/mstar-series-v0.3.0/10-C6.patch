@@ -1,0 +1,77 @@
+From c8b3b30960c030c0c16d3331b5aea89d95605808 Mon Sep 17 00:00:00 2001
+From: mm_reuse_study <study@localhost>
+Date: Tue, 1 Dec 2026 19:04:28 +0800
+Subject: [PATCH] =?UTF-8?q?mm=5Freuse=5Fstudy=20C6:=20=E6=96=B0=E5=B8=A7?=
+ =?UTF-8?q?=E5=B9=B6=E5=85=A5=E9=A2=84=E7=83=AD=E7=BB=84=EF=BC=9A=E6=91=84?=
+ =?UTF-8?q?=E5=83=8F=E5=A4=B4=E4=BC=9A=E8=AF=9D=E6=AF=8F=E4=B8=AA=E8=AF=B7?=
+ =?UTF-8?q?=E6=B1=82=201=20=E4=B8=AA=E5=9B=BE=E5=83=8F=20walk=EF=BC=88MSTA?=
+ =?UTF-8?q?R=5FC6=EF=BC=89?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ mstar/model/qwen3_omni/qwen3_omni_model.py | 11 ++++++++++-
+ mstar/model/qwen3_omni/submodules.py       |  3 +++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/mstar/model/qwen3_omni/qwen3_omni_model.py b/mstar/model/qwen3_omni/qwen3_omni_model.py
+index 26ea1319f..e01f45114 100644
+--- a/mstar/model/qwen3_omni/qwen3_omni_model.py
++++ b/mstar/model/qwen3_omni/qwen3_omni_model.py
+@@ -255,6 +255,10 @@ C4 = os.environ.get("MSTAR_C4", "0") == "1"
+ C4_WARM = "c4_warm"
+ C4_KEEP = int(os.environ.get("MSTAR_C4_KEEP", "0"))   # the warm group's last images still sent with pixels
+ C4_MAGIC = b"MSTAR-FRAME:"
++# mm_reuse_study C6 (MSTAR_C6=1, needs C4): the images right after the warm group (up to GROUP_IMAGES of them) join
++# it, so a session request's images are one walk: C1 skips the warm images inside the step, and the walk computes
++# only the new ones, instead of a whole skipped walk (one scheduler round trip) and then a walk for the new frames.
++C6 = C4 and os.environ.get("MSTAR_C6", "0") == "1"
+ C4_FRAMES_DIR = os.environ.get("MSTAR_C4_FRAMES_DIR", "/dev/shm/mstar_c4_frames")
+ VISION_AHEAD = "vision_ahead"
+ 
+@@ -361,6 +365,9 @@ def _media_groups(plan: list[PromptPart], media: list[int], warm: int = 0) -> li
+             raise ValueError(f"c4_warm={warm} must count adjacent leading images of the prompt")
+         groups.append(lead)
+         media = media[warm:]
++        while C6 and media and len(lead) < warm + max(GROUP_IMAGES, 1) and plan[media[0]].modality == "image" \
++                and media[0] == lead[-1] + 1:   # mm_reuse_study C6: the next new images join the warm group
++            lead.append(media.pop(0))
+     for at in media:
+         if (
+             GROUP_IMAGES > 1 and groups and len(groups) > (1 if warm else 0) and len(groups[-1]) < GROUP_IMAGES and plan[at].modality == "image"
+@@ -1038,7 +1045,9 @@ class Qwen3OmniModel(Model):
+         steps = _thinker_steps(prefill_plan(parts_from_modalities(input_modalities)), warm)
+         groups = [[p.index for p in step.parts if p.modality == "image"] for step in steps]
+         if warm:   # C4: the session's warm group is held (C1 skips it) and travels without pixels
+-            groups = [g for g in groups if g][1:]
++            groups = [g for g in groups if g]
++            # C6: the warm group also holds new images; this node encodes those (the ones sent with pixels)
++            groups = groups[1:] if not C6 or len(groups[0]) == warm else groups
+         # group 0 too: the worker may schedule this partition's first step before the Thinker's first
+         # encode, and whichever runs second takes the group from the cache
+         for images in [g for g in groups if g]:
+diff --git a/mstar/model/qwen3_omni/submodules.py b/mstar/model/qwen3_omni/submodules.py
+index 316621b6a..00d7bc559 100644
+--- a/mstar/model/qwen3_omni/submodules.py
++++ b/mstar/model/qwen3_omni/submodules.py
+@@ -81,6 +81,7 @@ from mstar.model.qwen3_omni.config import (
+ )
+ from mstar.model.qwen3_omni.qwen3_omni_model import TEXT_BEFORE, image_span
+ from mstar.model.qwen3_omni.qwen3_omni_model import C2, VISION_AHEAD  # mm_reuse_study C2
++from mstar.model.qwen3_omni.qwen3_omni_model import C6  # mm_reuse_study C6
+ from mstar.model.submodule_base import (
+     ARNodeInputs,
+     ARNodeSubmodule,
+@@ -250,6 +251,8 @@ class VisionEncoderSubmodule(PackedBlockLoopEncoder):
+         while missing > 0 and absent < len(grid):
+             missing -= grid[absent][0] * grid[absent][1] * grid[absent][2]
+             absent += 1
++        if ahead and C6:   # mm_reuse_study C6: encode ahead the group's images that came with pixels
++            skip = max(skip, absent)
+         if missing != 0 or absent > skip:
+             raise RuntimeError(f"C4: {fwd_info.request_id}: {absent} images from "
+                                f"{fwd_info.step_metadata.get(c1_registry.FIRST)} came without pixels, but the "
+-- 
+2.43.0
+

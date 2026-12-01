@@ -40,6 +40,8 @@ bash report/build.sh        # 需要 tectonic（~/.local/bin/tectonic）或 late
 | BAGEL 先上传后提问 | `results/g4-bagel-upload/5880/summary.md`、`results/g4-bagel-upload/B70/summary.md` |
 | 摄像头流（W/Q 臂，TTFT） | `results/g3-stream/5880/summary-c4.md` |
 | 多会话 | `results/e2-multi/5880/summary.md` |
+| 场景五（常驻指令 + 视频流）全部图表与附录 A6/A7 | 由 `report/figs/g5_figs.py` 从 `results/g5-long/5880/summary.json` 生成 `chapters/g5_figs.tex`（不手工录入；改结果后重跑该脚本）；文字中的数与次数表来自同一文件，说明见 `results/g5-long/5880/NOTES.md` |
+| C6 | `results/g5-long/5880/summary.md`、`exact/`（逐字对照） |
 | 配置与复现命令 | `configs/`、`scripts/`、`docs/DESIGN.md` 第 7、8 节 |
 
 ## 写作约定

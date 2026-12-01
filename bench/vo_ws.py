@@ -20,6 +20,7 @@ import wave
 
 import websockets
 
+from .monitor_texts import TEXTS as MONITOR_TEXTS, is_correct as monitor_correct
 from .stream import QUESTIONS, SYSTEM, make_frame
 
 
@@ -99,7 +100,10 @@ async def session(a, name: str) -> dict:
             if nq <= nf:
                 await asyncio.sleep(max(0.0, nq - rel()))
                 last = max(colors) if colors else None
-                text = "" if question_audio else QUESTIONS[qi % len(QUESTIONS)]
+                if a.monitor:   # 常驻指令（G5）：同一条指令反复发，到 change 时刻换成第二条
+                    text = MONITOR_TEXTS[a.instr][1 if nq >= a.change else 0]
+                else:
+                    text = "" if question_audio else QUESTIONS[qi % len(QUESTIONS)]
                 current = {"query_index": qi, "t_query": rel(), "frames_sent": i,
                            "expected_color": colors.get(last), "spoken": bool(question_audio)}
                 done.clear()
@@ -112,7 +116,11 @@ async def session(a, name: str) -> dict:
                 except asyncio.TimeoutError:
                     current["error"] = "timeout"
                 c = current
-                c["correct"] = bool(c.get("expected_color") and c["expected_color"] in c.get("text", "").lower())
+                if a.monitor:
+                    c["task"] = 1 if nq >= a.change else 0
+                    c["correct"] = monitor_correct(c["task"], c.get("expected_color"), c.get("text", ""))
+                else:
+                    c["correct"] = bool(c.get("expected_color") and c["expected_color"] in c.get("text", "").lower())
                 if "_pcm" in c:
                     c["audio_sha256"] = c.pop("_pcm").hexdigest()
                 c.pop("done", None)
@@ -153,6 +161,9 @@ def main() -> None:
     p.add_argument("--sessions", type=int, default=1)
     p.add_argument("--session-tag", default="ws")
     p.add_argument("--fixed-name", action="store_true", help="会话名就是 session-tag（帧内容可在不同服务上复现）")
+    p.add_argument("--monitor", action="store_true", help="常驻指令模式：每次提问发同一条指令（bench.monitor_texts.TEXTS）")
+    p.add_argument("--change", type=float, default=14.0, help="--monitor：换第二条指令的时刻")
+    p.add_argument("--instr", choices=["short", "long", "xlong"], default="short", help="--monitor：指令长度（bench.monitor_texts）")
     p.add_argument("--out", required=True)
     a = p.parse_args()
     a.modalities = a.modalities.split(",")
@@ -169,6 +180,7 @@ def main() -> None:
             name = a.session_tag if a.fixed_name else f"{a.session_tag}-s{s}-{int(time.time())}"
             rec = asyncio.run(session(a, name))
             rec["modalities"] = a.modalities
+            rec["instr"] = a.instr if a.monitor else None
             f.write(json.dumps(rec) + "\n")
             f.flush()
             for q in rec["queries"]:

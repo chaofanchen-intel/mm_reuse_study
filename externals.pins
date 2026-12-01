@@ -1,5 +1,7 @@
 # 上游源码固定版本。格式：<目录名> <仓库地址> <tag 或 commit>
 # 修改版本时只改这里，然后运行 scripts/fetch_externals.sh
 # 2026-11-29 核对：mstar v0.3.0 为最新 release；vllm-omni v0.34.0 保持不变。
-mstar       https://github.com/mstar-project/mstar.git        v0.3.0
+# 2026-12-01：上游重新发布 v0.3.0，tag 从 f63242ff 移到 d9fd26d7（多 3 个提交：#1536 语音分块、#1599 安装标记、
+#   #1600 CUDA 镜像装 mstar-server）。tag 会移动，所以这里固定 commit。
+mstar       https://github.com/mstar-project/mstar.git        d9fd26d792844a2034362cf8afc2cb967c727ab4
 vllm-omni   https://github.com/vllm-project/vllm-omni.git      v0.34.0

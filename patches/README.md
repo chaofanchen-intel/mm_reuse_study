@@ -1,7 +1,7 @@
 # 本研究对框架源码的改动
 
 - 全部改动：`git -C external/mstar apply ../../patches/mstar-v0.3.0-study.patch`；`git -C external/vllm-omni apply ../../patches/vllm-omni-v0.34.0-study.patch`。
-- 按改动看：`patches/mstar-series-v0.3.0/` 是按顺序叠加的系列补丁（`00-M0` … `09-G`），每个只含一项改动，在上游 `v0.3.0` 上依次 `git apply`（或 `git am`）。依赖：M4 需 M1、M3；C1 需 M4；C2 需 M1、C1；C4 需 C1 与 M4 的文件记忆（`MSTAR_PREPROCESS_CACHE_MB` > 0）。
+- 按改动看：`patches/mstar-series-v0.3.0/` 是按顺序叠加的系列补丁（`00-M0` … `10-C6`），每个只含一项改动，在上游 `v0.3.0` 上依次 `git apply`（或 `git am`）。依赖：M4 需 M1、M3；C1 需 M4；C2 需 M1、C1；C4 需 C1 与 M4 的文件记忆（`MSTAR_PREPROCESS_CACHE_MB` > 0）；C6 需 C4。基线是重新发布后的 `v0.3.0`（`d9fd26d7`，2026-12-01）：上游新增的 3 个提交不碰任何补丁文件，系列与总补丁在新旧两个 v0.3.0 上都干净应用；`scripts/patches/split_mstar_series.py` 在 5880 工作树上从头重跑，结果与本目录逐行相同（只差提交哈希与日期）。
 - 由 `scripts/patches/split_mstar_series.py` 从工作树生成：倒序逐项剥离，每步检查能编译，剥完必须与上游逐字节相同；依次打上系列补丁与工作树逐字节相同。改了 M\* 源码后重新运行它，系列补丁和 `mstar-<tag>-study.patch` 总补丁会一并生成。
 - 每项都有开关（下表），默认关时行为与上游相同，所以"某项的效果"可以在同一份全量代码上只切开关来测。
 服务启动清单记录 `framework_diff_sha256`（`git diff HEAD` 的哈希）与未跟踪文件数，结果可以对回补丁版本。
@@ -19,6 +19,7 @@
 | 同上 | C4 | 摄像头会话（轻量版，不改请求模型）：服务端首次加载的帧字节存到 `MSTAR_C4_FRAMES_DIR`（默认 /dev/shm/mstar_c4_frames），之后客户端只发引用（data URL 内容为 `MSTAR-FRAME:<帧字节 xxh3-128>`，约 60 字节），data worker 把引用按原帧算前缀键；请求顶层字段 `c4_warm = n` 表示前 n 张图整段在本会话较早的请求里，它们合成一组由 C1 跳过，其中除最后 `MSTAR_C4_KEEP` 张外不带像素；租约实际不覆盖时请求报错，客户端整帧重发 | `MSTAR_C4=1`（`MSTAR_C4_KEEP` 默认 0）；客户端 `bench/stream.py --c4` |
 | 同上 | 诊断 | Thinker prefill 步与 BAGEL LLM 各步（含 decode）的同步计时（`torch.accelerator.synchronize`，CUDA 与 XPU 通用）（待完成工作 / 发射 / GPU 尾部、是否回放图）；C1 登记的每次租约覆盖数 | `MSTAR_FWD_LOG=<路径>`；`MSTAR_C1_LOG` |
 | 同上 | G | BAGEL 的 XPU 图只捕获指定 batch 与 prefill 桶：`LLMSubmodule.get_accelerator_graph_configs` 的 decode 与 prefill_text 捕获列表可由环境变量覆盖（与 `mstar_xpu/scripts/patches/mstar_xpu_bagel_graph_bs.patch` 相同）。默认 batch 1..64 × 5 个 prefill 长度在单张 32 GiB B70 上捕获失败；G5 用 batch 1、prefill 桶 32 与 128 | `MSTAR_BAGEL_GRAPH_BATCH_SIZES`、`MSTAR_BAGEL_GRAPH_PREFILL_TOKENS`（逗号分隔；不设时与上游相同），配合 `configs/bagel_mstar_xpu_i2t_graph.yaml` |
+| 同上 | C6 | 新帧并入预热组：C4 会话里 `c4_warm` 之后的新图（最多 `MSTAR_GROUP_IMAGES` 张）与预热组合成一组，C1 在组内跳过已覆盖的图，请求只剩 1 个图像 walk（原来是整组跳过的一个 walk + 新帧一个 walk）；VisionAhead 只提前编码带像素的新图 | `MSTAR_C6=1`（需 `MSTAR_C4=1`） |
 | `vllm-omni-v0.34.0-study.patch` | V1 | WS 视频流端点在音频输出会话中也做 warmup：放开 `_incremental_prefill_active` 的音频限制；warmup 的引擎输出只要文本（只跑 thinker 阶段），提示仍按会话的 modalities 渲染，token 与提问一致 | `VLLM_OMNI_AUDIO_WARMUP=1` |
 
 测试：`tests/test_mstar_m1.py`（CPU，缓存逻辑）；GPU 验证见 `results/smoke/5880/mstar/q3-stream/NOTES.md`。

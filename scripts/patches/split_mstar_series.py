@@ -1,6 +1,6 @@
 """把 external/mstar 的本研究改动拆成按顺序叠加的系列补丁（patches/mstar-series-<tag>/NN-<编号>.patch）。
 
-从当前工作树（全部改动）出发，按倒序逐项剥离：G → 诊断 → C4 → C2 → C1 → M4 → M3b → M3 → M1 → M0。
+从当前工作树（全部改动）出发，按倒序逐项剥离：C6 → G → 诊断 → C4 → C2 → C1 → M4 → M3b → M3 → M1 → M0。
 每一步都是精确替换（每处必须恰好命中一次），并检查 Python 能编译。全部剥完必须与上游 HEAD 逐字节相同，
 否则说明有改动没归到任何一项。然后在临时 git worktree 里按正序提交每个快照，format-patch 导出。
 
@@ -46,6 +46,7 @@ STAGES = [
     ("07", "C4", "摄像头会话：已上传的帧发引用、预热组整组跳过（MSTAR_C4）"),
     ("08", "diag", "诊断日志：Thinker prefill / BAGEL LLM 步计时（MSTAR_FWD_LOG）、C1 登记（MSTAR_C1_LOG）"),
     ("09", "G", "BAGEL XPU 图：只捕获指定 batch 与 prefill 桶（MSTAR_BAGEL_GRAPH_BATCH_SIZES / _PREFILL_TOKENS）"),
+    ("10", "C6", "新帧并入预热组：摄像头会话每个请求 1 个图像 walk（MSTAR_C6）"),
 ]
 
 
@@ -77,6 +78,26 @@ class Tree:
 # ---------------------------------------------------------------------------- 各项的剥离（从后往前）
 
 BAGEL = "mstar/model/bagel/submodules.py"
+
+
+def strip_c6(t: Tree) -> None:
+    t.r(MODEL, '''
+# mm_reuse_study C6 (MSTAR_C6=1, needs C4): the images right after the warm group (up to GROUP_IMAGES of them) join
+# it, so a session request's images are one walk: C1 skips the warm images inside the step, and the walk computes
+# only the new ones, instead of a whole skipped walk (one scheduler round trip) and then a walk for the new frames.
+C6 = C4 and os.environ.get("MSTAR_C6", "0") == "1"''')
+    t.r(MODEL, '''        while C6 and media and len(lead) < warm + max(GROUP_IMAGES, 1) and plan[media[0]].modality == "image" \\
+                and media[0] == lead[-1] + 1:   # mm_reuse_study C6: the next new images join the warm group
+            lead.append(media.pop(0))
+''')
+    t.r(MODEL, '''            groups = [g for g in groups if g]
+            # C6: the warm group also holds new images; this node encodes those (the ones sent with pixels)
+            groups = groups[1:] if not C6 or len(groups[0]) == warm else groups
+''', "            groups = [g for g in groups if g][1:]\n")
+    t.r(SUB, "from mstar.model.qwen3_omni.qwen3_omni_model import C6  # mm_reuse_study C6\n")
+    t.r(SUB, '''        if ahead and C6:   # mm_reuse_study C6: encode ahead the group's images that came with pixels
+            skip = max(skip, absent)
+''')
 
 
 def strip_g(t: Tree) -> None:   # 与 mstar_xpu 的 scripts/patches/mstar_xpu_bagel_graph_bs.patch 相同
@@ -479,7 +500,7 @@ def strip_m0(t: Tree) -> None:
     t.f[SUB] = text.replace(block, "")
 
 
-STRIPS = {"G": strip_g, "diag": strip_diag, "C4": strip_c4, "C2": strip_c2, "C1": strip_c1, "M4": strip_m4,
+STRIPS = {"C6": strip_c6, "G": strip_g, "diag": strip_diag, "C4": strip_c4, "C2": strip_c2, "C1": strip_c1, "M4": strip_m4,
           "M3b": strip_m3b, "M3": strip_m3, "M1": strip_m1, "M0": strip_m0}
 
 

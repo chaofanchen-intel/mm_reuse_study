@@ -29,7 +29,7 @@
 
 固定版本写在 [externals.pins](../externals.pins)，两台机器相同：
 
-- `external/mstar`：tag `v0.3.0`（commit `f63242ff`，2026-11-29 核对）
+- `external/mstar`：`v0.3.0` 重新发布后的 commit `d9fd26d7`（2026-12-01；上游把 tag 从 `f63242ff` 移到这里，多 3 个提交：语音分块、安装标记、CUDA 镜像，见 `externals.pins`）。B70 的 G1、G4 在 `f63242ff` 上测得；B70 上需重新 `scripts/fetch_externals.sh`（有未提交补丁时先 `git stash`），并重编 `rust/server` 的 mstar-server
 - `external/vllm-omni`：tag `v0.34.0`（`06a28821`）。这是目前最新的 vLLM-Omni 正式发布（`ls-remote` 核对，没有更高的 v0.3x 正式 tag）。
 
 ```bash

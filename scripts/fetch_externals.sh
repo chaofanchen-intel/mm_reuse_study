@@ -13,7 +13,7 @@ while read -r name url ref; do
   if [[ -n "$(git -C "$dir" status --porcelain)" ]]; then
     echo "error: $dir 有未提交改动，跳过检出" >&2; exit 1
   fi
-  git -C "$dir" fetch -q --tags origin
+  git -C "$dir" fetch -q --tags --force origin   # --force：上游可能移动已发布的 tag
   git -C "$dir" checkout -q "$ref"
   echo "$name @ $(git -C "$dir" rev-parse --short HEAD) ($ref)"
 done < externals.pins

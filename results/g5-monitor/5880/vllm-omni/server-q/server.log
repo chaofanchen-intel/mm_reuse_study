@@ -1,0 +1,903 @@
+W1130 19:57:00.616000 1607635 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 19:57:00.617000 1607635 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 19:57:00.617000 1607635 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[0;36m(MainProcess pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[logo.py:52][0m        [97m█     █     █▄   ▄█[0m    [34m   ▄▀▀[38;5;208m▀▀▄ [0m[97m█▄   ▄█ █▄    █ ▀█▀ [0m
+[0;36m(MainProcess pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[logo.py:52][0m  [38;5;208m▄▄[0m [34m▄█[0m [97m█     █     █ ▀▄▀ █[0m[97m  ▄▄▄ [0m[34m █    [38;5;208m█ [0m[97m█ ▀▄▀ █ █ ▀▄  █  █  [0m
+[0;36m(MainProcess pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[logo.py:52][0m   [38;5;208m█[0m[34m▄█▀[0m [97m█     █     █     █[0m[97m      [0m[34m █    [38;5;208m█ [0m[97m█     █ █   ▀▄█  █  [0m
+[0;36m(MainProcess pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[logo.py:52][0m    [34m▀▀[0m  [97m▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀[0m      [35m  ▀▀▀▀  [0m[97m▀     ▀ ▀     ▀ ▀▀▀ [0m
+[0;36m(MainProcess pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[logo.py:52][0m 
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[startup.py:38][0m vLLM server version 0.34.0, serving model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[startup.py:96][0m non-default args: {'model_tag': '/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', 'port': 18501, 'model': '/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', 'served_model_name': ['qwen3_omni']}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[omni_base.py:217][0m [AsyncOmni] Initializing with model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[omni_engine_base.py:206][0m [OmniEngine] Initializing with model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[omni_engine_base.py:368][0m [OmniEngine] Launching Orchestrator thread with 1 stages
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[initialization.py:452][0m Loaded OmniTransferConfig with 0 connector configurations
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[stage_init_utils.py:807][0m [stage_init] Set moe_backend=triton for Qwen3-Omni stage
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[model.py:761][0m Resolved architecture: Qwen3OmniMoeForConditionalGeneration
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[model.py:2214][0m Using max model len 65536
+[0;36m(APIServer pid=1607635)[0;0m [33mWARNING[0m [90m11-30 19:57:12[0m [90m[model.py:1136][0m Model does not support mm_device_do_normalize, forcing mm_device_do_normalize = False.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[scheduler.py:354][0m Chunked prefill is enabled with max_num_batched_tokens=32768.
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[kernel.py:517][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[stage_utils.py:178][0m Stage 0 logical-to-physical device mapping: 0->0, 1->1
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:12[0m [90m[stage_utils.py:178][0m Stage 0 logical-to-physical device mapping: 0->0, 1->1
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:13[0m [90m[numa_utils.py:140][0m Auto-detected NUMA nodes for GPUs: [0, 0]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:57:13[0m [90m[numa_utils.py:607][0m Launching EngineCore subprocess (local_rank=0, dp_local_rank=0) with numactl --cpunodebind=0 --preferred=0
+W1130 19:57:14.385000 1609253 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 19:57:14.385000 1609253 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 19:57:14.386000 1609253 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 19:57:24[0m [90m[core.py:153][0m Initializing a V1 LLM engine (v0.34.0) with config: model='/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', speculative_config=None, tokenizer='/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=65536, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=qwen3_omni, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [32768], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8], 'max_prefill_cudagraph_capture_tokens': 8, 'decode_cudagraph_capture_request_sizes': [1, 2, 4], 'max_decode_cudagraph_capture_requests': 4, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 8, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='triton', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 19:57:24[0m [90m[multiproc_executor.py:191][0m DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.239.180.106 (local), world_size=2, local_world_size=2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 19:57:24[0m [90m[numa_utils.py:607][0m Launching worker subprocess (local_rank=0, dp_local_rank=None) with numactl --cpunodebind=0 --preferred=0
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 19:57:24[0m [90m[numa_utils.py:607][0m Launching worker subprocess (local_rank=1, dp_local_rank=None) with numactl --cpunodebind=0 --preferred=0
+W1130 19:57:25.771000 1610705 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 19:57:25.772000 1610705 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 19:57:25.772000 1610705 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1130 19:57:25.792000 1610707 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 19:57:25.792000 1610707 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 19:57:25.793000 1610707 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[0;36m(Worker pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:36[0m [90m[parallel_state.py:1935][0m world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_0db15a554e944a7985e7f1eab3595f7d backend=nccl
+[0;36m(Worker pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:36[0m [90m[parallel_state.py:1935][0m world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_0db15a554e944a7985e7f1eab3595f7d backend=nccl
+[0;36m(Worker pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:36[0m [90m[pynccl.py:148][0m vLLM is using nccl==2.30.7
+[0;36m(Worker pid=1610707)[0;0m [33mWARNING[0m [90m11-30 19:57:36[0m [90m[symm_mem.py:67][0m SymmMemCommunicator: Device capability 8.9 not supported, communicator is not available.
+[0;36m(Worker pid=1610705)[0;0m [33mWARNING[0m [90m11-30 19:57:36[0m [90m[symm_mem.py:67][0m SymmMemCommunicator: Device capability 8.9 not supported, communicator is not available.
+[0;36m(Worker pid=1610707)[0;0m [33mWARNING[0m [90m11-30 19:57:36[0m [90m[flashinfer_all_reduce.py:446][0m FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+[0;36m(Worker pid=1610705)[0;0m [33mWARNING[0m [90m11-30 19:57:36[0m [90m[flashinfer_all_reduce.py:446][0m FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+[0;36m(Worker pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:36[0m [90m[cuda_communicator.py:380][0m Using ['CUSTOM', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+[0;36m(Worker pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:36[0m [90m[cuda_communicator.py:380][0m Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+[0;36m(Worker pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:36[0m [90m[parallel_state.py:2394][0m rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+[0;36m(Worker pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[gpu_ar_worker.py:140][0m Using MR v2 OmniARModelRunner for omni AR stage (stage_id=0 model_stage=thinker).
+[0;36m(Worker pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[cuda.py:239][0m NVIDIA Confidential Computing not detected via NVML
+[0;36m(Worker pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[gpu_ar_worker.py:140][0m Using MR v2 OmniARModelRunner for omni AR stage (stage_id=0 model_stage=thinker).
+[0;36m(Worker pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[cuda.py:239][0m NVIDIA Confidential Computing not detected via NVML
+[0;36m(Worker_TP1 pid=1610707)[0;0m [33mWARNING[0m [90m11-30 19:57:37[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP1 pid=1610707)[0;0m [33mWARNING[0m [90m11-30 19:57:37[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [33mWARNING[0m [90m11-30 19:57:37[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [33mWARNING[0m [90m11-30 19:57:37[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[model_runner.py:412][0m Loading model from scratch...
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[cuda.py:608][0m Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[mm_encoder_attention.py:372][0m Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[cuda.py:549][0m Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[flash_attn.py:1131][0m Using FlashAttention version 2
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[base.py:237][0m Using TRITON Unquantized MoE backend out of potential backends: ['FlashInfer TRTLLM', 'FlashInfer CUTLASS', 'TRITON', 'BATCHED_TRITON'].
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[base_loader.py:95][0m Initializing model took 0.467584 seconds
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[weight_utils.py:1154][0m Filesystem type for checkpoints: EXT4. Checkpoint size: 65.68 GiB. Available RAM: 842.37 GiB.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:37[0m [90m[weight_utils.py:1177][0m Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/15 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:   7% Completed | 1/15 [00:00<00:08,  1.68it/s]
+Loading safetensors checkpoint shards:  13% Completed | 2/15 [00:01<00:08,  1.49it/s]
+Loading safetensors checkpoint shards:  20% Completed | 3/15 [00:02<00:08,  1.46it/s]
+Loading safetensors checkpoint shards:  27% Completed | 4/15 [00:02<00:07,  1.48it/s]
+Loading safetensors checkpoint shards:  33% Completed | 5/15 [00:03<00:06,  1.49it/s]
+Loading safetensors checkpoint shards:  40% Completed | 6/15 [00:04<00:06,  1.50it/s]
+Loading safetensors checkpoint shards:  47% Completed | 7/15 [00:04<00:05,  1.49it/s]
+Loading safetensors checkpoint shards:  53% Completed | 8/15 [00:05<00:04,  1.48it/s]
+Loading safetensors checkpoint shards:  60% Completed | 9/15 [00:06<00:04,  1.47it/s]
+Loading safetensors checkpoint shards:  67% Completed | 10/15 [00:06<00:03,  1.48it/s]
+Loading safetensors checkpoint shards:  73% Completed | 11/15 [00:07<00:02,  1.49it/s]
+Loading safetensors checkpoint shards:  80% Completed | 12/15 [00:08<00:02,  1.49it/s]
+Loading safetensors checkpoint shards:  87% Completed | 13/15 [00:08<00:01,  1.64it/s]
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:46[0m [90m[qwen3_omni.py:2046][0m Loaded 1183 weights for Qwen3OmniMoe (stage=thinker)
+Loading safetensors checkpoint shards: 100% Completed | 15/15 [00:08<00:00,  1.74it/s]
+
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:46[0m [90m[qwen3_omni.py:2046][0m Loaded 1183 weights for Qwen3OmniMoe (stage=thinker)
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:46[0m [90m[default_loader.py:543][0m Loading weights took 8.66 seconds
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:46[0m [90m[base.py:286][0m Using MoEPrepareAndFinalizeNoDPEPModular
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:46[0m [90m[base.py:288][0m Using TritonExperts MoE backend
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:47[0m [90m[model_runner.py:441][0m Model loading took 30.04 GiB memory and 10.622247 seconds
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:47[0m [90m[topk_topp_sampler.py:119][0m Using FlashInfer for top-p & top-k sampling.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:47[0m [90m[torch_utils.py:301][0m Reducing Torch threads from 32 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:47[0m [90m[model_runner.py:441][0m Model loading took 30.04 GiB memory and 10.776932 seconds
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 19:57:48[0m [90m[torch_utils.py:301][0m Reducing Torch threads from 32 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 19:57:48[0m [90m[utils.py:419][0m Using LBNHC KV cache layout.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] Qwen2VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+[transformers] Qwen2VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:50[0m [90m[encoder_runner.py:131][0m Encoder cache will be initialized with a budget of 62720 tokens, and profiled with 1 video items of the maximum feature size.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:51[0m [90m[caching.py:368][0m reconstructed serializable fn from standalone compile artifacts. num_artifacts=6 num_submods=49
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:51[0m [90m[decorators.py:326][0m [backbone] Directly load AOT compilation from path /home/chaofan/.cache/vllm/torch_compile_cache/torch_aot_compile/b82e1d9111ef6a9db6eb60c1ec64055b258eca39bc94e5c4e6e7a5f03a7946a1/rank_0_0/model
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:51[0m [90m[monitor.py:62][0m [backbone] torch.compile took 0.43 s in total
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:51[0m [90m[caching.py:368][0m reconstructed serializable fn from standalone compile artifacts. num_artifacts=6 num_submods=49
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:51[0m [90m[decorators.py:326][0m [backbone] Directly load AOT compilation from path /home/chaofan/.cache/vllm/torch_compile_cache/torch_aot_compile/b82e1d9111ef6a9db6eb60c1ec64055b258eca39bc94e5c4e6e7a5f03a7946a1/rank_1_0/model
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:51[0m [90m[monitor.py:62][0m [backbone] torch.compile took 0.47 s in total
+[0;36m(Worker_TP0 pid=1610705)[0;0m [33mWARNING[0m [90m11-30 19:57:51[0m [90m[fused_moe.py:1253][0m Using default MoE config. Performance might be sub-optimal! Config file not found at /home/chaofan/workspaces/mm_reuse_study/envs/vllm-omni/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=384,device_name=NVIDIA_RTX_5880_Ada_Generation.json
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:51[0m [90m[monitor.py:91][0m [backbone] Initial profiling/warmup run took 0.07 s
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:51[0m [90m[monitor.py:91][0m [backbone] Initial profiling/warmup run took 0.11 s
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:53[0m [90m[base.py:402][0m Available KV cache memory: 9.32 GiB (device-level profiling)
+[0;36m(Worker_TP1 pid=1610707)[0;0m [33mWARNING[0m [90m11-30 19:57:53[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP1 pid=1610707)[0;0m [33mWARNING[0m [90m11-30 19:57:53[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [33mWARNING[0m [90m11-30 19:57:53[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [33mWARNING[0m [90m11-30 19:57:53[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:55[0m [90m[moe_prefill_warmup.py:148][0m MoE prefill warmup ran 29 batch sizes (9..4097) in 1.56s.
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:55[0m [90m[moe_prefill_warmup.py:148][0m MoE prefill warmup ran 29 batch sizes (9..4097) in 1.56s.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:55[0m [90m[kernel_warmup.py:294][0m JIT kernel warmup starting.
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:55[0m [90m[kernel_warmup.py:294][0m JIT kernel warmup starting.
+JIT kernel warmup (40 compile keys):   0%|          | 0/4 [00:00<?, ?kernel/s]JIT kernel warmup (40 compile keys): 100%|██████████| 4/4 [00:00<00:00, 42.38kernel/s, _DecoratedTritonJitKernel (8 keys)]
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:55[0m [90m[kernel_warmup.py:304][0m JIT kernel warmup finished in 0.12s.
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:55[0m [90m[kernel_warmup.py:304][0m JIT kernel warmup finished in 0.15s.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:55[0m [90m[qwen_vl_triton_warmup.py:102][0m Warmed M-RoPE Triton kernels.
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:55[0m [90m[qwen_vl_triton_warmup.py:102][0m Warmed M-RoPE Triton kernels.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:56[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key __hidden_states__
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:56[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key hidden_states.layer_24
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:57:56[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key hidden_states.layer_0
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:56[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key __hidden_states__
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:56[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key hidden_states.layer_24
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:57:56[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key hidden_states.layer_0
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 1/4 [00:00<00:00,  9.46it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▌  | 3/4 [00:00<00:00,  9.82it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 4/4 [00:00<00:00,  9.87it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/3 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  67%|██████▋   | 2/3 [00:00<00:00, 11.67it/s]Capturing CUDA graphs (FULL): 100%|██████████| 3/3 [00:00<00:00, 12.00it/s]
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:58:01[0m [90m[model_runner.py:1216][0m Graph capturing finished in 1 secs, took 0.09 GiB
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:58:01[0m [90m[gpu_worker.py:1175][0m Free memory on device (46.79/47.37 GiB) on startup. Desired GPU memory utilization is (0.9, 42.63 GiB). Actual usage is 32.58 GiB for consumed memory (weights + non-torch), 0.85 GiB for peak activation, and 0.09 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=9629117236` (8.97 GiB) to fit into requested memory, or `--kv-cache-memory=14087157760` (13.12 GiB) to fully utilize gpu memory. Current kv cache memory in use is 9.32 GiB.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:58:01[0m [90m[model_runner.py:1216][0m Graph capturing finished in 1 secs, took 0.09 GiB
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:58:01[0m [90m[gpu_worker.py:1175][0m Free memory on device (46.79/47.37 GiB) on startup. Desired GPU memory utilization is (0.9, 42.63 GiB). Actual usage is 32.58 GiB for consumed memory (weights + non-torch), 0.85 GiB for peak activation, and 0.09 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=9629117236` (8.97 GiB) to fit into requested memory, or `--kv-cache-memory=14087157760` (13.12 GiB) to fully utilize gpu memory. Current kv cache memory in use is 9.32 GiB.
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:58:02[0m [90m[jit_monitor.py:87][0m Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:58:02[0m [90m[jit_monitor.py:87][0m Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:58:02[0m [90m[extensible_kv_cache.py:693][0m Memory after warmup: 14.27 GiB free, 0.09 GiB committed to the KV cache, 1.84 GiB kept for transient activations (1.48 GiB allocated at peak, 1.84 GiB of torch reservation growth); 2848 KV cache blocks (8.34 GiB) fit within the requested 42.63 GiB. Torch may reserve up to 37.88 GiB.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [33mWARNING[0m [90m11-30 19:58:02[0m [90m[extensible_kv_cache.py:662][0m gpu_memory_utilization=0.9 caps this instance at 42.63 GiB, keeping 3.04 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:58:02[0m [90m[extensible_kv_cache.py:693][0m Memory after warmup: 14.27 GiB free, 0.09 GiB committed to the KV cache, 1.84 GiB kept for transient activations (1.48 GiB allocated at peak, 1.84 GiB of torch reservation growth); 2848 KV cache blocks (8.34 GiB) fit within the requested 42.63 GiB. Torch may reserve up to 37.88 GiB.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 19:58:02[0m [90m[kv_cache_utils.py:1168][0m GPU KV cache size: 182,272 tokens, Maximum concurrency for 65,536 tokens per request: 2.78x
+[0;36m(Worker_TP1 pid=1610707)[0;0m [32mINFO[0m [90m11-30 19:58:02[0m [90m[extensible_kv_cache.py:536][0m Extended KV cache to 2848 blocks (8.34 GiB).
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 19:58:02[0m [90m[extensible_kv_cache.py:536][0m Extended KV cache to 2848 blocks (8.34 GiB).
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 19:58:02[0m [90m[core.py:451][0m init engine (profile, create kv cache, warmup model) took 14.60 s (compilation: 0.47 s)
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [33mWARNING[0m [90m11-30 19:58:03[0m [90m[scheduler.py:282][0m Using custom scheduler class vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler. This scheduler interface is not public and compatibility may not be maintained. If you have subclassed Scheduler instead of AsyncScheduler, you will see degraded performance due to async scheduling being disabled.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 19:58:04[0m [90m[kernel.py:517][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:04[0m [90m[stage_engine_core_client.py:196][0m [StageEngineCoreClient] stage-0 [rep-0] initializing EngineCore
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:04[0m [90m[stage_engine_core_client.py:256][0m [StageEngineCoreClient] stage-0 [rep-0] EngineCore running
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:08[0m [90m[orchestrator.py:620][0m [Orchestrator] Starting event loop
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:08[0m [90m[orchestrator.py:1586][0m [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 1 LLM replica readers, 0 diffusion pollers
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:08[0m [90m[omni_engine_base.py:401][0m [OmniEngine] Orchestrator ready with 1 stages
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:08[0m [90m[omni_base.py:238][0m [AsyncOmni] AsyncOmniEngine initialized in 55.74 seconds
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:08[0m [90m[omni_base.py:257][0m [AsyncOmni] Initialized with 1 stages for model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:08[0m [90m[factories.py:105][0m Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:08[0m [90m[api_server.py:1041][0m Supported tasks: {'generate'}
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:08[0m [90m[chat_template.py:54][0m Loaded chat template from /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695/chat_template.json
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:08[0m [90m[hf.py:743][0m Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+[transformers] Qwen2VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[base.py:283][0m Multi-modal warmup completed in 0.616s
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[serving.py:108][0m Robot OpenPI serving disabled for model qwen3_omni
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[api_server.py:558][0m Starting vLLM API server 0 on http://0.0.0.0:18501
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:188][0m Available routes are:
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /openapi.json, Methods: GET, HEAD
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /docs, Methods: GET, HEAD
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /docs/oauth2-redirect, Methods: GET, HEAD
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /redoc, Methods: GET, HEAD
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /load, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /version, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /kv_event_sources, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /metrics, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /tokenize, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /detokenize, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/systemone, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/decisions, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /ping, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /ping, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /invocations, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/responses, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/responses/{response_id}, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/responses/{response_id}/cancel, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/completions, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/messages, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/messages/count_tokens, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /generative_scoring, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /scale_elastic_ep, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /is_scaling_elastic_ep, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/chat/completions/render, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/messages/render, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/completions/render, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/responses/render, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/chat/completions/derender, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/completions/derender, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /inference/v1/generate, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /inference/v1/abort_requests, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/chat/completions, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/chat/completions/batch, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/audio/speech, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/audio/speech/batch, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/audio/generate, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/audio/voices, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/audio/voices, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/audio/voices/{name}, Methods: DELETE
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /health, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/models, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/images/generations, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/images/edits, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/images/segmentations, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/videos/segmentations, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/videos/depth, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/videos, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/videos/sync, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/videos, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/videos/{video_id}, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/videos/{video_id}, Methods: DELETE
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/videos/{video_id}/content, Methods: GET
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/omni/sleep, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/omni/wakeup, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:197][0m Route: /v1/run, Methods: POST
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:208][0m Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:208][0m Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:208][0m Route: /v1/realtime/video, Endpoint: streaming_video_output
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:208][0m Route: /v1/realtime, Endpoint: realtime_websocket
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:208][0m Route: /v1/duplex, Endpoint: duplex_websocket
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:09[0m [90m[launcher.py:208][0m Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [1607635]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57690 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57692 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:14[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9a23415b3e6c36ca-8f396cc4 total=0.24s preprocess=0.00s engine=0.24s stages=[0:0.25s]
+INFO:     127.0.0.1:57694 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:15[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8b5154a1581456b9-8d0cd937 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:16[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9a28cd0433792d06-bc9b3eb7 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:17[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-892654ce10e5367a-8490bf9f total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:18[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-82eccd40b66b2bab-93f58b99 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57702 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:19[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-80b1820be11ee6fe-b4c034ae total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57704 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:20[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-93f46688ea10cad6-955139a7 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57706 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:21[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b43dd5c7b41d49c8-a66e7ba7 total=0.14s preprocess=0.00s engine=0.13s stages=[0:0.14s]
+INFO:     127.0.0.1:57708 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:22[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9140dc66691de18b-8955a52e total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:23[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-88c9f7cdc2f3017e-8db7c8d1 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57712 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:24[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b492a1b5c7d44e4b-b8856f0c total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57714 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:25[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-af4c5915f357b9f4-9b07749d total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57716 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:26[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-84bfb6851d6ae7ef-af586676 total=0.66s preprocess=0.00s engine=0.66s stages=[0:0.66s]
+INFO:     127.0.0.1:57718 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:27[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b8395edcbf52776e-a7d9da64 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57720 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:28[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9bc5866f0605534b-ad22e048 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57722 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:29[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a7c3a890ad4c5c27-849d0a76 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:30[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ad75bb8b9925ee67-8db07e1d total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57726 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:31[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8bac11029d7fe185-bda73c96 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57728 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:32[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8c40ba594357c06d-bbb61774 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57730 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:33[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8712e6e19fdac77d-9cda49f7 total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57732 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:34[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bbca985b19eb1f66-979b5e04 total=0.16s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57734 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:35[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bb7afb650b954d82-b61fe6d6 total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57736 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:36[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-87f7bdc05d24b0f2-911f6eb1 total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57738 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:39[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8be430b3cc5e6614-8ccf9359 total=0.21s preprocess=0.00s engine=0.21s stages=[0:0.21s]
+INFO:     127.0.0.1:57740 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:40[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-be453d8d1114f142-9ffde79f total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57742 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:41[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ae8e12764b256929-989c2f93 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57744 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:42[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-95de07151913b970-b5b0ae0d total=0.19s preprocess=0.00s engine=0.18s stages=[0:0.19s]
+INFO:     127.0.0.1:57746 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:43[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-be53d21fde7dc7f2-92a327cb total=0.20s preprocess=0.00s engine=0.20s stages=[0:0.20s]
+INFO:     127.0.0.1:57748 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:44[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b9bd9ac1ffaece45-8d84003e total=0.20s preprocess=0.00s engine=0.20s stages=[0:0.20s]
+INFO:     127.0.0.1:57750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:45[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8d1caf7519f3b965-9f804cb6 total=0.20s preprocess=0.00s engine=0.20s stages=[0:0.20s]
+INFO:     127.0.0.1:57752 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:46[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-87985e34029ca1be-b0d3d9d7 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57756 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:47[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8eff8f461787b494-b091a7d4 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57758 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:48[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8537be3ec56b0bbd-a8186636 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57760 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:49[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9894f639e8b8cb97-822ca083 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57762 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:50[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b5603720ae72eeac-a63db97a total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57764 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:51[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9b6b851ec4cf43c5-ad509ac3 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57766 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:52[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-810a625de8cb58c9-ba6c3df1 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57768 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:53[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9a6a83ecf89b9232-b8c24fa8 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:54[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a9d98df01fd073e7-8c34b816 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57772 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:55[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9346e4807251d848-879caa7e total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:56[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a82dc80ded3c6bbc-b6832be9 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:57[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-98dbbdb9432fb162-ba880c5c total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.17s]
+INFO:     127.0.0.1:57778 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:58[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8d45f75ea6d786f1-86c3fbc1 total=0.16s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57780 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:58:59[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-901deb1c3ddc37eb-ab6828eb total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:00[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-baa07f2565721dc0-9a33769d total=0.16s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57784 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:01[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-84951c1a560a38be-8901fab8 total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:04[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8550dd8a27721080-9910c87e total=0.20s preprocess=0.00s engine=0.20s stages=[0:0.20s]
+INFO:     127.0.0.1:57788 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:05[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a95c4b96747526de-8aac647c total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:57792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:06[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-803a71408136a55e-a0ac34f5 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57794 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:07[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-aa78be2da1f8897a-967b7b98 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57798 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:08[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8a56b6c45ace3dbe-bbbf9016 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:09[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b24e2a9672885178-896fac71 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57802 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:10[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-88f870b55a84870f-ab0c91c9 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57804 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:11[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a8f2ac7c3a18615e-aa3ef282 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57808 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:12[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b6c2116243961bf2-98bb546d total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57810 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:13[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-be2b716436650e9a-aeb47f35 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:14[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8a25bdbcdad2121d-b396ab7e total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57814 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:15[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ac289912e145b459-87f5e725 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:16[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a3e19c8946d1e0f2-bc284513 total=0.64s preprocess=0.00s engine=0.64s stages=[0:0.64s]
+INFO:     127.0.0.1:57818 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:17[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b5c60b5057af86df-8a78732a total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57820 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:18[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b1eff54eb257e6e9-a174a7b3 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57824 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:19[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8667c9db309d6ad5-aa3c147e total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57826 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:20[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-92b9c63ffe23bd23-bac80fd0 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:21[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-989eb0f1de088815-9f086e4a total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57830 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:22[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a721bacf5a2c0f81-a2abb8fa total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57832 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:23[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a24c415d6e057618-bb44ff24 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57834 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:24[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-be281f8de37b484c-b70ace44 total=0.17s preprocess=0.00s engine=0.17s stages=[0:0.17s]
+INFO:     127.0.0.1:57836 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:25[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-af00effdd69552ff-bc5e91ac total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57838 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:26[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8f9cf88beec9b8c6-a767c60a total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57840 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:29[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9730bcd639602493-b7087bb6 total=0.20s preprocess=0.00s engine=0.20s stages=[0:0.20s]
+INFO:     127.0.0.1:57842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:30[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b34e798c60fdac18-8c9488aa total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57844 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:31[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-853c9cadd859179d-acf95243 total=0.17s preprocess=0.00s engine=0.17s stages=[0:0.17s]
+INFO:     127.0.0.1:57848 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:32[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a322b37e538bf91d-91dba8f1 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57850 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:33[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-98e86520c240aceb-aa697885 total=0.18s preprocess=0.00s engine=0.18s stages=[0:0.18s]
+INFO:     127.0.0.1:57852 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:34[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-af669230ee3cc89e-8cf7f055 total=0.20s preprocess=0.00s engine=0.20s stages=[0:0.20s]
+INFO:     127.0.0.1:57854 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:35[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-90a96d9d1da48c75-8343b02e total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:36[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b0495918b1cf5023-a8fd6095 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:37[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-85cb347b0e819084-a227b84c total=0.17s preprocess=0.00s engine=0.17s stages=[0:0.17s]
+INFO:     127.0.0.1:57860 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:38[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ba9c797aacbdea3a-8f5f9df3 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57862 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:39[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9595b50ab5637198-8c555632 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57864 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:40[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9cfcfc93ce47c077-8f42bc9d total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.15s]
+INFO:     127.0.0.1:57866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:41[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9b101fdda134c98b-952d3e2d total=0.15s preprocess=0.00s engine=0.14s stages=[0:0.15s]
+INFO:     127.0.0.1:57868 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:42[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8dc991e233e05350-8ec55cf8 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:43[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-94f9407384640bcf-a8cb01cb total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:44[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ab101c94d650ad96-b8cd0e65 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57874 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:45[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-963d5ad7882292e8-a3b24e25 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57876 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:46[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ad175f7208e1730d-8996daf5 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57880 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:47[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9fd0d6c346a7457a-b7cb9d17 total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:48[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-baee6b26d94847ad-b313b16e total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57884 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:49[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-995192b1c7a8af92-a06e28f4 total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:50[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b99a18d67b0940bd-b7b77198 total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57888 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:51[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8cb492f0f03b75b3-b673a7fa total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:53[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-97344787c444cbd4-9842e294 total=0.21s preprocess=0.00s engine=0.21s stages=[0:0.21s]
+INFO:     127.0.0.1:57892 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:54[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-98340e2172795424-940db438 total=0.13s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:57894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:55[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-97ba3a5969dcc841-ab4d0619 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57896 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:56[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-93d6a246e85679b7-bb3a5c72 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57898 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:57[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8acc16ffa2e4c70e-ace6d4bc total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:58[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a2de930a43221eb4-81c1b7e4 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57902 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 19:59:59[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-94fce75402fa5ff6-afa51a91 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57904 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:00[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a205673ce87c88ca-add90239 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:01[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-abdfb4e074e3fedf-bb5d7894 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57908 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:02[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-829ae44b0469720a-9a2f6c1f total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:03[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b6e14196efd2f449-96448d9b total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.15s]
+INFO:     127.0.0.1:57912 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:04[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8060238f4a95d999-86d6f1ac total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:06[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9731051fc6b65a94-88bdefa7 total=0.65s preprocess=0.00s engine=0.65s stages=[0:0.65s]
+INFO:     127.0.0.1:57916 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:06[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-874164c8ba5200aa-a0282dab total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57918 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:07[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b96cbdd95bb5c232-bc9599a1 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57920 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:08[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-83e40960ce19b72d-ad3d6309 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:09[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ba4e1353a78a0732-8fe6a41d total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:10[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a0495ba3c744b09b-987e0ff4 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:11[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-95552492a685d51a-af0f50c9 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57928 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:12[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b9a3590aca36ba43-bcb32ea7 total=0.16s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57930 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:13[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8b8d87d028709077-bbc30c8f total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57932 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:14[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b1475118608b9ef1-9558265e total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:15[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b97e76f8b841b59f-a215e2e6 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57936 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:18[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9ddc650d78e07811-807ef6fc total=0.21s preprocess=0.00s engine=0.21s stages=[0:0.21s]
+INFO:     127.0.0.1:57938 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:19[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a3563231828ae1db-82c45f52 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:57940 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:20[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8b55ef08ec2fe131-9ad09cf1 total=0.18s preprocess=0.00s engine=0.18s stages=[0:0.18s]
+INFO:     127.0.0.1:57942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:21[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b5dca8c1b9f42f4e-9fb90a9e total=0.18s preprocess=0.00s engine=0.18s stages=[0:0.18s]
+INFO:     127.0.0.1:57944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:22[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8795fdf5b7b9ad1a-8be47364 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57946 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:23[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9c07c3fdebc9dc9c-8b8a1e8e total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57948 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:24[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-95e9355d4dc5fedf-85af381b total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:25[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-89bdf40482387b08-99bfcbfc total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:26[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b9d778c735081599-ab50ee93 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57956 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:27[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b9eb9b007c48b793-a01a6fc5 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:28[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-899999bd1e77dd50-bf583a83 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:29[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bea86dd9e6a6573f-876df551 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+INFO:     127.0.0.1:57964 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:30[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a7ac45c3690a30c2-8a088675 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57966 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:31[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-aa7ebd1726b45005-b0fcb0d5 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:57968 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:32[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8588747f92373ade-9e01993a total=0.16s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57970 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:33[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9a5ddf4fc68d42d0-9464dcae total=0.16s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57972 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:34[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8c3c206e19389c3b-bd756278 total=0.16s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+INFO:     127.0.0.1:57974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:35[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b344ced98ca677ec-99dd82b5 total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57976 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:36[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a6d9c25d6de3cb78-8553ef6e total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.16s]
+INFO:     127.0.0.1:57978 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:37[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9c627980143bb012-bbdbcdec total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.17s]
+INFO:     127.0.0.1:57980 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:38[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-80de0442bb19d257-b000d136 total=0.19s preprocess=0.00s engine=0.19s stages=[0:0.19s]
+INFO:     127.0.0.1:57982 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:39[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-86bce505079150da-ab5686e7 total=0.18s preprocess=0.00s engine=0.18s stages=[0:0.18s]
+INFO:     127.0.0.1:57984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:40[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9c194c0af85129d3-82b01ad0 total=0.16s preprocess=0.00s engine=0.16s stages=[0:0.17s]
+INFO:     127.0.0.1:57986 - "WebSocket /v1/video/chat/stream" [accepted]
+INFO:     connection open
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:41[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-5a5d8f4abce5-92f98291 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:42[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-6c1272f5bffe-80ebf12e total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:42[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-d2fabf2c8c46-9cebf14d total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:43[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-260bdcd99f06-99680f86 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:43[0m [90m[stats.py:957][0m [OmniTiming] req=video-40940898f79c-90e37380 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:43[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.05s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:43[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-d0b5b47e4c1d-9d1d624e total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:43[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-312a7849e36c-82c4215b total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:44[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-42c477ae9e87-9d409a23 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:44[0m [90m[stats.py:957][0m [OmniTiming] req=video-d2bc55774204-b6e1d9f9 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:44[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.05s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:44[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-8e850741479d-b55f6206 total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:44[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-40d25209d13f-acad3a8a total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:45[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-af7fd1ab5430-83c138c1 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:45[0m [90m[stats.py:957][0m [OmniTiming] req=video-5b5272799382-b6704662 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:45[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:45[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-cb55bb05b76c-946ca466 total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:45[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-d3c442e30d79-9210284b total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:46[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-7292c00b7271-b3eeac66 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:46[0m [90m[stats.py:957][0m [OmniTiming] req=video-6e27b7bf5ca5-b9108309 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:46[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:46[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-242a9cb6f99d-8d5b8068 total=0.03s preprocess=0.00s engine=0.03s stages=[0:0.03s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:46[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c16bbf3f6edb-b306e814 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:47[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-bb3216bd04dd-a3fd84c2 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:47[0m [90m[stats.py:957][0m [OmniTiming] req=video-8dfa7a38378e-b4e791c4 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:47[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.05s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:47[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-538b97ec0f1d-a666d853 total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:47[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-ff9beeff1d67-a37661df total=0.09s preprocess=0.00s engine=0.08s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:48[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c4384e88f7de-b150fd4e total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:48[0m [90m[stats.py:957][0m [OmniTiming] req=video-c8668dfd8de0-ba804d63 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:48[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:48[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-55d3ba107150-9b8d8168 total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:48[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-a0ec5308cb3f-b9075e30 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:49[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-f3c59dd7a378-b61fd907 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:49[0m [90m[stats.py:957][0m [OmniTiming] req=video-c8f6704dfce5-8d0333a9 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:49[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:49[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-870f0e70796b-ab899bf7 total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:49[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-8036206c3600-9842aa17 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:50[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-e63ebdcd178f-b6300289 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:50[0m [90m[stats.py:957][0m [OmniTiming] req=video-20822e673ed6-a817491e total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:50[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:50[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-b73e91a5d4ac-a8a69386 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:50[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-09b982b225ad-af493fc8 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:51[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-ca429a92af1e-af673177 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:51[0m [90m[stats.py:957][0m [OmniTiming] req=video-3cddd0e7c6fd-b72eb390 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:51[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.09s first_text=0.08s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:52[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-3e46ea30f362-bf3ec514 total=0.43s preprocess=0.00s engine=0.43s stages=[0:0.43s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:52[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-0912d7b05f07-83d4d6cf total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:52[0m [90m[stats.py:957][0m [OmniTiming] req=video-4449dc9f6ae7-a836794c total=0.09s preprocess=0.00s engine=0.08s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:52[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.09s first_text=0.08s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:52[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-0df0020e229f-b5789f82 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:52[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-ca455618fba4-bc5f4811 total=0.11s preprocess=0.00s engine=0.10s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:53[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-9936ec73ac93-95bbc3c5 total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:53[0m [90m[stats.py:957][0m [OmniTiming] req=video-b69b44b12890-88336932 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:53[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.10s first_text=0.10s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:53[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-11b4191adca8-a737139f total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:53[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-6adb5af0af50-9dfda9e4 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:54[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-e3da1c066270-9911a049 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:54[0m [90m[stats.py:957][0m [OmniTiming] req=video-30c4c4aaffd1-8b066467 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:54[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:54[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-f02ab289211f-a6707ba8 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:54[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-b567d624257b-be928f8a total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:55[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-a3656ed19c62-901e8403 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:55[0m [90m[stats.py:957][0m [OmniTiming] req=video-8e4a1d015c11-97768ba7 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:55[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:56[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-a4646bd22f3d-90134959 total=0.59s preprocess=0.00s engine=0.59s stages=[0:0.59s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:56[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-efcb1642375f-8c720abe total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:56[0m [90m[stats.py:957][0m [OmniTiming] req=video-674b8008d091-a03ec485 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:56[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:56[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-4b1670296b9a-b094ea49 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:56[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-de9d3fdbb8c6-97e82d56 total=0.12s preprocess=0.00s engine=0.11s stages=[0:0.12s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:57[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-00d5bd5d78dc-bc047f5a total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.12s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:57[0m [90m[stats.py:957][0m [OmniTiming] req=video-f26324e74b0b-a32e735f total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:57[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:58[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-b64db7e69b61-9927313f total=0.69s preprocess=0.00s engine=0.69s stages=[0:0.69s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:58[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-409ea600dda3-b98c7ecd total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:58[0m [90m[stats.py:957][0m [OmniTiming] req=video-b304cfd555c5-841c606b total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:58[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:58[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-b7e9d8b5c36a-88462c80 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:58[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-3e1156ded302-ad66f0e3 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:59[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c733ac404664-9b89bae8 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:59[0m [90m[stats.py:957][0m [OmniTiming] req=video-f9d67da68c34-b90fd620 total=0.07s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:59[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:59[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-ac3878128dc3-87722a2b total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:00:59[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-179fafdc6e40-95e6be04 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:00[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-1ac940cbc344-b35bf953 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:00[0m [90m[stats.py:957][0m [OmniTiming] req=video-c7ce2241bc04-8626626c total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:00[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:00[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-e5343bb517e7-b6469498 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:00[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-bc48b9a78bef-ad1cc624 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:01[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-cc646b02c4e2-9a40c810 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:01[0m [90m[stats.py:957][0m [OmniTiming] req=video-d4568b2bf042-aa284025 total=0.07s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:01[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:01[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-e09d708ae08a-b2514102 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:01[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-ba72f73bb642-ab323f13 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:02[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-e521807f9065-894687b3 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:02[0m [90m[stats.py:957][0m [OmniTiming] req=video-0e40378ce357-9f456805 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:02[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:02[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-b8994bc8d119-87458d20 total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:02[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-fe60989db186-b200052d total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:03[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-2fa0b00906de-9a1511f0 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:03[0m [90m[stats.py:957][0m [OmniTiming] req=video-d579abdb5c63-88af15ce total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:03[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:03[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-68235ccf0a03-bb5d404e total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:03[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-4004ac02f149-aeb5e053 total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:04[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-eeb76bc3dc7e-948c06d6 total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:04[0m [90m[stats.py:957][0m [OmniTiming] req=video-302b28a539e8-a78509c2 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:04[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.09s first_text=0.08s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:04[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-7b460ac5ea75-b291e18f total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:04[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-9cfb74e9e0fb-932b181f total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:05[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-daebdc375245-9d7e541e total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:05[0m [90m[stats.py:957][0m [OmniTiming] req=video-0b00296bf073-9dd76698 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:05[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.08s first_audio=-1.00s audio_chunks=0
+INFO:     127.0.0.1:57988 - "WebSocket /v1/video/chat/stream" [accepted]
+INFO:     connection open
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:06[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-cb3ddba7c468-8af459b6 total=0.09s preprocess=0.00s engine=0.08s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:06[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-95cac8a46cbc-a31b125e total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:07[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-da7088ffcf35-b5cee812 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:07[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-dfab0c46ba98-a392a9d4 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:08[0m [90m[stats.py:957][0m [OmniTiming] req=video-2d9ae935d22d-89dcf0d7 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:08[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:08[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-cbcf610ef57f-b65d5779 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:08[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-842d6c9df2da-92e7a353 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:08[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-bdcec6ede8fa-91e992f2 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:09[0m [90m[stats.py:957][0m [OmniTiming] req=video-5bc4191c4949-82fd6194 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:09[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.05s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:09[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-230fa453e521-8451293d total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:09[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-4d87d6017cf2-bb7c0f90 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:09[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-716c9eaecd71-8e71ecf2 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:10[0m [90m[stats.py:957][0m [OmniTiming] req=video-ff28ee53a5cd-8239f57a total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:10[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.05s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:10[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c1bf545308d9-b9fda440 total=0.18s preprocess=0.00s engine=0.18s stages=[0:0.18s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:10[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-513bde891364-8f865081 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:10[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-9b4ce9c81a9f-bef587ee total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:11[0m [90m[stats.py:957][0m [OmniTiming] req=video-1a9dbb48edfd-b88e7fda total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:11[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:11[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-68e6441319ab-85b3974c total=0.03s preprocess=0.00s engine=0.03s stages=[0:0.03s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:11[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-dad38084df4d-ad11fc66 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:11[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-79a9a7a76663-b23d56a6 total=0.09s preprocess=0.00s engine=0.08s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:12[0m [90m[stats.py:957][0m [OmniTiming] req=video-8fef9c2643a7-919e7433 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:12[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:12[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-af980d8dc6af-b6c0f66f total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:12[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-b549ace1f19a-b029688e total=0.09s preprocess=0.00s engine=0.08s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:12[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-d7251518ba52-b8c3f6dd total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:13[0m [90m[stats.py:957][0m [OmniTiming] req=video-879f93ad9a9a-98b34c32 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:13[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:13[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-247231911fd1-91bb5bda total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:13[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-5b815bc644fb-81c88f60 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:13[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-eb513ed38570-a715fe67 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:14[0m [90m[stats.py:957][0m [OmniTiming] req=video-225f1f3dee1d-a8a4b6f3 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:14[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:14[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-ff292a6a3eab-b5d3753a total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:14[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-3c2ed7fbe836-aa099c2e total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:14[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-a214668457c6-a4108676 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:15[0m [90m[stats.py:957][0m [OmniTiming] req=video-2ee8487305c3-8aed151f total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:15[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:15[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-8191a03d1e1c-a19512ce total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:15[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-5306ac5f63e7-8c11ae48 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:15[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-1a9296a9615d-af9e0db4 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:16[0m [90m[stats.py:957][0m [OmniTiming] req=video-fa7eff757ed2-9689ee00 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:16[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:16[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-30e68881bf79-89b11035 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:16[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-b6ed9bb4095e-9d55f8ca total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:16[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-94510b172804-b0672d7b total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:17[0m [90m[stats.py:957][0m [OmniTiming] req=video-e4bfa2beb46f-a955a919 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:17[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:17[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-f7156ef1a0e0-8aa3f55e total=0.06s preprocess=0.00s engine=0.05s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:17[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-572f423fec33-a2a8b0bb total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:17[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-a78c5a1a629e-abca45b8 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:18[0m [90m[stats.py:957][0m [OmniTiming] req=video-87c67f69a16d-a0c38b2b total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:18[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:18[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c6ea3e272f26-ae93e1ab total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:18[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-6952b8b11642-96e4abd2 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:18[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-e7cae591271f-aff809d3 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:19[0m [90m[stats.py:957][0m [OmniTiming] req=video-ceec4ba4adea-9768193e total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:19[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:19[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-daef4e0f882c-87e03939 total=0.53s preprocess=0.00s engine=0.53s stages=[0:0.53s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:20[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-64a94a2868cc-8f465317 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:20[0m [90m[stats.py:957][0m [OmniTiming] req=video-35558585defa-8c77eaf3 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:20[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:20[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-62c5da9c691c-83373faf total=0.58s preprocess=0.00s engine=0.58s stages=[0:0.58s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:21[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-85300af46b61-9e48a452 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:21[0m [90m[stats.py:957][0m [OmniTiming] req=video-af2ddc648512-9e854f17 total=0.07s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:21[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:21[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c3273e2ab343-995468aa total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:21[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-258b557d30b8-8885708f total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:21[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-050558c6739c-b4159aeb total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:22[0m [90m[stats.py:957][0m [OmniTiming] req=video-63a07e55ade5-8708c6e3 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:22[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:22[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-1a7c4fdaa32e-84b0f621 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:22[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c0deca4b6218-b73c08bf total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:22[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-22d66d617d89-af2ba380 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:23[0m [90m[stats.py:957][0m [OmniTiming] req=video-e2beb557e38a-9b79516a total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:23[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:23[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-2911b786a9b5-bda4a9b0 total=0.06s preprocess=0.00s engine=0.05s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:23[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-802341b1eaa5-a664c0e1 total=0.10s preprocess=0.00s engine=0.09s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:23[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-762262b2eccf-beba5781 total=0.10s preprocess=0.00s engine=0.09s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:24[0m [90m[stats.py:957][0m [OmniTiming] req=video-74992e45db17-8922ee14 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:24[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:24[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-017eea84cead-a3e2831c total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:24[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-a572bae067ad-a1565c2f total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:24[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-3ce01365fffb-a9938130 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:25[0m [90m[stats.py:957][0m [OmniTiming] req=video-ac6948c65fca-bd659d08 total=0.07s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:25[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-bda178a40f85-b19acd79 total=0.81s preprocess=0.00s engine=0.81s stages=[0:0.82s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[orchestrator.py:908][0m [Orchestrator] Aborted request(s) ['video-warmup-c761c8735605-99c80c5c']
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[async_omni_base.py:633][0m [AsyncOmni] Aborted request(s) video-warmup-c761c8735605-99c80c5c
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[async_omni.py:408][0m [AsyncOmni] Request video-warmup-c761c8735605-99c80c5c aborted.
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[async_omni_base.py:633][0m [AsyncOmni] Aborted request(s) 
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[stats.py:957][0m [OmniTiming] req=video-fa36027abba1-b8d320c0 total=0.17s preprocess=0.00s engine=0.17s stages=[0:0.18s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.18s first_text=0.18s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-2ec212d5f492-9ec85700 total=0.07s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-b7e480b68ebc-93a62201 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:26[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-fe998947cf30-9fa0032b total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:27[0m [90m[stats.py:957][0m [OmniTiming] req=video-274bc166d492-9de0a6c9 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:27[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:27[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-33db942e697d-8eb2c54a total=0.04s preprocess=0.00s engine=0.04s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:27[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-a58091118a6d-8692847b total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:27[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-987f6dfa55b8-b6b4710f total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:28[0m [90m[stats.py:957][0m [OmniTiming] req=video-405d7614280e-a5ba7919 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:28[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:28[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-5fb2e50bdbb4-ba309423 total=0.21s preprocess=0.00s engine=0.21s stages=[0:0.21s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:28[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-368237d5757a-8b47f1cb total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:28[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-79660ec90c5c-a0f15601 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:29[0m [90m[stats.py:957][0m [OmniTiming] req=video-be4365ce664f-a172f406 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:29[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.08s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:29[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-517ac0155972-a95ac13b total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:29[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-27d85cb6f936-aeb30921 total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:29[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-aefc436977e2-bd66f68a total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:30[0m [90m[stats.py:957][0m [OmniTiming] req=video-e65663fe70ef-b9ce824a total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:30[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.07s first_audio=-1.00s audio_chunks=0
+INFO:     127.0.0.1:57992 - "WebSocket /v1/video/chat/stream" [accepted]
+INFO:     connection open
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:30[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-410399872d71-9f3f6a62 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:31[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-44d87714c67e-b0254c85 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:31[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-9f9826abde6c-aa539ba2 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:32[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c46fc414e7b6-9fdb0fd1 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:32[0m [90m[stats.py:957][0m [OmniTiming] req=video-3a4070794c10-9b6e9f7a total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:32[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:32[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-09567b8df0f1-b804592a total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:33[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-82b4f87fb03d-84e8dc4f total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:33[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-315708bfbe22-b17a09d3 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:33[0m [90m[stats.py:957][0m [OmniTiming] req=video-ff725dde63cc-85d9b461 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:33[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.05s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:33[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-fae925ff3018-a6a1cac3 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:34[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-79f84a479799-b0a4b54d total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:34[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c67cd8accfe4-92164d8e total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:34[0m [90m[stats.py:957][0m [OmniTiming] req=video-ba34feb7a379-a01d551b total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:34[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.05s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:35[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-7e2a9a15b749-a5242e1f total=0.18s preprocess=0.00s engine=0.18s stages=[0:0.18s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:35[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-212a2ae306d0-96fb3e23 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:35[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-6caed4ddb4f2-a2060154 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:35[0m [90m[stats.py:957][0m [OmniTiming] req=video-bd362553f5ae-a5e7a7c0 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:35[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:35[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-ed71003a0dee-a141a498 total=0.03s preprocess=0.00s engine=0.03s stages=[0:0.03s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:36[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-d3324e4878fe-ac95eed5 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:36[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-510650066788-bc504d5a total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:36[0m [90m[stats.py:957][0m [OmniTiming] req=video-93b511b48ee0-9da9fc93 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:36[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:36[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-07e68dacf560-bcddb59c total=0.06s preprocess=0.00s engine=0.05s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:37[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-9e66bd2e480b-9dd56553 total=0.09s preprocess=0.00s engine=0.08s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:37[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-8015c55acfec-90af28e0 total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:37[0m [90m[stats.py:957][0m [OmniTiming] req=video-5d6e7f2ba9ff-b0182caa total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:37[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:38[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-67e1146b6ff4-9261c10a total=0.16s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:38[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-1f4a266062e0-a49136fe total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:38[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-ae4d7e70c134-9a48dd77 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:38[0m [90m[stats.py:957][0m [OmniTiming] req=video-54620602be39-aee5cb6e total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:38[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:38[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-cbf0a89739f5-a661406f total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:39[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-fbbdfe3388f9-85f6590c total=0.10s preprocess=0.00s engine=0.09s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:39[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-15e18078decd-9c0fb3cf total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:39[0m [90m[stats.py:957][0m [OmniTiming] req=video-eb87b8452a99-98242855 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:39[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:39[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-20514a520abc-9e73ae92 total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:40[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-05a66748c464-a1678dd5 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:40[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-4f60ccf65e02-9bd9ae2f total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:40[0m [90m[stats.py:957][0m [OmniTiming] req=video-e03084f85f63-bb0dd46f total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:40[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:41[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-fc1346bd8274-9c38c0e2 total=0.40s preprocess=0.00s engine=0.40s stages=[0:0.40s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:41[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-2b6a6203d4d8-95322a17 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:41[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-5981f1a4061b-8285e346 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:41[0m [90m[stats.py:957][0m [OmniTiming] req=video-1e607ba21c75-87d9b1cf total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:41[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.06s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:41[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-0daa35ca2d24-bf5ccf2a total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:42[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-467cbfe10550-a1b462d7 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:42[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-b23b6b2a2ddb-9332bff7 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:42[0m [90m[stats.py:957][0m [OmniTiming] req=video-b13472312a70-b305b708 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:42[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:42[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-e82fc846ee22-b3683281 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:43[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-dcada8414786-a1d112c7 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:43[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-4718cb9799a2-af7b75fa total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:43[0m [90m[stats.py:957][0m [OmniTiming] req=video-09f56aa9f3fb-a1dea380 total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:43[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:44[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-f511b83f807c-9653ab4b total=0.54s preprocess=0.00s engine=0.54s stages=[0:0.54s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:44[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-4681e1c6b33d-bd12f02f total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:44[0m [90m[stats.py:957][0m [OmniTiming] req=video-fdf1caf0dc11-bfbb6146 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:44[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:45[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-09c94c85bd83-bca33428 total=0.58s preprocess=0.00s engine=0.58s stages=[0:0.58s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:45[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-e72e75ea4c22-ba46390f total=0.15s preprocess=0.00s engine=0.14s stages=[0:0.15s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:45[0m [90m[stats.py:957][0m [OmniTiming] req=video-541c8c1ffc47-b6411ce8 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:45[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:45[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c905173dbb43-af8238a6 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:46[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-4515ccdb13f8-8ab8621f total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:46[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-2636542bd8b4-9014f60e total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.09s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:46[0m [90m[stats.py:957][0m [OmniTiming] req=video-dde81bc9ed64-bdcb6dc2 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:46[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:46[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-5c9b47695607-827bb45b total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:47[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-4dda52be12f3-82abe1b3 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:47[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-1eea59b59b90-9775db2f total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:47[0m [90m[stats.py:957][0m [OmniTiming] req=video-25e440cf8df2-90f07cfa total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:47[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:47[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-e0e7a4fbdd02-80dfd8ef total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:48[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-f151515a57d1-91171072 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:48[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-40c7f8fe1a6b-adc37df0 total=0.09s preprocess=0.00s engine=0.09s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:48[0m [90m[stats.py:957][0m [OmniTiming] req=video-07e00901ad3f-bdb7e2df total=0.08s preprocess=0.00s engine=0.08s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:48[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.08s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:48[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-d0b6e6c1022c-b5f4ff39 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:49[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-0a21202e9c96-9bd2905e total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:49[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-a8da395883e3-9baffcc3 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:49[0m [90m[stats.py:957][0m [OmniTiming] req=video-ec8e2fc2ac28-88b27192 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:49[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.06s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:50[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-da7307815948-9d249383 total=0.83s preprocess=0.00s engine=0.82s stages=[0:0.83s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:50[0m [90m[orchestrator.py:908][0m [Orchestrator] Aborted request(s) ['video-warmup-2172915b392e-b3c9f477']
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:50[0m [90m[async_omni_base.py:633][0m [AsyncOmni] Aborted request(s) video-warmup-2172915b392e-b3c9f477
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:50[0m [90m[async_omni.py:408][0m [AsyncOmni] Request video-warmup-2172915b392e-b3c9f477 aborted.
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:50[0m [90m[async_omni_base.py:633][0m [AsyncOmni] Aborted request(s) 
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:50[0m [90m[stats.py:957][0m [OmniTiming] req=video-8aacb57d0df4-b478b996 total=0.16s preprocess=0.00s engine=0.15s stages=[0:0.16s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:50[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.16s first_text=0.16s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:51[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-d06a3a248eb6-a78837c5 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:51[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-0ded890602d8-bb392fe7 total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:51[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-aa2472a7e9ea-ab9f91ee total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:51[0m [90m[stats.py:957][0m [OmniTiming] req=video-a17df5a85ca6-800c024b total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:51[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.07s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:51[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-c460895f05e1-8669bb36 total=0.05s preprocess=0.00s engine=0.05s stages=[0:0.05s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:52[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-0d794485eac8-8a72a743 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.10s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:52[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-d354db9d83a0-b9d8a687 total=0.10s preprocess=0.00s engine=0.10s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:52[0m [90m[stats.py:957][0m [OmniTiming] req=video-b0c74de7ab24-8b926a8b total=0.08s preprocess=0.00s engine=0.07s stages=[0:0.08s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:52[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.08s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:53[0m [90m[orchestrator.py:908][0m [Orchestrator] Aborted request(s) ['video-warmup-28c139b7980a-980a439c']
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:53[0m [90m[async_omni_base.py:633][0m [AsyncOmni] Aborted request(s) video-warmup-28c139b7980a-980a439c
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:53[0m [90m[async_omni.py:408][0m [AsyncOmni] Request video-warmup-28c139b7980a-980a439c aborted.
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:53[0m [90m[async_omni_base.py:633][0m [AsyncOmni] Aborted request(s) 
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[stats.py:957][0m [OmniTiming] req=video-1bfc5b720f1a-83447af2 total=0.19s preprocess=0.00s engine=0.19s stages=[0:0.19s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.19s first_text=0.19s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-7b7008866f82-8a578701 total=0.06s preprocess=0.00s engine=0.06s stages=[0:0.06s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-fbd35a7fd2c3-baabe740 total=0.11s preprocess=0.00s engine=0.10s stages=[0:0.11s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[stats.py:957][0m [OmniTiming] req=video-warmup-06378c3d5ec7-a8e73321 total=0.11s preprocess=0.00s engine=0.11s stages=[0:0.12s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[stats.py:957][0m [OmniTiming] req=video-8bbf82426050-863cfa1a total=0.07s preprocess=0.00s engine=0.07s stages=[0:0.07s]
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[video_stream_base.py:1135][0m [TIMING] mode=on total=0.08s first_text=0.07s first_audio=-1.00s audio_chunks=0
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[orchestrator.py:908][0m [Orchestrator] Aborted request(s) ['video-warmup-e111d9b5e236-af63ba0a']
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[async_omni_base.py:633][0m [AsyncOmni] Aborted request(s) video-warmup-e111d9b5e236-af63ba0a
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[async_omni.py:408][0m [AsyncOmni] Request video-warmup-e111d9b5e236-af63ba0a aborted.
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:54[0m [90m[async_omni_base.py:633][0m [AsyncOmni] Aborted request(s) 
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[launcher.py:256][0m [shutdown] API server: shutdown triggered
+[0;36m(Worker_TP0 pid=1610705)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[multiproc_executor.py:978][0m Parent process exited, terminating worker queues
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[multiproc_executor.py:614][0m [shutdown] Executor: waiting for worker exit count=2
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[launcher.py:269][0m [shutdown] API server: stopping engine client mode=abort timeout=0s
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[omni_base.py:789][0m [AsyncOmni] Shutting down
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[omni_engine_base.py:992][0m [OmniEngine] Shutting down Orchestrator
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[orchestrator.py:817][0m [Orchestrator] Received shutdown signal
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[orchestrator.py:4006][0m [Orchestrator] Shutting down all 1 client(s)
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[core_client.py:822][0m [shutdown] MPClient: start timeout=default
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[core_client.py:824][0m [shutdown] MPClient: stopping engine manager
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:01:55[0m [90m[utils.py:628][0m [shutdown] Process manager: send sigterm to process StageEngineCoreProc_stage0_replica0
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=1609253)[0;0m [32mINFO[0m [90m11-30 20:01:59[0m [90m[multiproc_executor.py:621][0m [shutdown] Executor: all workers exited gracefully
+[0;36m(APIServer pid=1607635)[0;0m [33mWARNING[0m [90m11-30 20:02:00[0m [90m[utils.py:648][0m [shutdown] Process manager: force killing remaining processes count=1
+[0;36m(APIServer pid=1607635)[0;0m [33mWARNING[0m [90m11-30 20:02:00[0m [90m[utils.py:653][0m [shutdown] Process manager: force killing remaining process StageEngineCoreProc_stage0_replica0 pid 1609253
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:02:00[0m [90m[core_client.py:826][0m [shutdown] MPClient: engine manager stopped
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:02:00[0m [90m[core_client.py:827][0m [shutdown] MPClient: cleaning up background resources
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:02:00[0m [90m[core_client.py:829][0m [shutdown] MPClient: complete
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:02:00[0m [90m[stage_pool.py:2230][0m [StagePool] Stage 0 replica 0 shut down
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:02:00[0m [90m[launcher.py:278][0m [shutdown] API server: engine client stopped
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:02:00[0m [90m[launcher.py:281][0m [shutdown] API server: signalling HTTP server shutdown
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:02:00[0m [90m[launcher.py:304][0m [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+[0;36m(APIServer pid=1607635)[0;0m [32mINFO[0m [90m11-30 20:02:00[0m [90m[omni_base.py:789][0m [AsyncOmni] Shutting down

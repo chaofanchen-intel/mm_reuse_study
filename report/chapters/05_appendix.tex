@@ -118,6 +118,26 @@ S3 每次新图 & 359 / 919 & 364 / 950 & 275 / 873 \\
 \takeaway{两框架的复用节省量同量级。M* 独有的收益是编码器放置（每 token 14.0 ms）；C4 的 112 ms 是在抵消 M* 自身的 walk 开销。}
 \end{frame}
 
+\begin{frame}[t]{附录 A6：常驻指令 + 视频流，预热（5880）}
+\tiny\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{4pt}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.5\textwidth}\gfiveTableWa\end{column}
+\begin{column}{0.48\textwidth}\gfiveTableWb\par\vspace{6pt}
+\scriptsize 首 token 中位数（ms）。“换指令”= 14 s 后第一个提问（28 帧）；稳态 = 其余提问。每格 3 个会话、约 69 个提问。长度：short 约 20 token，long 约 700--800，xlong 约 3100。“正确”按各会话随机的场景颜色核对，变体之间的差别主要来自场景抽样。\end{column}
+\end{columns}
+\takeaway{数据：results/g5-long/5880/summary.md；表由 report/figs/g5\_figs.py 从 summary.json 生成。}
+\end{frame}
+
+\begin{frame}[t]{附录 A7：常驻指令 + 视频流，不预热（5880）}
+\tiny\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{4pt}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.5\textwidth}\gfiveTableQa\end{column}
+\begin{column}{0.48\textwidth}\gfiveTableQb\par\vspace{6pt}
+\scriptsize vLLM-Omni 2 卡（TP2），M* 3 卡（TP2 + 编码器单独一卡）。所有记录在测量时卡上没有其他进程。M* 在 v0.3.0（f63242ff）加研究补丁上测得。\end{column}
+\end{columns}
+\takeaway{不预热时两边差距在 $-$7--32 ms；指令位置的影响与预热时相同。}
+\end{frame}
+
 \begin{frame}[t]{附录 B1：测量方法}
 \scriptsize\def\codesize{\relax}
 \renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
@@ -141,7 +161,7 @@ S3 每次新图 & 359 / 919 & 364 / 950 & 275 / 873 \\
   \item \kw{正确性}：temperature 为 0；每项改动与未改动的服务逐字比较（探针 \code{eq\_frames}、\code{eq\_c4}）。
   \item \kw{答案可判定}：颜色问题有确定答案，正确率按可判定的提问计。
   \item \kw{闸门（测量前写定）}：延迟上界 / TTFT $\geq$ 5\% 且上界 $\geq$ 10 ms；吞吐上界 / 每请求 GPU 时间 $\geq$ 5\%。M1 通过；之后的改动以测量结果为准。
-  \item \kw{版本}：5880 基线为 M* 2c8ffde8 加补丁；B70 为 M* v0.3.0（f63242ff）加补丁；vLLM-Omni 为 v0.34.0。
+  \item \kw{版本}：5880 场景一到四为 M* 2c8ffde8 加补丁，场景五为 v0.3.0（f63242ff）加补丁；B70 为 v0.3.0（f63242ff）加补丁；vLLM-Omni 为 v0.34.0。上游 12-01 重新发布 v0.3.0（d9fd26d7，多 3 个提交：语音分块、安装标记、CUDA 镜像），不碰任何补丁文件，文本输出路径不变；源码与补丁已同步到该版本。
 \end{itemize}
 \takeaway{5880 上的 v0.3.0 尚未整轮复测，见“后续工作与未决问题”。}
 \end{frame}
@@ -188,6 +208,7 @@ C1 & \code{MSTAR\_C1=1} & 211 \\
 C2 & \code{MSTAR\_C2=1}，配置 \code{..\_enc2\_c2.yaml} & 110 \\
 C3 & \code{node\_groups}（配置，无补丁） & -- \\
 C4 & \code{MSTAR\_C4=1}；客户端 \code{bench/stream.py --c4} & 136 \\
+C6 & \code{MSTAR\_C6=1}（需 C4） & 15 \\
 V1 & \code{VLLM\_OMNI\_AUDIO\_WARMUP=1} & vLLM-Omni 补丁 \\
 W & 客户端（\code{bench/} 中的客户端，不改框架） & -- \\
 \bottomrule
@@ -207,8 +228,9 @@ W & 客户端（\code{bench/} 中的客户端，不改框架） & -- \\
 启动 M* 服务（5880） & \code{scripts/serve\_mstar\_cuda.sh --name mstar-bagel --model bagel --config configs/bagel\_mstar\_i2t.yaml --gpus 1 --port 18301 --out <目录> --wait} \\
 BAGEL（B70） & \code{scripts/run\_g1\_bagel\_xpu.sh}；\code{scripts/run\_g4\_bagel\_upload\_xpu.sh} \\
 摄像头流与多会话（5880） & \code{scripts/run\_g3\_stream\_cuda.sh}；\code{scripts/run\_e2\_multi\_cuda.sh} \\
+常驻指令 + 视频流（5880） & \code{scripts/run\_g5\_long\_cuda.sh}；C6 逐字对照 \code{scripts/run\_g5\_exact\_cuda.sh}；汇总 \code{python -m bench.monitor\_summary} \\
 汇总 & \code{python3 -m bench.summarize <records.jsonl>}；\code{bench/stream\_summary.py}；\code{bench/stream\_multi\_summary.py} \\
-结果 & \code{results/g1/B70/summary.md}；\code{results/g4-bagel-upload/B70/summary.md}；\code{results/g3-stream/5880/summary-c4.md}；\code{results/e2-multi/5880/summary.md} \\
+结果 & \code{results/g1/B70/summary.md}；\code{results/g4-bagel-upload/B70/summary.md}；\code{results/g3-stream/5880/summary-c4.md}；\code{results/e2-multi/5880/summary.md}；\code{results/g5-long/5880/summary.md} \\
 \bottomrule
 \end{tabularx}
 \takeaway{设计与补丁说明见 docs/DESIGN.md 与 patches/README.md；每个实验目录的 NOTES.md 记录有效性。}

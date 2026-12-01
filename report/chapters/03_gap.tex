@@ -96,7 +96,7 @@
 
 % ---------------------------------------------------------------- walk 从哪来
 \begin{frame}[t]{多出的 walk 从哪来：同一个 48 帧提问在各版本下的 walk}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny,
+\begin{tikzpicture}[x=1cm,y=.8cm,font=\tiny,
   w/.style={draw=Teal,fill=Teal!14,rounded corners=1.5pt,minimum height=.42cm,inner sep=1pt,align=center,line width=.6pt},
   ws/.style={draw=Teal,fill=white,dashed,rounded corners=1.5pt,minimum height=.42cm,inner sep=1pt,align=center,line width=.6pt}]
   \def\X{2.9}
@@ -127,14 +127,19 @@
   \node[ws,minimum width=3.9cm,anchor=west] (c1) at ([xshift=.12cm]c0.east) {已预热的帧 1--47（1 组，跳过）};
   \node[w,minimum width=2.0cm,anchor=west] (c2) at ([xshift=.12cm]c1.east) {新帧 + 问题};
   \node[anchor=west,font=\scriptsize\bfseries] at (12.2,1.2) {3};
+  % C6
+  \node[anchor=east,font=\scriptsize\bfseries] at (\X-.15,0.5) {+ C6（新帧并入）};
+  \node[w,minimum width=1.3cm,anchor=west,fill=Red!12,draw=Red] (d0) at (\X,0.5) {系统提示};
+  \node[w,minimum width=6.02cm,anchor=west] (d1) at ([xshift=.12cm]d0.east) {帧 1--47 组内跳过 + 新帧 + 问题（只算新帧与问题）};
+  \node[anchor=west,font=\scriptsize\bfseries] at (12.2,0.5) {2};
   \node[anchor=south,font=\tiny\bfseries,text=Muted] at (12.35,4.75) {walk 数};
   % 图例
-  \node[w,minimum width=.5cm,anchor=west] at (\X,0.45) {};
-  \node[anchor=west] at (\X+.6,0.45) {要计算的 walk};
-  \node[ws,minimum width=.5cm,anchor=west] at (\X+2.5,0.45) {};
-  \node[anchor=west] at (\X+3.1,0.45) {整段命中、不计算，仍要一次往返（约 17 ms）};
-  \node[w,minimum width=.5cm,anchor=west,fill=Red!12,draw=Red] at (\X+8.1,0.45) {};
-  \node[anchor=west] at (\X+8.7,0.45) {C1 加的一步};
+  \node[w,minimum width=.5cm,anchor=west] at (\X,-0.15) {};
+  \node[anchor=west] at (\X+.6,-0.15) {要计算的 walk};
+  \node[ws,minimum width=.5cm,anchor=west] at (\X+2.5,-0.15) {};
+  \node[anchor=west] at (\X+3.1,-0.15) {整段命中、不计算，仍要一次往返（约 17 ms）};
+  \node[w,minimum width=.5cm,anchor=west,fill=Red!12,draw=Red] at (\X+8.1,-0.15) {};
+  \node[anchor=west] at (\X+8.7,-0.15) {C1 加的一步};
 \end{tikzpicture}
 \vspace{2pt}
 
@@ -207,8 +212,8 @@ walk 的来源 & 说明 \\
 \rowcolor{Mist}
 方向 & 去掉什么 & 需要改什么 & 状态 \\
 \midrule
-合并 walk（16 帧一组、预热帧合一组） & walk 的个数 & 模型参数（M3）；数据进程与客户端（C4） & \textcolor{Teal}{\textbf{已做}} \\
-已覆盖的 walk 整段不进调度 & 每个约 17 ms & Thinker 的 KV 游标与位置推进、调度器 & 未做 \\
+合并 walk（16 帧一组、预热帧合一组、新帧并入预热组） & walk 的个数 & 模型参数（M3）；数据进程与客户端（C4）；分组规则（C6，15 行） & \textcolor{Teal}{\textbf{已做}} \\
+已覆盖的 walk 整段不进调度 & 每个约 17 ms & 摄像头会话已由 C6 绕开（并进同一 walk）；一般情况仍需改 Thinker 的 KV 游标与位置推进、调度器 & 部分 \\
 覆盖数随 Thinker 步报告给调度器 & C1 多出的一步与原型通道 & 调度器与 Thinker 的步报告 & 未做 \\
 KV 池满时为图像尾部半页淘汰一个旧页 & B70 980 每次 +54--67 ms & KV 管理器（\code{\_cache\_image\_end}） & 未做 \\
 B70 上开启加速图 & 每个 walk 约 50 ms（5880 为 12--25 ms） & 依赖 XPU 上图捕获的支持 & 未测 \\
@@ -219,5 +224,5 @@ B70 上开启加速图 & 每个 walk 约 50 ms（5880 为 12--25 ms） & 依赖 
 \begin{nbox}{Orange}{vLLM-Omni 为什么没有这部分开销}
 调度器每步把所有请求未计算的 token 拼成一批，编码器只为未命中的图运行，命中部分不产生任何步。代价是模型无法控制粒度与放置（编码器不能放到另一张卡）。
 \end{nbox}
-\takeaway{第一项已经证明有效（48 帧 232 $\to$ 120 ms）；第二、四项是让单图场景追平 vLLM-Omni 的关键，预计各省一个 walk。}
+\takeaway{第一项已经证明有效（48 帧 232 $\to$ 120 ms；C6 再省 7--13 ms）；C1 的开头一步与第四项是让单图场景追平 vLLM-Omni 的关键，预计各省一个 walk。}
 \end{frame}

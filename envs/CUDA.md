@@ -65,6 +65,6 @@ source scripts/env_cuda_vllm_omni.sh    # vLLM-Omni：CUDA_HOME、nvcc、ninja
 | 驱动 | 580.178.04 |
 | GPU | 8 × NVIDIA RTX 5880 Ada Generation（compute capability 8.9；FlashInfer sm89） |
 | 系统 Python | 3.12.3 |
-| envs/mstar | M\* `v0.3.0`（`f63242ff`），mstar-ai 0.3.0，mstar-rust 0.2.0；torch 2.10.0+cu130，CUDA 13.0，8 张 GPU 可见，flash_attn 2.8.3，mstar-server 已编译 |
+| envs/mstar | M\* `v0.3.0`（重新发布后的 `d9fd26d7`，2026-12-01 同步；此前为 `f63242ff`），mstar-ai 0.3.0（editable），mstar-rust 0.2.0（上游 3 个新提交未改 `rust/src`，扩展不用重装）；torch 2.10.0+cu130，CUDA 13.0，8 张 GPU 可见，flash_attn 2.8.3，mstar-server 2026-12-01 按新源码重新编译（`rust/server`，`cargo build --release --locked`） |
 | envs/vllm-omni | torch 2.14.0+cu130，vllm 0.34.0，vllm_omni 导入成功，flashinfer 0.7.3、cubin 与 sm89 JIT cache 已安装 |
 | 检查 | `scripts/check_envs_cuda.sh` 通过（2026-11-29）：M\*、vLLM-Omni 导入成功，8 张 GPU 可见，flash-attn/FlashInfer 与 mstar-server 检查通过 |
