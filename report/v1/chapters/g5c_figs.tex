@@ -1,0 +1,172 @@
+% 由 report/v1/figs/g5c_figs.py 从 results/g5-window/5880/summary.json 生成，勿手改
+
+\newcommand{\gsixWinQ}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \draw[Line,line width=.3pt] (0,0.000) -- (6.68,0.000); \node[anchor=east,text=Muted] at (-0.08,0.000) {0};
+  \draw[Line,line width=.3pt] (0,0.450) -- (6.68,0.450); \node[anchor=east,text=Muted] at (-0.08,0.450) {200};
+  \draw[Line,line width=.3pt] (0,0.900) -- (6.68,0.900); \node[anchor=east,text=Muted] at (-0.08,0.900) {400};
+  \draw[Line,line width=.3pt] (0,1.350) -- (6.68,1.350); \node[anchor=east,text=Muted] at (-0.08,1.350) {600};
+  \draw[Line,line width=.3pt] (0,1.800) -- (6.68,1.800); \node[anchor=east,text=Muted] at (-0.08,1.800) {800};
+  \node[anchor=south west,text=Muted] at (-0.12,1.92) {TTFT 中位数（ms）};
+  \fill[Orange,rounded corners=.8pt] (0.500,0) rectangle ++(0.36,0.996);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (0.680,0.996) {443};
+  \fill[Orange!35,rounded corners=.8pt] (0.900,0) rectangle ++(0.36,0.992);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.080,0.992) {441};
+  \fill[Teal,rounded corners=.8pt] (1.300,0) rectangle ++(0.36,0.996);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.480,0.996) {443};
+  \fill[Teal!35,rounded corners=.8pt] (1.700,0) rectangle ++(0.36,0.990);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.880,0.990) {440};
+  \node[anchor=north,font=\scriptsize] at (1.280,-0.08) {短（约 20 token）};
+  \fill[Orange,rounded corners=.8pt] (2.560,0) rectangle ++(0.36,1.019);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.740,1.019) {453};
+  \fill[Orange!35,rounded corners=.8pt] (2.960,0) rectangle ++(0.36,1.092);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.140,1.092) {485};
+  \fill[Teal,rounded corners=.8pt] (3.360,0) rectangle ++(0.36,1.008);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.540,1.008) {448};
+  \fill[Teal!35,rounded corners=.8pt] (3.760,0) rectangle ++(0.36,1.089);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.940,1.089) {484};
+  \node[anchor=north,font=\scriptsize] at (3.340,-0.08) {长（约 700--800）};
+  \fill[Orange,rounded corners=.8pt] (4.620,0) rectangle ++(0.36,1.097);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.800,1.097) {487};
+  \fill[Orange!35,rounded corners=.8pt] (5.020,0) rectangle ++(0.36,1.450);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.200,1.450) {645};
+  \fill[Teal,rounded corners=.8pt] (5.420,0) rectangle ++(0.36,1.084);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.600,1.084) {482};
+  \fill[Teal!35,rounded corners=.8pt] (5.820,0) rectangle ++(0.36,1.431);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (6.000,1.431) {636};
+  \node[anchor=north,font=\scriptsize] at (5.400,-0.08) {很长（约 3100）};
+  \draw[Muted,line width=.5pt] (0,0) -- (6.68,0);
+  \fill[Orange] (0.00,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.68) {vLLM-Omni 指令在前};
+  \fill[Orange!35] (3.34,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (3.62,-0.68) {vLLM-Omni 指令在后};
+  \fill[Teal] (0.00,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.96) {M* 指令在前};
+  \fill[Teal!35] (3.34,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (3.62,-0.96) {M* 指令在后};
+\end{tikzpicture}}
+
+\newcommand{\gsixWinW}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \draw[Line,line width=.3pt] (0,0.000) -- (6.68,0.000); \node[anchor=east,text=Muted] at (-0.08,0.000) {0};
+  \draw[Line,line width=.3pt] (0,0.360) -- (6.68,0.360); \node[anchor=east,text=Muted] at (-0.08,0.360) {100};
+  \draw[Line,line width=.3pt] (0,0.720) -- (6.68,0.720); \node[anchor=east,text=Muted] at (-0.08,0.720) {200};
+  \draw[Line,line width=.3pt] (0,1.080) -- (6.68,1.080); \node[anchor=east,text=Muted] at (-0.08,1.080) {300};
+  \draw[Line,line width=.3pt] (0,1.440) -- (6.68,1.440); \node[anchor=east,text=Muted] at (-0.08,1.440) {400};
+  \draw[Line,line width=.3pt] (0,1.800) -- (6.68,1.800); \node[anchor=east,text=Muted] at (-0.08,1.800) {500};
+  \node[anchor=south west,text=Muted] at (-0.12,1.92) {TTFT 中位数（ms）};
+  \fill[Orange,rounded corners=.8pt] (0.500,0) rectangle ++(0.36,0.379);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (0.680,0.379) {105};
+  \fill[Orange!35,rounded corners=.8pt] (0.900,0) rectangle ++(0.36,0.383);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.080,0.383) {106};
+  \fill[Teal,rounded corners=.8pt] (1.300,0) rectangle ++(0.36,0.339);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.480,0.339) {94};
+  \fill[Teal!35,rounded corners=.8pt] (1.700,0) rectangle ++(0.36,0.503);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.880,0.503) {140};
+  \node[anchor=north,font=\scriptsize] at (1.280,-0.08) {短（约 20 token）};
+  \fill[Orange,rounded corners=.8pt] (2.560,0) rectangle ++(0.36,0.404);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.740,0.404) {112};
+  \fill[Orange!35,rounded corners=.8pt] (2.960,0) rectangle ++(0.36,0.525);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.140,0.525) {146};
+  \fill[Teal,rounded corners=.8pt] (3.360,0) rectangle ++(0.36,0.363);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.540,0.363) {101};
+  \fill[Teal!35,rounded corners=.8pt] (3.760,0) rectangle ++(0.36,0.701);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.940,0.701) {195};
+  \node[anchor=north,font=\scriptsize] at (3.340,-0.08) {长（约 700--800）};
+  \fill[Orange,rounded corners=.8pt] (4.620,0) rectangle ++(0.36,0.447);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.800,0.447) {124};
+  \fill[Orange!35,rounded corners=.8pt] (5.020,0) rectangle ++(0.36,1.405);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.200,1.405) {390};
+  \fill[Teal,rounded corners=.8pt] (5.420,0) rectangle ++(0.36,1.207);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.600,1.207) {335};
+  \fill[Teal!35,rounded corners=.8pt] (5.820,0) rectangle ++(0.36,1.627);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (6.000,1.627) {452};
+  \node[anchor=north,font=\scriptsize] at (5.400,-0.08) {很长（约 3100）};
+  \draw[Muted,line width=.5pt] (0,0) -- (6.68,0);
+  \fill[Orange] (0.00,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.68) {vLLM-Omni 指令在前};
+  \fill[Orange!35] (3.34,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (3.62,-0.68) {vLLM-Omni 指令在后};
+  \fill[Teal] (0.00,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.96) {M* 指令在前};
+  \fill[Teal!35] (3.34,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (3.62,-0.96) {M* 指令在后};
+\end{tikzpicture}}
+
+\newcommand{\gsixTableWinVo}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{稳态} & \multicolumn{2}{c}{换指令那次} & \multicolumn{2}{c}{服务忙} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+框架 / 预热 & 长度 & 在前 & 在后 & 在前 & 在后 & 在前 & 在后 \\
+\midrule
+vLLM-Omni / 不预热 & short & 443 & 441 & 441 & 440 & 35\% & 37\% \\
+ & long & 453 & 485 & 448 & 482 & 36\% & 39\% \\
+ & xlong & 487 & 645 & 640 & 645 & 40\% & 53\% \\
+\midrule
+vLLM-Omni / 预热 & short & 105 & 106 & 374 & 104 & 74\% & 75\% \\
+ & long & 112 & 146 & 421 & 146 & 77\% & 76\% \\
+ & xlong & 124 & 390 & 586 & 511 & 80\% & 82\% \\
+\bottomrule
+\end{tabular}}
+
+\newcommand{\gsixTableWinMs}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{稳态} & \multicolumn{2}{c}{换指令那次} & \multicolumn{2}{c}{服务忙} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+框架 / 预热 & 长度 & 在前 & 在后 & 在前 & 在后 & 在前 & 在后 \\
+\midrule
+M* / 不预热 & short & 443 & 440 & 443 & 438 & 39\% & 38\% \\
+ & long & 448 & 484 & 451 & 483 & 38\% & 41\% \\
+ & xlong & 482 & 636 & 624 & 645 & 41\% & 54\% \\
+\midrule
+M* / 预热 & short & 94 & 140 & 422 & 147 & 79\% & 81\% \\
+ & long & 101 & 195 & 500 & 220 & 81\% & 83\% \\
+ & xlong & 335 & 452 & 729 & 325 & 83\% & 86\% \\
+\bottomrule
+\end{tabular}}
+
+\newcommand{\gsixTableSegVo}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{稳态} & \multicolumn{2}{c}{换指令那次} & \multicolumn{2}{c}{服务忙} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+框架 / 预热 & 长度 & 在前 & 在后 & 在前 & 在后 & 在前 & 在后 \\
+\midrule
+vLLM-Omni / 不预热 & short & 170 & 172 & 362 & 172 & 18\% & 19\% \\
+ & long & 186 & 213 & 374 & 224 & 19\% & 22\% \\
+ & xlong & 188 & 354 & 412 & 357 & 20\% & 34\% \\
+\midrule
+vLLM-Omni / 预热 & short & 88 & 88 & 296 & 98 & 35\% & 36\% \\
+ & long & 93 & 128 & 303 & 135 & 37\% & 38\% \\
+ & xlong & 99 & 262 & 349 & 282 & 40\% & 50\% \\
+\bottomrule
+\end{tabular}}
+
+\newcommand{\gsixTableSegMs}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{稳态} & \multicolumn{2}{c}{换指令那次} & \multicolumn{2}{c}{服务忙} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+框架 / 预热 & 长度 & 在前 & 在后 & 在前 & 在后 & 在前 & 在后 \\
+\midrule
+M* / 不预热 & short & 223 & 223 & 358 & 220 & 23\% & 24\% \\
+ & long & 221 & 263 & 372 & 269 & 23\% & 27\% \\
+ & xlong & 244 & 385 & 466 & 385 & 28\% & 39\% \\
+\midrule
+M* / 预热 & short & 83 & 89 & 346 & 90 & 45\% & 47\% \\
+ & long & 90 & 156 & 356 & 164 & 47\% & 52\% \\
+ & xlong & 91 & 268 & 368 & 269 & 53\% & 64\% \\
+\bottomrule
+\end{tabular}}
+
+\newcommand{\gsixSegCompact}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+& & \multicolumn{4}{c}{不预热} & \multicolumn{4}{c}{预热} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+& & \multicolumn{2}{c}{稳态} & \multicolumn{2}{c}{换指令} & \multicolumn{2}{c}{稳态} & \multicolumn{2}{c}{换指令} \\
+框架 & 长度 & 前 & 后 & 前 & 后 & 前 & 后 & 前 & 后 \\
+\midrule
+vLLM-Omni & short & 170 & 172 & 362 & 172 & 88 & 88 & 296 & 98 \\
+ & long & 186 & 213 & 374 & 224 & 93 & 128 & 303 & 135 \\
+ & xlong & 188 & 354 & 412 & 357 & 99 & 262 & 349 & 282 \\
+\midrule
+M* & short & 223 & 223 & 358 & 220 & 83 & 89 & 346 & 90 \\
+ & long & 221 & 263 & 372 & 269 & 90 & 156 & 356 & 164 \\
+ & xlong & 244 & 385 & 466 & 385 & 91 & 268 & 368 & 269 \\
+\bottomrule
+\end{tabular}}

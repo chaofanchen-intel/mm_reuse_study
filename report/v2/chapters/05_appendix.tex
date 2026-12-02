@@ -1,0 +1,46 @@
+% 附录：全部数据、方法、复现
+\setpart{附录}
+
+\begin{frame}[t]{A1 Qwen3-Omni：全部数据（稳态 / 第一个首 token，ms）}
+\centering\tiny\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth,max totalheight=0.7\textheight}{\tabQwen}
+\takeaway{vLLM-Omni 的数据与 M* 原生的数据是 2026-12-02 下午同机所测（results/g6-instr-once/5880）；M* v2 为同日晚上（results/g6-v2/5880/mstar-v2）。M* 原生的长 / 很长指令会话崩溃，没有行。}
+\end{frame}
+
+\begin{frame}[t]{A2 M* 逐项叠加：全部长度}
+\centering\tiny\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth,max totalheight=0.7\textheight}{\tabAbl}
+\takeaway{a0 只有 C7；a 加 K1；b 加 M1；c 加 M3/M3b/M4；d 再加 C1/C2。都用每步预算 16384。results/g6-v2-ablation/5880。}
+\end{frame}
+
+\begin{frame}[t]{A3 BAGEL：全部数据}
+\centering\tiny\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\linewidth,max totalheight=0.7\textheight}{\tabBagel}
+\takeaway{results/g6-v2-bagel/5880。}
+\end{frame}
+
+\begin{frame}[t]{A4 测量方法与复现}
+\scriptsize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item 客户端 \code{bench/instr\_once.py}：帧按到达时刻发；首 token 从凑满一轮的那一帧（或触发消息）发出算起；稳态 = 除第一次外的中位数；每格 3 个会话。会话前后取 \code{/metrics} 求前缀命中。正确 = 回答含最新一帧的颜色。
+  \item 负载：640x480 JPEG；Qwen3-Omni 每秒 2 帧、每次 2 帧；BAGEL 每秒 1 帧、每次 1 帧（M* 另测每次 2 帧）。max\_tokens 8，temperature 0。所有记录里“卡上有他人进程”为空。
+  \item 机器：RTX 5880 Ada 48 GB。M* v0.3.0（d9fd26d7）+ v2 补丁；vLLM-Omni v0.34.0。
+\end{itemize}
+\vspace{2pt}
+\begin{tabularx}{\textwidth}{>{\ttfamily\scriptsize}p{6.6cm} Y}
+\toprule
+\rowcolor{Mist}
+\normalfont 命令 & 内容 \\
+\midrule
+scripts/run\_g6\_instr\_once\_cuda.sh & vLLM-Omni 各接口（\code{PHASES=vo}） \\
+scripts/run\_g6\_v2\_final\_cuda.sh & M* v2（干净检出 + v2 补丁） \\
+scripts/run\_g6\_v2\_ablation\_cuda.sh & M* 逐项叠加 \\
+scripts/run\_g6\_v2\_bagel\_cuda.sh & BAGEL 两框架（每帧回答一次） \\
+scripts/run\_g6\_v2\_bagel2\_cuda.sh & BAGEL 一次 2 帧（vLLM-Omni 补丁 V2）与两图探针 \\
+scripts/run\_g6\_crash\_probe\_cuda.sh & 崩溃条件 \\
+scripts/run\_g6\_step\_cost\_tuned\_cuda.sh & 单步 prefill 时延 \\
+python -m bench.instr\_once\_summary ... -{}-json & 汇总；图表 report/v2/figs/g6v2\_figs.py \\
+\bottomrule
+\end{tabularx}
+\takeaway{设计与细节：docs/v2/DESIGN.md、results/g6-v2/NOTES.md、patches/v2/README.md。v1 全部归档在 docs/v1、patches/v1、report/v1。}
+\end{frame}

@@ -1,5 +1,5 @@
 """G5 汇总：每个变体 × 指令长度 × 指令位置（含预热 +W），TTFT 中位数（ms）分三类：第一个请求、换指令的那个请求、
-其余（稳态，另分换前 / 换后）。--json 另存图表用的数据（含稳态 TTFT 随帧数的中位数）。
+其余（稳态，另分换前 / 换后；滑动窗口只算窗口已满的请求）。--json 另存图表用的数据（含稳态 TTFT 随帧数的中位数）。
 M* 的服务目录有 c1.log 时（--c1 目录...），按请求数 Thinker prefill 步（publish 行）。
 
 python -m bench.monitor_summary results/g5-long/5880/*/records.jsonl --ws results/g5-long/5880/vllm-omni/ws.jsonl \
@@ -23,6 +23,10 @@ def med(xs):
 
 def fmt(x):
     return "–" if x is None else f"{x:.0f}"
+
+
+def fmt_pct(x):
+    return "–" if x is None else f"{x:.0%}"
 
 
 def rng(xs):
@@ -61,9 +65,16 @@ def main() -> None:
             rec = json.loads(line)
             if "_meta" in rec:
                 continue
-            k = (rec.get("variant") or rec["framework"], rec.get("instr", "short"), rec["text_pos"])
+            var = rec.get("variant") or rec["framework"]
+            if rec.get("load", "grow") != "grow":
+                var += f" {rec['load']}{rec['window']}"
+            k = (var, rec.get("instr", "short"), rec["text_pos"])
+            if rec.get("busy_s") is not None:
+                rows[k]["busy"].append(rec["busy_s"] / rec["span_s"])
             for r in rec["requests"]:
                 kind = kind_of(r["index"], r["first_of_text"])
+                if kind == "steady" and rec.get("load") == "window" and r["n_frames"] < rec["window"]:
+                    kind = "fill"   # 滑动窗口未满（前几秒）：不算稳态
                 rows[k][kind].append(r["ttft_ms"])
                 rows[k]["n"].append(1)
                 rows[k]["ok"].append(int(r["correct"]))
@@ -95,14 +106,14 @@ def main() -> None:
         (var, instr, pos), _ = item
         return (ORDER_INSTR.get(instr, 9), "+W" in pos, var, pos)
 
-    print("| 变体 | 指令长度 | 位置 | 第一个请求 | 换指令的请求 | 稳态（换前 / 换后） | 稳态范围 | 正确 | 晚发 | C4 重发 | 错误 |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    print("| 变体 | 指令长度 | 位置 | 第一个请求 | 换指令的请求 | 稳态（换前 / 换后） | 稳态范围 | 正确 | 晚发 | C4 重发 | 错误 | 服务忙 |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     out = []
     for (var, instr, pos), d in sorted(rows.items(), key=order):
         r = {"variant": var, "instr": instr, "pos": pos, "first": med(d["first"]), "change": med(d["change"]),
              "steady": med(d["steady"]), "steady_pre": med(d["steady_pre"]), "steady_post": med(d["steady_post"]),
              "ok": sum(d["ok"]), "n": len(d["n"]), "late": sum(d["late"]), "retry": sum(d["retry"]),
-             "err": sum(d["err"])}
+             "err": sum(d["err"]), "busy": round(st.mean(d["busy"]), 3) if d["busy"] else None}
         byf = defaultdict(list)
         for n, v in d["by_frames"]:
             if n is not None and v is not None:
@@ -111,7 +122,7 @@ def main() -> None:
         out.append(r)
         print(f"| {var} | {instr} | {pos} | {fmt(r['first'])} | {fmt(r['change'])} | {fmt(r['steady'])}"
               f"（{fmt(r['steady_pre'])} / {fmt(r['steady_post'])}） | {rng(d['steady'])} | {r['ok']}/{r['n']} | "
-              f"{r['late']} | {r['retry']} | {r['err']} |")
+              f"{r['late']} | {r['retry']} | {r['err']} | {fmt_pct(r['busy'])} |")
     steps = {os.path.basename(os.path.dirname(os.path.abspath(sd))): thinker_steps(sd) for sd in a.c1}
     if steps:
         print("\nThinker prefill 步数 / 请求（c1.log，含预热请求）：")

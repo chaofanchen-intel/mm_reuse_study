@@ -1,0 +1,2 @@
+% 正文里引用的 BAGEL 结论（数字来自 results/g6-v2/5880/summary.md 与 results/g6-v2-bagel2/5880/*/probe.jsonl）
+\newcommand{\bagelAnswer}{每帧回答一次：两边原生都能做，M* C7 \hl{338--368} ms，vLLM-Omni 377--452（realtime）/ 339--404 ms（视频流）。一次看 2 帧：上游 vLLM-Omni \warn{不能}（限 1 张图，且几张图共用一个位置、分不清先后）；改两处（14 行）后能分清顺序（24/24），但本场景短指令只答对 47--54\%（M* 100\%），原因未查清。}

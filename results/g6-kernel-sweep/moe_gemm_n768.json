@@ -1,0 +1,852 @@
+[
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 1,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 33.87320041656494,
+  "default_us": 33.849599957466125,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 4,
+    "down": {
+     "num_stages": 2
+    }
+   }
+  },
+  "best_us": 33.72799903154373,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 128,
+  "rejected": 48
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 2,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 62.00300008058548,
+  "default_us": 62.009599804878235,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 2,
+    "down": {
+     "BLOCK_SIZE_N": 64,
+     "BLOCK_SIZE_K": 64
+    }
+   }
+  },
+  "best_us": 61.35679930448532,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 128,
+  "rejected": 48
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 4,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 119.31459903717041,
+  "default_us": 119.50720250606537,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 4,
+    "down": {
+     "BLOCK_SIZE_N": 64,
+     "BLOCK_SIZE_K": 64,
+     "num_stages": 2
+    }
+   }
+  },
+  "best_us": 116.45439863204956,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 4,
+    "down": {
+     "BLOCK_SIZE_N": 64,
+     "BLOCK_SIZE_K": 64,
+     "num_stages": 2
+    }
+   }
+  },
+  "timed": 128,
+  "rejected": 48
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 8,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 245.57300209999084,
+  "default_us": 245.61280012130737,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 2,
+    "down": {
+     "BLOCK_SIZE_K": 64
+    }
+   }
+  },
+  "best_us": 243.43679547309875,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 128,
+  "rejected": 48
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 16,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 438.37878704071045,
+  "default_us": 438.3678078651428,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 5,
+    "down": {
+     "BLOCK_SIZE_N": 64,
+     "BLOCK_SIZE_K": 64,
+     "num_stages": 2
+    }
+   }
+  },
+  "best_us": 434.86080169677734,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 128,
+  "rejected": 48
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 24,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 550.5787968635559,
+  "default_us": 550.4755854606628,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 5,
+    "down": {
+     "num_stages": 4
+    }
+   }
+  },
+  "best_us": 546.8799948692322,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 128,
+  "rejected": 48
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 32,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 607.1487665176392,
+  "default_us": 607.0452213287354,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 5,
+    "down": {
+     "BLOCK_SIZE_N": 64,
+     "num_warps": 8
+    }
+   }
+  },
+  "best_us": 603.1296014785767,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 364,
+  "rejected": 164
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 48,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 663.4688138961792,
+  "default_us": 663.2448196411133,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 2,
+    "down": {
+     "BLOCK_SIZE_N": 64,
+     "num_warps": 8,
+     "num_stages": 4
+    }
+   }
+  },
+  "best_us": 659.2191934585571,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 364,
+  "rejected": 164
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 64,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 685.649585723877,
+  "default_us": 685.6375932693481,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 2,
+    "down": {
+     "BLOCK_SIZE_N": 64,
+     "num_warps": 8,
+     "num_stages": 5
+    }
+   }
+  },
+  "best_us": 680.5760145187378,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 364,
+  "rejected": 164
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 96,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 698.5008001327515,
+  "default_us": 698.4768152236938,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 4,
+    "num_stages": 2,
+    "down": {
+     "num_stages": 3
+    }
+   }
+  },
+  "best_us": 694.564414024353,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 364,
+  "rejected": 164
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 128,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "current_us": 704.6191692352295,
+  "default_us": 703.9273738861084,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 4,
+    "num_stages": 2,
+    "down": {
+     "num_stages": 3
+    }
+   }
+  },
+  "best_us": 700.2815961837769,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 32,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 1,
+    "down": {}
+   }
+  },
+  "timed": 364,
+  "rejected": 164
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 256,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 32,
+    "GROUP_SIZE_M": 8,
+    "down": {}
+   }
+  },
+  "current_us": 1188.0127906799316,
+  "default_us": 1193.881630897522,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 32,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 8,
+    "num_stages": 2,
+    "down": {
+     "num_warps": 4,
+     "num_stages": 3
+    }
+   }
+  },
+  "best_us": 715.1616096496582,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 32,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 8,
+    "num_stages": 2,
+    "down": {
+     "num_warps": 4,
+     "num_stages": 3
+    }
+   }
+  },
+  "timed": 320,
+  "rejected": 112
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 512,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 32,
+    "GROUP_SIZE_M": 8,
+    "down": {}
+   }
+  },
+  "current_us": 1243.6479568481445,
+  "default_us": 1247.8399991989136,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 8,
+    "num_stages": 2,
+    "down": {
+     "BLOCK_SIZE_K": 64,
+     "GROUP_SIZE_M": 8,
+     "num_warps": 4,
+     "num_stages": 3
+    }
+   }
+  },
+  "best_us": 733.6704254150391,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 8,
+    "num_stages": 2,
+    "down": {
+     "BLOCK_SIZE_K": 64,
+     "GROUP_SIZE_M": 8,
+     "num_warps": 4,
+     "num_stages": 3
+    }
+   }
+  },
+  "timed": 320,
+  "rejected": 112
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 1024,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 32,
+    "GROUP_SIZE_M": 8,
+    "down": {}
+   }
+  },
+  "current_us": 1242.1119928359985,
+  "default_us": 1243.8207626342773,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 8,
+    "num_stages": 3,
+    "down": {
+     "BLOCK_SIZE_K": 64,
+     "num_warps": 4
+    }
+   }
+  },
+  "best_us": 768.7167882919312,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 8,
+    "num_stages": 3,
+    "down": {
+     "BLOCK_SIZE_K": 64,
+     "num_warps": 4
+    }
+   }
+  },
+  "timed": 320,
+  "rejected": 112
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 2048,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 32,
+    "GROUP_SIZE_M": 8,
+    "down": {}
+   }
+  },
+  "current_us": 1269.043207168579,
+  "default_us": 1275.699234008789,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 4,
+    "num_stages": 3,
+    "down": {
+     "BLOCK_SIZE_N": 128,
+     "GROUP_SIZE_M": 1
+    }
+   }
+  },
+  "best_us": 855.7408332824707,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 4,
+    "num_stages": 3,
+    "down": {
+     "BLOCK_SIZE_N": 128,
+     "GROUP_SIZE_M": 1
+    }
+   }
+  },
+  "timed": 320,
+  "rejected": 112
+ },
+ {
+  "op": "moe_gemm",
+  "dtype": "bfloat16",
+  "shape": {
+   "E": 128,
+   "N": 768,
+   "K": 2048,
+   "top_k": 8
+  },
+  "bucket": 4096,
+  "current": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 64,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 32,
+    "GROUP_SIZE_M": 8,
+    "down": {}
+   }
+  },
+  "current_us": 1423.155164718628,
+  "default_us": 1433.3919525146484,
+  "best": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 128,
+    "BLOCK_SIZE_N": 256,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 8,
+    "num_stages": 3,
+    "down": {
+     "BLOCK_SIZE_N": 64,
+     "num_warps": 4
+    }
+   }
+  },
+  "best_us": 1109.606409072876,
+  "chosen": {
+   "impl": "triton",
+   "config": {
+    "BLOCK_SIZE_M": 128,
+    "BLOCK_SIZE_N": 256,
+    "BLOCK_SIZE_K": 64,
+    "GROUP_SIZE_M": 8,
+    "num_warps": 8,
+    "num_stages": 3,
+    "down": {
+     "BLOCK_SIZE_N": 64,
+     "num_warps": 4
+    }
+   }
+  },
+  "timed": 320,
+  "rejected": 112
+ }
+]

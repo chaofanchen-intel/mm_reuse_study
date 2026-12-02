@@ -1,0 +1,51 @@
+{
+  "name": "g6s-all",
+  "framework": "mstar",
+  "machine": "5880",
+  "platform": "cuda",
+  "host": "edgeaihost210",
+  "port": 18502,
+  "base_url": "http://localhost:18502",
+  "gpus": "0,1,2",
+  "gpu_info": [
+    "0, NVIDIA RTX 5880 Ada Generation, 580.178.04",
+    "1, NVIDIA RTX 5880 Ada Generation, 580.178.04",
+    "2, NVIDIA RTX 5880 Ada Generation, 580.178.04"
+  ],
+  "config": "configs/qwen3omni_mstar_thinker_tp2_bigstep_enc2_c2.yaml",
+  "config_sha256": "f9c75c14b271b49cd516d1525c77489d220458d28e970906789e9a86e57d8d59",
+  "shim_mode": "off",
+  "framework_commit": "d9fd26d792844a2034362cf8afc2cb967c727ab4",
+  "framework_dirty": true,
+  "framework_diff_sha256": "10f623d89d67fa75b74ca6aff677e8a35ab3254537899576453854f6f8df3e8f",
+  "framework_untracked": 3,
+  "study_env": {
+    "MSTAR_C1": "1",
+    "MSTAR_C2": "1",
+    "MSTAR_MEDIA_KEYS": "1",
+    "MSTAR_ENCODER_CACHE_LOG": "/home/chaofan/workspaces/mm_reuse_study/results/g6-instr-once/5880/mstar-c7-all/server/encoder_cache.log",
+    "MSTAR_ENCODER_CACHE_MB": "2048",
+    "MSTAR_C1_LOG": "/home/chaofan/workspaces/mm_reuse_study/results/g6-instr-once/5880/mstar-c7-all/server/c1.log",
+    "MSTAR_GROUP_IMAGES": "16",
+    "MSTAR_MAX_MEDIA_FILES": "64",
+    "MSTAR_SPEECH_NODES_EAGER": "1",
+    "MSTAR_PREPROCESS_CACHE_MB": "4096"
+  },
+  "device_env": {
+    "CUDA_VISIBLE_DEVICES": "0,1,2"
+  },
+  "command": [
+    "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/bin/mstar",
+    "serve",
+    "qwen3_omni",
+    "--config",
+    "configs/qwen3omni_mstar_thinker_tp2_bigstep_enc2_c2.yaml",
+    "--port",
+    "18502",
+    "--enable-metrics"
+  ],
+  "cwd": "/home/chaofan/workspaces/mm_reuse_study",
+  "pid": 3357833,
+  "started_at": "2026-12-02T01:30:53+0800",
+  "log": "results/g6-instr-once/5880/mstar-c7-all/server/server.log"
+}

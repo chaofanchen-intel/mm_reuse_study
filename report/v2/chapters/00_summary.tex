@@ -1,0 +1,43 @@
+% 结论在前：问题的回答、两张主图
+\setpart{结论}
+
+\begin{frame}[t]{场景与结论}
+\scriptsize
+\textbf{场景}：第一次请求给指令和开头几帧；之后客户端\textbf{不再发任何文本}，只推帧（每秒 2 帧，到就发）；每次回答沿用第一次的指令，只看上次回答之后新到的帧。客户端\textbf{不重发}“指令 + 全部帧”。
+\par\vspace{4pt}
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.4cm} Y}
+\toprule
+\rowcolor{Mist}
+问题 & 回答 \\
+\midrule
+后续能否沿用最初的指令？ & \hl{能}。指令只发一次、存在服务端会话里；每次回答时服务端把它放在提示开头，指令的 KV 由前缀缓存命中（约 3100 token 的指令每次命中 3072--3136 token）。 \\
+原生支持吗？ & \textcolor{Orange}{vLLM-Omni} \hl{原生支持}（\code{/v1/realtime}、\code{/v1/video/chat/stream}，都要客户端发一条不带文本的触发消息）。\textcolor{Teal}{M*} \warn{原生不支持}（没有视频会话接口），v2 补丁加了 \code{/v1/video/stream}，服务端每 2 帧自动回答。 \\
+Qwen3-Omni：M* v2 与 vLLM-Omni 比 & 不预热：M* \hl{172--178} ms，vLLM-Omni 204--221 ms，\hl{M* 快 31--43 ms}。帧到达即预热：M* 131--137 ms，vLLM-Omni 121--139 ms，\hl{基本持平}（$-2$ 到 $+10$ ms）。 \\
+BAGEL & \bagelAnswer \\
+三件遗留问题 & 原生 M* 崩溃：提示超过每步 1024 token、分步 prefill 时 TP 两卡的前缀租约不一致（上游 bug，v2 用配置避开）。vLLM-Omni \code{/v1/realtime} 慢约 50 ms：其中约 30 ms 是每次回答把提示渲染两遍。M* 预热慢：主要是 5880 没有 MoE 核的调优表（补上后 $-$23 ms）。 \\
+\bottomrule
+\end{tabularx}
+\takeaway{Qwen3-Omni，RTX 5880：vLLM-Omni 2 卡，M* 3 卡；每格 3 个会话、约 60 次回答，正确率均 100\%。}
+\end{frame}
+
+\begin{frame}[t]{Qwen3-Omni：M* v2 与 vLLM-Omni（稳态首 token）}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+{\scriptsize\bfseries 不预热：攒够 2 帧才算}\par\vspace{1pt}
+\resizebox{!}{3.0cm}{\qwNoWarm}
+\end{column}
+\begin{column}{0.49\textwidth}
+{\scriptsize\bfseries 帧到达即预热}\par\vspace{1pt}
+\resizebox{!}{3.0cm}{\qwWarm}
+\end{column}
+\end{columns}
+\vspace{3pt}
+\scriptsize
+\begin{itemize}\setlength\itemsep{1pt}
+  \item 指令长度几乎不影响时延：指令每次都命中缓存，只算新到的 2 帧。
+  \item 浅色：上游 M* 只加会话接口、不改其他（每步预算 1024）——短指令 279 / 238 ms；指令一长服务就崩（“--”），见第 4 部分。
+  \item M* 的会话接口不需要客户端触发消息；vLLM-Omni 两个接口都要客户端每次发一条（\code{response.create} / \code{video.query}）。
+\end{itemize}
+\takeaway{RTX 5880；vLLM-Omni 2 卡（Thinker TP2），M* 3 卡（Thinker TP2 + 编码器）。}
+\end{frame}

@@ -8,19 +8,19 @@
 
 | 路径 | 内容 | 进入 git |
 |---|---|---|
-| `docs/DESIGN.md` | 设计：目的、基线、假设、流程、指标 | 是 |
+| `docs/v2/DESIGN.md` | v2 设计（当前）：只做“指令只给一次、之后只推帧”；v1 设计归档在 `docs/v1/DESIGN.md` | 是 |
 | `externals.pins` | 上游源码固定版本（M\*、vLLM-Omni） | 是 |
 | `scripts/fetch_externals.sh` | 按 pins 拉取并检出 `external/` | 是 |
 | `external/` | 上游源码检出（由脚本生成） | 否 |
-| `bench/` | 统一客户端与适配器、实验矩阵、各实验的运行与汇总（见 DESIGN 第 8 节） | 是 |
+| `bench/` | 统一客户端与适配器、实验矩阵、各实验的运行与汇总（见 `docs/v1/DESIGN.md` 第 8 节） | 是 |
 | `scenarios/` | 场景描述与输入夹具 | 是 |
-| `patches/` | 对上游的改动：M\* 补丁系列与总补丁、vLLM-Omni 补丁（见 `patches/README.md`） | 是 |
+| `patches/` | 对上游的改动：`patches/v2/`（当前，只为 v2 场景，见其 README）；`patches/v1/`（归档：全部 v1 补丁） | 是 |
 | `envs/` | 本机 Python 环境（5880 与 B70 各自不同） | 否 |
 | `models/` | 模型权重（符号链接到本机路径） | 否 |
 | `configs/` | 服务配置（5880 与 B70 各一套，B70 的文件名带 `xpu`） | 是 |
 | `scripts/audit_vo/` | vLLM-Omni 测量 shim（环境变量开启，不改框架代码） | 是 |
 | `results/` | 实验输出，按 `<实验名>/<机器>/<框架>/` 存放；每个实验的 `NOTES.md` 写有效性与结论 | 是 |
-| `report/` | 汇报文档（16:9 Beamer，版式同 `mstar_xpu/report`）；编译与数字来源见 `report/README.md` | 是 |
+| `report/` | 汇报文档（16:9 Beamer）：`report/v2/`（当前）、`report/v1/`（归档）；见 `report/README.md` | 是 |
 
 ## 快速开始
 

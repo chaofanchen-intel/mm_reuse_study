@@ -1,0 +1,63 @@
+--- /tmp/manager.py.orig	2026-12-02 17:01:59.641192468 +0800
++++ external/mstar/mstar/engine/resources/kv/manager.py	2026-12-02 17:02:10.825192868 +0800
+@@ -222,6 +222,12 @@
+         return touched
+ 
+ 
++def _kvdbg(mgr, msg: str) -> None:
++    """mm_reuse_study 诊断（不进补丁）：MSTAR_KV_DIAG=1 时记录前缀链/租约的关键事件。"""
++    if os.environ.get("MSTAR_KV_DIAG"):
++        logger.warning("[kvdiag %s] %s", getattr(mgr, "_replica", "?"), msg)
++
++
+ @dataclass(slots=True)
+ class CacheStream:
+     """(request, label) cache stream metadata. Slotted: the arena's passes
+@@ -1055,6 +1061,7 @@
+                     self.prefix_tokens[node_name] = (queried + total, hit + held)
+                 if rid in self._dropped:
+                     self.rebuild_pages[node_name] = self.rebuild_pages.get(node_name, 0) + len(matched)
++                _kvdbg(self, f"lease {rid} matched {len(matched)} pages held {held} of rooted {len(rooted)} total {total}")
+                 if matched:
+                     stream.lease, stream.lease_len = matched, held
+                     self._recount(rid)
+@@ -1152,6 +1159,7 @@
+             if stream.converted or stream.lease is not None:
+                 return True
+             if chain is None or stream.stored_len:
++                _kvdbg(self, f"adopt FAIL {rid}: chain None {chain is None}, stored_len {stream.stored_len}, leased {len(lease.pages)}")
+                 raise RuntimeError(
+                     f"KV {self.name}: rank 0 leased {len(lease.pages)} cached pages for {rid}/{label}, "
+                     "whose stream here already holds tokens or has no keys"
+@@ -1337,6 +1345,7 @@
+         walks = self._keyed_walks.get(segment.label)
+         if walks is not None and walk not in walks:
+             # another walk wrote this span (an edit's image, say), which the keys do not describe
++            _kvdbg(self, f"chain dropped: walk {walk} not in keyed {walks}, stored {stream.stored_len}")
+             stream.chain = None
+             return
+         # what was here before this write, not after: a decode step can commit
+@@ -1347,6 +1356,7 @@
+             if self._chain_backlog else 0
+         )
+         if stream.released or stream.stored_len - span > chain.covered_len + lag:
++            _kvdbg(self, f"chain dropped: lag rule stored {stream.stored_len} span {span} covered {chain.covered_len} lag {lag} released {stream.released}")
+             stream.chain = None
+             return
+         ended = None
+@@ -1355,6 +1365,7 @@
+                 break
+             span = chain.spans[index]
+             if span.walk != walk:
++                _kvdbg(self, f"chain dropped: span {index} walk {span.walk} != {walk}")
+                 stream.chain = None
+                 return
+             if end <= stream.stored_len and span.end_key is not None:
+@@ -1383,6 +1394,7 @@
+                 page = self._index.page_for(key)
+             parent = page
+             chain.cursor += 1
++        _kvdbg(self, f"commit rid {segment.request_id} stored {stream.stored_len} span {span} filled {filled} cursor {chain.cursor} covered {chain.covered_len}")
+         if ended is not None:
+             self._cache_image_end(stream, chain, *ended)
+ 

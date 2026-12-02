@@ -1,0 +1,587 @@
+% 场景与改动：每个场景一页“问题 → 改动 → 效果（图）”，末页为改动一览
+\setpart{场景、改动与效果}
+% 改动前后对比页共用：效果小条形图（改动前 Blue、改动后 Teal）与底部说明框
+% \cmpbar{x0}{y}{标签}{改动前}{改动后}{每单位 cm}{单位}
+\newcommand{\cmpbar}[7]{%
+  \node[anchor=east,font=\tiny,align=right] at (#1-.1,#2-.05) {#3};
+  \fill[Blue,rounded corners=.8pt] (#1,#2+.02) rectangle ++(#4*#6,.2);
+  \node[anchor=west,font=\tiny] at (#1+#4*#6+.04,#2+.12) {#4#7};
+  \fill[Teal,rounded corners=.8pt] (#1,#2-.24) rectangle ++(#5*#6,.2);
+  \node[anchor=west,font=\tiny\bfseries] at (#1+#5*#6+.04,#2-.14) {#5#7};}
+% 底部图例
+\newcommand{\cmplegend}[2]{%
+  \fill[Blue] (#1,#2) rectangle ++(.22,.14); \node[anchor=west,font=\tiny] at (#1+.25,#2+.07) {改动前};
+  \fill[Teal] (#1+1.0,#2) rectangle ++(.22,.14); \node[anchor=west,font=\tiny] at (#1+1.25,#2+.07) {改动后};}
+\tikzset{st/.style={draw=#1,fill=#1!10,rounded corners=2pt,minimum height=.5cm,inner sep=2pt,font=\tiny,align=center,line width=.5pt},
+  enc/.style={draw=Gold,fill=Gold!12,minimum height=.42cm,inner sep=0,font=\tiny,line width=.5pt},
+  pre/.style={draw=Teal,fill=Teal!14,minimum height=.42cm,inner sep=0,font=\tiny,line width=.5pt}}
+
+% ---------------------------------------------------------------- 场景一
+\begin{frame}[t]{场景一：同一张图连续提问（BAGEL）—— 补上编码结果缓存}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.40\textwidth}
+\begin{nbox}{Red}{问题：前缀已命中，视觉编码照跑}
+第 2 问时图所在的 KV 已缓存，编码结果用不上；但 M* 的视觉节点不知道前缀命中，\textbf{每次重跑}（8/8 次）。B70 980 时这一项 137 ms。vLLM-Omni 只调度未命中的 token，自然不编码。
+\end{nbox}
+\begin{nbox}{Teal}{改动 M1：视觉编码结果缓存}
+不加新节点：在已有的视觉节点里先按图像内容查缓存，命中就不跑前向，直接交出缓存结果（下一页图示）。
+\end{nbox}
+\end{column}
+\begin{column}{0.58\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  % y：100 ms = 1 cm
+  \foreach \y in {0,100,200,300}{
+    \draw[Line,line width=.3pt] (0,\y/100) -- (7.9,\y/100);
+    \node[anchor=east,text=Muted] at (-0.08,\y/100) {\y};
+  }
+  \node[anchor=south west,text=Muted] at (-0.1,3.45) {重复提问的 TTFT（ms，中位数）};
+  % 组：x 起点；三根柱：基线(Blue)、M1(Teal)、vLLM-Omni(Orange)，宽 .5，间隙 .07
+  \foreach \x/\b/\m/\v/\lab in {0.3/102/68/68/{5880 · 512},2.3/173/140/104/{5880 · 980},4.3/123/97/64/{B70 · 512},6.3/320/199/95/{B70 · 980}}{
+    \fill[Blue,rounded corners=1pt] (\x,0) rectangle ++(.5,\b/100);
+    \fill[Teal,rounded corners=1pt] (\x+.57,0) rectangle ++(.5,\m/100);
+    \fill[Orange,rounded corners=1pt] (\x+1.14,0) rectangle ++(.5,\v/100);
+    \node[anchor=south,text=Ink] at (\x+.82,\m/100) {\m};
+    \node[anchor=south,text=Ink] at (\x+1.39,\v/100) {\v};
+    \node[anchor=north,text=Ink,font=\scriptsize] at (\x+.82,-0.08) {\lab};
+  }
+  \draw[Muted,line width=.5pt] (0,0) -- (7.9,0);
+  % 图例
+  \fill[Blue] (0.3,-0.75) rectangle ++(.3,.18); \node[anchor=west,font=\scriptsize] at (0.65,-0.66) {M* 改动前};
+  \fill[Teal] (2.6,-0.75) rectangle ++(.3,.18); \node[anchor=west,font=\scriptsize] at (2.95,-0.66) {M* + M1};
+  \fill[Orange] (4.7,-0.75) rectangle ++(.3,.18); \node[anchor=west,font=\scriptsize] at (5.05,-0.66) {vLLM-Omni};
+\end{tikzpicture}
+
+\vspace{2pt}
+{\scriptsize 效果：视觉编码 8/8 $\to$ 0 次；980 时 5880 173 $\to$ 140、B70 320 $\to$ 199 ms。数据为同一张图的第 2、3 问，每格 8 个会话。}
+\end{column}
+\end{columns}
+\takeaway{这是“复用机制本身”的缺口，补上后与 vLLM-Omni 同类。剩下的差距不在编码器。}
+\end{frame}
+
+% ---------------------------------------------------------------- M1 是怎么加的
+\begin{frame}[t]{M1 是怎么加的：图不变，在已有的视觉节点里加一次查表}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % ---------- 改动前 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Blue] at (0,4.15) {改动前};
+  \draw[panel] (0,1.75) rectangle (6.7,3.9);
+  \node[anchor=north west,font=\tiny,text=Muted] at (0.1,3.88) {图像 walk（prefill\_vit）};
+  \node[sbox=Muted,minimum width=1.0cm] (sa) at (0.75,2.75) {调度器\\下发};
+  \node[box=Blue,minimum width=1.7cm,minimum height=1.0cm,font=\tiny] (va) at (2.55,2.75) {视觉节点\\像素 $\to$ ViT 前向\\\textbf{137 ms}};
+  \node[box=Teal,minimum width=1.6cm,minimum height=1.0cm,font=\tiny] (la) at (4.65,2.75) {LLM 节点\\前缀已命中\\图像向量用不上};
+  \node[sbox=Muted,minimum width=0.9cm] (ra) at (6.15,2.75) {汇报};
+  \draw[flow] (sa)--(va); \draw[flow] (va)--(la); \draw[flow] (la)--(ra);
+  \node[anchor=north west,font=\tiny,text width=6.5cm,align=left] at (0,1.65) {同一张图每问一次就重跑一次 ViT（8/8 次），结果被丢弃。数字为 B70、980 分辨率。};
+
+  % ---------- 改动后 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Teal] at (7.2,4.15) {改动后（M1）};
+  \draw[panel] (7.2,0.55) rectangle (14.0,3.9);
+  \node[anchor=north west,font=\tiny,text=Muted] at (7.3,3.88) {同一个图像 walk，节点与连线都不变};
+  \node[sbox=Muted,minimum width=1.0cm] (sb) at (7.95,2.75) {调度器\\下发};
+  \node[draw=Teal,line width=.9pt,rounded corners=2.5pt,fill=white,minimum width=2.4cm,minimum height=2.6cm,anchor=north] (vb) at (10.0,3.6) {};
+  \node[anchor=north,font=\tiny\bfseries] at (10.0,3.55) {视觉节点};
+  \node[sbox=Gold,font=\tiny,minimum width=2.1cm] (lk) at (10.0,2.95) {查表：图像内容哈希\\+ 尺寸 + 预处理参数};
+  \node[sbox=Teal,font=\tiny,minimum width=1.0cm] (hit) at (9.45,1.85) {命中\\不跑前向};
+  \node[sbox=Blue,font=\tiny,minimum width=1.0cm] (miss) at (10.6,1.85) {未命中\\跑 ViT};
+  \draw[flow] (lk.south) -- ++(0,-.15) -| (hit.north);
+  \draw[flow] (lk.south) -- ++(0,-.15) -| (miss.north);
+  \node[draw=Gold,fill=Gold!8,rounded corners=2pt,font=\tiny,align=center,minimum width=2.1cm] (cache) at (10.0,0.95) {编码结果缓存\\（锁页主存，LRU）};
+  \draw[->,Gold,line width=.7pt] (miss.south) -- node[right,font=\tiny,text=Gold] {存} (miss.south|-cache.north);
+  \draw[->,Gold,line width=.7pt] (hit.south|-cache.north) -- node[left,font=\tiny,text=Gold] {取} (hit.south);
+  \node[box=Teal,minimum width=1.2cm,minimum height=1.0cm,font=\tiny] (lb) at (12.3,2.75) {LLM 节点\\（不变）};
+  \node[sbox=Muted,minimum width=0.7cm] (rb) at (13.5,2.75) {汇报};
+  \draw[flow] (sb)--(sb-|vb.west); \draw[flow] (vb.east|-lb)--(lb); \draw[flow] (lb)--(rb);
+  \node[font=\tiny,text=Teal,align=left,anchor=north west] at (11.35,2.1) {命中时：缓存结果\\当作本步输出交出，\\LLM 节点看不出区别};
+
+  % ---------- 代码改动 ----------
+  \node[anchor=north west,inner sep=0] at (0,0.95) {%
+  \begin{minipage}{6.7cm}\tiny\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}p{3.0cm}p{0.6cm}p{2.9cm}@{}}
+  \toprule
+  \textbf{改了什么} & \textbf{行数} & \textbf{作用} \\
+  \midrule
+  新组件 \texttt{encoder\_output\_cache.py} & 156 & 键、LRU、锁页主存；两个模型共用 \\
+  引擎 \texttt{engine.py}（3 处） & 11 & 命中的行不跑前向，缓存结果按本步输出交给下游 \\
+  Qwen3-Omni 视觉节点 & 35 & 接上缓存（一组图可部分命中） \\
+  BAGEL ViT 节点 & 24 & 接上缓存（键另含预处理参数） \\
+  \bottomrule
+  \end{tabular}\end{minipage}};
+\end{tikzpicture}
+\takeaway{没有加新节点，模型图不变；改动只在视觉节点内部，加上引擎里 11 行通用代码。walk 仍照常走一遍，所以它的固定开销还在（第 3 部分）。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景二
+\begin{frame}[t]{场景二：先上传图、稍后提问（BAGEL）—— 上传时先预热}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.40\textwidth}
+\begin{nbox}{Red}{问题：第 1 问最慢}
+先发图、过一会儿才提问；第 1 问时图要从头编码并 prefill（980 时约 0.9--1.1 s）。
+\end{nbox}
+\begin{nbox}{Teal}{做法 W：上传时先预热（客户端）}
+图一到就发一个只要 1 个 token 的请求（图 + 固定开场文字），把图的 KV 先算进前缀缓存；提问时只算问题。两边通用，不改框架。
+\end{nbox}
+\end{column}
+\begin{column}{0.58\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  % y：100 ms = 0.3 cm
+  \foreach \y in {0,200,400,600,800,1000}{
+    \draw[Line,line width=.3pt] (0,\y*0.0026) -- (7.9,\y*0.0026);
+    \node[anchor=east,text=Muted] at (-0.08,\y*0.0026) {\y};
+  }
+  \node[anchor=south west,text=Muted] at (-0.1,2.9) {第 1 问的 TTFT（ms，980 分辨率）};
+  \foreach \x/\c/\w/\col/\lab in {0.3/877/139/Teal/{M* + M1\\5880},2.3/1052/106/Orange/{vLLM-Omni\\5880},4.3/968/197/Teal/{M* + M1\\B70},6.3/872/96/Orange/{vLLM-Omni\\B70}}{
+    \fill[Line,rounded corners=1pt] (\x,0) rectangle ++(.6,\c*0.0026);
+    \fill[\col,rounded corners=1pt] (\x+.67,0) rectangle ++(.6,\w*0.0026);
+    \node[anchor=south,text=Ink] at (\x+.3,\c*0.0026) {\c};
+    \node[anchor=south,text=Ink] at (\x+.97,\w*0.0026) {\w};
+    \node[anchor=north,text=Ink,font=\scriptsize,align=center] at (\x+.63,-0.08) {\lab};
+  }
+  \draw[Muted,line width=.5pt] (0,0) -- (7.9,0);
+  \fill[Line] (0.3,-1.0) rectangle ++(.3,.18); \node[anchor=west,font=\scriptsize] at (0.65,-0.91) {不预热（提问时才发图）};
+  \fill[Muted] (3.9,-1.0) rectangle ++(.3,.18); \node[anchor=west,font=\scriptsize] at (4.25,-0.91) {预热后（深色，按框架着色）};
+\end{tikzpicture}
+
+\vspace{2pt}
+{\scriptsize 效果：第 1 问降 62--90\%（两种分辨率、两台机器）。512 时 5880 上 M* 284 $\to$ 81、vLLM-Omni 263 $\to$ 71 ms。每格 8 个会话。}
+\end{column}
+\end{columns}
+\takeaway{预热是全部实验里最大的一项收益，而且与框架无关；预热之后两框架的差距又回到“重复提问”那一页。}
+\end{frame}
+
+% ---------------------------------------------------------------- W 是怎么做的
+\begin{frame}[t]{W 是怎么做的：提问前的空闲时间，先把已到的图算掉}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % ---------- 不预热 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Blue] at (0,4.15) {不预热（Q）：提问时才算};
+  \draw[panel] (0,1.45) rectangle (6.7,3.9);
+  \draw[->,Muted,line width=.6pt] (0.2,2.0) -- (6.5,2.0) node[above left,font=\tiny,text=Muted] {时间};
+  \foreach \x in {0.4,0.9,1.4,1.9,2.4} {\fill[Teal!25,draw=Teal,line width=.4pt] (\x,2.05) rectangle ++(.32,.28);}
+  \node[font=\tiny,text=Muted] at (1.55,2.6) {画面逐帧到达，GPU 空闲};
+  \fill[Orange] (2.95,2.0) circle (2.2pt); \node[anchor=north,font=\tiny] at (2.95,1.95) {提问};
+  \fill[Blue,rounded corners=1pt] (3.0,2.85) rectangle (6.0,3.25);
+  \node[text=white,font=\tiny\bfseries] at (4.5,3.05) {编码 + prefill 所有帧 + 问题};
+  \draw[Muted,dashed] (6.0,2.85) -- (6.0,2.0); \node[anchor=north,font=\tiny] at (6.0,1.95) {首 token};
+  \draw[<->,Red,line width=.7pt] (2.95,3.5) -- (6.0,3.5) node[midway,above,font=\tiny\bfseries,text=Red] {TTFT 约 1 s（48 帧）};
+  % ---------- 预热 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Teal] at (7.2,4.15) {预热（W）：图一到就先算};
+  \draw[panel] (7.2,1.45) rectangle (14.0,3.9);
+  \draw[->,Muted,line width=.6pt] (7.4,2.0) -- (13.8,2.0) node[above left,font=\tiny,text=Muted] {时间};
+  \foreach \x in {7.6,8.1,8.6,9.1,9.6} {\fill[Teal!25,draw=Teal,line width=.4pt] (\x,2.05) rectangle ++(.32,.28);}
+  \foreach \x in {7.95,8.95,9.95} {\fill[Teal,rounded corners=1pt] (\x,2.85) rectangle ++(.42,.4);}
+  \node[anchor=west,font=\tiny,text=Teal] at (7.6,3.5) {预热请求（max\_tokens=1）：只 prefill 新到的帧};
+  \fill[Orange] (10.6,2.0) circle (2.2pt); \node[anchor=north,font=\tiny] at (10.6,1.95) {提问};
+  \fill[Teal,rounded corners=1pt] (10.65,2.85) rectangle ++(.4,.4);
+  \node[anchor=west,font=\tiny] at (11.1,3.05) {只算问题};
+  \draw[Muted,dashed] (11.05,2.85) -- (11.05,2.0); \node[anchor=north,font=\tiny] at (11.3,1.95) {首 token};
+  \node[anchor=west,font=\tiny\bfseries,text=Teal] at (11.9,2.45) {TTFT 约 0.12 s};
+  % ---------- 效果 ----------
+  \draw[panel] (0,-0.45) rectangle (6.7,1.25);
+  \node[anchor=north west,font=\tiny\bfseries] at (0.1,1.22) {效果：提问 TTFT（ms）};
+  \cmplegend{4.5}{1.0}
+  \cmpbar{2.9}{0.55}{摄像头 48 帧 · vLLM-Omni}{1046}{152}{0.0028}{}
+  \cmpbar{2.9}{0.0}{摄像头 48 帧 · M*（全部改动）}{1075}{120}{0.0028}{}
+  % ---------- 规则 ----------
+  \node[panel,anchor=north west,text width=6.55cm,minimum height=1.7cm,align=left,font=\tiny,inner sep=4pt] at (7.2,1.25) {%
+    \textbf{客户端规则（两个框架用同一份代码）}\\
+    · 缓冲有新帧且没有预热在途时，才发一个预热请求\\
+    · 预热期间到的帧并入下一次预热；同时最多一个\\
+    · 提问时取消在途的预热，提问请求与预热的前缀一致\\
+    不改框架代码。vLLM-Omni 的视频端点内置同类功能（V1 把它扩展到语音输出）。};
+\end{tikzpicture}
+\takeaway{提问 TTFT 降 7--18 倍（两边都是），是全部实验中最大的一项；它不省计算，只把计算挪到用户不等待的时间。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景三：问题
+\begin{frame}[t]{场景三：摄像头画面流、随时提问（Qwen3-Omni）—— 问题在哪}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % 帧流
+  \node[anchor=west,font=\footnotesize\bfseries] at (0,3.7) {画面不断到达（每秒 2 帧），用户随时提问，问题针对最近的画面};
+  \foreach \i in {0,...,11}{\node[draw=Teal,fill=Teal!10,minimum width=.62cm,minimum height=.45cm,font=\tiny,inner sep=0] at (0.4+\i*.72,3.05) {帧\the\numexpr\i+1\relax};}
+  \node[font=\scriptsize] at (9.2,3.05) {$\cdots$};
+  \node[draw=Teal,fill=Teal!10,minimum width=.62cm,minimum height=.45cm,font=\tiny,inner sep=0] at (9.9,3.05) {帧48};
+  \node[draw=Orange,fill=Orange!12,minimum height=.45cm,font=\tiny] at (11.0,3.05) {提问};
+  % M* 原样
+  \node[anchor=west,font=\scriptsize\bfseries,text=Teal] at (0,2.2) {M* 上游：每帧一个 walk};
+  \foreach \i in {0,...,11}{\node[wk=Teal,minimum width=.62cm,minimum height=.45cm,font=\tiny,inner sep=0] at (0.4+\i*.72,1.65) {w\the\numexpr\i+1\relax};}
+  \node[font=\scriptsize] at (9.2,1.65) {$\cdots$};
+  \node[wk=Teal,minimum width=.62cm,minimum height=.45cm,font=\tiny,inner sep=0] at (9.9,1.65) {w48};
+  \node[anchor=west,font=\scriptsize,text width=3.0cm] at (10.5,1.65) {48 个 walk 依次执行};
+  % 三个问题
+  \node[panel,anchor=north west,text width=4.15cm,minimum height=2.0cm,align=left,font=\scriptsize] at (0,1.0) {%
+    \textbf{\textcolor{Red}{① 已缓存的帧仍重新编码}}\\前缀已覆盖的帧每次提问都再编码：一个会话来了 48 帧，编码了 442 帧。};
+  \node[panel,anchor=north west,text width=4.15cm,minimum height=2.0cm,align=left,font=\scriptsize] at (4.6,1.0) {%
+    \textbf{\textcolor{Red}{② 每次请求重发、重处理全部帧}}\\48 帧全部已缓存的一次请求 830 ms，其中 GPU 只忙 57 ms；每请求写 531 MB 共享内存。};
+  \node[panel,anchor=north west,text width=4.15cm,minimum height=2.0cm,align=left,font=\scriptsize] at (9.2,1.0) {%
+    \textbf{\textcolor{Red}{③ 每帧一个 walk}}\\即使全部命中，每个 walk 仍有一次调度往返（13--25 ms），48 帧就要几百 ms。};
+\end{tikzpicture}
+\takeaway{改动前，预热后的提问在 48 帧时仍要 2.8 s（vLLM-Omni 0.15 s）。三个问题分别由下一页的改动解决。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景三：逐项效果
+\begin{frame}[t]{场景三：逐项改动把预热后的提问从 2.8 s 降到 0.12 s}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % 线性轴：0--320 ms 对应 6.4 cm（0.02 cm/ms），起点 X；超过 320 的两根柱截断并标数值
+  \def\X{5.9}\def\S{0.02}
+  \foreach \v in {0,100,200,300}{
+    \draw[Line,line width=.3pt] (\X+\v*\S,-0.1) -- (\X+\v*\S,4.55);
+    \node[anchor=north,text=Muted,font=\tiny] at (\X+\v*\S,-0.12) {\v};
+  }
+  \node[anchor=north,text=Muted,font=\tiny] at (\X+160*\S,-0.42) {预热后提问的 TTFT（ms；grow 负载 48 帧，每格 4 个会话中位数）};
+  % vLLM-Omni 参照线 152
+  \draw[Orange,line width=1pt,densely dashed] (\X+152*\S,-0.1) -- (\X+152*\S,4.55);
+  \node[anchor=south,text=Ink,font=\tiny\bfseries] at (\X+152*\S,4.55) {vLLM-Omni 152};
+  \foreach \i/\name/\what/\v/\col in {
+      0/{M* 上游}/{每帧一个 walk；已缓存的帧也重新编码}/2819/Blue,
+      1/{+ M1 编码结果缓存}/{解决 ①：不再重复编码}/1178/Blue,
+      2/{+ M3 / M3b / M4}/{解决 ② ③：16 帧一个 walk；已缓存的帧不再解码、搬像素}/280/Blue,
+      3/{+ C1 跳过已覆盖的图}/{已覆盖的组不编码、不发像素（卡间 400 $\to$ 5 MB）}/231/Blue,
+      4/{+ C2 提前编码}/{对预热后的提问无影响（它加速不预热的提问）}/232/Blue,
+      5/{+ C4 帧引用与合组}/{已预热的帧合成 1 个 walk，只发引用（4.8 MB $\to$ 7 KB）}/120/Teal}{
+    \pgfmathsetmacro{\yy}{4.1-\i*0.8}
+    \pgfmathsetmacro{\ww}{min(\v,330)*\S}
+    \node[anchor=east,font=\scriptsize\bfseries,text=Ink] at (\X-.15,\yy+.1) {\name};
+    \node[anchor=east,font=\tiny,text=Muted] at (\X-.15,\yy-.2) {\what};
+    \fill[\col,rounded corners=1pt] (\X,\yy-.17) rectangle ++(\ww,.36);
+    \node[anchor=west,font=\scriptsize\bfseries] at (\X+\ww+.08,\yy) {\v};
+  }
+  % 截断标记
+  \foreach \yy in {4.1,3.3}{
+    \fill[white] (\X+300*\S,\yy-.25) -- (\X+306*\S,\yy-.25) -- (\X+312*\S,\yy+.25) -- (\X+306*\S,\yy+.25) -- cycle;
+  }
+  \node[anchor=west,font=\tiny,text=Muted] at (\X+345*\S,3.7) {（截断）};
+  \draw[Muted,line width=.5pt] (\X,-0.1) -- (\X,4.55);
+\end{tikzpicture}
+\takeaway{柱长从 2819 缩到 120 ms，最终比 vLLM-Omni 快。M1 到 C2 是补齐缺失的功能，C4 是在抵消 M* 自己的 walk 开销。}
+\end{frame}
+
+% ---------------------------------------------------------------- M3
+\begin{frame}[t]{M3 怎么改的：相邻的图合成一个 walk}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % ---------- 改动前 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Blue] at (0,4.15) {改动前（上游）：每张图一个 walk};
+  \draw[panel] (0,1.45) rectangle (6.7,3.9);
+  \foreach \i/\x in {1/0.25,2/1.55,3/2.85} {
+    \node[enc,minimum width=.5cm,anchor=west] (e\i) at (\x,3.25) {编\i};
+    \node[pre,minimum width=.5cm,anchor=west] (p\i) at (e\i.east) {填\i};
+  }
+  \draw[->,Red,line width=.6pt] (p1.east) -- (e2.west); \draw[->,Red,line width=.6pt] (p2.east) -- (e3.west);
+  \node[font=\scriptsize] at (4.6,3.25) {$\cdots$};
+  \node[enc,minimum width=.6cm,anchor=west] (e4) at (5.0,3.25) {编48};
+  \node[pre,minimum width=.6cm,anchor=west] at (e4.east) {填48};
+  \node[anchor=west,font=\tiny,text width=6.3cm,align=left] at (0.2,2.35) {%
+    \textbf{48 个 walk} $=$ 48 次视觉编码调用 + 48 次 Thinker prefill（每次 1 张图）\\
+    每个 walk 之间一次调度往返（\textcolor{Red}{红箭头}，约 13 ms）\\
+    不预热时，每张图单独 prefill 约 91 ms，没有合并};
+  % ---------- 改动后 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Teal] at (7.2,4.15) {改动后（M3）：最多 16 张一组};
+  \draw[panel] (7.2,1.45) rectangle (14.0,3.9);
+  \foreach \i/\x/\l in {1/7.4/1--16,2/9.55/17--32,3/11.7/33--48} {
+    \node[enc,minimum width=.95cm,anchor=west] (f\i) at (\x,3.25) {编 \l};
+    \node[pre,minimum width=.95cm,anchor=west] (q\i) at (f\i.east) {填 \l};
+  }
+  \draw[->,Red,line width=.6pt] (q1.east) -- (f2.west); \draw[->,Red,line width=.6pt] (q2.east) -- (f3.west);
+  \node[anchor=west,font=\tiny,text width=6.4cm,align=left] at (7.4,2.35) {%
+    \textbf{3 个 walk}：一次编码 16 张、Thinker 一行 prefill 16 张\\
+    每张图仍有自己的前缀键，KV 与逐张时完全相同，输出逐字相同\\
+    限制：一组超过每步 1024 token 会被分块并出错，所以 N $>$ 3 时要用每步 16384 token 的配置};
+  % ---------- 效果 ----------
+  \draw[panel] (0,-0.45) rectangle (6.7,1.25);
+  \node[anchor=north west,font=\tiny\bfseries] at (0.1,1.22) {效果（ms；每组 3 张；首行含 M3b）};
+  \cmplegend{4.5}{1.0}
+  \cmpbar{2.9}{0.55}{不预热提问 · 48 帧}{3100}{1889}{0.00098}{}
+  \cmpbar{2.9}{0.0}{32 帧全缓存 · 引擎时间}{514}{253}{0.00098}{}
+  \node[panel,anchor=north west,text width=6.55cm,minimum height=1.7cm,align=left,font=\tiny,inner sep=4pt] at (7.2,1.25) {%
+    \textbf{代码：107 行，只在模型文件里}\\
+    · 改的是“怎样把提示切成 walk”的规则（\texttt{\_thinker\_steps}）\\
+    · 引擎与调度器不改；开关 \texttt{MSTAR\_GROUP\_IMAGES=N}\\
+    · 这就是“粒度由模型决定”：vLLM-Omni 的分组由调度器的 token 预算决定，模型无法指定};
+\end{tikzpicture}
+\takeaway{walk 数从 48 降到 3：省掉 45 次调度往返，48 次小 prefill 变成 3 次大 prefill。}
+\end{frame}
+
+% ---------------------------------------------------------------- M3b / M4
+\begin{frame}[t]{M3b / M4 怎么改的：已缓存的帧不再解码、不再搬像素}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % ---------- 改动前 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Blue] at (0,4.15) {改动前：48 帧都已缓存，每次请求仍全部重做};
+  \draw[panel] (0,1.45) rectangle (6.7,3.9);
+  \node[anchor=west,font=\tiny\bfseries,text=Muted] at (0.1,3.7) {数据进程};
+  \node[st=Blue,minimum width=1.85cm,anchor=west] (a1) at (0.1,3.25) {解码 48 个 JPEG\\\textbf{112 ms}};
+  \node[st=Blue,minimum width=1.85cm,anchor=west] (a2) at ([xshift=.25cm]a1.east) {处理提示（预处理已命中，\\仍要转换、哈希）\textbf{124 ms}};
+  \node[st=Blue,minimum width=1.85cm,anchor=west] (a3) at ([xshift=.25cm]a2.east) {写共享内存 \textbf{531 MB}\\\textbf{121 ms}};
+  \draw[flow] (a1)--(a2); \draw[flow] (a2)--(a3);
+  \node[anchor=west,font=\tiny\bfseries,text=Muted] at (0.1,2.6) {视觉节点（每组）};
+  \node[st=Blue,minimum width=2.9cm,anchor=west] (b1) at (0.1,2.15) {读 21 MB 像素算键 \textbf{8 ms}};
+  \node[st=Teal,minimum width=2.0cm,anchor=west] (b2) at ([xshift=.25cm]b1.east) {M1 查表：命中};
+  \draw[flow] (b1)--(b2);
+  \node[anchor=west,font=\tiny,text width=6.4cm] at (0.1,1.7) {结果全部命中，GPU 只忙 57 ms；数据进程却花了约 357 ms。};
+  % ---------- 改动后 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Teal] at (7.2,4.15) {改动后：认出“见过的文件”，直接用键};
+  \draw[panel] (7.2,1.45) rectangle (14.0,3.9);
+  \node[anchor=west,font=\tiny\bfseries,text=Muted] at (7.3,3.7) {数据进程};
+  \node[st=Teal,minimum width=1.85cm,anchor=west] (c1) at (7.3,3.25) {文件字节哈希：见过\\$\to$ 跳过解码与处理};
+  \node[st=Teal,minimum width=1.85cm,anchor=west] (c2) at ([xshift=.25cm]c1.east) {键随图发出\\（只算一次）};
+  \node[st=Teal,minimum width=1.85cm,anchor=west] (c3) at ([xshift=.25cm]c2.east) {像素改 bf16、不存\\解码图：\textbf{177 MB}};
+  \draw[flow] (c1)--(c2); \draw[flow] (c2)--(c3);
+  \node[anchor=west,font=\tiny\bfseries,text=Muted] at (7.3,2.6) {视觉节点（每组）};
+  \node[st=Teal,minimum width=2.9cm,anchor=west] (d1) at (7.3,2.15) {用随图的键，不读像素};
+  \node[st=Teal,minimum width=2.0cm,anchor=west] (d2) at ([xshift=.25cm]d1.east) {M1 查表：命中};
+  \draw[flow] (d1)--(d2);
+  \node[anchor=west,font=\tiny,text width=6.4cm] at (7.3,1.7) {数据进程约 70 ms（解码 4、提示 24、键 5、存 35 ms）。};
+  % ---------- 效果 ----------
+  \draw[panel] (0,-0.45) rectangle (6.7,1.25);
+  \node[anchor=north west,font=\tiny\bfseries] at (0.1,1.22) {效果（48 帧全缓存，每组 3 张，ms）};
+  \cmplegend{4.5}{1.0}
+  \cmpbar{2.9}{0.55}{数据进程}{357}{70}{0.0034}{}
+  \cmpbar{2.9}{0.0}{请求总时间}{880}{385}{0.0034}{}
+  \node[panel,anchor=north west,text width=6.55cm,minimum height=1.7cm,align=left,font=\tiny,inner sep=4pt] at (7.2,1.25) {%
+    \textbf{代码：M3b 78 行、M4 111 行（数据进程 + 视觉节点）}\\
+    · M3b：预处理结果按像素哈希缓存（32 帧时图像循环 94 $\to$ 47 ms）\\
+    · M4：键随图发送、bf16 像素、不存解码图、同一文件跳过解码\\
+    · 输出逐字相同。这几项 vLLM 本来就有，属于功能对齐};
+\end{tikzpicture}
+\takeaway{全部已缓存时，真正的计算很少，时间都花在“搬一遍再查表”上；M4 让见过的帧直接走键，不再搬。}
+\end{frame}
+
+% ---------------------------------------------------------------- C1
+\begin{frame}[t]{C1 怎么改的：前缀已覆盖的图，不编码、不传}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % ---------- 改动前 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Blue] at (0,4.15) {改动前：一组图已在前缀里，数据照样走一遍};
+  \draw[panel] (0,1.45) rectangle (6.7,3.9);
+  \node[st=Muted,minimum width=.9cm] (s1) at (0.6,3.0) {调度器};
+  \node[st=Blue,minimum width=1.3cm] (v1) at (2.9,3.0) {视觉节点\\M1 命中\\拷回 GPU};
+  \node[st=Teal,minimum width=1.5cm] (t1) at (5.4,3.0) {Thinker 两个 rank\\前缀整段命中\\输入用不上};
+  \draw[->,Red,line width=1.6pt] (s1) -- node[above,font=\tiny\bfseries,text=Red,align=center] {像素\\169 MB} (v1);
+  \draw[->,Red,line width=1.6pt] (v1) -- node[above,font=\tiny\bfseries,text=Red,align=center] {输出\\225 MB} (t1);
+  \node[anchor=west,font=\tiny,text width=6.4cm,align=left] at (0.1,1.95) {%
+    48 帧全部已缓存：3 组都这样走，卡间共约 \textbf{400 MB}。\\
+    原因：前缀缓存的判断在 Thinker 里，视觉节点不知道。};
+  % ---------- 改动后 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Teal] at (7.2,4.15) {改动后（C1）：先查前缀，再决定发不发};
+  \draw[panel] (7.2,1.45) rectangle (14.0,3.9);
+  \node[st=Teal,minimum width=1.75cm] (k0) at (8.2,3.25) {\textcircled{\tiny 1} 开头文本单独一步\\Thinker 取前缀租约};
+  \node[st=Gold,minimum width=1.6cm] (k1) at (10.45,3.25) {\textcircled{\tiny 2} 登记：前 48 张\\图都在租约里};
+  \node[st=Muted,minimum width=1.6cm] (k2) at (12.7,3.25) {\textcircled{\tiny 3} 调度器：整组\\覆盖，不发像素};
+  \draw[flow] (k0)--(k1); \draw[flow] (k1)--(k2);
+  \node[st=Teal,minimum width=1.75cm] (k3) at (12.7,2.25) {\textcircled{\tiny 4} 视觉节点\\跳过，回传 0 行};
+  \node[st=Teal,minimum width=1.9cm] (k4) at (10.1,2.25) {\textcircled{\tiny 5} Thinker 补零；引擎检查\\补零区都在命中范围内};
+  \draw[flow] (k2)--(k3); \draw[->,densely dashed,Teal,line width=.8pt] (k3) -- node[above,font=\tiny] {0 MB} (k4);
+  \node[anchor=west,font=\tiny,text width=6.4cm] at (7.3,1.65) {卡间只剩约 \textbf{5 MB}；补零区若不在命中范围内，请求报错，不会拿零去算。};
+  % ---------- 效果 ----------
+  \draw[panel] (0,-0.45) rectangle (6.7,1.25);
+  \node[anchor=north west,font=\tiny\bfseries] at (0.1,1.22) {效果（48 帧，ms）};
+  \cmplegend{4.5}{1.0}
+  \cmpbar{2.9}{0.55}{全缓存：进入调度 $\to$ 首 token}{173}{125}{0.011}{}
+  \cmpbar{2.9}{0.0}{摄像头预热后提问}{280}{231}{0.011}{}
+  \node[panel,anchor=north west,text width=6.55cm,minimum height=1.7cm,align=left,font=\tiny,inner sep=4pt] at (7.2,1.25) {%
+    \textbf{代码：211 行，跨 5 处}\\
+    · 模型 20、视觉节点 30、Thinker 50、引擎与 KV 管理 40、调度器 10 行，外加登记模块\\
+    · 登记走 /dev/shm 文件（原型）；正式做法应随 Thinker 的步报告给调度器\\
+    · 这是“跨 walk 改动难”的例子：一项复用要改 5 处};
+\end{tikzpicture}
+\takeaway{每个被覆盖的 walk 仍要走一遍（约 17 ms）：C1 去掉了数据，没有去掉 walk 本身。}
+\end{frame}
+
+% ---------------------------------------------------------------- C2
+\begin{frame}[t]{C2 怎么改的：多一个分区提前编码，与 prefill 重叠}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  \def\S{2.3}  % 1 s = 2.3 cm
+  % ---------- 改动前 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Blue] at (0,4.15) {改动前：编码与 prefill 轮流做};
+  \draw[panel] (0,1.45) rectangle (6.7,3.9);
+  \node[anchor=west,font=\tiny\bfseries] at (0.1,3.45) {Thinker 分区};
+  \foreach \i in {0,1,2} {
+    \pgfmathsetmacro{\xa}{1.55+\i*0.71*\S}
+    \node[enc,minimum width=0.37*\S cm,anchor=west] at (\xa,3.0) {编\i};
+    \node[pre,minimum width=0.34*\S cm,anchor=west] at (\xa+0.37*\S,3.0) {填\i};
+  }
+  \draw[<->,Red,line width=.7pt] (1.55,2.5) -- (1.55+2.13*\S,2.5) node[midway,below,font=\tiny\bfseries,text=Red] {约 2.1 s，编码全在关键路径上};
+  \node[anchor=west,font=\tiny,text width=6.4cm] at (0.1,1.7) {48 帧新画面，3 组：每组编码 0.37 s、prefill 0.34 s（示意，按测得值画）。};
+  % ---------- 改动后 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Teal] at (7.2,4.15) {改动后（C2）：编码分区先跑，Thinker 跟着取缓存};
+  \draw[panel] (7.2,1.45) rectangle (14.0,3.9);
+  \node[anchor=west,font=\tiny\bfseries] at (7.3,3.45) {提前编码分区};
+  \foreach \i in {0,1,2} {\node[enc,minimum width=0.37*\S cm,anchor=west] at (8.85+\i*0.37*\S,3.45) {编\i};}
+  \node[anchor=west,font=\tiny\bfseries] at (7.3,2.95) {Thinker 分区};
+  \foreach \i in {0,1,2} {\node[pre,minimum width=0.34*\S cm,anchor=west] at (8.85+0.37*\S+\i*0.34*\S,2.95) {填\i};}
+  \draw[densely dotted,Muted] (8.85+0.37*\S,3.25) -- (8.85+0.37*\S,2.75);
+  \draw[<->,Teal,line width=.7pt] (8.85,2.5) -- (8.85+1.39*\S,2.5) node[midway,below,font=\tiny\bfseries,text=Teal] {约 1.4 s};
+  \node[anchor=west,font=\tiny,text width=6.4cm] at (7.3,1.7) {只有第 0 组的编码在关键路径上；Thinker 到每组时都命中 M1 缓存。};
+  % ---------- 效果 ----------
+  \draw[panel] (0,-0.45) rectangle (6.7,1.25);
+  \node[anchor=north west,font=\tiny\bfseries] at (0.1,1.22) {效果（不预热的请求，ms）};
+  \cmplegend{4.5}{1.0}
+  \cmpbar{2.9}{0.55}{48 帧新画面}{2560}{1900}{0.0011}{}
+  \cmpbar{2.9}{0.0}{41 帧新画面}{2230}{1770}{0.0011}{}
+  \node[panel,anchor=north west,text width=6.55cm,minimum height=1.7cm,align=left,font=\tiny,inner sep=4pt] at (7.2,1.25) {%
+    \textbf{代码：110 行；引擎与调度器不改}\\
+    · 模型多声明一个分区和第二个 ViT 节点（约 40 行），与原编码器共享 M1 缓存\\
+    · 编码器 30 行、缓存共享 25 行、配置 1 行\\
+    · 限制：两个 ViT 要在同一进程才能共享缓存，所以编码器放在卡 2};
+\end{tikzpicture}
+\takeaway{这是图调度“天然适合”的例子：并行只是多声明一个分区。vLLM-Omni 的编码器与 Thinker 在同一步里，不能这样重叠。}
+\end{frame}
+
+% ---------------------------------------------------------------- C4
+\begin{frame}[t]{C4 怎么改的：已送达的帧只发引用，预热过的帧合成一组}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % ---------- 改动前 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Blue] at (0,4.15) {改动前：每次提问重发全部帧};
+  \draw[panel] (0,1.45) rectangle (6.7,3.9);
+  \node[anchor=west,font=\tiny\bfseries,text=Muted] at (0.1,3.7) {请求体 \textbf{4.8 MB}};
+  \node[st=Muted,minimum width=.8cm,anchor=west] (h) at (0.1,3.25) {系统提示};
+  \foreach \i in {0,...,8} {\fill[Blue!35,draw=Blue,line width=.3pt] (1.05+\i*0.4,3.03) rectangle ++(.34,.44);}
+  \node[font=\tiny] at (4.75,3.25) {$\cdots$};
+  \node[st=Orange,minimum width=.7cm,anchor=west] at (5.2,3.25) {问题};
+  \node[anchor=west,font=\tiny,text=Muted] at (1.05,2.8) {48 个 JPEG（每个约 100 KB）};
+  \node[anchor=west,font=\tiny\bfseries,text=Muted] at (0.1,2.4) {服务端 walk};
+  \node[pre,minimum width=1.1cm,anchor=west] (g1) at (0.1,2.0) {帧 1--16};
+  \node[pre,minimum width=1.1cm,anchor=west] (g2) at ([xshift=.2cm]g1.east) {帧 17--32};
+  \node[pre,minimum width=1.6cm,anchor=west] (g3) at ([xshift=.2cm]g2.east) {帧 33--48 + 问题};
+  \draw[->,Red] (g1)--(g2); \draw[->,Red] (g2)--(g3);
+  \node[anchor=west,font=\tiny] at ([xshift=.1cm]g3.east) {+ 开头文本};
+  % ---------- 改动后 ----------
+  \node[anchor=west,font=\footnotesize\bfseries,text=Teal] at (7.2,4.15) {改动后（C4）：引用 + “前 47 张已预热”};
+  \draw[panel] (7.2,1.45) rectangle (14.0,3.9);
+  \node[anchor=west,font=\tiny\bfseries,text=Muted] at (7.3,3.7) {请求体 \textbf{7 KB}，另带 \texttt{c4\_warm = 47}};
+  \node[st=Muted,minimum width=.8cm,anchor=west] at (7.3,3.25) {系统提示};
+  \foreach \i in {0,...,8} {\fill[Teal!20,draw=Teal,line width=.3pt] (8.25+\i*0.4,3.13) rectangle ++(.34,.24);}
+  \node[font=\tiny] at (11.95,3.25) {$\cdots$};
+  \fill[Blue!35,draw=Blue,line width=.3pt] (12.25,3.03) rectangle ++(.34,.44);
+  \node[st=Orange,minimum width=.7cm,anchor=west] at (12.7,3.25) {问题};
+  \node[anchor=west,font=\tiny,text=Muted] at (8.25,2.8) {47 个引用（每个约 60 字节）+ 最新 1 帧};
+  \node[anchor=west,font=\tiny\bfseries,text=Muted] at (7.3,2.5) {服务端 walk};
+  \node[st=Teal,minimum width=2.4cm,anchor=west,dashed,fill=white] (h1) at (7.3,2.1) {帧 1--47（1 组，跳过）};
+  \node[pre,minimum width=1.6cm,anchor=west] (h2) at ([xshift=.2cm]h1.east) {帧 48 + 问题};
+  \draw[->,Red] (h1)--(h2);
+  \node[anchor=west,font=\tiny] at ([xshift=.1cm]h2.east) {+ 开头文本};
+  \node[anchor=west,font=\tiny,text width=6.5cm] at (7.3,1.6) {引用按原帧算前缀键；若前缀其实没覆盖，报错后整帧重发（688 个请求 0 次）。};
+  % ---------- 效果 ----------
+  \draw[panel] (0,-0.45) rectangle (6.7,1.25);
+  \node[anchor=north west,font=\tiny\bfseries] at (0.1,1.22) {效果：预热后提问 TTFT（ms）};
+  \cmplegend{4.5}{1.0}
+  \cmpbar{2.9}{0.55}{grow · 48 帧}{232}{120}{0.012}{}
+  \cmpbar{2.9}{0.0}{slide · 47 帧}{237}{118}{0.012}{}
+  \node[panel,anchor=north west,text width=6.55cm,minimum height=1.7cm,align=left,font=\tiny,inner sep=4pt] at (7.2,1.25) {%
+    \textbf{代码：136 行（数据进程 + 模型 + 客户端）}\\
+    · 服务端把首次收到的帧存下（/dev/shm，原型，无淘汰）\\
+    · 客户端：已送达的帧发引用，\texttt{c4\_warm} = 与上一个成功请求的公共帧数 $-$ 1\\
+    · 仍是“一问一个请求”，不改请求模型；完整流式会话（M2）未做};
+\end{tikzpicture}
+\takeaway{walk 从 4 个减到 3 个，且已预热部分只有 1 个、无论多少帧；数据从 4.8 MB 降到 7 KB。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景三：随帧数
+\begin{frame}[t]{场景三：C4 之后提问延迟不再随帧数增长}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.62\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  % 纵轴：TTFT，250 ms 对应 3.6 cm
+  \foreach \y/\lab in {0/0,0.72/50,1.44/100,2.16/150,2.88/200,3.6/250}{
+    \draw[Line,line width=.3pt] (0,\y) -- (4.5,\y);
+    \node[anchor=east,text=Muted] at (-0.12,\y) {\lab};
+  }
+  \draw[Muted,line width=.5pt] (0,0) -- (4.5,0);
+  \foreach \x/\lab in {0/16,2.25/32,4.5/48}{
+    \draw[Muted,line width=.5pt] (\x,0) -- (\x,-0.06);
+    \node[anchor=north,text=Muted] at (\x,-0.1) {\lab};
+  }
+  \node[anchor=north,text=Muted] at (2.25,-0.38) {提问时缓冲的帧数（grow 负载）};
+  \node[anchor=south west,text=Muted] at (-0.12,3.75) {预热后提问的 TTFT（ms）};
+  \draw[Orange,line width=1pt] (0,1.51) -- (2.25,1.79) -- (4.5,2.19);
+  \foreach \x/\y in {0/1.51,2.25/1.79,4.5/2.19}{\fill[white] (\x,\y) circle (2.3pt); \fill[Orange] (\x,\y) circle (1.6pt);}
+  \draw[Blue,line width=1pt] (0,2.25) -- (2.25,2.64) -- (4.5,3.34);
+  \foreach \x/\y in {0/2.25,2.25/2.64,4.5/3.34}{\fill[white] (\x,\y) circle (2.3pt); \fill[Blue] (\x,\y) circle (1.6pt);}
+  \draw[Teal,line width=1.4pt] (0,1.81) -- (2.25,1.61) -- (4.5,1.73);
+  \foreach \x/\y in {0/1.81,2.25/1.61,4.5/1.73}{\fill[white] (\x,\y) circle (2.5pt); \fill[Teal] (\x,\y) circle (1.8pt);}
+  \node[anchor=west,text=Ink] at (4.6,2.19) {vLLM-Omni 152};
+  \node[anchor=west,text=Ink] at (4.6,3.34) {M* C4 前 232};
+  \node[anchor=west,text=Ink,font=\tiny\bfseries] at (4.6,1.73) {M* C4 后 120};
+  \draw[Blue,line width=1pt] (0.1,4.35) -- (0.5,4.35); \node[anchor=west] at (0.55,4.35) {M*：M4+C1+C2};
+  \draw[Teal,line width=1.4pt] (2.4,4.35) -- (2.8,4.35); \node[anchor=west] at (2.85,4.35) {M*：+C4};
+  \draw[Orange,line width=1pt] (4.1,4.35) -- (4.5,4.35); \node[anchor=west] at (4.55,4.35) {vLLM-Omni};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.36\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{3pt}
+  \item \textbf{C4 前}：已预热的帧仍是 3 个 walk（16 帧一组），每次重发全部帧（约 4.8 MB）。
+  \item \textbf{C4 后}：已预热的帧合成 1 个 walk、只发引用；walk 数不再随帧数变化。
+  \item 7 个提问点中 6 个快于 vLLM-Omni；16 帧慢（126 对 105 ms）。
+  \item 不预热的提问两边接近（48 帧 1075 对 1046 ms）。
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{W 臂 70 个提问全部正确，688 个请求无一次因引用失效而重发。全部数据见附录。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景四
+\begin{frame}[t]{场景四：3 路摄像头同时运行 —— 编码器移出 Thinker 所在的卡}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.40\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,3.0) {一行配置（node\_groups）改放置};
+  \node[box=Teal,minimum width=1.5cm,minimum height=.9cm,font=\tiny] (g0) at (0.8,2.0) {卡 0\\Thinker\\+ 编码器};
+  \node[box=Teal,minimum width=1.5cm,minimum height=.9cm,font=\tiny] (g1) at (2.5,2.0) {卡 1\\Thinker};
+  \node[box=Line,minimum width=1.5cm,minimum height=.9cm,font=\tiny,text=Muted] (g2) at (4.2,2.0) {卡 2\\语音节点\\（文本输出时空闲）};
+  \node[font=\tiny,text=Muted] at (2.5,1.3) {改前：编码与 Thinker 抢同一张卡};
+  \node[box=Teal,minimum width=1.5cm,minimum height=.9cm,font=\tiny] at (0.8,0.3) {卡 0\\Thinker};
+  \node[box=Teal,minimum width=1.5cm,minimum height=.9cm,font=\tiny] at (2.5,0.3) {卡 1\\Thinker};
+  \node[box=Blue,minimum width=1.5cm,minimum height=.9cm,font=\tiny] at (4.2,0.3) {卡 2\\编码器\\+ 空闲的语音节点};
+  \node[font=\tiny,text=Muted] at (2.5,-0.4) {改后：编码不再插进解码};
+\end{tikzpicture}
+\vspace{2pt}
+
+{\scriptsize\raggedright 3 个会话错开 2.7 s 开始，都在预热后提问，回答最多 64 token。M* 用 3 卡，vLLM-Omni 用 2 卡（它的编码器与 Thinker 在同一步里，无法这样分开）。\par}
+\end{column}
+\begin{column}{0.58\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  % y：10 ms = 1.2 cm
+  \foreach \y in {0,5,10,15,20,25}{
+    \draw[Line,line width=.3pt] (0,\y*0.12) -- (7.6,\y*0.12);
+    \node[anchor=east,text=Muted] at (-0.08,\y*0.12) {\y};
+  }
+  \node[anchor=south west,text=Muted] at (-0.1,3.2) {回答时每个 token 的平均时间（ms）};
+  \foreach \x/\a/\b/\col/\lab in {0.3/8.6/13.3/Orange/{vLLM-Omni\\（2 卡）},2.9/6.5/25.3/Blue/{M* 编码器与\\Thinker 同卡},5.5/6.7/11.3/Teal/{M* 编码器\\移到卡 2}}{
+    \fill[\col!45,rounded corners=1pt] (\x,0) rectangle ++(.75,\a*0.12);
+    \fill[\col,rounded corners=1pt] (\x+.82,0) rectangle ++(.75,\b*0.12);
+    \node[anchor=south,text=Ink] at (\x+.375,\a*0.12) {\a};
+    \node[anchor=south,text=Ink,font=\tiny\bfseries] at (\x+1.195,\b*0.12) {\b};
+    \node[anchor=north,text=Ink,font=\scriptsize,align=center] at (\x+.79,-0.08) {\lab};
+  }
+  \draw[Muted,line width=.5pt] (0,0) -- (7.6,0);
+  \fill[Muted!45] (0.3,-1.05) rectangle ++(.3,.18); \node[anchor=west,font=\scriptsize] at (0.65,-0.96) {1 个会话};
+  \fill[Muted] (2.4,-1.05) rectangle ++(.3,.18); \node[anchor=west,font=\scriptsize] at (2.75,-0.96) {3 个会话同时};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\takeaway{3 会话时 M* 每 token 25.3 $\to$ 11.3 ms，快于 vLLM-Omni 的 13.3 ms；但 TTFT 仍是 287 对 108 ms，且这一格正确率 11/18 待查。}
+\end{frame}
+
+\input{chapters/02b_g5}
+\input{chapters/02c_g6}
+
+% ---------------------------------------------------------------- 改动一览
+\begin{frame}[t]{改动一览：每项解决什么、改了多少}
+\scriptsize\def\codesize{\relax}
+\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.3cm} p{4.4cm} p{2.6cm} p{0.7cm} Y}
+\toprule
+\rowcolor{Mist}
+编号 & 解决的问题 & 改哪里 & 行数 & 效果 \\
+\midrule
+M1 & 同一张图重复编码；前缀已命中仍编码 & 视觉节点内部 + 引擎 & 226 & BAGEL 980：320 $\to$ 199 ms（B70） \\
+M3 & 每张图一个 walk & 模型参数 & 107 & 冷提问的 prefill $-$40--60\% \\
+M3b / M4 & 已缓存的帧仍解码、仍搬像素 & 数据进程 + 编码器 & 189 & 48 帧全缓存请求 830 $\to$ 约 300 ms \\
+C1 & 前缀已覆盖的图仍编码、仍传 & 引擎、KV、调度器 & 211 & 卡间传输 400 $\to$ 5 MB；提问 $-$0--50 ms \\
+C2 & 编码要等 prefill 排到才开始 & 模型多一个分区 & 110 & 第一次满窗 2023 $\to$ 1697 ms \\
+C3 & 编码与解码抢同一张卡 & 一行配置 & 0 & 3 会话每 token 25.3 $\to$ 11.3 ms \\
+C4 & 已预热的帧仍分多个 walk、仍重发 & 数据进程 + 客户端 & 136 & 48 帧预热后提问 232 $\to$ 120 ms \\
+C6 & 已预热的帧仍单独占一个 walk & 模型分组规则 & 15 & 常驻指令场景预热后 103 $\to$ 96 ms \\
+\midrule
+\textcolor{Gold}{\bfseries W} & 第 1 问要从头算 & 客户端（两边通用） & -- & 第 1 问 $-$62--90\% \\
+\textcolor{Orange}{\bfseries V1} & vLLM-Omni 输出语音时关闭了预热 & vLLM-Omni 端点 & -- & 首段音频 $-$64--80\% \\
+\bottomrule
+\end{tabularx}
+\takeaway{每项都有开关，关掉时与上游逐字一致；补丁按项拆分，可以逐项复现（附录）。M0（启动修复）与诊断补丁未列。}
+\end{frame}

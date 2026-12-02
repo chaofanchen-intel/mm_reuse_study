@@ -1,4 +1,4 @@
-"""实验矩阵（与 docs/DESIGN.md v5 第 5、8、11 节对应）。
+"""实验矩阵（与 docs/v1/DESIGN.md v5 第 5、8、11 节对应）。
 
 Scenario = 负载（模型、任务、输入顺序、到达 trace）。
 Arm      = 开关组合（encoder 缓存、KV 前缀缓存）× 框架。

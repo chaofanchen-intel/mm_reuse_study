@@ -1,0 +1,74 @@
+% BAGEL-7B-MoT（图生文）同一场景
+\setpart{BAGEL}
+
+\begin{frame}[t]{BAGEL：每帧回答一次，两边都能做，M* 更快}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.58\textwidth}
+{\scriptsize\bfseries 每秒 1 帧、每帧回答一次：稳态首 token（ms）}\par\vspace{1pt}
+\resizebox{!}{3.3cm}{\bagelOne}
+\end{column}
+\begin{column}{0.4\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item 上游 vLLM-Omni 的 BAGEL 一个提示只能放 1 张图，所以先按“每帧回答一次”两边都不改代码比（M* 用 v2 的会话接口）。
+  \item 指令都靠前缀缓存复用（命中 768 / 3072--3136 token）。
+  \item M* C7 比 vLLM-Omni realtime 快 \hl{39--84 ms}，比视频流接口快 1--36 ms。
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{RTX 5880；M* 1 卡，vLLM-Omni 2 卡（第二张是图像生成阶段，图生文不用）。每格 3 个会话、约 63 次回答；正确率 vLLM-Omni 视频流接口 95--98\%，其余 100\%。}
+\end{frame}
+
+\begin{frame}[t]{BAGEL 一次看 2 帧：上游 vLLM-Omni 不行，改两处后可以}
+\scriptsize
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.52\textwidth}
+\begin{nbox}{Orange}{为什么上游不行：两处，不只是“限 1 张”}
+\begin{enumerate}\setlength\itemsep{1pt}
+  \item 模型注册写死 \code{image: 1}（\code{bagel.py}），多于 1 张直接报错。
+  \item 聊天模板每张图写一个占位符、中间不留 token；原代码把连续的图像 token 合成\textbf{一个位置}，几张图共用一个位置，模型分不清先后。
+\end{enumerate}
+\end{nbox}
+\vspace{3pt}
+\textbf{补丁 V2}（\code{patches/v2/vllm-omni-v0.34.0-v2.patch}，14 行）：上限改成可配（默认 1 = 上游）；按每张图的起点断开，每张图一个位置、依次 +1（与 M* 的 BAGEL 相同）。图像编码本来就是按张做的，不用改。
+\end{column}
+\begin{column}{0.46\textwidth}
+\textbf{验证}：24 对颜色不同的图，问“两张各是什么颜色”“最新一张是什么颜色”。
+\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+ & 两张按顺序都对 & 最新一张对 \\
+\midrule
+vLLM-Omni，只放开上限 & \warn{11 / 24} & \warn{12 / 24} \\
+vLLM-Omni + V2 & \hl{24 / 24} & 21 / 24 \\
+M*（参照） & 24 / 24 & 24 / 24 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+只放开上限时，两种颜色都认得出，先后像抛硬币；补上位置后顺序全对。
+\end{column}
+\end{columns}
+\takeaway{结论：上游 vLLM-Omni 的 BAGEL 不能一次看 2 帧；不是模型做不到，是代码只按 1 张图写。改两处（14 行）后可以。数据：results/g6-v2-bagel2/5880/*/probe.jsonl。}
+\end{frame}
+
+\begin{frame}[t]{BAGEL 2 帧放进场景：能跑，但不如 M* 准、也更慢}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+{\scriptsize\bfseries 最新一帧答对的比例（\%）}\par\vspace{1pt}
+\resizebox{!}{3.0cm}{\bagelTwoAcc}
+\end{column}
+\begin{column}{0.49\textwidth}
+{\scriptsize\bfseries 稳态首 token（ms）}\par\vspace{1pt}
+\resizebox{!}{3.0cm}{\bagelTwo}
+\end{column}
+\end{columns}
+\vspace{2pt}
+\scriptsize
+\begin{itemize}\setlength\itemsep{1pt}
+  \item 答对率随指令变：长指令写明“先旧后新”时 96\%，短指令只说“最新一帧”时 \warn{47--54\%}；M* 全部 100\%。原因未查清（对过代码：两边位置规则、提示结构相同）。
+  \item 时延：vLLM-Omni + V2 695--892 ms；M* 不预热 626--668 ms，\hl{预热 359--404 ms}。
+  \item vLLM-Omni 视频流接口是为 Qwen 写的，BAGEL 下 1.2--1.4 s，不适用。
+\end{itemize}
+\takeaway{每秒 2 帧、每秒回答一次；每格 3 个会话、57 次回答（每个会话第一次带 3 帧，超出上限 2，不计）。results/g6-v2-bagel2/5880、results/g6-v2-bagel/5880。}
+\end{frame}

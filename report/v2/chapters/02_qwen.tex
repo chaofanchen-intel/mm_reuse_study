@@ -1,0 +1,48 @@
+% Qwen3-Omni：M* 要哪些改动（逐项叠加）
+\setpart{M* 的 v2 补丁}
+
+\begin{frame}[t]{M* 需要哪些改动：逐项叠加（约 3100 token 指令）}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.56\textwidth}
+{\scriptsize\bfseries 稳态首 token（ms），每组：不预热 / 预热}\par\vspace{1pt}
+\resizebox{\linewidth}{!}{\ablXlong}
+\par\vspace{1pt}{\tiny\color{Muted}参照 \ablRefXlong}
+\end{column}
+\begin{column}{0.42\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item \textbf{C7}：会话接口。每步预算改成 16384 后不再崩，但慢（298 / 251）。
+  \item \textbf{+K1}：5880 的 MoE 核调优表。\hl{$-$45 / $-$25 ms}。
+  \item \textbf{+M1}：编码结果缓存，预热时编过的帧回答时不再编。预热 \hl{$-$27 ms}。
+  \item \textbf{+M3/M3b/M4}：两帧一次编码、预处理缓存、少搬数据。\hl{$-$74 / $-$61 ms}。
+  \item \textbf{+C1/C2}（v1 的跳过编码、提前编码）：\warn{没有收益}，不预热反而慢 17 ms，\textbf{不放进 v2}。
+  \item \textbf{v2 补丁}：上游 v0.3.0 干净检出 + v2 补丁重测，与叠加到 M3/M4 的结果一致（178 / 137）。
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{v2 补丁 = M0 + M1 + M3 + M3b + M4 + C7 + K1，另加配置“每步预算 16384”。全部长度的数据见附录。}
+\end{frame}
+
+\begin{frame}[t]{v2 补丁清单（patches/v2/）}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.0cm} Y p{1.3cm} p{4.6cm}}
+\toprule
+\rowcolor{Mist}
+编号 & 做什么 & 改动行 & 开关 \\
+\midrule
+M0 & Talker 不建 CUDA 图（5880 上不开则启动失败，与复用无关） & 10 & \code{MSTAR\_SPEECH\_NODES\_EAGER=1} \\
+M1 & 视觉编码结果缓存（按图像内容） & 226 & \code{--encoder-cache-mb 2048} \\
+M3 & 相邻的图合成一次编码、一次 prefill & 107 & \code{MSTAR\_GROUP\_IMAGES=16} \\
+M3b & 图像预处理缓存 & 78 & \code{MSTAR\_PREPROCESS\_CACHE\_MB=4096} \\
+M4 & 图像键随图发送、bf16 像素、不存解码图 & 111 & \code{MSTAR\_MEDIA\_KEYS=1} \\
+C7 & 会话接口 \code{/v1/video/stream}：指令只发一次、服务端每 N 帧自动回答、可选预热 & 199 & 路由总在 \\
+K1 & RTX 5880 的 MoE 核调优表（上游只有 H100 / H200 / B300 / GB200） & 40 & 按 GPU 名自动读取 \\
+配置 & Thinker 每步预算 16384（上游默认 1024 会崩，见第 4 部分） & -- & \code{configs/...\_tp2\_bigstep.yaml} \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+
+不在 v2：C1 / C2（本场景无收益）；C4 / C6（客户端整包重发的场景用的）。vLLM-Omni 不需要补丁。
+\takeaway{合并补丁 \code{patches/v2/mstar-v0.3.0-v2.patch}；生成脚本 \code{scripts/patches/v2/make\_mstar\_v2.py}。}
+\end{frame}

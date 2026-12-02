@@ -28,7 +28,7 @@ from dataclasses import asdict
 from .adapters import make_adapter
 from .gpu_guard import foreign_procs
 from .monitor_texts import TEXTS as ALL_TEXTS, expected, is_correct
-from .stream import Call, Session, c4_ref_part, frame_part, SYSTEM
+from .stream import Call, Session, c4_ref_part, frame_part, make_frame, SYSTEM
 
 # 两个任务（A 报颜色、B 判冷暖，措辞完全不同）× 三种长度，见 bench/monitor_texts.py；--instr 选长度
 TEXTS = ALL_TEXTS["short"]
@@ -40,6 +40,24 @@ class MonitorSession(Session):
         self.text_idx = 0
         self.texts = ALL_TEXTS[args.instr]
         self.c4_text: list[int] = []      # C4：c4_done 里每个请求所用的指令（head 时指令变了，帧的 KV 不在前缀里）
+        self.resets = 0                   # segment：清空次数
+
+    def add_frame(self, i: int) -> None:
+        """--load：grow 只增（到 max_frames 为止，G5b）；window 只留最近 --window 帧（每来一帧丢最老的一帧）；
+        segment 攒满 --window 帧后清空，从下一帧重新开始（分段）。"""
+        if self.a.load == "grow":
+            return super().add_frame(i)
+        self.frames[i] = make_frame(self.name, i, self.a.scene_len, *self.a.res)
+        with self.lock:
+            if len(self.buffer) >= self.a.window:
+                if self.a.load == "window":
+                    del self.buffer[0]
+                else:
+                    self.buffer.clear()
+                    self.resets += 1
+            self.buffer.append(i)
+            self.version += 1
+            self.lock.notify_all()
 
     def messages(self, ids, question, refs=False):
         frames = [c4_ref_part(self.frames[i][0]) if refs and i in self.c4_sent else frame_part(self.frames[i][0])
@@ -109,7 +127,7 @@ class MonitorSession(Session):
             r.update(index=k, tick=tick, late=late, buffer_fully_warmed=warmed, text_idx=self.text_idx,
                      first_of_text=(k == 0 or tick - a.period < a.change <= tick), ttft_ms=ttft,
                      expected_color=color, expected=expected(self.text_idx, color),
-                     correct=is_correct(self.text_idx, color, call.text))
+                     correct=is_correct(self.text_idx, color, call.text), segment=self.resets)
             out.append(r)
             print(f"{self.name} #{k:2d} t={tick:5.1f} frames {len(ids):2d} text {self.text_idx} "
                   f"{'late ' if late else ''}ttft {ttft} {'ok' if r['correct'] else 'X'} {call.text[:24]!r} "
@@ -126,8 +144,12 @@ class MonitorSession(Session):
             self.warm_cancel.set()
             wt.join()
         warm = [c for c in self.calls if c.kind == "warmup"]
+        # 服务忙的时间（客户端视角）：预热与提问请求在途时长之和 / 会话时长（单路视频流占了服务多少）
+        dur = lambda c: max(0.0, (c.t_done or c.t_start) - c.t_start)
+        busy = sum(dur(c) for c in warm) + sum((q["t_done"] or q["t_start"]) - q["t_start"] for q in out)
         return {"session": self.name, "requests": out, "warm": a.warm, "warmup_count": len(warm),
-                "warmup_cancelled": sum(c.cancelled for c in warm)}
+                "warmup_cancelled": sum(c.cancelled for c in warm), "warm_busy_s": round(sum(dur(c) for c in warm), 2),
+                "busy_s": round(busy, 2), "span_s": round(time.perf_counter() - self.t0, 2)}
 
 
 def main() -> None:
@@ -141,6 +163,9 @@ def main() -> None:
     p.add_argument("--end", type=float, default=24.0)
     p.add_argument("--fps", type=float, default=2.0)
     p.add_argument("--max-frames", type=int, default=50)
+    p.add_argument("--load", choices=["grow", "window", "segment"], default="grow",
+                   help="帧缓冲：grow 只增；window 滑动窗口（留最近 --window 帧）；segment 攒满 --window 帧清空")
+    p.add_argument("--window", type=int, default=16)
     p.add_argument("--scene-len", type=int, default=6)
     p.add_argument("--res", default="640x480")
     p.add_argument("--sessions", type=int, default=1)
@@ -154,7 +179,7 @@ def main() -> None:
     p.add_argument("--out", required=True)
     a = p.parse_args()
     a.res = tuple(int(x) for x in a.res.split("x"))
-    a.load, a.c4_hint = "grow", "latest"
+    a.c4_hint = "latest"
     manifest = json.load(open(os.path.join(a.server_dir, "manifest.json")))
     adapter = make_adapter(manifest, a.model)
     model = a.model or getattr(adapter, "model", None) or "qwen3_omni"
@@ -165,7 +190,7 @@ def main() -> None:
         for s in range(a.sessions):
             name = a.name or f"{a.session_tag or a.text_pos}-s{s}-{int(time.time())}"
             rec = MonitorSession(a, adapter, model, name).run()
-            rec.update(text_pos=a.text_pos + ("+W" if a.warm else ""), instr=a.instr, framework=adapter.framework,
+            rec.update(text_pos=a.text_pos + ("+W" if a.warm else ""), instr=a.instr, load=a.load, window=a.window, framework=adapter.framework,
                        variant=a.variant or adapter.framework, c4=a.c4,
                        gpu_foreign_procs=foreign_procs(manifest))
             f.write(json.dumps(rec) + "\n")

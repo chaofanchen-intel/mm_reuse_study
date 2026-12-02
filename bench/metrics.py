@@ -1,6 +1,6 @@
 """结果记录格式（每次请求一行 JSON，写入 results/<实验名>/<机器>/<臂>.jsonl）。
 
-与 docs/DESIGN.md（v5）第 6、10 节对应。字段在适配器里填写；缺失的值用 None，不要用 0 代替。
+与 docs/v1/DESIGN.md（v5）第 6、10 节对应。字段在适配器里填写；缺失的值用 None，不要用 0 代替。
 """
 from __future__ import annotations
 

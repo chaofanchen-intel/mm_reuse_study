@@ -1,0 +1,80 @@
+From 43a1eb604960de316752e487f49e92f32433afd3 Mon Sep 17 00:00:00 2001
+From: mm_reuse_study <study@localhost>
+Date: Wed, 2 Dec 2026 01:54:07 +0800
+Subject: [PATCH] =?UTF-8?q?mm=5Freuse=5Fstudy=20G:=20BAGEL=20XPU=20?=
+ =?UTF-8?q?=E5=9B=BE=EF=BC=9A=E5=8F=AA=E6=8D=95=E8=8E=B7=E6=8C=87=E5=AE=9A?=
+ =?UTF-8?q?=20batch=20=E4=B8=8E=20prefill=20=E6=A1=B6=EF=BC=88MSTAR=5FBAGE?=
+ =?UTF-8?q?L=5FGRAPH=5FBATCH=5FSIZES=20/=20=5FPREFILL=5FTOKENS=EF=BC=89?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ mstar/model/bagel/submodules.py | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/mstar/model/bagel/submodules.py b/mstar/model/bagel/submodules.py
+index 8cc87a0c8..71bb658b6 100644
+--- a/mstar/model/bagel/submodules.py
++++ b/mstar/model/bagel/submodules.py
+@@ -1017,6 +1017,14 @@ class LLMSubmodule(ARNodeSubmodule):
+     # past 4 for mixed_text, whose decode rows ride in these captures
+     PREFILL_TEXT_CAPTURE_BATCH_SIZES = [1, 2, 4, 8, 16, 32, 64]
+ 
++    @staticmethod
++    def _env_ints(name: str, default: list[int] | None) -> list[int] | None:
++        """XPU: a comma-separated override of a capture list. A 32 GiB card holding the full LLM (CFG parallel)
++        runs out of device resources capturing every default batch size up to 64; a server with
++        max_concurrent_requests 1 only replays batch size 1."""
++        raw = os.environ.get(name)
++        return default if not raw else sorted({int(x) for x in raw.split(",") if x.strip()})
++
+     def get_accelerator_graph_configs(
+         self, device: torch.device, tp_world_size: int = 1,
+     ) -> list[BatchedAcceleratorGraphConfig | PackedAcceleratorGraphConfig]:
+@@ -1039,11 +1047,17 @@ class LLMSubmodule(ARNodeSubmodule):
+         # the cfg-on and cfg-off decodes declare different segments, so they
+         # are different capture buckets. `declare_step` stamps the same value
+         # on the step (`cg_key_info`) so a replay lands on its own bucket.
++        # MSTAR_BAGEL_GRAPH_BATCH_SIZES limits the decode and prefill_text captures, and
++        # MSTAR_BAGEL_GRAPH_PREFILL_TOKENS the prefill_text token buckets ("" or unset keeps the defaults).
++        decode_bs = self._env_ints("MSTAR_BAGEL_GRAPH_BATCH_SIZES", None)
++        prefill_bs = self._env_ints("MSTAR_BAGEL_GRAPH_BATCH_SIZES", self.PREFILL_TEXT_CAPTURE_BATCH_SIZES)
++        prefill_tokens = self._env_ints("MSTAR_BAGEL_GRAPH_PREFILL_TOKENS", self.PREFILL_TEXT_TOKEN_BUCKETS)
+         return [
+             BatchedAcceleratorGraphConfig(
+                 # max-autotune until the default compile level (mstar serve -O) is measured on this model
+                 compile_mode="max-autotune-no-cudagraphs",
+                 capture_graph_walk="decode",
++                capture_batch_sizes=decode_bs,
+                 additional_key_info=False,
+                 single_request_inputs=ARNodeInputs(
+                     input_ids=torch.zeros(1, dtype=torch.long, device=device),
+@@ -1055,6 +1069,7 @@ class LLMSubmodule(ARNodeSubmodule):
+                 compile_mode="max-autotune-no-cudagraphs",
+                 capture_graph_walk="decode",
+                 additional_key_info=True,
++                capture_batch_sizes=decode_bs,
+                 single_request_inputs=ARNodeInputs(
+                     input_ids=torch.zeros(1, dtype=torch.long, device=device),
+                     input_seq_len=1,
+@@ -1069,14 +1084,14 @@ class LLMSubmodule(ARNodeSubmodule):
+                 capture_graph_walk="prefill_text",
+                 # decode rows of a mixed step are one-token segments
+                 replay_graph_walks=["prefill_text", MIXED_TEXT],
+-                capture_token_lengths=list(self.PREFILL_TEXT_TOKEN_BUCKETS),
++                capture_token_lengths=list(prefill_tokens),
+                 make_node_input=lambda n: ARNodeInputs(
+                     input_ids=torch.zeros(n, dtype=torch.long, device=device),
+                     input_seq_len=n
+                 ),
+                 additional_key_info=False,
+                 compile=True,
+-                capture_batch_sizes=self.PREFILL_TEXT_CAPTURE_BATCH_SIZES,
++                capture_batch_sizes=prefill_bs,
+             ),
+         ]
+ 
+-- 
+2.43.0
+

@@ -1,0 +1,864 @@
+W1202 16:37:38.590000 4169759 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 16:37:38.591000 4169759 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 16:37:38.591000 4169759 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[0;36m(MainProcess pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[logo.py:52][0m        [97m█     █     █▄   ▄█[0m    [34m   ▄▀▀[38;5;208m▀▀▄ [0m[97m█▄   ▄█ █▄    █ ▀█▀ [0m
+[0;36m(MainProcess pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[logo.py:52][0m  [38;5;208m▄▄[0m [34m▄█[0m [97m█     █     █ ▀▄▀ █[0m[97m  ▄▄▄ [0m[34m █    [38;5;208m█ [0m[97m█ ▀▄▀ █ █ ▀▄  █  █  [0m
+[0;36m(MainProcess pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[logo.py:52][0m   [38;5;208m█[0m[34m▄█▀[0m [97m█     █     █     █[0m[97m      [0m[34m █    [38;5;208m█ [0m[97m█     █ █   ▀▄█  █  [0m
+[0;36m(MainProcess pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[logo.py:52][0m    [34m▀▀[0m  [97m▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀[0m      [35m  ▀▀▀▀  [0m[97m▀     ▀ ▀     ▀ ▀▀▀ [0m
+[0;36m(MainProcess pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[logo.py:52][0m 
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[startup.py:38][0m vLLM server version 0.34.0, serving model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[startup.py:96][0m non-default args: {'model_tag': '/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', 'port': 18501, 'model': '/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', 'served_model_name': ['qwen3_omni']}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[omni_base.py:217][0m [AsyncOmni] Initializing with model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[omni_engine_base.py:206][0m [OmniEngine] Initializing with model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[omni_engine_base.py:368][0m [OmniEngine] Launching Orchestrator thread with 1 stages
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[initialization.py:452][0m Loaded OmniTransferConfig with 0 connector configurations
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[stage_init_utils.py:807][0m [stage_init] Set moe_backend=triton for Qwen3-Omni stage
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[model.py:761][0m Resolved architecture: Qwen3OmniMoeForConditionalGeneration
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[model.py:2214][0m Using max model len 65536
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:37:50[0m [90m[model.py:1136][0m Model does not support mm_device_do_normalize, forcing mm_device_do_normalize = False.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[scheduler.py:354][0m Chunked prefill is enabled with max_num_batched_tokens=32768.
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[kernel.py:517][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[stage_utils.py:178][0m Stage 0 logical-to-physical device mapping: 0->3, 1->4
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:50[0m [90m[stage_utils.py:178][0m Stage 0 logical-to-physical device mapping: 0->3, 1->4
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:51[0m [90m[numa_utils.py:140][0m Auto-detected NUMA nodes for GPUs: [1, 2]
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:37:51[0m [90m[numa_utils.py:607][0m Launching EngineCore subprocess (local_rank=0, dp_local_rank=0) with numactl --cpunodebind=1,2 --preferred-many=1,2
+W1202 16:37:52.427000 4171580 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 16:37:52.427000 4171580 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 16:37:52.428000 4171580 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:38:02[0m [90m[core.py:153][0m Initializing a V1 LLM engine (v0.34.0) with config: model='/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', speculative_config=None, tokenizer='/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=65536, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=qwen3_omni, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [32768], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8], 'max_prefill_cudagraph_capture_tokens': 8, 'decode_cudagraph_capture_request_sizes': [1, 2, 4], 'max_decode_cudagraph_capture_requests': 4, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 8, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='triton', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:38:02[0m [90m[multiproc_executor.py:191][0m DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.239.180.106 (local), world_size=2, local_world_size=2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:38:02[0m [90m[numa_utils.py:607][0m Launching worker subprocess (local_rank=0, dp_local_rank=None) with numactl --cpunodebind=1 --preferred=1
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:38:02[0m [90m[numa_utils.py:607][0m Launching worker subprocess (local_rank=1, dp_local_rank=None) with numactl --cpunodebind=2 --preferred=2
+W1202 16:38:04.019000 4172043 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 16:38:04.020000 4172043 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 16:38:04.020000 4172043 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1202 16:38:04.073000 4172045 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 16:38:04.074000 4172045 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 16:38:04.075000 4172045 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[0;36m(Worker pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:13[0m [90m[parallel_state.py:1935][0m world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_9af687b7edb54923a8774f094cf64365 backend=nccl
+[0;36m(Worker pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:14[0m [90m[parallel_state.py:1935][0m world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_9af687b7edb54923a8774f094cf64365 backend=nccl
+[0;36m(Worker pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:14[0m [90m[pynccl.py:148][0m vLLM is using nccl==2.30.7
+[0;36m(Worker pid=4172043)[0;0m [33mWARNING[0m [90m12-02 16:38:14[0m [90m[symm_mem.py:67][0m SymmMemCommunicator: Device capability 8.9 not supported, communicator is not available.
+[0;36m(Worker pid=4172045)[0;0m [33mWARNING[0m [90m12-02 16:38:14[0m [90m[symm_mem.py:67][0m SymmMemCommunicator: Device capability 8.9 not supported, communicator is not available.
+[0;36m(Worker pid=4172043)[0;0m [33mWARNING[0m [90m12-02 16:38:14[0m [90m[flashinfer_all_reduce.py:446][0m FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+[0;36m(Worker pid=4172045)[0;0m [33mWARNING[0m [90m12-02 16:38:14[0m [90m[flashinfer_all_reduce.py:446][0m FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+[0;36m(Worker pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:14[0m [90m[cuda_communicator.py:380][0m Using ['CUSTOM', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+[0;36m(Worker pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:14[0m [90m[cuda_communicator.py:380][0m Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+[0;36m(Worker pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:14[0m [90m[parallel_state.py:2394][0m rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+[0;36m(Worker pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[gpu_ar_worker.py:140][0m Using MR v2 OmniARModelRunner for omni AR stage (stage_id=0 model_stage=thinker).
+[0;36m(Worker pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[cuda.py:239][0m NVIDIA Confidential Computing not detected via NVML
+[0;36m(Worker pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[gpu_ar_worker.py:140][0m Using MR v2 OmniARModelRunner for omni AR stage (stage_id=0 model_stage=thinker).
+[0;36m(Worker pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[cuda.py:239][0m NVIDIA Confidential Computing not detected via NVML
+[0;36m(Worker_TP1 pid=4172045)[0;0m [33mWARNING[0m [90m12-02 16:38:15[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [33mWARNING[0m [90m12-02 16:38:15[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [33mWARNING[0m [90m12-02 16:38:15[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [33mWARNING[0m [90m12-02 16:38:15[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[model_runner.py:412][0m Loading model from scratch...
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[cuda.py:608][0m Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[mm_encoder_attention.py:372][0m Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[cuda.py:549][0m Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[flash_attn.py:1131][0m Using FlashAttention version 2
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[base.py:237][0m Using TRITON Unquantized MoE backend out of potential backends: ['FlashInfer TRTLLM', 'FlashInfer CUTLASS', 'TRITON', 'BATCHED_TRITON'].
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[base_loader.py:95][0m Initializing model took 0.470854 seconds
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[weight_utils.py:1154][0m Filesystem type for checkpoints: EXT4. Checkpoint size: 65.68 GiB. Available RAM: 841.58 GiB.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:15[0m [90m[weight_utils.py:1177][0m Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/15 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:   7% Completed | 1/15 [00:00<00:08,  1.74it/s]
+Loading safetensors checkpoint shards:  13% Completed | 2/15 [00:01<00:08,  1.50it/s]
+Loading safetensors checkpoint shards:  20% Completed | 3/15 [00:01<00:08,  1.48it/s]
+Loading safetensors checkpoint shards:  27% Completed | 4/15 [00:02<00:07,  1.51it/s]
+Loading safetensors checkpoint shards:  33% Completed | 5/15 [00:03<00:06,  1.50it/s]
+Loading safetensors checkpoint shards:  40% Completed | 6/15 [00:03<00:06,  1.49it/s]
+Loading safetensors checkpoint shards:  47% Completed | 7/15 [00:04<00:05,  1.50it/s]
+Loading safetensors checkpoint shards:  53% Completed | 8/15 [00:06<00:06,  1.03it/s]
+Loading safetensors checkpoint shards:  60% Completed | 9/15 [00:06<00:05,  1.13it/s]
+Loading safetensors checkpoint shards:  67% Completed | 10/15 [00:07<00:04,  1.23it/s]
+Loading safetensors checkpoint shards:  73% Completed | 11/15 [00:08<00:03,  1.31it/s]
+Loading safetensors checkpoint shards:  80% Completed | 12/15 [00:08<00:02,  1.38it/s]
+Loading safetensors checkpoint shards:  87% Completed | 13/15 [00:09<00:01,  1.55it/s]
+Loading safetensors checkpoint shards: 100% Completed | 15/15 [00:09<00:00,  2.71it/s]
+Loading safetensors checkpoint shards: 100% Completed | 15/15 [00:09<00:00,  1.59it/s]
+
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:25[0m [90m[qwen3_omni.py:2046][0m Loaded 1183 weights for Qwen3OmniMoe (stage=thinker)
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:25[0m [90m[default_loader.py:543][0m Loading weights took 9.49 seconds
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:25[0m [90m[base.py:286][0m Using MoEPrepareAndFinalizeNoDPEPModular
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:25[0m [90m[base.py:288][0m Using TritonExperts MoE backend
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:26[0m [90m[model_runner.py:441][0m Model loading took 30.04 GiB memory and 11.187727 seconds
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:26[0m [90m[topk_topp_sampler.py:119][0m Using FlashInfer for top-p & top-k sampling.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:26[0m [90m[torch_utils.py:301][0m Reducing Torch threads from 64 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:33[0m [90m[qwen3_omni.py:2046][0m Loaded 1183 weights for Qwen3OmniMoe (stage=thinker)
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:34[0m [90m[model_runner.py:441][0m Model loading took 30.04 GiB memory and 19.275934 seconds
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:38:34[0m [90m[torch_utils.py:301][0m Reducing Torch threads from 64 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:38:34[0m [90m[utils.py:419][0m Using LBNHC KV cache layout.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] Qwen2VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+[transformers] Qwen2VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:36[0m [90m[encoder_runner.py:131][0m Encoder cache will be initialized with a budget of 62720 tokens, and profiled with 1 video items of the maximum feature size.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:37[0m [90m[caching.py:368][0m reconstructed serializable fn from standalone compile artifacts. num_artifacts=6 num_submods=49
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:38[0m [90m[caching.py:368][0m reconstructed serializable fn from standalone compile artifacts. num_artifacts=6 num_submods=49
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:38[0m [90m[decorators.py:326][0m [backbone] Directly load AOT compilation from path /home/chaofan/.cache/vllm/torch_compile_cache/torch_aot_compile/b82e1d9111ef6a9db6eb60c1ec64055b258eca39bc94e5c4e6e7a5f03a7946a1/rank_1_0/model
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:38[0m [90m[monitor.py:62][0m [backbone] torch.compile took 0.45 s in total
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:38[0m [90m[decorators.py:326][0m [backbone] Directly load AOT compilation from path /home/chaofan/.cache/vllm/torch_compile_cache/torch_aot_compile/b82e1d9111ef6a9db6eb60c1ec64055b258eca39bc94e5c4e6e7a5f03a7946a1/rank_0_0/model
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:38[0m [90m[monitor.py:62][0m [backbone] torch.compile took 0.46 s in total
+[0;36m(Worker_TP0 pid=4172043)[0;0m [33mWARNING[0m [90m12-02 16:38:38[0m [90m[fused_moe.py:1253][0m Using default MoE config. Performance might be sub-optimal! Config file not found at /home/chaofan/workspaces/mm_reuse_study/envs/vllm-omni/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=384,device_name=NVIDIA_RTX_5880_Ada_Generation.json
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:38[0m [90m[monitor.py:91][0m [backbone] Initial profiling/warmup run took 0.08 s
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:38[0m [90m[monitor.py:91][0m [backbone] Initial profiling/warmup run took 0.09 s
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:40[0m [90m[base.py:402][0m Available KV cache memory: 9.32 GiB (device-level profiling)
+[0;36m(Worker_TP0 pid=4172043)[0;0m [33mWARNING[0m [90m12-02 16:38:40[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [33mWARNING[0m [90m12-02 16:38:40[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [33mWARNING[0m [90m12-02 16:38:40[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [33mWARNING[0m [90m12-02 16:38:40[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:41[0m [90m[moe_prefill_warmup.py:148][0m MoE prefill warmup ran 29 batch sizes (9..4097) in 1.53s.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:41[0m [90m[moe_prefill_warmup.py:148][0m MoE prefill warmup ran 29 batch sizes (9..4097) in 1.53s.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:41[0m [90m[kernel_warmup.py:294][0m JIT kernel warmup starting.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:41[0m [90m[kernel_warmup.py:294][0m JIT kernel warmup starting.
+JIT kernel warmup (40 compile keys):   0%|          | 0/4 [00:00<?, ?kernel/s][0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:41[0m [90m[kernel_warmup.py:304][0m JIT kernel warmup finished in 0.12s.
+JIT kernel warmup (40 compile keys): 100%|██████████| 4/4 [00:00<00:00, 40.99kernel/s, _DecoratedTritonJitKernel (8 keys)]
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:41[0m [90m[kernel_warmup.py:304][0m JIT kernel warmup finished in 0.12s.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:41[0m [90m[qwen_vl_triton_warmup.py:102][0m Warmed M-RoPE Triton kernels.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:41[0m [90m[qwen_vl_triton_warmup.py:102][0m Warmed M-RoPE Triton kernels.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:42[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key __hidden_states__
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:42[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key hidden_states.layer_24
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:42[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key __hidden_states__
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:42[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key hidden_states.layer_24
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:42[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key hidden_states.layer_0
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:42[0m [90m[block_pool.py:54][0m prefix_cache: initialized mirror [3181, 64, 2048] for key hidden_states.layer_0
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 1/4 [00:00<00:00,  9.09it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▌  | 3/4 [00:00<00:00, 10.02it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 4/4 [00:00<00:00, 10.07it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/3 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  67%|██████▋   | 2/3 [00:00<00:00, 12.01it/s]Capturing CUDA graphs (FULL): 100%|██████████| 3/3 [00:00<00:00, 12.35it/s]
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:47[0m [90m[model_runner.py:1216][0m Graph capturing finished in 1 secs, took 0.09 GiB
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:47[0m [90m[gpu_worker.py:1175][0m Free memory on device (46.75/47.37 GiB) on startup. Desired GPU memory utilization is (0.9, 42.63 GiB). Actual usage is 32.58 GiB for consumed memory (weights + non-torch), 0.85 GiB for peak activation, and 0.09 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=9629117236` (8.97 GiB) to fit into requested memory, or `--kv-cache-memory=14045411328` (13.08 GiB) to fully utilize gpu memory. Current kv cache memory in use is 9.32 GiB.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:47[0m [90m[model_runner.py:1216][0m Graph capturing finished in 1 secs, took 0.09 GiB
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:47[0m [90m[gpu_worker.py:1175][0m Free memory on device (46.75/47.37 GiB) on startup. Desired GPU memory utilization is (0.9, 42.63 GiB). Actual usage is 32.58 GiB for consumed memory (weights + non-torch), 0.85 GiB for peak activation, and 0.09 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=9629117236` (8.97 GiB) to fit into requested memory, or `--kv-cache-memory=14045411328` (13.08 GiB) to fully utilize gpu memory. Current kv cache memory in use is 9.32 GiB.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:48[0m [90m[jit_monitor.py:87][0m Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:48[0m [90m[jit_monitor.py:87][0m Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:48[0m [90m[extensible_kv_cache.py:693][0m Memory after warmup: 14.23 GiB free, 0.09 GiB committed to the KV cache, 1.84 GiB kept for transient activations (1.48 GiB allocated at peak, 1.84 GiB of torch reservation growth); 2848 KV cache blocks (8.34 GiB) fit within the requested 42.63 GiB. Torch may reserve up to 37.84 GiB.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [33mWARNING[0m [90m12-02 16:38:48[0m [90m[extensible_kv_cache.py:662][0m gpu_memory_utilization=0.9 caps this instance at 42.63 GiB, keeping 3.01 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:48[0m [90m[extensible_kv_cache.py:693][0m Memory after warmup: 14.23 GiB free, 0.09 GiB committed to the KV cache, 1.84 GiB kept for transient activations (1.48 GiB allocated at peak, 1.84 GiB of torch reservation growth); 2848 KV cache blocks (8.34 GiB) fit within the requested 42.63 GiB. Torch may reserve up to 37.84 GiB.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:38:48[0m [90m[kv_cache_utils.py:1168][0m GPU KV cache size: 182,272 tokens, Maximum concurrency for 65,536 tokens per request: 2.78x
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:38:48[0m [90m[extensible_kv_cache.py:536][0m Extended KV cache to 2848 blocks (8.34 GiB).
+[0;36m(Worker_TP1 pid=4172045)[0;0m [32mINFO[0m [90m12-02 16:38:48[0m [90m[extensible_kv_cache.py:536][0m Extended KV cache to 2848 blocks (8.34 GiB).
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:38:48[0m [90m[core.py:451][0m init engine (profile, create kv cache, warmup model) took 13.97 s (compilation: 0.46 s)
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [33mWARNING[0m [90m12-02 16:38:48[0m [90m[scheduler.py:282][0m Using custom scheduler class vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler. This scheduler interface is not public and compatibility may not be maintained. If you have subclassed Scheduler instead of AsyncScheduler, you will see degraded performance due to async scheduling being disabled.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:38:50[0m [90m[kernel.py:517][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:50[0m [90m[stage_engine_core_client.py:196][0m [StageEngineCoreClient] stage-0 [rep-0] initializing EngineCore
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:50[0m [90m[stage_engine_core_client.py:256][0m [StageEngineCoreClient] stage-0 [rep-0] EngineCore running
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:54[0m [90m[orchestrator.py:620][0m [Orchestrator] Starting event loop
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:54[0m [90m[orchestrator.py:1586][0m [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 1 LLM replica readers, 0 diffusion pollers
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:54[0m [90m[omni_engine_base.py:401][0m [OmniEngine] Orchestrator ready with 1 stages
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:54[0m [90m[omni_base.py:238][0m [AsyncOmni] AsyncOmniEngine initialized in 63.78 seconds
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:54[0m [90m[omni_base.py:257][0m [AsyncOmni] Initialized with 1 stages for model /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:54[0m [90m[factories.py:105][0m Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:54[0m [90m[api_server.py:1041][0m Supported tasks: {'generate'}
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:54[0m [90m[chat_template.py:54][0m Loaded chat template from /home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695/chat_template.json
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:54[0m [90m[hf.py:743][0m Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+[transformers] Qwen2VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[base.py:283][0m Multi-modal warmup completed in 0.576s
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[serving.py:108][0m Robot OpenPI serving disabled for model qwen3_omni
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[api_server.py:558][0m Starting vLLM API server 0 on http://0.0.0.0:18501
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:188][0m Available routes are:
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /openapi.json, Methods: HEAD, GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /docs, Methods: HEAD, GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /docs/oauth2-redirect, Methods: HEAD, GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /redoc, Methods: HEAD, GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /load, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /version, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /kv_event_sources, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /metrics, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /tokenize, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /detokenize, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/systemone, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/decisions, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /ping, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /ping, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /invocations, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/responses, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/responses/{response_id}, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/responses/{response_id}/cancel, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/completions, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/messages, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/messages/count_tokens, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /generative_scoring, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /scale_elastic_ep, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /is_scaling_elastic_ep, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/chat/completions/render, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/messages/render, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/completions/render, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/responses/render, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/chat/completions/derender, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/completions/derender, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /inference/v1/generate, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /inference/v1/abort_requests, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/chat/completions, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/chat/completions/batch, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/audio/speech, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/audio/speech/batch, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/audio/generate, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/audio/voices, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/audio/voices, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/audio/voices/{name}, Methods: DELETE
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /health, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/models, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/images/generations, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/images/edits, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/images/segmentations, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/videos/segmentations, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/videos/depth, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/videos, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/videos/sync, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/videos, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/videos/{video_id}, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/videos/{video_id}, Methods: DELETE
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/videos/{video_id}/content, Methods: GET
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/omni/sleep, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/omni/wakeup, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:197][0m Route: /v1/run, Methods: POST
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:208][0m Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:208][0m Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:208][0m Route: /v1/realtime/video, Endpoint: streaming_video_output
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:208][0m Route: /v1/realtime, Endpoint: realtime_websocket
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:208][0m Route: /v1/duplex, Endpoint: duplex_websocket
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:55[0m [90m[launcher.py:208][0m Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [4169759]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:43390 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43392 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43394 - "WebSocket /v1/realtime?model=qwen3_omni&duplex=0" [accepted]
+INFO:     connection open
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:56[0m [90m[connection.py:210][0m [realtime] connection opened, session_id=sess_20865d3e5f7a416da7c3ea07
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:57[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 106.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:57[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 42.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:57[0m [90m[connection.py:940][0m [rt-trace] probe 106.7 ms, build 43.3 ms, items 3
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:57[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200737.373
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:57[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_a56579bfb9c947899ea8f1b1-bdd13e42 total=0.20s preprocess=0.00s engine=0.20s stages=[0:0.20s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:58[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 35.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:58[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 28.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:58[0m [90m[connection.py:940][0m [rt-trace] probe 36.0 ms, build 29.5 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:58[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200738.277
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:58[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_1cb2ef3fc49e420aa9196c78-81423829 total=0.14s preprocess=0.00s engine=0.13s stages=[0:0.14s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:59[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 28.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:59[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 26.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:59[0m [90m[connection.py:940][0m [rt-trace] probe 28.5 ms, build 27.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:38:59[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200739.266
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:38:59[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_31232381b6c14f51880227d5-9589cb48 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:00[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 28.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:00[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 25.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:00[0m [90m[connection.py:940][0m [rt-trace] probe 28.7 ms, build 25.7 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:00[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200740.263
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:00[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_9ffc6d0a55af427eb9c4f3d2-a39bdc91 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:01[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 27.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:01[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 26.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:01[0m [90m[connection.py:940][0m [rt-trace] probe 27.3 ms, build 26.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:01[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200741.265
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:01[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_ead628356e9d44a1afad21f2-afccb7a8 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:02[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 31.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:02[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 25.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:02[0m [90m[connection.py:940][0m [rt-trace] probe 31.5 ms, build 26.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:02[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200742.267
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:02[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_66ebd235164d42009f31a6fa-8d5735a3 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:03[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 27.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:03[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 25.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:03[0m [90m[connection.py:940][0m [rt-trace] probe 27.9 ms, build 25.8 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:03[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200743.262
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:03[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_e266e267cb6b46b2998dc6cb-a0c7e668 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:04[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 28.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:04[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 25.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:04[0m [90m[connection.py:940][0m [rt-trace] probe 28.5 ms, build 26.5 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:04[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200744.267
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:04[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_597929e94dc74cc982e11d94-a9faa13e total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:05[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 28.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:05[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 25.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:05[0m [90m[connection.py:940][0m [rt-trace] probe 29.5 ms, build 26.0 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:05[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200745.267
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:05[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_1165b9f5fec84525bb89f155-a3b740ef total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:06[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 31.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:06[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 25.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:06[0m [90m[connection.py:940][0m [rt-trace] probe 31.7 ms, build 26.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:06[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200746.266
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:06[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_113fb9d69e8143c9b3538dc0-a66e3b47 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:07[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 28.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:07[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 24.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:07[0m [90m[connection.py:940][0m [rt-trace] probe 29.0 ms, build 24.6 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:07[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200747.264
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:07[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_664bc0b43f774c7797ad5053-ac4665b2 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:08[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:08[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 25.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:08[0m [90m[connection.py:940][0m [rt-trace] probe 30.9 ms, build 26.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:08[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200748.260
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:08[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_d153138a78164c8e8eb7451f-b30e7416 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:09[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:09[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 26.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:09[0m [90m[connection.py:940][0m [rt-trace] probe 31.2 ms, build 27.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:09[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200749.262
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:09[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_c402ace262994daaa7d379c1-90e9df2b total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:10[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:10[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 30.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:10[0m [90m[connection.py:940][0m [rt-trace] probe 30.7 ms, build 31.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:10[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200750.266
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:10[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_4336497fb5bb4d729c03ca3e-afb6a79a total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:11[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:11[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 25.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:11[0m [90m[connection.py:940][0m [rt-trace] probe 31.2 ms, build 25.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:11[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200751.259
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:11[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_9f7f353524f341ac8f446dc3-adbd83da total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:12[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 28.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:12[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 26.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:12[0m [90m[connection.py:940][0m [rt-trace] probe 29.3 ms, build 27.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:12[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200752.263
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:12[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_299f499a894b4499975b4f36-8a965a9d total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:13[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 31.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:13[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 26.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:13[0m [90m[connection.py:940][0m [rt-trace] probe 32.2 ms, build 26.6 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:13[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200753.263
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:13[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_53c50fb01173493a91ff80ce-aa113f3e total=0.13s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:14[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:14[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 27.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:14[0m [90m[connection.py:940][0m [rt-trace] probe 31.5 ms, build 27.7 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:14[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200754.267
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:14[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_6c9d8feb6d4a470abad0a6a3-9ad395c8 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:15[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 32.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:15[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 28.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:15[0m [90m[connection.py:940][0m [rt-trace] probe 33.2 ms, build 28.5 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:15[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200755.262
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:15[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_3ecdcaafc69a4940bd144384-b3515d22 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:16[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 29.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:16[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 27.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:16[0m [90m[connection.py:940][0m [rt-trace] probe 29.7 ms, build 28.0 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:16[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200756.261
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:16[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_fedd34d37ea747b48a77f2be-bcb76e08 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:16[0m [90m[connection.py:246][0m [realtime] connection closed, session_id=sess_20865d3e5f7a416da7c3ea07
+INFO:     127.0.0.1:43396 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43398 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:20[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bf1d120b70b2bdbd-b0b83f38 total=0.17s preprocess=0.00s engine=0.17s stages=[0:0.17s]
+INFO:     127.0.0.1:43402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:21[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a3fe458cfc23a85c-b6f585cf total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:22[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a0e65355ec3e85bb-a321fe0d total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43406 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:23[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b56b78a4dd3fde6e-bc3467d4 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43408 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:24[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-99a624f6ad58a685-a9741e18 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43410 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:25[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b65d6af0ec4b23b3-bdeadd3d total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43412 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:26[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bda740e03e403b58-a1dae325 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43416 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:27[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-97502dfa21566b29-87d2d454 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43418 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:28[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ad7da5c661980339-92d85f7c total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43422 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:29[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a225310a7fde734c-b5a20139 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:30[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a4e693199945e8c0-919fc0f7 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43428 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:31[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9dcf6e217662e61f-9517115e total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43430 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:32[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8a918ca91779188f-86d6911c total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:33[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8363311fa0ec906c-894b7aa6 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43434 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:34[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b2adc2c36776c209-830ebfe6 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:35[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-be0443227f8a0428-a7dcfb65 total=0.13s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:36[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-add87e54ab021c8d-acbb36c1 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43440 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:37[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-996067544677ebd6-a7fa9d5b total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43442 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:38[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-969659b31d916478-beb4567c total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:39[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-871926ac5b3ffb8f-a2aaa986 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43446 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43448 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43450 - "WebSocket /v1/realtime?model=qwen3_omni&duplex=0" [accepted]
+INFO:     connection open
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:42[0m [90m[connection.py:210][0m [realtime] connection opened, session_id=sess_9340c1f70b654cbaa62fbc5a
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:43[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 40.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:43[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 35.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:43[0m [90m[connection.py:940][0m [rt-trace] probe 40.6 ms, build 36.2 ms, items 3
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:43[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200783.144
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:43[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_4ee5f0a0bda04a8d947f37b7-875515a2 total=0.17s preprocess=0.00s engine=0.17s stages=[0:0.17s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:44[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 27.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:44[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 26.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:44[0m [90m[connection.py:940][0m [rt-trace] probe 28.4 ms, build 27.5 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:44[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200784.117
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:44[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_669e8e92f84b46eda6deef88-9733cf9e total=0.13s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:45[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 27.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:45[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 29.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:45[0m [90m[connection.py:940][0m [rt-trace] probe 27.5 ms, build 30.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:45[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200785.119
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:45[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_883f1a2642b543148a7befd4-8e7cf73b total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:46[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 29.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:46[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 27.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:46[0m [90m[connection.py:940][0m [rt-trace] probe 29.3 ms, build 28.1 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:46[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200786.122
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:46[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_834d57f1648a45ef8e634a97-93be6b6a total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:47[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 26.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:47[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 28.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:47[0m [90m[connection.py:940][0m [rt-trace] probe 27.3 ms, build 29.4 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:47[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200787.115
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:47[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_6d170430ba1e4b698ecb0347-b010b653 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:48[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:48[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 26.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:48[0m [90m[connection.py:940][0m [rt-trace] probe 30.3 ms, build 26.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:48[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200788.115
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:48[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_c76f73a2f0a045279a6b0a53-a92a92dc total=0.13s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:49[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 27.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:49[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 28.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:49[0m [90m[connection.py:940][0m [rt-trace] probe 27.7 ms, build 29.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:49[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200789.120
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:49[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_a5d44d53cfbd4f629795489c-8928f97c total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:50[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 29.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:50[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 29.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:50[0m [90m[connection.py:940][0m [rt-trace] probe 30.2 ms, build 29.7 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:50[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200790.121
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:50[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_6b692dbd8a9b4a0985e344e7-9645a243 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:51[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 26.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:51[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 28.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:51[0m [90m[connection.py:940][0m [rt-trace] probe 26.4 ms, build 28.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:51[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200791.118
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:51[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_9713722087af4bbcb46becd1-a563a79b total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:52[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 38.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:52[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 31.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:52[0m [90m[connection.py:940][0m [rt-trace] probe 39.2 ms, build 32.0 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:52[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200792.130
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:52[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_d971111ead2d4b73b1add6df-a592face total=0.13s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:53[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:53[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 26.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:53[0m [90m[connection.py:940][0m [rt-trace] probe 30.3 ms, build 27.0 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:53[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200793.121
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:53[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_1e674599f51e43cda7eff0a0-82949796 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:54[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 29.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:54[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 28.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:54[0m [90m[connection.py:940][0m [rt-trace] probe 30.2 ms, build 28.5 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:54[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200794.122
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:54[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_7979bc5b0a2c4493bbdd3c42-9eed2fea total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:55[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 27.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:55[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 29.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:55[0m [90m[connection.py:940][0m [rt-trace] probe 27.9 ms, build 30.4 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:55[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200795.120
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:55[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_14f2361239bb4411be526c24-bba92911 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:56[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 29.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:56[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 28.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:56[0m [90m[connection.py:940][0m [rt-trace] probe 30.0 ms, build 28.6 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:56[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200796.119
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:56[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_cebe0ae713d0457891c06785-b074cc91 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:57[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 27.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:57[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 30.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:57[0m [90m[connection.py:940][0m [rt-trace] probe 27.8 ms, build 31.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:57[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200797.120
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:57[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_d5c40d14881d4f7f98c299e6-9811de7c total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:58[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:58[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 27.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:58[0m [90m[connection.py:940][0m [rt-trace] probe 30.9 ms, build 27.6 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:58[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200798.121
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:58[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_e33862c82cc14924b3c2b541-801c5420 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:59[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 27.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:59[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 30.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:59[0m [90m[connection.py:940][0m [rt-trace] probe 27.7 ms, build 31.0 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:39:59[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200799.118
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:39:59[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_74df0c2b5e064e0e83068fb9-81e24cf9 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:00[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:00[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 29.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:00[0m [90m[connection.py:940][0m [rt-trace] probe 31.0 ms, build 30.0 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:00[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200800.120
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:00[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_13678cec85fc4f839258a24f-b96c6f20 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:01[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 26.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:01[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 21.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:01[0m [90m[connection.py:940][0m [rt-trace] probe 27.2 ms, build 21.7 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:01[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200801.107
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:01[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_fc4ad167ebd3415fabc2a343-a617c48f total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:02[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 20.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:02[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 18.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:02[0m [90m[connection.py:940][0m [rt-trace] probe 20.9 ms, build 19.1 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:02[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200802.075
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:02[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_78d8e87936dc4ebb9b036d95-91af9692 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:02[0m [90m[connection.py:246][0m [realtime] connection closed, session_id=sess_9340c1f70b654cbaa62fbc5a
+INFO:     127.0.0.1:43452 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43456 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43458 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:06[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ac30a23d9b732c3e-a4e18298 total=0.17s preprocess=0.00s engine=0.17s stages=[0:0.17s]
+INFO:     127.0.0.1:43460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:07[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-be3b613e5377c611-b571f7e0 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43464 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:08[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8361cccf7c402ce9-aacd636d total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:09[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-96eb5354e20873b5-b3009944 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:10[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8a1e4afb70537a14-ac4b8393 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:43472 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:11[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a5d7f55bd3ceec33-872ef99e total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:12[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b43faae6f1254288-bc0550e4 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43476 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:13[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8bda43a5c1a27628-a433fce6 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43478 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:14[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a09be6fc7db81a11-a3ea6e89 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:15[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a5f6351cfaa2599b-91ed9866 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43482 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:16[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ad43c6120e14887d-8fc1135c total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43484 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:17[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a2b9ce2ab818f3c8-bb04eb49 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:18[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a742b44d28bfc8c5-b6187c34 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43488 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:19[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bc7207146bf5a9bd-be972d1c total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43490 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:20[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8a6b97e327343c6e-b9475c98 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43492 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:21[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9081a4839e1e013d-9ac2b0a8 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43494 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:22[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8432f95ef74f1ede-b0946050 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43496 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:23[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-835e11342f6b1939-9661f441 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43500 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:24[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a0c8cfd8b7091b5b-9a5edf0b total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43502 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:25[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b9ea66a47dbbdc4a-974abf2a total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43504 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43508 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43510 - "WebSocket /v1/realtime?model=qwen3_omni&duplex=0" [accepted]
+INFO:     connection open
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:27[0m [90m[connection.py:210][0m [realtime] connection opened, session_id=sess_72b801ad82d8463ebcc765b2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:28[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 51.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:29[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 38.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:29[0m [90m[connection.py:940][0m [rt-trace] probe 52.3 ms, build 39.5 ms, items 3
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:29[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200829.033
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:29[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_dbd728797c734726b90e320e-a92371c2 total=0.21s preprocess=0.00s engine=0.21s stages=[0:0.21s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:29[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 32.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:29[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 31.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:29[0m [90m[connection.py:940][0m [rt-trace] probe 33.0 ms, build 31.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:30[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200830.005
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:30[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_151fb7b5df8d4c31bf63121c-82655241 total=0.14s preprocess=0.00s engine=0.14s stages=[0:0.14s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:30[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 33.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:30[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 30.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:30[0m [90m[connection.py:940][0m [rt-trace] probe 33.7 ms, build 30.7 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:31[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200831.004
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:31[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_0ba54783601647189980dfbd-999b56ba total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:31[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 39.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:32[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 34.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:32[0m [90m[connection.py:940][0m [rt-trace] probe 39.7 ms, build 35.6 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:32[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200832.013
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:32[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_39b75c9677da4219b3510e9f-886f0d0c total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:32[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 31.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:32[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 32.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:32[0m [90m[connection.py:940][0m [rt-trace] probe 31.7 ms, build 33.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:32[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200832.996
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:33[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_6fd3104a2a684fb09f44a8be-bf078e87 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:33[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 42.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:34[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 36.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:34[0m [90m[connection.py:940][0m [rt-trace] probe 42.3 ms, build 36.8 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:34[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200834.019
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:34[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_84faaf818f76485f9407a591-9e1022c4 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:34[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 32.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:34[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 33.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:34[0m [90m[connection.py:940][0m [rt-trace] probe 32.6 ms, build 33.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:35[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200835.006
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:35[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_4142514e164a41cfb6111747-bf4111f7 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:35[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 36.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:36[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 34.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:36[0m [90m[connection.py:940][0m [rt-trace] probe 36.5 ms, build 35.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:36[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200836.012
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:36[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_542de97648a8471794c9b6af-8f366e2b total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.14s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:36[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 21.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:36[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 22.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:36[0m [90m[connection.py:940][0m [rt-trace] probe 21.7 ms, build 23.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:36[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200836.983
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:37[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_731b0966d991488dbbf47601-8720447e total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:37[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 38.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:38[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 32.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:38[0m [90m[connection.py:940][0m [rt-trace] probe 39.4 ms, build 32.8 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:38[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200838.012
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:38[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_7b930064b17745a68eda38eb-b1292cc9 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:38[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:38[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 33.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:38[0m [90m[connection.py:940][0m [rt-trace] probe 31.1 ms, build 33.7 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:39[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200839.004
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:39[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_0b20689dc1674ebe837ca77b-944367c7 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:39[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 36.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:39[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 31.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:39[0m [90m[connection.py:940][0m [rt-trace] probe 36.9 ms, build 32.5 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:40[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200840.010
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:40[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_a7c4a83654564011936fbcf9-b970d3b2 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:40[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 32.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:40[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 31.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:40[0m [90m[connection.py:940][0m [rt-trace] probe 32.6 ms, build 32.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:41[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200841.004
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:41[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_b4b92d01e0aa410f8a37b4e7-ae5e1f61 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:41[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 36.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:41[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 31.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:41[0m [90m[connection.py:940][0m [rt-trace] probe 36.7 ms, build 32.5 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:42[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200842.010
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:42[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_5b2d14c0f131477b9a717ff9-83696095 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:42[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:42[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 32.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:42[0m [90m[connection.py:940][0m [rt-trace] probe 31.4 ms, build 33.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:43[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200843.006
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:43[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_2f541acbaeaf4d6fa6269816-a52f5eab total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:43[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 34.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:43[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 31.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:43[0m [90m[connection.py:940][0m [rt-trace] probe 34.7 ms, build 31.6 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:44[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200844.006
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:44[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_154e991e2da641f8bc233349-921506af total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:44[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:44[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 28.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:44[0m [90m[connection.py:940][0m [rt-trace] probe 31.4 ms, build 29.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:44[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200844.999
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:45[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_7f21e15cb63d4f8fad4a1e54-9203cc43 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:45[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 41.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:46[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 36.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:46[0m [90m[connection.py:940][0m [rt-trace] probe 42.2 ms, build 36.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:46[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200846.019
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:46[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_706ec5025d8f4e07b1133e50-9be3736b total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:46[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 31.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:46[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 29.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:46[0m [90m[connection.py:940][0m [rt-trace] probe 32.2 ms, build 29.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:46[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200846.991
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:47[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_b25ba3b60af64799a531dea8-a909178a total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:47[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 33.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:47[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 31.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:47[0m [90m[connection.py:940][0m [rt-trace] probe 34.2 ms, build 32.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:40:48[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200848.006
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:48[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_51ffb94058f0414f97b5836a-898a0818 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:48[0m [90m[connection.py:246][0m [realtime] connection closed, session_id=sess_72b801ad82d8463ebcc765b2
+INFO:     127.0.0.1:43512 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43514 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43518 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:52[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8b1b2aa615c2c27b-976b5c98 total=0.17s preprocess=0.00s engine=0.17s stages=[0:0.17s]
+INFO:     127.0.0.1:43520 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:53[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8089453cd5502805-81435915 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43522 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:54[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b3bf7e274ed9967c-8c5d7a14 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43524 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:55[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9900a60145138972-ad721676 total=0.13s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43526 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:56[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8ef0e8a3a97da19e-91181355 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:57[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ab9e8ef5da3fcc97-bc7eaa74 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:58[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ba8f47d43d45ccfa-9cddd8f4 total=0.15s preprocess=0.00s engine=0.15s stages=[0:0.15s]
+INFO:     127.0.0.1:43532 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:40:59[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8a09a9d862f0616c-b93f17c3 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:00[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bb8c5fb9d6d79424-a0dfdcb5 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43536 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:01[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-97ec5409d5fc6a10-a695333e total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43538 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:02[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-88073c3ed0a1c6d6-91f079bb total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43540 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:03[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a55e6590a4eaad40-91e13bb0 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43542 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:04[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b5cf9b3277412560-89c73cd6 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43544 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:05[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8bd0e625381b9b76-a8d44086 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43546 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:06[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-afb0e295337a1b3a-a9c66e2b total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43548 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:07[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a28b65069ec27a45-8e4c5815 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:08[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b758ba30b31f39b6-af386a3a total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43552 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:09[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b08dea32fb12fa21-8a6ca7e1 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:10[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b1a836d2c792eb84-bbb9212d total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43556 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:11[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-87ec17c83756276c-b25d34eb total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43558 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43562 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43564 - "WebSocket /v1/realtime?model=qwen3_omni&duplex=0" [accepted]
+INFO:     connection open
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:13[0m [90m[connection.py:210][0m [realtime] connection opened, session_id=sess_5419e3c4bb174bf0967be7e8
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:14[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 45.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:14[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 35.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:14[0m [90m[connection.py:940][0m [rt-trace] probe 45.6 ms, build 36.0 ms, items 3
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:14[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200874.936
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:15[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_c28d800abf914baab7abf0ae-96a24b59 total=0.17s preprocess=0.00s engine=0.17s stages=[0:0.17s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:15[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:15[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 32.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:15[0m [90m[connection.py:940][0m [rt-trace] probe 31.0 ms, build 32.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:15[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200875.916
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:16[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_1a8b4ef186044cd0bd898c7d-8e0c6228 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:16[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 30.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:16[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 30.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:16[0m [90m[connection.py:940][0m [rt-trace] probe 31.1 ms, build 30.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:16[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200876.913
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:17[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_3f1ec7da2808471188633853-bf43af5c total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:17[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 29.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:17[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 31.5 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:17[0m [90m[connection.py:940][0m [rt-trace] probe 30.1 ms, build 32.1 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:17[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200877.913
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:18[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_40279174d5d8448083dd6c1e-b7ed76bf total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:18[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 39.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:18[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 36.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:18[0m [90m[connection.py:940][0m [rt-trace] probe 39.5 ms, build 37.1 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:18[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200878.927
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:19[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_349dee45f19c4c3d88dba512-aec43ffe total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:19[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 33.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:19[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 31.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:19[0m [90m[connection.py:940][0m [rt-trace] probe 33.5 ms, build 32.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:19[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200879.918
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:20[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_b8f7719c4c994a6d9ed1ae6e-af65cd78 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:20[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 32.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:20[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 32.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:20[0m [90m[connection.py:940][0m [rt-trace] probe 32.4 ms, build 33.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:20[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200880.916
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:21[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_751f7f72512d4670bffbf11c-b9ed0882 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:21[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 34.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:21[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 35.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:21[0m [90m[connection.py:940][0m [rt-trace] probe 34.9 ms, build 35.8 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:21[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200881.920
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:22[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_d663f0323fc0460a8209882b-8eddec46 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:22[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 29.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:22[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 32.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:22[0m [90m[connection.py:940][0m [rt-trace] probe 30.4 ms, build 33.3 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:22[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200882.913
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:23[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_7294e2939c0b4e1289968d23-a92900e7 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:23[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 28.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:23[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 35.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:23[0m [90m[connection.py:940][0m [rt-trace] probe 28.6 ms, build 36.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:23[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200883.916
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:24[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_865f5b82ee7b47809978a77e-a01395d6 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:24[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 35.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:24[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 32.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:24[0m [90m[connection.py:940][0m [rt-trace] probe 36.6 ms, build 33.5 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:24[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200884.920
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:25[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_eddbd7f154784ccaa53e08f5-a327aa9a total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:25[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 34.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:25[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 34.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:25[0m [90m[connection.py:940][0m [rt-trace] probe 35.3 ms, build 35.4 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:25[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200885.921
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:26[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_4f6fbc335b1b4369b8d85254-b9d38099 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:26[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 32.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:26[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 34.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:26[0m [90m[connection.py:940][0m [rt-trace] probe 33.3 ms, build 34.6 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:26[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200886.919
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:27[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_9f9dcd4899ec4ca798f97cca-ac5d61a5 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:27[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 31.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:27[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 29.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:27[0m [90m[connection.py:940][0m [rt-trace] probe 31.9 ms, build 29.4 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:27[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200887.911
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:28[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_77bd3a4bdcca4e6c873ce8da-a9fca704 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:28[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 23.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:28[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 33.6 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:28[0m [90m[connection.py:940][0m [rt-trace] probe 24.3 ms, build 34.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:28[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200888.908
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:29[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_67292ae8ae144303b00684c6-97834760 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:29[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 31.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:29[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 28.9 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:29[0m [90m[connection.py:940][0m [rt-trace] probe 31.7 ms, build 29.6 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:29[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200889.911
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:30[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_2b283aa5aa8b4c86bff0a5ec-99c8ea78 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:30[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 37.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:30[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 30.2 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:30[0m [90m[connection.py:940][0m [rt-trace] probe 37.4 ms, build 30.7 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:30[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200890.920
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:31[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_920ceb5bd92240f19d054c3f-a99a937c total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:31[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 34.8 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:31[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 33.3 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:31[0m [90m[connection.py:940][0m [rt-trace] probe 35.3 ms, build 33.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:31[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200891.921
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:32[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_30185b44b94e4fe9b2c0d714-8a0e65de total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:32[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 33.1 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:32[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 34.4 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:32[0m [90m[connection.py:940][0m [rt-trace] probe 33.5 ms, build 34.9 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:32[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200892.925
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:33[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_ae50aec56f6245cea3133756-bc881358 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:33[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=True 32.0 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:33[0m [90m[connection.py:2084][0m [rt-trace]   _preprocess_chat skip_mm_cache=False 32.7 ms
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:33[0m [90m[connection.py:940][0m [rt-trace] probe 32.4 ms, build 33.2 ms, items 2
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:41:33[0m [90m[connection.py:1325][0m [rt-trace] generate start 1796200893.916
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:34[0m [90m[stats.py:957][0m [OmniTiming] req=rt-resp_634e85011d1742949599b939-806a0242 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:34[0m [90m[connection.py:246][0m [realtime] connection closed, session_id=sess_5419e3c4bb174bf0967be7e8
+INFO:     127.0.0.1:43566 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43568 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43570 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:38[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bbd04207a875d798-80c2c172 total=0.18s preprocess=0.00s engine=0.18s stages=[0:0.18s]
+INFO:     127.0.0.1:43572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:39[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9ad56d7babb9abed-a8ea3ba1 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43574 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:40[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-96392a6717df9405-831fba6b total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43576 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:41[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-931d29cab6ac4415-ab8e1883 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43578 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:42[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a60219d81ffa1921-8386c3f2 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:43[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-945ee2a9cd5c6218-b733cdd9 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43582 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:44[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-ab1674bc151872c4-a59b751b total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43584 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:45[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b100d59a696b5501-8ac2756b total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43586 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:46[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-bcd928789786c055-a2c5b38c total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43588 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:47[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9072f365763df5ac-bbaf7623 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:48[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-adea94fb1b4d9d6a-aa16662c total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:49[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-b38b98143ea189b2-a91772c0 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43594 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:50[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8759a62d3f83e5b5-b2739dc2 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43596 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:51[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9fde8b4338fbae7c-afd5a1b0 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43598 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:52[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-8f8070d30cbd68a1-ad922067 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:53[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9b567ed4226afeb9-8db59b51 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:54[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9f55f2ecd909348c-96d96c72 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43604 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:55[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-a7e49d8ac361671b-a79b0317 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.13s]
+INFO:     127.0.0.1:43606 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:56[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9e90916cc473fd60-9630fb55 total=0.12s preprocess=0.00s engine=0.12s stages=[0:0.12s]
+INFO:     127.0.0.1:43608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:57[0m [90m[stats.py:957][0m [OmniTiming] req=chatcmpl-9b6a6cc725d37a62-9f0d3d12 total=0.13s preprocess=0.00s engine=0.13s stages=[0:0.13s]
+INFO:     127.0.0.1:43610 - "GET /metrics HTTP/1.1" 200 OK
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[multiproc_executor.py:614][0m [shutdown] Executor: waiting for worker exit count=2
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[launcher.py:256][0m [shutdown] API server: shutdown triggered
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[launcher.py:269][0m [shutdown] API server: stopping engine client mode=abort timeout=0s
+[0;36m(Worker_TP0 pid=4172043)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[multiproc_executor.py:978][0m Parent process exited, terminating worker queues
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[omni_base.py:789][0m [AsyncOmni] Shutting down
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[omni_engine_base.py:992][0m [OmniEngine] Shutting down Orchestrator
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[orchestrator.py:817][0m [Orchestrator] Received shutdown signal
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[orchestrator.py:4006][0m [Orchestrator] Shutting down all 1 client(s)
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[core_client.py:822][0m [shutdown] MPClient: start timeout=default
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[core_client.py:824][0m [shutdown] MPClient: stopping engine manager
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:41:59[0m [90m[utils.py:628][0m [shutdown] Process manager: send sigterm to process StageEngineCoreProc_stage0_replica0
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4171580)[0;0m [32mINFO[0m [90m12-02 16:42:03[0m [90m[multiproc_executor.py:621][0m [shutdown] Executor: all workers exited gracefully
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:42:04[0m [90m[utils.py:648][0m [shutdown] Process manager: force killing remaining processes count=1
+[0;36m(APIServer pid=4169759)[0;0m [33mWARNING[0m [90m12-02 16:42:04[0m [90m[utils.py:653][0m [shutdown] Process manager: force killing remaining process StageEngineCoreProc_stage0_replica0 pid 4171580
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:42:04[0m [90m[core_client.py:826][0m [shutdown] MPClient: engine manager stopped
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:42:04[0m [90m[core_client.py:827][0m [shutdown] MPClient: cleaning up background resources
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:42:04[0m [90m[core_client.py:829][0m [shutdown] MPClient: complete
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:42:04[0m [90m[stage_pool.py:2230][0m [StagePool] Stage 0 replica 0 shut down
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:42:04[0m [90m[launcher.py:278][0m [shutdown] API server: engine client stopped
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:42:04[0m [90m[launcher.py:281][0m [shutdown] API server: signalling HTTP server shutdown
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:42:04[0m [90m[launcher.py:304][0m [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+[0;36m(APIServer pid=4169759)[0;0m [32mINFO[0m [90m12-02 16:42:04[0m [90m[omni_base.py:789][0m [AsyncOmni] Shutting down

@@ -1,0 +1,358 @@
+% 由 report/v2/figs/g6v2_figs.py 从 results/g6-v2/5880/summary.json 生成，勿手改
+
+\newcommand{\qwNoWarm}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \draw[Line,line width=.3pt] (0,0.000) -- (5.48,0.000); \node[anchor=east,text=Muted] at (-0.08,0.000) {0};
+  \draw[Line,line width=.3pt] (0,0.633) -- (5.48,0.633); \node[anchor=east,text=Muted] at (-0.08,0.633) {100};
+  \draw[Line,line width=.3pt] (0,1.267) -- (5.48,1.267); \node[anchor=east,text=Muted] at (-0.08,1.267) {200};
+  \draw[Line,line width=.3pt] (0,1.900) -- (5.48,1.900); \node[anchor=east,text=Muted] at (-0.08,1.900) {300};
+  \node[anchor=south west,text=Muted] at (-0.12,2.02) {稳态首 token 中位数（ms）};
+  \fill[Orange,rounded corners=.8pt] (0.500,0) rectangle ++(0.36,1.295);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (0.680,1.295) {204};
+  \fill[Teal,rounded corners=.8pt] (0.900,0) rectangle ++(0.36,1.096);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.080,1.096) {173};
+  \fill[Teal!35,rounded corners=.8pt] (1.300,0) rectangle ++(0.36,1.768);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.480,1.768) {279};
+  \node[anchor=north,font=\scriptsize] at (1.080,-0.08) {指令 20 token};
+  \fill[Orange,rounded corners=.8pt] (2.160,0) rectangle ++(0.36,1.321);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.340,1.321) {208};
+  \fill[Teal,rounded corners=.8pt] (2.560,0) rectangle ++(0.36,1.087);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.740,1.087) {172};
+  \node[anchor=south,text=Muted] at (3.140,0) {--};
+  \node[anchor=north,font=\scriptsize] at (2.740,-0.08) {800};
+  \fill[Orange,rounded corners=.8pt] (3.820,0) rectangle ++(0.36,1.399);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.000,1.399) {221};
+  \fill[Teal,rounded corners=.8pt] (4.220,0) rectangle ++(0.36,1.131);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.400,1.131) {178};
+  \node[anchor=south,text=Muted] at (4.800,0) {--};
+  \node[anchor=north,font=\scriptsize] at (4.400,-0.08) {3100};
+  \draw[Muted,line width=.5pt] (0,0) -- (5.48,0);
+  \fill[Orange] (0.00,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.68) {vLLM-Omni /v1/realtime};
+  \fill[Teal] (0.00,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.96) {M* v2（C7）};
+  \fill[Teal!35] (0.00,-1.31) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-1.24) {M* 原生 + 只加 C7（1024 预算）};
+\end{tikzpicture}}
+
+\newcommand{\qwWarm}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \draw[Line,line width=.3pt] (0,0.000) -- (5.48,0.000); \node[anchor=east,text=Muted] at (-0.08,0.000) {0};
+  \draw[Line,line width=.3pt] (0,0.380) -- (5.48,0.380); \node[anchor=east,text=Muted] at (-0.08,0.380) {50};
+  \draw[Line,line width=.3pt] (0,0.760) -- (5.48,0.760); \node[anchor=east,text=Muted] at (-0.08,0.760) {100};
+  \draw[Line,line width=.3pt] (0,1.140) -- (5.48,1.140); \node[anchor=east,text=Muted] at (-0.08,1.140) {150};
+  \draw[Line,line width=.3pt] (0,1.520) -- (5.48,1.520); \node[anchor=east,text=Muted] at (-0.08,1.520) {200};
+  \draw[Line,line width=.3pt] (0,1.900) -- (5.48,1.900); \node[anchor=east,text=Muted] at (-0.08,1.900) {250};
+  \node[anchor=south west,text=Muted] at (-0.12,2.02) {稳态首 token 中位数（ms）};
+  \fill[Orange,rounded corners=.8pt] (0.500,0) rectangle ++(0.36,0.939);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (0.680,0.939) {124};
+  \fill[Teal,rounded corners=.8pt] (0.900,0) rectangle ++(0.36,1.009);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.080,1.009) {133};
+  \fill[Teal!35,rounded corners=.8pt] (1.300,0) rectangle ++(0.36,1.810);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.480,1.810) {238};
+  \node[anchor=north,font=\scriptsize] at (1.080,-0.08) {指令 20 token};
+  \fill[Orange,rounded corners=.8pt] (2.160,0) rectangle ++(0.36,0.919);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.340,0.919) {121};
+  \fill[Teal,rounded corners=.8pt] (2.560,0) rectangle ++(0.36,0.998);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.740,0.998) {131};
+  \node[anchor=south,text=Muted] at (3.140,0) {--};
+  \node[anchor=north,font=\scriptsize] at (2.740,-0.08) {800};
+  \fill[Orange,rounded corners=.8pt] (3.820,0) rectangle ++(0.36,1.059);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.000,1.059) {139};
+  \fill[Teal,rounded corners=.8pt] (4.220,0) rectangle ++(0.36,1.039);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.400,1.039) {137};
+  \node[anchor=south,text=Muted] at (4.800,0) {--};
+  \node[anchor=north,font=\scriptsize] at (4.400,-0.08) {3100};
+  \draw[Muted,line width=.5pt] (0,0) -- (5.48,0);
+  \fill[Orange] (0.00,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.68) {vLLM-Omni /v1/video/chat/stream};
+  \fill[Teal] (0.00,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.96) {M* v2（C7 + 预热）};
+  \fill[Teal!35] (0.00,-1.31) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-1.24) {M* 原生 + 只加 C7（1024 预算）};
+\end{tikzpicture}}
+
+\newcommand{\ablXlong}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \draw[Line,line width=.3pt] (0,0.000) -- (6.99,0.000); \node[anchor=east,text=Muted] at (-0.08,0.000) {0};
+  \draw[Line,line width=.3pt] (0,0.633) -- (6.99,0.633); \node[anchor=east,text=Muted] at (-0.08,0.633) {100};
+  \draw[Line,line width=.3pt] (0,1.267) -- (6.99,1.267); \node[anchor=east,text=Muted] at (-0.08,1.267) {200};
+  \draw[Line,line width=.3pt] (0,1.900) -- (6.99,1.900); \node[anchor=east,text=Muted] at (-0.08,1.900) {300};
+  \node[anchor=south west,text=Muted] at (-0.12,2.02) {稳态首 token 中位数（ms）};
+  \fill[Teal,rounded corners=.8pt] (0.450,0) rectangle ++(0.3,1.887);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (0.600,1.887) {298};
+  \fill[Teal!35,rounded corners=.8pt] (0.790,0) rectangle ++(0.3,1.588);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (0.940,1.588) {251};
+  \node[anchor=north,font=\scriptsize] at (0.770,-0.08) {C7};
+  \fill[Teal,rounded corners=.8pt] (1.540,0) rectangle ++(0.3,1.603);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.690,1.603) {253};
+  \fill[Teal!35,rounded corners=.8pt] (1.880,0) rectangle ++(0.3,1.430);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.030,1.430) {226};
+  \node[anchor=north,font=\scriptsize] at (1.860,-0.08) {+K1};
+  \fill[Teal,rounded corners=.8pt] (2.630,0) rectangle ++(0.3,1.621);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.780,1.621) {256};
+  \fill[Teal!35,rounded corners=.8pt] (2.970,0) rectangle ++(0.3,1.262);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.120,1.262) {199};
+  \node[anchor=north,font=\scriptsize] at (2.950,-0.08) {+M1};
+  \fill[Teal,rounded corners=.8pt] (3.720,0) rectangle ++(0.3,1.151);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.870,1.151) {182};
+  \fill[Teal!35,rounded corners=.8pt] (4.060,0) rectangle ++(0.3,0.872);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.210,0.872) {138};
+  \node[anchor=north,font=\scriptsize] at (4.040,-0.08) {+M3/4};
+  \fill[Teal,rounded corners=.8pt] (4.810,0) rectangle ++(0.3,1.258);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.960,1.258) {199};
+  \fill[Teal!35,rounded corners=.8pt] (5.150,0) rectangle ++(0.3,0.901);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.300,0.901) {142};
+  \node[anchor=north,font=\scriptsize] at (5.130,-0.08) {+C1/C2};
+  \fill[Teal,rounded corners=.8pt] (5.900,0) rectangle ++(0.3,1.131);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (6.050,1.131) {178};
+  \fill[Teal!35,rounded corners=.8pt] (6.240,0) rectangle ++(0.3,0.866);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (6.390,0.866) {137};
+  \node[anchor=north,font=\scriptsize] at (6.220,-0.08) {v2};
+  \draw[Muted,line width=.5pt] (0,0) -- (6.99,0);
+  \fill[Teal] (0.00,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.68) {不预热};
+  \fill[Teal!35] (3.49,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (3.77,-0.68) {帧到达即预热};
+\end{tikzpicture}}
+
+\newcommand{\ablRefXlong}{vLLM-Omni：/v1/realtime 221，/v1/video/chat/stream 139}
+
+\newcommand{\bagelOne}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \draw[Line,line width=.3pt] (0,0.000) -- (7.88,0.000); \node[anchor=east,text=Muted] at (-0.08,0.000) {0};
+  \draw[Line,line width=.3pt] (0,0.380) -- (7.88,0.380); \node[anchor=east,text=Muted] at (-0.08,0.380) {100};
+  \draw[Line,line width=.3pt] (0,0.760) -- (7.88,0.760); \node[anchor=east,text=Muted] at (-0.08,0.760) {200};
+  \draw[Line,line width=.3pt] (0,1.140) -- (7.88,1.140); \node[anchor=east,text=Muted] at (-0.08,1.140) {300};
+  \draw[Line,line width=.3pt] (0,1.520) -- (7.88,1.520); \node[anchor=east,text=Muted] at (-0.08,1.520) {400};
+  \draw[Line,line width=.3pt] (0,1.900) -- (7.88,1.900); \node[anchor=east,text=Muted] at (-0.08,1.900) {500};
+  \node[anchor=south west,text=Muted] at (-0.12,2.02) {稳态首 token 中位数（ms）};
+  \fill[Orange,rounded corners=.8pt] (0.500,0) rectangle ++(0.36,1.431);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (0.680,1.431) {377};
+  \fill[Lav,rounded corners=.8pt] (0.900,0) rectangle ++(0.36,1.290);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.080,1.290) {339};
+  \fill[Teal,rounded corners=.8pt] (1.300,0) rectangle ++(0.36,1.283);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.480,1.283) {338};
+  \fill[Orange!35,rounded corners=.8pt] (1.700,0) rectangle ++(0.36,1.258);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.880,1.258) {331};
+  \fill[Teal!35,rounded corners=.8pt] (2.100,0) rectangle ++(0.36,1.275);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.280,1.275) {336};
+  \node[anchor=north,font=\scriptsize] at (1.480,-0.08) {指令 20 token};
+  \fill[Orange,rounded corners=.8pt] (2.960,0) rectangle ++(0.36,1.555);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.140,1.555) {409};
+  \fill[Lav,rounded corners=.8pt] (3.360,0) rectangle ++(0.36,1.389);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.540,1.389) {366};
+  \fill[Teal,rounded corners=.8pt] (3.760,0) rectangle ++(0.36,1.317);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.940,1.317) {347};
+  \fill[Orange!35,rounded corners=.8pt] (4.160,0) rectangle ++(0.36,1.380);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.340,1.380) {363};
+  \fill[Teal!35,rounded corners=.8pt] (4.560,0) rectangle ++(0.36,1.307);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.740,1.307) {344};
+  \node[anchor=north,font=\scriptsize] at (3.940,-0.08) {800};
+  \fill[Orange,rounded corners=.8pt] (5.420,0) rectangle ++(0.36,1.720);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.600,1.720) {452};
+  \fill[Lav,rounded corners=.8pt] (5.820,0) rectangle ++(0.36,1.534);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (6.000,1.534) {404};
+  \fill[Teal,rounded corners=.8pt] (6.220,0) rectangle ++(0.36,1.399);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (6.400,1.399) {368};
+  \fill[Orange!35,rounded corners=.8pt] (6.620,0) rectangle ++(0.36,1.525);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (6.800,1.525) {401};
+  \fill[Teal!35,rounded corners=.8pt] (7.020,0) rectangle ++(0.36,1.382);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (7.200,1.382) {364};
+  \node[anchor=north,font=\scriptsize] at (6.400,-0.08) {3100};
+  \draw[Muted,line width=.5pt] (0,0) -- (7.88,0);
+  \fill[Orange] (0.00,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.68) {vLLM-Omni /v1/realtime};
+  \fill[Lav] (3.94,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (4.22,-0.68) {vLLM-Omni /v1/video/chat/stream};
+  \fill[Teal] (0.00,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.96) {M* C7};
+  \fill[Orange!35] (3.94,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (4.22,-0.96) {vLLM-Omni 聊天（指令每次重发）};
+  \fill[Teal!35] (0.00,-1.31) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-1.24) {M* 聊天（指令每次重发）};
+\end{tikzpicture}}
+
+\newcommand{\bagelTwo}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \draw[Line,line width=.3pt] (0,0.000) -- (6.68,0.000); \node[anchor=east,text=Muted] at (-0.08,0.000) {0};
+  \draw[Line,line width=.3pt] (0,0.475) -- (6.68,0.475); \node[anchor=east,text=Muted] at (-0.08,0.475) {250};
+  \draw[Line,line width=.3pt] (0,0.950) -- (6.68,0.950); \node[anchor=east,text=Muted] at (-0.08,0.950) {500};
+  \draw[Line,line width=.3pt] (0,1.425) -- (6.68,1.425); \node[anchor=east,text=Muted] at (-0.08,1.425) {750};
+  \draw[Line,line width=.3pt] (0,1.900) -- (6.68,1.900); \node[anchor=east,text=Muted] at (-0.08,1.900) {1000};
+  \node[anchor=south west,text=Muted] at (-0.12,2.02) {稳态首 token 中位数（ms）};
+  \fill[Orange,rounded corners=.8pt] (0.500,0) rectangle ++(0.36,1.425);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (0.680,1.425) {750};
+  \fill[Orange!35,rounded corners=.8pt] (0.900,0) rectangle ++(0.36,1.320);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.080,1.320) {695};
+  \fill[Teal,rounded corners=.8pt] (1.300,0) rectangle ++(0.36,1.188);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.480,1.188) {626};
+  \fill[Teal!35,rounded corners=.8pt] (1.700,0) rectangle ++(0.36,0.682);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.880,0.682) {359};
+  \node[anchor=north,font=\scriptsize] at (1.280,-0.08) {指令 20 token};
+  \fill[Orange,rounded corners=.8pt] (2.560,0) rectangle ++(0.36,1.539);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.740,1.539) {810};
+  \fill[Orange!35,rounded corners=.8pt] (2.960,0) rectangle ++(0.36,1.397);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.140,1.397) {735};
+  \fill[Teal,rounded corners=.8pt] (3.360,0) rectangle ++(0.36,1.214);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.540,1.214) {639};
+  \fill[Teal!35,rounded corners=.8pt] (3.760,0) rectangle ++(0.36,0.724);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.940,0.724) {381};
+  \node[anchor=north,font=\scriptsize] at (3.340,-0.08) {800};
+  \fill[Orange,rounded corners=.8pt] (4.620,0) rectangle ++(0.36,1.695);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.800,1.695) {892};
+  \fill[Orange!35,rounded corners=.8pt] (5.020,0) rectangle ++(0.36,1.546);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.200,1.546) {814};
+  \fill[Teal,rounded corners=.8pt] (5.420,0) rectangle ++(0.36,1.268);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.600,1.268) {668};
+  \fill[Teal!35,rounded corners=.8pt] (5.820,0) rectangle ++(0.36,0.767);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (6.000,0.767) {404};
+  \node[anchor=north,font=\scriptsize] at (5.400,-0.08) {3100};
+  \draw[Muted,line width=.5pt] (0,0) -- (6.68,0);
+  \fill[Orange] (0.00,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.68) {vLLM-Omni + V2 /v1/realtime};
+  \fill[Orange!35] (3.34,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (3.62,-0.68) {vLLM-Omni + V2 聊天（指令每次重发）};
+  \fill[Teal] (0.00,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.96) {M* C7};
+  \fill[Teal!35] (3.34,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (3.62,-0.96) {M* C7 + 预热};
+\end{tikzpicture}}
+
+\newcommand{\bagelTwoAcc}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \draw[Line,line width=.3pt] (0,0.000) -- (6.68,0.000); \node[anchor=east,text=Muted] at (-0.08,0.000) {0};
+  \draw[Line,line width=.3pt] (0,0.475) -- (6.68,0.475); \node[anchor=east,text=Muted] at (-0.08,0.475) {25};
+  \draw[Line,line width=.3pt] (0,0.950) -- (6.68,0.950); \node[anchor=east,text=Muted] at (-0.08,0.950) {50};
+  \draw[Line,line width=.3pt] (0,1.425) -- (6.68,1.425); \node[anchor=east,text=Muted] at (-0.08,1.425) {75};
+  \draw[Line,line width=.3pt] (0,1.900) -- (6.68,1.900); \node[anchor=east,text=Muted] at (-0.08,1.900) {100};
+  \node[anchor=south west,text=Muted] at (-0.12,2.02) {最新一帧答对的比例（\%）};
+  \fill[Orange,rounded corners=.8pt] (0.500,0) rectangle ++(0.36,0.900);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (0.680,0.900) {47};
+  \fill[Orange!35,rounded corners=.8pt] (0.900,0) rectangle ++(0.36,1.033);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.080,1.033) {54};
+  \fill[Lav,rounded corners=.8pt] (1.300,0) rectangle ++(0.36,1.805);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.480,1.805) {95};
+  \fill[Teal,rounded corners=.8pt] (1.700,0) rectangle ++(0.36,1.900);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (1.880,1.900) {100};
+  \node[anchor=north,font=\scriptsize] at (1.280,-0.08) {指令 20 token};
+  \fill[Orange,rounded corners=.8pt] (2.560,0) rectangle ++(0.36,1.833);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (2.740,1.833) {96};
+  \fill[Orange!35,rounded corners=.8pt] (2.960,0) rectangle ++(0.36,1.833);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.140,1.833) {96};
+  \fill[Lav,rounded corners=.8pt] (3.360,0) rectangle ++(0.36,1.773);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.540,1.773) {93};
+  \fill[Teal,rounded corners=.8pt] (3.760,0) rectangle ++(0.36,1.900);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (3.940,1.900) {100};
+  \node[anchor=north,font=\scriptsize] at (3.340,-0.08) {800};
+  \fill[Orange,rounded corners=.8pt] (4.620,0) rectangle ++(0.36,1.500);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (4.800,1.500) {79};
+  \fill[Orange!35,rounded corners=.8pt] (5.020,0) rectangle ++(0.36,1.367);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.200,1.367) {72};
+  \fill[Lav,rounded corners=.8pt] (5.420,0) rectangle ++(0.36,0.855);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (5.600,0.855) {45};
+  \fill[Teal,rounded corners=.8pt] (5.820,0) rectangle ++(0.36,1.900);
+  \node[anchor=south,inner sep=1pt,font=\fontsize{5}{6}\selectfont] at (6.000,1.900) {100};
+  \node[anchor=north,font=\scriptsize] at (5.400,-0.08) {3100};
+  \draw[Muted,line width=.5pt] (0,0) -- (6.68,0);
+  \fill[Orange] (0.00,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.68) {vLLM-Omni + V2 /v1/realtime};
+  \fill[Orange!35] (3.34,-0.75) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (3.62,-0.68) {vLLM-Omni + V2 聊天};
+  \fill[Lav] (0.00,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (0.28,-0.96) {vLLM-Omni + V2 视频流接口};
+  \fill[Teal] (3.34,-1.03) rectangle ++(.25,.15); \node[anchor=west,font=\tiny] at (3.62,-0.96) {M* C7（预热同为 100\%）};
+\end{tikzpicture}}
+
+\newcommand{\tabQwen}{%
+\begin{tabular}{lllrrrr}
+\toprule
+变体 & 做法 & 指令 & 稳态 & 第一个 & 每请求命中 token & 正确 \\
+\midrule
+M* C7 native & C7 & short & 279 & 280 & 0 & 60/60 \\
+M* C7 native & C7 + 预热 & short & 238 & 237 & 256 & 60/60 \\
+\midrule
+M* v2 & C7 & short & 173 & 194 & 0 & 60/60 \\
+M* v2 & C7 & long & 172 & 191 & 768 & 60/60 \\
+M* v2 & C7 & xlong & 178 & 192 & 3072 & 60/60 \\
+M* v2 & C7 + 预热 & short & 133 & 136 & 256 & 60/60 \\
+M* v2 & C7 + 预热 & long & 131 & 126 & 1830 & 60/60 \\
+M* v2 & C7 + 预热 & xlong & 137 & 137 & 6682 & 60/60 \\
+\midrule
+vLLM-Omni & 聊天（指令每次重发） & short & 153 & 232 & 0 & 60/60 \\
+vLLM-Omni & 聊天（指令每次重发） & long & 158 & 238 & 768 & 60/60 \\
+vLLM-Omni & 聊天（指令每次重发） & xlong & 171 & 254 & 3136 & 60/60 \\
+vLLM-Omni & 聊天（指令在帧后） & short & 152 & 206 & 0 & 57/60 \\
+vLLM-Omni & 聊天（指令在帧后） & long & 186 & 245 & 0 & 60/60 \\
+vLLM-Omni & 聊天（指令在帧后） & xlong & 317 & 384 & 0 & 60/60 \\
+vLLM-Omni & /v1/realtime & short & 204 & 278 & 0 & 60/60 \\
+vLLM-Omni & /v1/realtime & long & 208 & 237 & 768 & 60/60 \\
+vLLM-Omni & /v1/realtime & xlong & 221 & 285 & 3136 & 60/60 \\
+vLLM-Omni & /v1/video/chat/stream & short & 124 & 117 & 80 & 60/60 \\
+vLLM-Omni & /v1/video/chat/stream & long & 121 & 137 & 2602 & 60/60 \\
+vLLM-Omni & /v1/video/chat/stream & xlong & 139 & 140 & 9645 & 60/60 \\
+\bottomrule
+\end{tabular}}
+
+\newcommand{\tabAbl}{%
+\begin{tabular}{lllrrrr}
+\toprule
+变体 & 做法 & 指令 & 稳态 & 第一个 & 每请求命中 token & 正确 \\
+\midrule
+M* C7 a & C7 & short & 235 & 229 & 0 & 60/60 \\
+M* C7 a & C7 & long & 245 & 244 & 768 & 60/60 \\
+M* C7 a & C7 & xlong & 253 & 254 & 3072 & 60/60 \\
+M* C7 a & C7 + 预热 & short & 216 & 211 & 256 & 60/60 \\
+M* C7 a & C7 + 预热 & long & 220 & 226 & 1830 & 60/60 \\
+M* C7 a & C7 + 预热 & xlong & 226 & 235 & 6682 & 60/60 \\
+\midrule
+M* C7 a0 & C7 & short & 278 & 280 & 0 & 60/60 \\
+M* C7 a0 & C7 & long & 291 & 288 & 768 & 60/60 \\
+M* C7 a0 & C7 & xlong & 298 & 297 & 3072 & 60/60 \\
+M* C7 a0 & C7 + 预热 & short & 239 & 229 & 256 & 60/60 \\
+M* C7 a0 & C7 + 预热 & long & 243 & 244 & 1830 & 60/60 \\
+M* C7 a0 & C7 + 预热 & xlong & 251 & 253 & 6682 & 60/60 \\
+\midrule
+M* C7 b & C7 & short & 244 & 265 & 0 & 60/60 \\
+M* C7 b & C7 & long & 252 & 270 & 768 & 60/60 \\
+M* C7 b & C7 & xlong & 256 & 278 & 3072 & 60/60 \\
+M* C7 b & C7 + 预热 & short & 191 & 187 & 256 & 60/60 \\
+M* C7 b & C7 + 预热 & long & 196 & 202 & 1830 & 60/60 \\
+M* C7 b & C7 + 预热 & xlong & 199 & 204 & 6682 & 60/60 \\
+\midrule
+M* C7 c & C7 & short & 180 & 186 & 0 & 60/60 \\
+M* C7 c & C7 & long & 180 & 198 & 768 & 60/60 \\
+M* C7 c & C7 & xlong & 182 & 191 & 3072 & 60/60 \\
+M* C7 c & C7 + 预热 & short & 135 & 141 & 256 & 60/60 \\
+M* C7 c & C7 + 预热 & long & 137 & 138 & 1830 & 60/60 \\
+M* C7 c & C7 + 预热 & xlong & 138 & 139 & 6682 & 60/60 \\
+\midrule
+M* C7 d & C7 & short & 194 & 206 & 0 & 60/60 \\
+M* C7 d & C7 & long & 191 & 200 & 768 & 60/60 \\
+M* C7 d & C7 & xlong & 199 & 202 & 3072 & 60/60 \\
+M* C7 d & C7 + 预热 & short & 137 & 140 & 256 & 60/60 \\
+M* C7 d & C7 + 预热 & long & 137 & 142 & 1830 & 60/60 \\
+M* C7 d & C7 + 预热 & xlong & 142 & 139 & 6682 & 60/60 \\
+\bottomrule
+\end{tabular}}
+
+\newcommand{\tabBagel}{%
+\begin{tabular}{lllrrrr}
+\toprule
+变体 & 做法 & 指令 & 稳态 & 第一个 & 每请求命中 token & 正确 \\
+\midrule
+M* BAGEL & 聊天（指令每次重发） & short & 336 & 313 & 0 & 63/63 \\
+M* BAGEL & 聊天（指令每次重发） & long & 344 & 338 & 768 & 63/63 \\
+M* BAGEL & 聊天（指令每次重发） & xlong & 364 & 353 & 3072 & 63/63 \\
+M* BAGEL & C7 & short & 338 & 327 & 0 & 63/63 \\
+M* BAGEL & C7 & long & 347 & 335 & 768 & 63/63 \\
+M* BAGEL & C7 & xlong & 368 & 353 & 3072 & 63/63 \\
+\midrule
+M* BAGEL 2 帧 & C7 & short & 626 & 614 & 0 & 60/60 \\
+M* BAGEL 2 帧 & C7 & long & 639 & 622 & 768 & 60/60 \\
+M* BAGEL 2 帧 & C7 & xlong & 668 & 659 & 3072 & 60/60 \\
+M* BAGEL 2 帧 & C7 + 预热 & short & 359 & 358 & 1792 & 60/60 \\
+M* BAGEL 2 帧 & C7 + 预热 & long & 381 & 379 & 3366 & 60/60 \\
+M* BAGEL 2 帧 & C7 + 预热 & xlong & 404 & 399 & 8090 & 60/60 \\
+\midrule
+vLLM-Omni BAGEL & 聊天（指令每次重发） & short & 331 & 318 & 0 & 63/63 \\
+vLLM-Omni BAGEL & 聊天（指令每次重发） & long & 363 & 350 & 768 & 63/63 \\
+vLLM-Omni BAGEL & 聊天（指令每次重发） & xlong & 401 & 389 & 3136 & 63/63 \\
+vLLM-Omni BAGEL & /v1/realtime & short & 377 & 369 & 0 & 63/63 \\
+vLLM-Omni BAGEL & /v1/realtime & long & 409 & 416 & 768 & 63/63 \\
+vLLM-Omni BAGEL & /v1/realtime & xlong & 452 & 463 & 3136 & 63/63 \\
+vLLM-Omni BAGEL & /v1/video/chat/stream & short & 339 & 328 & 88 & 63/63 \\
+vLLM-Omni BAGEL & /v1/video/chat/stream & long & 366 & 342 & 1624 & 62/63 \\
+vLLM-Omni BAGEL & /v1/video/chat/stream & xlong & 404 & 384 & 6443 & 60/63 \\
+\midrule
+vLLM-Omni BAGEL 2 帧（V2） & 聊天（指令每次重发） & short & 695 & -- & 0 & 31/57 \\
+vLLM-Omni BAGEL 2 帧（V2） & 聊天（指令每次重发） & long & 735 & -- & 730 & 55/57 \\
+vLLM-Omni BAGEL 2 帧（V2） & 聊天（指令每次重发） & xlong & 814 & -- & 2979 & 41/57 \\
+vLLM-Omni BAGEL 2 帧（V2） & /v1/realtime & short & 750 & -- & 0 & 27/57 \\
+vLLM-Omni BAGEL 2 帧（V2） & /v1/realtime & long & 810 & -- & 730 & 55/57 \\
+vLLM-Omni BAGEL 2 帧（V2） & /v1/realtime & xlong & 892 & -- & 2979 & 45/57 \\
+vLLM-Omni BAGEL 2 帧（V2） & /v1/video/chat/stream & short & 1195 & 660 & 454 & 57/60 \\
+vLLM-Omni BAGEL 2 帧（V2） & /v1/video/chat/stream & long & 1274 & 722 & 2656 & 56/60 \\
+vLLM-Omni BAGEL 2 帧（V2） & /v1/video/chat/stream & xlong & 1429 & 909 & 8291 & 27/60 \\
+\bottomrule
+\end{tabular}}

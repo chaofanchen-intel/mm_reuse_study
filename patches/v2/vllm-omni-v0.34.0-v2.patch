@@ -1,0 +1,39 @@
+diff --git a/vllm_omni/model_executor/models/bagel/bagel.py b/vllm_omni/model_executor/models/bagel/bagel.py
+index f6f4be824..3104e8f16 100644
+--- a/vllm_omni/model_executor/models/bagel/bagel.py
++++ b/vllm_omni/model_executor/models/bagel/bagel.py
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+ 
++import os  # mm_reuse_study V2
+ from collections.abc import Iterable, Mapping, Sequence
+ from dataclasses import replace
+ from math import isqrt
+@@ -114,7 +115,11 @@ class OmniBagelProcessor(BagelProcessor):
+ 
+ class OmniBagelProcessingInfo(BaseProcessingInfo):
+     def get_supported_mm_limits(self) -> Mapping[str, int | None]:
+-        return {"image": 1, "img2img": 1}
++        # mm_reuse_study V2: image→text with several images per prompt (VLLM_OMNI_BAGEL_MAX_IMAGES, default 1 =
++        # upstream). The understanding path already handles a list: one ViT encode and one start/end-marked block
++        # per image (_process_img2text_input), one prompt replacement per item, and the chat renderer puts "\n"
++        # between image placeholders so get_mrope_input_positions keeps each image its own position block.
++        return {"image": int(os.environ.get("VLLM_OMNI_BAGEL_MAX_IMAGES", "1")), "img2img": 1}
+ 
+     def get_hf_processor(self, **kwargs: object):
+         # These vary per request and are consumed by __call__; including them
+@@ -606,6 +611,13 @@ class OmniBagelForConditionalGeneration(BagelForConditionalGeneration):
+         positions = torch.arange(len(input_tokens), dtype=torch.long)
+         is_image = tokens == self._image_token_id
+         merged = is_image[1:] & is_image[:-1]
++        # mm_reuse_study V2: images placed back to back (the chat template writes one <|image_pad|> per image with
++        # nothing between) form one run of image tokens; without this every image in the run shares one position
++        # and the model loses their order. Each image block is its own position, +1 per image (as M*'s BAGEL port does).
++        for feature in mm_features or ():
++            start = feature.mm_position.offset
++            if feature.modality == "image" and 0 < start < len(input_tokens):
++                merged[start - 1] = False
+         positions[1:] -= merged.cumsum(0)
+         delta = int(positions[-1]) + 1 - len(input_tokens) if input_tokens else 0
+         return positions.unsqueeze(0), delta

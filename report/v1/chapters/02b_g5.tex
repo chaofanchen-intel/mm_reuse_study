@@ -1,0 +1,303 @@
+% 场景五：常驻指令 + 视频流（G5，results/g5-long/5880/NOTES.md）。图表宏由 report/figs/g5_figs.py 生成。
+\input{chapters/g5_figs}
+\input{chapters/g5c_figs}
+\tikzset{tk/.style={minimum height=.36cm,inner sep=0,font=\tiny,line width=.4pt,draw=#1,fill=#1!25},
+           nw/.style={minimum height=.36cm,inner sep=0,font=\tiny,line width=.4pt,draw=Red,fill=Red!25}}
+
+% ---------------------------------------------------------------- 场景五：问题与机制
+\begin{frame}[t]{场景五：一条指令管整段视频流，能不能复用}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.58\textwidth}
+{\scriptsize 测法（不是推流）：帧每秒 2 张，客户端每秒发一个聊天请求，\textbf{整包重发}“系统提示 + 指令 + 目前全部帧”；14 s 时换成另一条完全不同的指令。复用只发生在服务端的前缀缓存。“只推新帧、指令只给一次”见场景六。}\par\vspace{3pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  % 指令在前
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,3.55) {指令在帧之前（head）};
+  \node[tk=Teal,minimum width=.55cm,anchor=west] (s) at (0,3.1) {系统};
+  \node[tk=Teal,minimum width=1.3cm,anchor=west] (i) at (s.east) {指令};
+  \foreach \k in {0,...,5}{\node[tk=Teal,minimum width=.42cm,anchor=west] at (1.85+\k*.42,3.1) {帧};}
+  \node[nw,minimum width=.42cm,anchor=west] at (4.37,3.1) {新};
+  \node[anchor=west,text width=2.6cm] at (4.9,3.1) {新帧来：只算新帧};
+  \node[tk=Teal,minimum width=.55cm,anchor=west] at (0,2.55) {系统};
+  \node[nw,minimum width=1.3cm,anchor=west] at (0.55,2.55) {新指令};
+  \foreach \k in {0,...,6}{\node[nw,minimum width=.42cm,anchor=west] at (1.85+\k*.42,2.55) {帧};}
+  \node[anchor=west,text width=2.6cm] at (4.9,2.55) {换指令：指令 + \textbf{全部帧}重算};
+  % 指令在后
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,1.85) {指令在帧之后（tail，Qwen 常见写法）};
+  \node[tk=Teal,minimum width=.55cm,anchor=west] at (0,1.4) {系统};
+  \foreach \k in {0,...,5}{\node[tk=Teal,minimum width=.42cm,anchor=west] at (0.55+\k*.42,1.4) {帧};}
+  \node[nw,minimum width=.42cm,anchor=west] at (3.07,1.4) {新};
+  \node[nw,minimum width=1.3cm,anchor=west] at (3.49,1.4) {指令};
+  \node[anchor=west,text width=2.2cm] at (4.9,1.4) {新帧来：新帧 + \textbf{指令}重算};
+  \node[tk=Teal,minimum width=.55cm,anchor=west] at (0,0.85) {系统};
+  \foreach \k in {0,...,6}{\node[tk=Teal,minimum width=.42cm,anchor=west] at (0.55+\k*.42,0.85) {帧};}
+  \node[nw,minimum width=1.3cm,anchor=west] at (3.49,0.85) {新指令};
+  \node[anchor=west,text width=2.2cm] at (4.9,0.85) {换指令：只算指令};
+  % 图例
+  \node[tk=Teal,minimum width=.4cm,anchor=west] at (0,0.25) {};
+  \node[anchor=west] at (0.45,0.25) {前缀缓存命中，不算};
+  \node[nw,minimum width=.4cm,anchor=west] at (2.6,0.25) {};
+  \node[anchor=west] at (3.05,0.25) {本次要算};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.40\textwidth}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{1.45cm} Y}
+\toprule
+\rowcolor{Mist}
+& 怎样复用指令 \\
+\midrule
+两边的聊天接口 & 无状态，每次请求都带指令；只有帧前指令进入可复用的\textbf{前缀缓存}。 \\
+vLLM-Omni & 按块哈希前缀（本部署 64 token 一块，只缓存整块）；命中部分跳过计算，无需改代码。 \\
+M* & 前缀租约管理 Thinker KV；C1 跳过已覆盖图的编码，无需改指令逻辑。 \\
+vLLM-Omni WS 端点 & 流式接口每次仍传文本；帧后指令前有上一轮问答，回答变化会使前缀失配；新帧到达时服务端自动预热。 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+
+帧后指令依赖此前所有帧，新帧到达就要重算 KV；这是因果注意力的结果，与框架无关。
+\end{column}
+\end{columns}
+\takeaway{指令放在帧前可复用前缀；换指令时缓存帧需重算语言模型（图像编码不重跑）。帧上限场景见后续四页。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景五：稳态
+\begin{frame}[t]{场景五：指令越长，放在帧之后越慢}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.62\textwidth}
+{\scriptsize\bfseries 帧到达即预热时，稳态提问的首 token（ms）}\par\vspace{2pt}
+\gfiveSteadyW
+\end{column}
+\begin{column}{0.36\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{3pt}
+  \item \textbf{指令在前}：两边都只算新帧，与长度无关：vLLM-Omni 122--130，M* \hl{96--104}。
+  \item \textbf{指令在后}：每次都要把整条指令重算一遍：约 3100 token 时 vLLM-Omni 123 $\to$ \warn{331}，M* 102 $\to$ \warn{317}。
+  \item vLLM-Omni 自带的 WS 端点短指令最快（78），但指令固定在帧之后，长指令时同样变慢（336）。
+  \item 不预热时规律相同（附录）：指令在前 223--254，指令在后 221--438。
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{长指令要复用，就放在帧之前。两框架的前缀缓存都能做到，M* 无需改代码；预热、指令在前时 M* 比 vLLM-Omni 聊天接口快 19--26 ms（指令在后时两边相差 $\pm$ 21 ms 以内）。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景五：换指令
+\begin{frame}[t]{场景五：帧只增不减时，指令在前的代价}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.62\textwidth}
+{\scriptsize\bfseries 换成新指令后第一个提问的首 token（ms，此时已有 28 帧，约 8400 个图像 token）}\par\vspace{2pt}
+\gfiveChangeW
+\end{column}
+\begin{column}{0.36\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{3pt}
+  \item \textbf{指令在前}：帧的 KV 依赖指令，换指令后缓存里的 28 帧都要重新 prefill，多花 530--700 ms，与指令长度关系不大，帧越多越贵。图像编码结果与指令无关，不重跑。
+  \item \textbf{指令在后}：只算新指令，与稳态一样。
+  \item \textbf{怎么选}（28 帧、只增不减）：指令连续不换超过下表次数，放在前面更省：
+\end{itemize}
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+指令长度 & vLLM-Omni & M* \\
+\midrule
+约 20 token & 不值得 & 不值得 \\
+约 700--800 & 12 次 & 9 次 \\
+约 3100 & 3 次 & 3 次 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\takeaway{帧只增不减时：指令长且很少换，放在帧之前；指令短或经常换，放在帧之后。这张表只适用于帧一直留在缓存里的情况；滑动窗口下结论不同（后面）。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景五：随帧数 + 不预热
+\begin{frame}[t]{场景五：指令在后时，帧越多越慢}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.55\textwidth}
+{\scriptsize\bfseries 约 3100 token 指令、预热，稳态首 token 随帧数}\par\vspace{2pt}
+\gfiveFramesX
+\end{column}
+\begin{column}{0.43\textwidth}
+{\scriptsize\bfseries 不预热时的稳态首 token（ms）}\par\vspace{2pt}
+\scriptsize
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{vLLM-Omni} & \multicolumn{2}{c}{M*} \\
+指令长度 & 在前 & 在后 & 在前 & 在后 \\
+\midrule
+约 20 token & 230 & 221 & 240 & 242 \\
+约 700--800 & 223 & 268 & 249 & 300 \\
+约 3100 & 235 & 438 & 254 & 431 \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
+\begin{itemize}\setlength\itemsep{2pt}
+  \item 不预热时还要算两帧新图（约 600 token）；M* 慢 10--32 ms，仅很长指令在后时快 7 ms。
+  \item 指令在后正确率也更低：“报颜色”在前 98--100\%，在后 70--77\%（常答成更早的场景）。
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{指令在帧之后的开销 = 指令长度 × 前面的帧数，随会话变长而增长；指令在帧之前时这一项为零。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景五（续）：帧有上限（G5c，results/g5-window/5880/NOTES.md）
+\begin{frame}[t]{场景五（续）：真实视频流里，帧不会全部留着}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.55\textwidth}
+{\scriptsize\bfseries 滑动窗口：每来一帧丢掉最老的一帧}\par\vspace{3pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,3.3) {指令在前};
+  \node[tk=Teal,minimum width=.55cm,anchor=west] at (0,2.9) {系统};
+  \node[tk=Teal,minimum width=.9cm,anchor=west] at (0.55,2.9) {指令};
+  \foreach \k in {1,...,6}{\node[tk=Teal,minimum width=.42cm,anchor=west] at (1.45+\k*.42-.42,2.9) {\k};}
+  \node[anchor=west] at (4.1,2.9) {上一次};
+  \node[tk=Teal,minimum width=.55cm,anchor=west] at (0,2.4) {系统};
+  \node[tk=Teal,minimum width=.9cm,anchor=west] at (0.55,2.4) {指令};
+  \foreach \k in {2,...,7}{\node[nw,minimum width=.42cm,anchor=west] at (1.45+\k*.42-.84,2.4) {\k};}
+  \node[anchor=west,text width=2.4cm] at (4.1,2.4) {这一次：帧 1 被删，后面\textbf{全部帧}重算，指令仍命中};
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,1.75) {指令在后};
+  \node[tk=Teal,minimum width=.55cm,anchor=west] at (0,1.35) {系统};
+  \foreach \k in {2,...,7}{\node[nw,minimum width=.42cm,anchor=west] at (0.55+\k*.42-.84,1.35) {\k};}
+  \node[nw,minimum width=.9cm,anchor=west] at (3.07,1.35) {指令};
+  \node[anchor=west,text width=2.4cm] at (4.1,1.35) {帧和指令都重算};
+  \node[tk=Teal,minimum width=.4cm,anchor=west] at (0,0.75) {};
+  \node[anchor=west] at (0.45,0.75) {前缀缓存命中};
+  \node[nw,minimum width=.4cm,anchor=west] at (2.2,0.75) {};
+  \node[anchor=west] at (2.65,0.75) {本次要算};
+  \node[anchor=west,text=Muted,text width=6.6cm] at (0,0.2) {前缀缓存只能复用“开头完全相同”的部分；删掉开头的帧，后面所有位置的 KV 都变了。图像编码按内容缓存，仍不重跑（M* 日志：每次只编码 1 张新帧）。};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.43\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item 摄像头几十 fps，模型只看抽出来的 1--2 fps：每帧约 300 个 token，30 fps 一秒就是约 9000 个。
+  \item 只保留最近一段，更早的丢掉（或压成文字摘要）。
+\end{itemize}
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{1.6cm} Y}
+\toprule
+\rowcolor{Mist}
+帧怎么留 & 帧的缓存 \\
+\midrule
+只增不减 & 一直有效（前面四页） \\
+分段 & 攒满 N 秒清空重来：段内有效 \\
+滑动窗口 & 只留最近 N 秒：每次都失效 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+
+实测：窗口 / 每段 16 帧（8 s），2 fps，其余同前（三种指令长度、14 s 换任务、预热与否、各 3 个会话）。5880，vLLM-Omni 2 卡，M* 3 卡。
+\end{column}
+\end{columns}
+\takeaway{换指令时要按新指令重算的，最多是窗口里那些帧，不会是全部历史；滑动窗口下，这些帧本来每次都要重算。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景五（续）：滑动窗口
+\begin{frame}[t]{场景五（续）：滑动窗口 —— 指令放在帧之前总不吃亏}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+{\scriptsize\bfseries 不预热，窗口满后稳态首 token（ms）}\par\vspace{1pt}
+\resizebox{!}{2.5cm}{\gsixWinQ}
+\end{column}
+\begin{column}{0.49\textwidth}
+{\scriptsize\bfseries 帧到达即预热，窗口满后稳态首 token（ms）}\par\vspace{1pt}
+\resizebox{!}{2.5cm}{\gsixWinW}
+\end{column}
+\end{columns}
+\vspace{2pt}
+\scriptsize
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \textbf{不预热}：两种位置每次都重算窗口里的 16 帧（约 4800 token），短指令时都约 440 ms；指令在前仍省掉指令：约 3100 token 时 vLLM-Omni 487 对 645，M* 482 对 636。
+  \item \textbf{换指令几乎不多花}：帧本来就要重算，指令在前只多算新指令（约 3100 token 时 +140--155 ms，短指令为 0）。
+  \item \textbf{预热}：每来一帧都要把整个窗口重算一遍，单路视频流就占服务 \warn{74--86\%} 的时间。M* 约 3100 token、指令在前时跟不上：换前 153、换后 \warn{446}，vLLM-Omni 124（原因未查）。
+\end{itemize}
+\takeaway{滑动窗口下帧的缓存本来留不住：指令放在帧之前，既省掉指令的重算，换指令也不多付帧的代价——不再需要“看换的频率”。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景五（续）：分段 + 占用
+\begin{frame}[t]{场景五（续）：分段清空 —— 换指令的代价以一段为上限}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.58\textwidth}
+{\scriptsize\bfseries 分段（每段 16 帧）：首 token 中位数（ms），指令在前 / 在后；服务忙见附录 A9}\par\vspace{2pt}
+{\tiny\setlength{\tabcolsep}{3pt}\resizebox{\linewidth}{!}{\gsixSegCompact}}
+\end{column}
+\begin{column}{0.38\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{3pt}
+  \item \textbf{段内与只增不减相同}：指令在前、预热后稳态 83--99 ms，与指令长度无关；指令在后随长度变慢。
+  \item \textbf{换指令多花的只是段内的帧}：此时段内 12 帧，指令在前 +130--275 ms；只增不减到 28 帧时是 +530--700。
+  \item \textbf{每段开头从零开始}：第一个请求只有 1--2 帧，很便宜。
+  \item \textbf{单路占用}：分段 18--64\%；滑动窗口不预热 35--54\%，预热 74--86\%。
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{段（窗口）越长，换指令的上限越高；分段时仍按“指令长度 × 换的频率”选位置，但次数表要按段内帧数重算。稳态列是段内各种帧数的平均。}
+\end{frame}
+
+% ---------------------------------------------------------------- C6
+\begin{frame}[t]{C6：新帧并入预热组 —— 命中的帧不再单独占一个 walk}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \tikzset{w/.style={draw=Teal,fill=Teal!14,rounded corners=1.5pt,minimum height=.42cm,inner sep=1pt,align=center,line width=.6pt},
+           ws/.style={draw=Teal,fill=white,dashed,rounded corners=1.5pt,minimum height=.42cm,inner sep=1pt,align=center,line width=.6pt},
+           wt/.style={draw=Red,fill=Red!12,rounded corners=1.5pt,minimum height=.42cm,inner sep=1pt,align=center,line width=.6pt}}
+  \node[anchor=east,font=\scriptsize\bfseries,text=Blue] at (2.5,1.5) {C4（之前）};
+  \node[wt,minimum width=1.2cm,anchor=west] (a0) at (2.6,1.5) {开头文本};
+  \node[ws,minimum width=3.6cm,anchor=west] (a1) at ([xshift=.35cm]a0.east) {已预热的帧 1--47（整组跳过）};
+  \node[w,minimum width=1.8cm,anchor=west] (a2) at ([xshift=.35cm]a1.east) {新帧 + 指令};
+  \draw[->,Red] (a0)--(a1); \draw[->,Red] (a1)--(a2);
+  \node[anchor=west,font=\scriptsize] at ([xshift=.2cm]a2.east) {3 个 Thinker 步};
+  \node[anchor=east,font=\scriptsize\bfseries,text=Teal] at (2.5,0.7) {C6（之后）};
+  \node[wt,minimum width=1.2cm,anchor=west] (b0) at (2.6,0.7) {开头文本};
+  \node[w,minimum width=5.75cm,anchor=west] (b1) at ([xshift=.35cm]b0.east) {帧 1--47 组内跳过（C1）+ 新帧 + 指令：只算新帧和指令};
+  \draw[->,Red] (b0)--(b1);
+  \node[anchor=west,font=\scriptsize] at ([xshift=.2cm]b1.east) {2 个 Thinker 步};
+  \node[anchor=west,text=Muted,text width=13.5cm] at (0,0.1) {红箭头：一次调度往返，日志中约 28--35 ms。开头文本一步是 C1 为在编码前拿到前缀租约而加，仍保留。\code{MSTAR\_C6=1}，15 行；日志：C4 轮 1609 个请求为 3 步，C6 轮 1627 个为 2 步。};
+\end{tikzpicture}
+\vspace{2pt}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.66\textwidth}
+{\scriptsize\bfseries 预热后稳态首 token（ms）：C4、C6，以及不靠客户端提示的“全部帧一组”}\par\vspace{1pt}
+\gfiveWalk
+\end{column}
+\begin{column}{0.32\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item \textbf{C6 比 C4 快}：指令在前 7--13 ms，在后 2--15 ms。
+  \item \textbf{不靠提示、全部帧一组}：也只 1 个图像 walk，但整组未全覆盖时调度器照发全部像素，慢 \warn{46--69 ms}（推测主因）。
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{M* 不必每张图一个 walk：分组是模型规则，命中的帧可并进同一 walk；但服务端要靠客户端提示（C4）才知道哪些帧已预热。还剩 C1 开头一步。}
+\end{frame}
+
+% ---------------------------------------------------------------- 场景五：结论
+\begin{frame}[t]{场景五小结：常驻指令能复用，放哪里取决于帧怎么留}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm} Y Y}
+\toprule
+\rowcolor{Mist}
+问题 & vLLM-Omni & M* \\
+\midrule
+第一次的指令能否一直复用 & 能：指令放在帧之前，前缀缓存命中；不需要改代码 & 能：同样靠前缀缓存（前缀租约），不需要改代码 \\
+指令在帧之后 & 每次重算整条指令，越长越慢（预热后 123 $\to$ 331 ms） & 同左（102 $\to$ 317 ms） \\
+换成完全不同的长指令 & 只增不减：指令在前要重算缓存里的帧（28 帧 +530--605 ms）；指令在后不额外花 & 只增不减：+608--700 ms；指令在后不额外花 \\
+帧有上限（16 帧） & 滑窗：指令在前 487 对在后 645；分段换指令 +177--249 & 滑窗：482 对 636；分段 +131--275 \\
+“会话里记住指令”的接口 & 没有；WS 端点指令固定在帧之后 & 没有；C4 只省帧的上传 \\
+预热后稳态（指令在前） & 122--130 ms & \hl{96--104 ms}（C6） \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+
+\begin{nbox}{Teal}{使用建议}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \textbf{滑动窗口（最常见）}：指令一律放在帧之前；预热可压到约 100 ms，但单路就占服务 74--86\%。
+  \item \textbf{只增不减或分段}：指令长且很少换放在前并预热，短或常换放在后；换指令最多重算一段的帧。
+\end{itemize}
+\end{nbox}
+\takeaway{两框架在这个场景的行为一致，差别只在常数：指令在前时，预热后 M* 快约 20 ms，不预热时慢约 20 ms。例外：滑窗、约 3100 token、预热时 M* 跟不上（446 对 124 ms）。}
+\end{frame}

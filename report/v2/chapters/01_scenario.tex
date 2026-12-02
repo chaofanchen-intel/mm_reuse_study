@@ -1,0 +1,33 @@
+% 场景与各接口
+\setpart{场景与接口}
+
+\begin{frame}[t]{各接口怎么做到“指令只发一次、之后只推帧”}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.3cm} Y Y Y p{1.3cm}}
+\toprule
+\rowcolor{Mist}
+接口 & 指令 & 谁触发回答 & 旧帧怎么不参与 & 原生？ \\
+\midrule
+vLLM-Omni \newline \code{/v1/realtime} & 存进会话，只发一次 & 客户端发 \code{response.create}（不带文本） & 回答后客户端删掉用过的帧 & \hl{原生} \\
+vLLM-Omni \newline \code{/v1/video/chat/stream} & \code{system\_prompt}，只发一次 & 客户端发 \code{video.query}（空文本） & 缓冲只留 2 帧；帧到即预热 & \hl{原生} \\
+M*（上游） & \multicolumn{3}{l}{没有视频会话接口（realtime 只接音频）；只能每次重发指令} & \warn{不支持} \\
+M* + v2 补丁 \newline \code{/v1/video/stream} & 只发一次 & \textbf{服务端每 2 帧自动回答} & 回答后清空；可选预热 & 补丁 C7 \\
+\bottomrule
+\end{tabularx}
+\vspace{5pt}
+
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.5\textwidth}
+\begin{nbox}{Teal}{指令的缓存怎么复用}
+指令总在提示开头，两边都靠\textbf{原生的前缀缓存}按整块命中（vLLM-Omni 64 token 一块，M* 128 token 一页）：3100 token 的指令每次命中 3136 / 3072。20 token 的短指令不到一块，不缓存。
+\end{nbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{nbox}{Orange}{不是这个场景}
+客户端每秒整包重发“指令 + 全部帧”、服务端靠缓存跳过（v1 场景五）。v2 不含那类改动。
+\end{nbox}
+\end{column}
+\end{columns}
+\takeaway{测法：640x480，每秒 2 帧、每秒换一种颜色，问最新一帧的颜色；20 秒约 20 次回答；指令 20 / 800 / 3100 token。}
+\end{frame}

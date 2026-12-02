@@ -1,0 +1,244 @@
+From 44878d2541028919eaad55f1abac4c345cebee05 Mon Sep 17 00:00:00 2001
+From: mm_reuse_study <study@localhost>
+Date: Wed, 2 Dec 2026 19:49:46 +0800
+Subject: [PATCH] =?UTF-8?q?mm=5Freuse=5Fstudy=20v2=20C7:=20=E5=B8=B8?=
+ =?UTF-8?q?=E9=A9=BB=E6=8C=87=E4=BB=A4=E8=A7=86=E9=A2=91=E4=BC=9A=E8=AF=9D?=
+ =?UTF-8?q?=EF=BC=9ARust=20=E5=89=8D=E7=AB=AF=20WS=20/v1/video/stream?=
+ =?UTF-8?q?=EF=BC=8C=E6=8C=87=E4=BB=A4=E5=8F=AA=E5=8F=91=E4=B8=80=E6=AC=A1?=
+ =?UTF-8?q?=E3=80=81=E4=B9=8B=E5=90=8E=E5=8F=AA=E6=8E=A8=E5=B8=A7=E3=80=81?=
+ =?UTF-8?q?=E6=AF=8F=20N=20=E5=B8=A7=E8=87=AA=E5=8A=A8=E5=9B=9E=E7=AD=94?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ rust/server/src/main.rs          |   3 +
+ rust/server/src/video_session.rs | 195 +++++++++++++++++++++++++++++++
+ 2 files changed, 198 insertions(+)
+ create mode 100644 rust/server/src/video_session.rs
+
+diff --git a/rust/server/src/main.rs b/rust/server/src/main.rs
+index 47e5e1dc6..a20e94d0a 100644
+--- a/rust/server/src/main.rs
++++ b/rust/server/src/main.rs
+@@ -43,6 +43,7 @@ mod tokenizer;
+ mod transcription;
+ mod unicode_marks;
+ mod utf8;
++mod video_session;
+ mod ws;
+ 
+ use client_errors::scrub_paths;
+@@ -234,6 +235,8 @@ async fn main() {
+         .route("/healthz", get(ws::openpi::healthz))
+         .route("/generate/ws", any(ws::generate::generate_ws))
+         .route("/v1/realtime", any(realtime::realtime))
++        // mm_reuse_study C7: standing-instruction video session (video_session.rs)
++        .route("/v1/video/stream", any(video_session::video_stream))
+         .merge(api)
+         .layer(DefaultBodyLimit::max(body_limit_mb << 20))
+         .layer(axum::middleware::from_fn_with_state(
+diff --git a/rust/server/src/video_session.rs b/rust/server/src/video_session.rs
+new file mode 100644
+index 000000000..1fd6f3aa4
+--- /dev/null
++++ b/rust/server/src/video_session.rs
+@@ -0,0 +1,195 @@
++//! mm_reuse_study C7: `/v1/video/stream`, a standing-instruction video session
++//! (upstream M* has no route for it: `/v1/realtime` takes audio only).
++//!
++//! The client sends the instruction once and then only frames, as they arrive:
++//!
++//!   {"type": "session.config", "instructions": str, "frames_per_turn": 2,
++//!    "max_tokens": 8, "prewarm": false, "model": str?}
++//!   {"type": "video.frame", "data": "<base64 JPEG>"}            (repeated)
++//!   {"type": "video.done"}
++//!
++//! Every `frames_per_turn` frames the server answers on its own, with no text
++//! or trigger from the client: it renders [system: instructions] + [user: the
++//! frames that arrived since the last answer] and submits it down the same
++//! path as `/v1/chat/completions`. Frames already answered do not take part.
++//! The instruction's KV is reused by the Thinker's own prefix cache (it is the
++//! prompt's head on every turn); nothing here keeps engine state.
++//!
++//! `prewarm`: each frame that does not complete a turn first runs a
++//! max_tokens=1 request over [instructions + frames so far], so the turn
++//! itself only prefills its last frame (vLLM-Omni's video stream warms the
++//! same way). Prewarms run in order with the turns, on this socket's task.
++//!
++//! Server events: session.created, response.start {frames},
++//! response.text.delta {delta}, response.done {text}, session.done, error.
++
++use axum::extract::ws::{Message, WebSocket};
++use axum::extract::State;
++use axum::response::Response;
++use futures::StreamExt;
++use serde_json::{json, Value};
++
++use crate::protocol::ChatCompletionRequest;
++use crate::serving::{result_stream, rid, AppState, Out};
++use crate::utf8::Utf8Stream;
++
++struct Config {
++    instructions: String,
++    frames_per_turn: usize,
++    max_tokens: i64,
++    prewarm: bool,
++    model: Option<String>,
++}
++
++/// `GET /v1/video/stream`.
++pub async fn video_stream(State(st): State<AppState>, ws: crate::ws::Upgrade) -> Response {
++    let ws = match crate::ws::upgrade(ws) {
++        Ok(ws) => ws,
++        Err(not_found) => return not_found,
++    };
++    let limit = crate::ws::max_message_bytes();
++    ws.max_message_size(limit).max_frame_size(limit).on_upgrade(move |socket| serve(socket, st))
++}
++
++async fn send(socket: &mut WebSocket, v: Value) -> bool {
++    socket.send(Message::Text(v.to_string().into())).await.is_ok()
++}
++
++async fn serve(mut socket: WebSocket, st: AppState) {
++    let mut cfg: Option<Config> = None;
++    let mut frames: Vec<String> = Vec::new(); // data URLs of the frames not answered yet
++    while let Some(Ok(msg)) = socket.recv().await {
++        let text = match msg {
++            Message::Text(t) => t,
++            Message::Close(_) => break,
++            _ => continue,
++        };
++        let v: Value = match serde_json::from_str(&text) {
++            Ok(v) => v,
++            Err(e) => {
++                send(&mut socket, json!({"type": "error", "message": e.to_string()})).await;
++                continue;
++            }
++        };
++        match v["type"].as_str().unwrap_or("") {
++            "session.config" => {
++                let Some(instructions) = v["instructions"].as_str() else {
++                    send(&mut socket, json!({"type": "error", "message": "session.config needs instructions"})).await;
++                    continue;
++                };
++                cfg = Some(Config {
++                    instructions: instructions.to_string(),
++                    frames_per_turn: v["frames_per_turn"].as_u64().unwrap_or(2).max(1) as usize,
++                    max_tokens: v["max_tokens"].as_i64().unwrap_or(16),
++                    prewarm: v["prewarm"].as_bool().unwrap_or(false),
++                    model: v["model"].as_str().map(str::to_string),
++                });
++                frames.clear();
++                send(&mut socket, json!({"type": "session.created"})).await;
++            }
++            "video.frame" => {
++                let Some(c) = cfg.as_ref() else {
++                    send(&mut socket, json!({"type": "error", "message": "send session.config first"})).await;
++                    continue;
++                };
++                let Some(data) = v["data"].as_str() else {
++                    send(&mut socket, json!({"type": "error", "message": "video.frame needs data"})).await;
++                    continue;
++                };
++                frames.push(format!("data:image/jpeg;base64,{data}"));
++                if frames.len() >= c.frames_per_turn {
++                    let turn = std::mem::take(&mut frames);
++                    run(&st, c, &turn, c.max_tokens, &mut socket, true).await;
++                } else if c.prewarm {
++                    run(&st, c, &frames, 1, &mut socket, false).await;
++                }
++            }
++            "video.done" => {
++                send(&mut socket, json!({"type": "session.done"})).await;
++                break;
++            }
++            other => {
++                send(&mut socket, json!({"type": "error", "message": format!("unknown event {other}")})).await;
++            }
++        }
++    }
++}
++
++/// One engine request over [instructions] + `frames`; `emit` streams its text
++/// to the client (a turn), else it only fills the prefix cache (a prewarm).
++async fn run(st: &AppState, c: &Config, frames: &[String], max_tokens: i64, socket: &mut WebSocket, emit: bool) {
++    let content: Vec<Value> = frames.iter().map(|u| json!({"type": "image_url", "image_url": {"url": u}})).collect();
++    let mut body = json!({
++        "messages": [{"role": "system", "content": c.instructions}, {"role": "user", "content": content}],
++        "max_tokens": max_tokens, "stream": true, "temperature": 0.0, "modalities": ["text"],
++    });
++    if let Some(m) = &c.model {
++        body["model"] = json!(m);
++    }
++    let fail = |m: String| json!({"type": "error", "message": m});
++    let req: ChatCompletionRequest = match serde_json::from_value(body) {
++        Ok(r) => r,
++        Err(e) => {
++            send(socket, fail(e.to_string())).await;
++            return;
++        }
++    };
++    let adapter = match crate::resolve(st, crate::Surface::Chat) {
++        Ok(a) => a,
++        Err(_) => {
++            send(socket, fail("model has no chat adapter".into())).await;
++            return;
++        }
++    };
++    let (dir, remote) = (st.upload_dir.clone(), st.allow_remote);
++    let (req, translated) = crate::blocking(move || {
++        let args = adapter.chat_to_request(&req, &dir, remote);
++        (req, args)
++    })
++    .await;
++    let mut args = match translated {
++        Ok(a) => a,
++        Err(e) => {
++            send(socket, fail(e)).await;
++            return;
++        }
++    };
++    if crate::select_lora(st, req.model.as_deref(), &mut args).is_err() {
++        crate::remove_uploads(&st.upload_dir, &args.file_paths);
++        send(socket, fail("unknown model".into())).await;
++        return;
++    }
++    if adapter.frontend_tokenizes() {
++        if let (Some(tok), Some(text)) = (&st.tok, args.text.take()) {
++            args.tokens = Some(tok.encode(&text));
++        }
++    }
++    args.report_usage = true;
++    crate::schedule_upload_cleanup(&st.upload_dir, &args);
++    let request_id = rid(if emit { "vidturn" } else { "vidwarm" });
++    if emit {
++        send(socket, json!({"type": "response.start", "frames": frames.len()})).await;
++    }
++    let mut stream = result_stream(st, &args, &request_id, true);
++    let mut utf8 = Utf8Stream::default();
++    let mut all = String::new();
++    while let Some(item) = stream.next().await {
++        match item {
++            Out::Chunk(ch) if ch.modality == "text" => {
++                let delta = utf8.feed(&ch.data);
++                if emit && !delta.is_empty() {
++                    all.push_str(&delta);
++                    send(socket, json!({"type": "response.text.delta", "delta": delta})).await;
++                }
++            }
++            Out::Chunk(_) => {}
++            Out::Error { message, .. } => {
++                send(socket, fail(message)).await;
++                return;
++            }
++        }
++    }
++    if emit {
++        send(socket, json!({"type": "response.done", "text": all})).await;
++    }
++}
+-- 
+2.43.0
+

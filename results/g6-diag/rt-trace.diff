@@ -1,0 +1,84 @@
+diff --git a/vllm_omni/entrypoints/openai/realtime/connection.py b/vllm_omni/entrypoints/openai/realtime/connection.py
+index 3bdd3499e..9b9338e60 100644
+--- a/vllm_omni/entrypoints/openai/realtime/connection.py
++++ b/vllm_omni/entrypoints/openai/realtime/connection.py
+@@ -892,9 +892,15 @@ class OpenAIFullDuplexConnection:
+             await self._send_error(str(exc), "invalid_request_error", event_id=event.event_id)
+             return
+ 
++        import os as _os, time as _t
++        _t0 = _t.perf_counter()
++        logger.warning("[rt-trace] response.create received %.3f", _t.time())
+         had_active_response = s.active_response is not None
+         try:
+-            preflight_items = await self._truncate_prompt_items(response)
++            if _os.path.exists("/tmp/rt_skip_probe"):   # 诊断：跳过 token 预算探测（只在远离上限时等价）
++                preflight_items = s.model_context_items() if response.input is None else response.input
++            else:
++                preflight_items = await self._truncate_prompt_items(response)
+         except VLLMValidationError as exc:
+             await self._send_error(str(exc), "invalid_request_error", event_id=event.event_id)
+             return
+@@ -922,6 +928,7 @@ class OpenAIFullDuplexConnection:
+                 )
+                 return
+ 
++        _t1 = _t.perf_counter()
+         try:
+             engine_input = await self._build_full_prompt(
+                 tools=response.tools,
+@@ -933,10 +940,13 @@ class OpenAIFullDuplexConnection:
+         except VLLMValidationError as exc:
+             await self._send_error(str(exc), "invalid_request_error", event_id=event.event_id)
+             return
++        _t2 = _t.perf_counter()
++        logger.warning("[rt-trace] probe %.1f ms, build %.1f ms, items %d", (_t1 - _t0) * 1e3, (_t2 - _t1) * 1e3, len(preflight_items))
+         if response.input is None:
+             s.commit_model_context_items(preflight_items)
+ 
+         response_id = _gen_id("resp")
++        logger.warning("[rt-trace] sending response.created %.3f", _t.time())
+         await self._send_event(
+             types.ResponseCreatedEvent(
+                 event_id=_gen_id("evt"),
+@@ -1316,6 +1326,8 @@ class OpenAIFullDuplexConnection:
+         sampling_params_list = self.chat_handler._fix_audio_stream_output_kinds(sampling_params_list, modalities)
+         opt_kwargs = self._build_opt_kwargs_from_model_extras(s.config.model_extra)
+         output_speed = self.session.output_speed
++        import time as _t
++        logger.warning("[rt-trace] generate start %.3f", _t.time())
+         gen = self.engine.generate(
+             prompt=engine_input,
+             request_id=active.request_id,
+@@ -1705,6 +1717,14 @@ class OpenAIFullDuplexConnection:
+     # ------------------------------------------------------------------ #
+ 
+     async def _handle_item_create(self, event: types.ConversationItemCreateEvent):
++        import time as _t
++        _ti = _t.perf_counter()
++        try:
++            return await self._handle_item_create_inner(event)
++        finally:
++            logger.warning("[rt-trace] item.create handled %.1f ms", (_t.perf_counter() - _ti) * 1e3)
++
++    async def _handle_item_create_inner(self, event: types.ConversationItemCreateEvent):
+         item = event.item
+ 
+         if (getattr(item, "type", None) or "").startswith("mcp_"):
+@@ -2063,6 +2083,8 @@ class OpenAIFullDuplexConnection:
+             max_completion_tokens=0,
+             reasoning_effort=reasoning_effort,
+         )
++        import time as _t
++        _tp = _t.perf_counter()
+         _, (engine_input,) = await chat_handler._preprocess_chat(
+             request,
+             messages,
+@@ -2072,6 +2094,7 @@ class OpenAIFullDuplexConnection:
+             tool_dicts=converted_tools,
+             skip_mm_cache=skip_mm_cache,
+         )
++        logger.warning("[rt-trace]   _preprocess_chat skip_mm_cache=%s %.1f ms", skip_mm_cache, (_t.perf_counter() - _tp) * 1e3)
+         if engine_input.get("prompt_token_ids") is None:
+             raise RuntimeError("Realtime renderer did not return prompt token IDs")
+         effective_voice = voice if voice is not None else s.output_voice

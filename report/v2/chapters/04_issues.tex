@@ -1,0 +1,107 @@
+% 三件遗留问题
+\setpart{三件遗留问题}
+
+\begin{frame}[t]{一、原生 M* 为什么崩：提示超过每步预算时，两张卡的前缀缓存对不上}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.5\textwidth}
+\scriptsize
+\textbf{现象}：指令长到能命中缓存后，rank 1 报 \code{TP ranks diverged: rank 0 leased 6 cached pages ... whose stream here already holds tokens}，整个服务退出（上游 \code{kv/manager.py} 的 \code{adopt\_cached\_prefix}）。
+\par\vspace{3pt}
+\textbf{触发条件}（同一批会话，换服务配置）：
+\par\vspace{1pt}
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lr}
+\toprule
+配置 & 崩溃 / 会话 \\
+\midrule
+上游默认：每步 1024 token & \warn{5 / 5} \\
+每步 16384 token & \hl{0 / 18} \\
+每步 1024，关掉投机调度 & \hl{0 / 4} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+{\tiny\color{Muted}会话：聊天接口与 C7、长 / 很长指令；研究改动全关。}
+\end{column}
+\begin{column}{0.48\textwidth}
+\scriptsize
+\begin{nbox}{Red}{机制（KV 日志）}
+提示约 1700 token，分两步 prefill（每步 1024）：
+\begin{enumerate}\setlength\itemsep{1pt}
+  \item rank 0 发出第 1 步，同时决定“前 768 token 用缓存”（租约）；
+  \item rank 1 先按没有租约算完第 1 步，已存 1024 token；
+  \item rank 0 还没提交第 1 步，又为第 2 步发出同一租约；
+  \item rank 1 收到时自己已有 1024 token，接不住 $\to$ 判定两卡不一致，退出。
+\end{enumerate}
+\end{nbox}
+\vspace{2pt}
+上游 bug（TP + 前缀缓存 + 分步 prefill + 投机调度）。v2 \textbf{用配置避开}：每步预算 16384，指令 + 2 帧一步算完；没有改引擎。
+\end{column}
+\end{columns}
+\takeaway{RTX 5880，Thinker TP2。崩溃 / 会话数来自 results/g6-crash*/5880/*/probe.log；日志摘录 results/g6-crash/5880/diag-log/kvdiag-crash.log。}
+\end{frame}
+
+\begin{frame}[t]{二、vLLM-Omni realtime 为何比聊天接口慢约 50 ms}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.5\textwidth}
+\scriptsize
+\textbf{原因}：每次 \code{response.create}，服务端先把整段会话渲染成提示、算 token 数，看要不要截断（\code{\_truncate\_prompt\_items}）；然后\textbf{再渲染一遍}交给引擎（\code{\_build\_full\_prompt}）。两遍都要处理图像。
+\par\vspace{4pt}
+\textbf{验证}：同一服务、约 800 token 指令，各 3 个会话交替：
+\par\vspace{1pt}
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+做法 & 稳态首 token & 提示渲染完 \\
+\midrule
+realtime（原样） & 212 & 79 \\
+realtime，跳过长度探测 & \hl{180} & 49 \\
+聊天接口（指令每次重发） & 158 & -- \\
+\bottomrule
+\end{tabular}
+\par\vspace{1pt}{\tiny\color{Muted}“提示渲染完”：发出请求到服务端回 \code{response.created}，ms。}
+\end{column}
+\begin{column}{0.48\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item 服务端计时：长度探测（第一遍渲染）中位数 \textbf{29 ms}，正式渲染 31 ms。
+  \item 跳过探测省 \hl{32 ms}；剩下约 22 ms 是 realtime 自己的处理（每帧一条会话条目、逐条处理、整段会话转换），未再拆。
+  \item 只在离上下文上限远时才能跳过探测；这里只是诊断，\textbf{没有}作为补丁。
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{计时代码是临时加的（results/g6-diag/rt-trace.diff），测完已还原。数据：results/g6-diag/5880/run1-rt-trace。}
+\end{frame}
+
+\begin{frame}[t]{三、M* 预热慢 26--37 ms：5880 缺 MoE 核的调优表}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.5\textwidth}
+\scriptsize
+\textbf{看单步}：不带缓存的一次 prefill（max\_tokens 1，各 18 次中位数，ms）：
+\par\vspace{1pt}
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+输入 & vLLM-Omni & M* & M* + K1 \\
+\midrule
+约 300 token 文本 & 54 & 93 & \hl{77} \\
+约 1300 token 文本 & 100 & 168 & \hl{153} \\
+约 2600 token 文本 & 171 & 202 & \hl{183} \\
+1 张图 & 107 & 158 & \hl{137} \\
+2 张图 & 159 & 299 & \hl{263} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+{\tiny\color{Muted}M* 用 -O2 编译：与 -O1 相同（无变化）。}
+\end{column}
+\begin{column}{0.48\textwidth}
+\scriptsize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item 上游带了 H100 / H200 / B300 / GB200 的 fused MoE 分块表，\textbf{没有 RTX 5880}，于是用默认分块。单层 MoE（300 token）：默认 1.31 ms，调优后 \hl{0.82} ms，vLLM 0.89 ms；Thinker 有 48 层。
+  \item 在本机扫出表（K1），放进包内，按 GPU 名自动读取。
+  \item 本场景：预热 251 $\to$ \hl{226} ms（只加 K1）；v2 全部补丁后与 vLLM-Omni 基本持平（131--137 对 121--139）。
+  \item 单步仍慢 15--36 ms：注意力核在 5880 上也没有调优表（扫描没有产出），未继续。
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{数据：results/g6-step-cost/5880/*.jsonl（单层 MoE：moe\_layer.jsonl）；表：configs/kernel\_tables/moe\_gemm/NVIDIA\_RTX\_5880\_Ada\_Generation.json。}
+\end{frame}

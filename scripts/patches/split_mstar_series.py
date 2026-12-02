@@ -1,6 +1,6 @@
 """把 external/mstar 的本研究改动拆成按顺序叠加的系列补丁（patches/mstar-series-<tag>/NN-<编号>.patch）。
 
-从当前工作树（全部改动）出发，按倒序逐项剥离：C6 → G → 诊断 → C4 → C2 → C1 → M4 → M3b → M3 → M1 → M0。
+从当前工作树（全部改动）出发，按倒序逐项剥离：C7 → C6 → G → 诊断 → C4 → C2 → C1 → M4 → M3b → M3 → M1 → M0。
 每一步都是精确替换（每处必须恰好命中一次），并检查 Python 能编译。全部剥完必须与上游 HEAD 逐字节相同，
 否则说明有改动没归到任何一项。然后在临时 git worktree 里按正序提交每个快照，format-patch 导出。
 
@@ -28,7 +28,10 @@ FILES = [
     "mstar/model/qwen3_omni/submodules.py",
     "mstar/model/components/encoder_output_cache.py",
     "mstar/model/components/c1_registry.py",
+    "rust/server/src/main.rs",
+    "rust/server/src/video_session.rs",
 ]
+RMAIN = "rust/server/src/main.rs"
 MODEL = "mstar/model/qwen3_omni/qwen3_omni_model.py"
 SUB = "mstar/model/qwen3_omni/submodules.py"
 ENG = "mstar/engine/engine.py"
@@ -47,6 +50,7 @@ STAGES = [
     ("08", "diag", "诊断日志：Thinker prefill / BAGEL LLM 步计时（MSTAR_FWD_LOG）、C1 登记（MSTAR_C1_LOG）"),
     ("09", "G", "BAGEL XPU 图：只捕获指定 batch 与 prefill 桶（MSTAR_BAGEL_GRAPH_BATCH_SIZES / _PREFILL_TOKENS）"),
     ("10", "C6", "新帧并入预热组：摄像头会话每个请求 1 个图像 walk（MSTAR_C6）"),
+    ("11", "C7", "常驻指令视频会话：Rust 前端 WS /v1/video/stream，指令只发一次、之后只推帧、每 N 帧自动回答"),
 ]
 
 
@@ -78,6 +82,14 @@ class Tree:
 # ---------------------------------------------------------------------------- 各项的剥离（从后往前）
 
 BAGEL = "mstar/model/bagel/submodules.py"
+
+
+def strip_c7(t: Tree) -> None:
+    t.f["rust/server/src/video_session.rs"] = None
+    t.r(RMAIN, "mod video_session;\n")
+    t.r(RMAIN, '''        // mm_reuse_study C7: standing-instruction video session (video_session.rs)
+        .route("/v1/video/stream", any(video_session::video_stream))
+''')
 
 
 def strip_c6(t: Tree) -> None:
@@ -500,7 +512,7 @@ def strip_m0(t: Tree) -> None:
     t.f[SUB] = text.replace(block, "")
 
 
-STRIPS = {"C6": strip_c6, "G": strip_g, "diag": strip_diag, "C4": strip_c4, "C2": strip_c2, "C1": strip_c1, "M4": strip_m4,
+STRIPS = {"C7": strip_c7, "C6": strip_c6, "G": strip_g, "diag": strip_diag, "C4": strip_c4, "C2": strip_c2, "C1": strip_c1, "M4": strip_m4,
           "M3b": strip_m3b, "M3": strip_m3, "M1": strip_m1, "M0": strip_m0}
 
 
