@@ -73,6 +73,7 @@ write_manifest() {
   local out="$1" name="$2" fw="$3" port="$4" gpus="$5" config="$6" shim="$7" pid="$8"; shift 9
   local ext="$ROOT/external/$fw"
   [[ "$fw" == "mstar" ]] || ext="$ROOT/external/vllm-omni"
+  [[ "$fw" != "mstar" || -z "${MSTAR_SOURCE_ROOT:-}" ]] || ext="$MSTAR_SOURCE_ROOT"
   MM_GPU_INFO="$(gpu_info "$gpus")" \
   python3 - "$out" "$name" "$fw" "$port" "$gpus" "$config" "$shim" "$pid" "$ext" "${MM_MACHINE:-unknown}" "$@" <<'EOF'
 import hashlib, json, os, socket, subprocess, sys, time

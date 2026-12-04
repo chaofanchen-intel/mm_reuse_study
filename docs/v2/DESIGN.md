@@ -56,6 +56,7 @@ v1 的 C1 / C2 试过（逐项叠加 d），本场景没有收益（不预热慢
 - 每格 3 个会话。所有记录 `gpu_foreign_procs` 为空才算数。
 - 机器：RTX 5880 Ada（48 GB）。Qwen3-Omni：vLLM-Omni Thinker TP2（2 卡），M\* Thinker TP2 + 编码器（3 卡）。BAGEL：M\* 1 卡，vLLM-Omni 2 卡（阶段 0 与 DiT 各一张）。
 - 版本：M\* v0.3.0（`d9fd26d7`），vLLM-Omni v0.34.0。
+- B70 XPU 复测（6.3x）：Arc Pro B70 ×3；M\* 1 卡，vLLM-Omni 2 卡。主对比沿用每秒 1 帧、每帧回答一次，另测 M\* 每次 2 帧；M\* 使用独立干净 worktree `external/mstar-v2` 和完整 v2 补丁。
 
 ## 6. 实验
 
@@ -65,6 +66,7 @@ v1 的 C1 / C2 试过（逐项叠加 d），本场景没有收益（不预热慢
 | 6.2 | Qwen3-Omni：M\* C7 逐项叠加（a0 C7 / a +K1 / b +M1 / c +M3·M3b·M4 / d +C1·C2） | `scripts/run_g6_v2_ablation_cuda.sh` | `results/g6-v2-ablation/5880` |
 | 6.2b | Qwen3-Omni：M\* v2（上游 v0.3.0 干净检出 + v2 补丁，`external/mstar-v2`） | `scripts/run_g6_v2_final_cuda.sh` | `results/g6-v2/5880/mstar-v2` |
 | 6.3 | BAGEL：两框架（vLLM-Omni 的 BAGEL 每个提示最多 1 张图，所以每帧回答一次；M\* 另测每次 2 帧） | `scripts/run_g6_v2_bagel_cuda.sh` | `results/g6-v2-bagel/5880` |
+| 6.3x | BAGEL：B70 XPU 复测 6.3，M\* C7 对比 vLLM-Omni | `scripts/run_g6_v2_bagel_xpu.sh` | `results/g6-v2-bagel/B70` |
 | 6.4 | 三件事的诊断 | 见第 7 节 | `results/g6-crash*`、`results/g6-diag`、`results/g6-step-cost` |
 
 ## 7. 三件事（Q5）
@@ -95,8 +97,10 @@ v1 的 C1 / C2 试过（逐项叠加 d），本场景没有收益（不预热慢
 scripts/run_g6_instr_once_cuda.sh          # 6.1（PHASES=vo）
 scripts/run_g6_v2_ablation_cuda.sh         # 6.2
 git -C external/mstar worktree add --detach ../mstar-v2 d9fd26d7 && git -C external/mstar-v2 apply ../../patches/v2/mstar-v0.3.0-v2.patch
+(cd external/mstar-v2/rust/server && cargo build --release --locked) # C7 Rust 前端（XPU）
 scripts/run_g6_v2_final_cuda.sh            # 6.2b（用 external/mstar-v2）
 scripts/run_g6_v2_bagel_cuda.sh            # 6.3
+scripts/run_g6_v2_bagel_xpu.sh             # 6.3x（需要 1 张 M* 卡和 2 张 Omni 卡空闲）
 scripts/run_g6_v2_bagel2_cuda.sh           # 6.3b BAGEL 一次 2 帧（vLLM-Omni 先打 patches/v2/vllm-omni-v0.34.0-v2.patch）
 scripts/run_g6_crash_probe_cuda.sh         # 7.1
 scripts/run_g6_step_cost_tuned_cuda.sh     # 7.3
