@@ -37,3 +37,35 @@ index f6f4be824..3104e8f16 100644
          positions[1:] -= merged.cumsum(0)
          delta = int(positions[-1]) + 1 - len(input_tokens) if input_tokens else 0
          return positions.unsqueeze(0), delta
+--- a/vllm_omni/entrypoints/openai/video_stream_base.py
++++ b/vllm_omni/entrypoints/openai/video_stream_base.py
+@@ -605,7 +605,7 @@
+             async def _processor() -> None:
+                 """Process enqueued messages."""
+                 nonlocal active_request_id, prev_request_id, prev_was_interrupted, query_task
+-                nonlocal session_alive
++                nonlocal session_alive, warmed_signature
+ 
+                 while True:
+                     msg = await msg_queue.get()
+@@ -779,6 +779,20 @@
+ 
+                         await _start_query_turn(query_text=query_text)
+ 
++                    elif msg_type == "session.update":
++                        # mm_reuse_study V3: replace the standing instruction mid-session.
++                        # Buffered frames stay; answers given under the old instruction are dropped.
++                        if query_task is not None and not query_task.done():
++                            await asyncio.gather(query_task, return_exceptions=True)
++                        await _cancel_warmup()
++                        if "system_prompt" in msg:
++                            config.system_prompt = msg.get("system_prompt")
++                        if isinstance(message_history, list):
++                            message_history.clear()
++                        warmed_signature = None
++                        await websocket.send_json({"type": "session.updated"})
++                        _maybe_start_warmup()
++
+                     elif msg_type == "video.done":
+                         session_alive = False
+                         if query_task is not None and not query_task.done():

@@ -54,6 +54,21 @@ class Clock:
         await asyncio.sleep(max(0.0, t - self.now()))
 
 
+def task_at(a, k: int) -> int:
+    """第 k 次回答用哪个指令：--switch 的每个位置换一次，A(0) / B(1) 交替。"""
+    return sum(1 for s in a.switch if s <= k) % 2
+
+
+def instr_text(a, name: str, task: int) -> str:
+    head = f"[session {name}] " if a.nonce else ""
+    return head + SYSTEM + "\n\n" + TEXTS[a.instr][task]
+
+
+def since_switch(a, k: int) -> int | None:
+    past = [s for s in a.switch if s <= k]
+    return k - max(past) if past else None
+
+
 def frames_for(tick: float, fps: float, last_tick: float | None) -> list[int]:
     """上一次提问之后到 tick 为止新到的帧（帧 i 在 i / fps 秒到达）。"""
     lo = -1 if last_tick is None else int(last_tick * fps)
@@ -68,11 +83,12 @@ async def run_chat(a, adapter, model, name, instr) -> list[dict]:
         last = tick
         imgs = [make_frame(name, i, a.scene_len, *a.res) for i in ids]
         parts = [frame_part(j) for j, _ in imgs]
+        task = task_at(a, k)
         if a.mode == "chat-sys":
-            msgs = [{"role": "system", "content": SYSTEM + "\n\n" + instr}, {"role": "user", "content": parts}]
+            msgs = [{"role": "system", "content": instr_text(a, name, task)}, {"role": "user", "content": parts}]
         else:
             msgs = [{"role": "system", "content": SYSTEM},
-                    {"role": "user", "content": parts + [{"type": "text", "text": instr}]}]
+                    {"role": "user", "content": parts + [{"type": "text", "text": TEXTS[a.instr][task]}]}]
         body = {"model": model, "messages": msgs, "max_tokens": a.max_tokens, "stream": True,
                 "modalities": ["text"], "temperature": 0.0}
         call = Call("query", clk.now(), len(ids), ids)
@@ -82,8 +98,8 @@ async def run_chat(a, adapter, model, name, instr) -> list[dict]:
         color = imgs[-1][1]
         r = asdict(call)
         r.pop("frame_ids", None)
-        r.update(index=k, tick=tick, late=late, ttft_ms=ttft, expected_color=color,
-                 correct=is_correct(0, color, call.text))
+        r.update(index=k, tick=tick, late=late, ttft_ms=ttft, expected_color=color, task=task,
+                 since_switch=since_switch(a, k), correct=is_correct(task, color, call.text))
         out.append(r)
         print(f"{name} #{k:2d} t={tick:4.1f} frames {len(ids)} ttft {ttft} {'ok' if r['correct'] else 'X'} "
               f"{call.text[:20]!r} {call.error or ''}", flush=True)
@@ -95,7 +111,7 @@ async def run_msess(a, adapter, model, name, instr) -> list[dict]:
     clk, out = Clock(), []
     n_frames = int(a.end * a.fps) + 1
     async with websockets.connect(url, max_size=None) as ws:
-        await ws.send(json.dumps({"type": "session.config", "instructions": SYSTEM + "\n\n" + instr,
+        await ws.send(json.dumps({"type": "session.config", "instructions": instr_text(a, name, 0),
                                   "frames_per_turn": a.per_turn, "max_tokens": a.max_tokens, "prewarm": a.prewarm,
                                   "model": model}))
         assert json.loads(await ws.recv())["type"] == "session.created"
@@ -128,13 +144,20 @@ async def run_msess(a, adapter, model, name, instr) -> list[dict]:
                     cur["error"] = m.get("message")
                     break
             cur["ttft_ms"] = round((cur["t_first"] - cur["t_start"]) * 1000, 1) if "t_first" in cur else None
-            cur["correct"] = is_correct(0, color, cur["text"])
+            cur["task"], cur["since_switch"] = task_at(a, k), since_switch(a, k)
+            cur["correct"] = is_correct(cur["task"], color, cur["text"])
             cur.setdefault("error", None)
             out.append(cur)
             print(f"{name} #{k:2d} t={cur['tick']:4.1f} frames {len(turn_ids)} ttft {cur['ttft_ms']} "
                   f"{'ok' if cur['correct'] else 'X'} {cur['text'][:20]!r} {cur['error'] or ''}", flush=True)
             k += 1
             turn_ids = []
+            if k in a.switch:   # 换指令：只发新指令，不重发帧
+                await ws.send(json.dumps({"type": "session.update", "instructions": instr_text(a, name, task_at(a, k))}))
+                while True:
+                    _, m = await asyncio.wait_for(pending.get(), timeout=30)
+                    if m["type"] in ("session.updated", "error"):
+                        break
         await ws.send(json.dumps({"type": "video.done"}))
         await asyncio.sleep(0.3)
         task.cancel()
@@ -173,16 +196,23 @@ async def run_ws(a, adapter, model, name, instr) -> list[dict]:
         task = asyncio.create_task(recv())
         if a.mode == "rt":
             await ws.send(json.dumps({"type": "session.update", "session": {
-                "type": "realtime", "instructions": SYSTEM + "\n\n" + instr, "output_modalities": ["text"],
+                "type": "realtime", "instructions": instr_text(a, name, 0), "output_modalities": ["text"],
                 "max_output_tokens": a.max_tokens, "truncation": "disabled"}}))
         else:
             await ws.send(json.dumps({"type": "session.config", "model": model, "modalities": ["text"],
-                                      "system_prompt": SYSTEM + "\n\n" + instr, "max_frames": a.per_turn, "num_frames": a.per_turn,
+                                      "system_prompt": instr_text(a, name, 0), "max_frames": a.per_turn, "num_frames": a.per_turn,
                                       "enable_frame_filter": False, "use_audio_in_video": False,
                                       "sampling_params_list": [{"temperature": 0.0, "max_tokens": a.max_tokens}]}))
         await asyncio.sleep(0.3)
         last, sent = None, 0
         for k, tick in enumerate(a.ticks):
+            if k in a.switch:   # 换指令：只发新指令，不重发帧
+                text = instr_text(a, name, task_at(a, k))
+                if a.mode == "rt":
+                    await ws.send(json.dumps({"type": "session.update", "session": {"type": "realtime", "instructions": text}}))
+                else:
+                    await ws.send(json.dumps({"type": "session.update", "system_prompt": text}))
+                await asyncio.sleep(0.05)
             ids = frames_for(tick, a.fps, last)
             last = tick
             imgs = {}
@@ -216,7 +246,8 @@ async def run_ws(a, adapter, model, name, instr) -> list[dict]:
             created = round((cur["t_created"] - cur["t_start"]) * 1000, 1) if "t_created" in cur else None
             r = {"index": k, "tick": tick, "n_frames": len(ids), "t_start": cur["t_start"], "ttft_ms": ttft, "created_ms": created, "t_abs": cur.get("t_abs"),
                  "text": text, "error": cur.get("error"), "late": cur["t_start"] > tick + 0.05,
-                 "expected_color": color, "correct": is_correct(0, color, text)}
+                 "expected_color": color, "task": task_at(a, k), "since_switch": since_switch(a, k),
+                 "correct": is_correct(task_at(a, k), color, text)}
             out.append(r)
             print(f"{name} #{k:2d} t={tick:4.1f} frames {len(ids)} ttft {ttft} {'ok' if r['correct'] else 'X'} "
                   f"{text[:20]!r} {r['error'] or ''}", flush=True)
@@ -248,10 +279,13 @@ def main() -> None:
     p.add_argument("--per-turn", type=int, default=2,
                    help="每次回答用几帧（BAGEL 在 vLLM-Omni 上每个提示最多 1 张图：用 1，并配 --fps 1 --start 0 --scene-len 1）")
     p.add_argument("--prewarm", action="store_true", help="msess：服务端在攒够一轮前逐帧预热")
+    p.add_argument("--switch", default="", help="在第几次回答前换指令（逗号分隔，A/B 交替；只发新指令、不重发帧）")
+    p.add_argument("--nonce", action="store_true", help="指令前加会话名，换上的指令不会命中别的会话留下的缓存")
     p.add_argument("--model", default=None)
     p.add_argument("--out", required=True)
     a = p.parse_args()
     a.res = tuple(int(x) for x in a.res.split("x"))
+    a.switch = sorted(int(x) for x in a.switch.split(",") if x)
     step = a.per_turn / a.fps   # 每 per_turn 帧回答一次
     a.ticks = [a.start + k * step for k in range(int((a.end - a.start) / step) + 1)]
     manifest = json.load(open(os.path.join(a.server_dir, "manifest.json")))
@@ -269,7 +303,7 @@ def main() -> None:
             reqs = asyncio.run(run(a, adapter, model, name, instr))
             time.sleep(SETTLE_S)
             obs = adapter.observe(before, adapter.snapshot(), has_media=True)
-            rec = {"session": name, "mode": a.mode + ("+W" if a.prewarm else ""), "instr": a.instr, "framework": adapter.framework,
+            rec = {"session": name, "mode": a.mode + ("+W" if a.prewarm else ""), "instr": a.instr, "switch": a.switch, "framework": adapter.framework,
                    "variant": a.variant or adapter.framework, "requests": reqs,
                    "prefix_query_tokens": obs.prefix_query_tokens, "prefix_hit_tokens": obs.prefix_hit_tokens,
                    "requests_done": obs.requests_done, "gpu_foreign_procs": foreign_procs(manifest)}

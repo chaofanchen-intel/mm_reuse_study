@@ -1,6 +1,6 @@
 # v2 补丁：场景六（指令只发一次，之后只推帧）
 
-M\*（v0.3.0，`d9fd26d7`）的系列补丁见下；vLLM-Omni（v0.34.0）Qwen3-Omni 原生支持本场景，只为 BAGEL 一次看多帧加了一个补丁 V2（文末）。v1 的全部补丁归档在 `../v1/`。
+M\*（v0.3.0，`d9fd26d7`）的系列补丁见下；vLLM-Omni（v0.34.0）Qwen3-Omni 原生支持本场景，为 BAGEL 一次看多帧加了补丁 V2、为视频流接口中途换指令加了补丁 V3（文末，合在一个文件里）。v1 的全部补丁归档在 `../v1/`。
 
 | 文件 | 编号 | 内容 | 改动行 | 开关 |
 |---|---|---|---|---|
@@ -9,7 +9,7 @@ M\*（v0.3.0，`d9fd26d7`）的系列补丁见下；vLLM-Omni（v0.34.0）Qwen3-
 | `02-M3.patch` | M3 | 相邻图像合成一个 walk（一次回答的 2 帧一次编码、一次 prefill） | 107 | `MSTAR_GROUP_IMAGES=16` |
 | `03-M3b.patch` | M3b | 图像预处理缓存、data worker 计时 | 78 | `MSTAR_PREPROCESS_CACHE_MB=4096` |
 | `04-M4.patch` | M4 | 媒体键随图发送、bf16 像素、不存解码图、文件记忆 | 111 | `MSTAR_MEDIA_KEYS=1 MSTAR_MAX_MEDIA_FILES=64` |
-| `05-C7.patch` | C7 | Rust 前端 WS `/v1/video/stream`：`session.config` 只发一次指令，之后客户端只发 `video.frame`；服务端每 `frames_per_turn` 帧自动回答（不需要任何触发消息），回答后清空；可选 `prewarm` | 199 | 路由总在；不用就不影响其他接口 |
+| `05-C7.patch` | C7 | Rust 前端 WS `/v1/video/stream`：`session.config` 只发一次指令，之后客户端只发 `video.frame`；服务端每 `frames_per_turn` 帧自动回答（不需要任何触发消息），回答后清空；可选 `prewarm`；中途 `session.update` 只换指令（帧保留；开 `prewarm` 时立即按新指令预热：[新指令 + 待答帧，没有则上一轮最后一帧]） | 229 | 路由总在；不用就不影响其他接口 |
 | `06-K1.patch` | K1 | RTX 5880 Ada 的 fused MoE 分块表（`mstar/kernels/tables/moe_gemm/`），Qwen3-Omni Thinker 的形状 | 40 | 自动按 GPU 名读取 |
 | `mstar-v0.3.0-v2.patch` | | 以上合在一起 | | |
 
@@ -39,7 +39,9 @@ python scripts/patches/v2/make_mstar_v2.py --upto M4
 
 从 `external/mstar` 工作树（含 v1 全部改动）借用 v1 的逐项剥离（`scripts/patches/split_mstar_series.py`），取 M0..M4 的前缀，叠上 C7 与 K1，在临时 worktree 里逐项提交导出，最后检查合并补丁能干净地打在上游 HEAD 上。
 
-## vLLM-Omni：`vllm-omni-v0.34.0-v2.patch`（V2，BAGEL 一个提示放多张图）
+## vLLM-Omni：`vllm-omni-v0.34.0-v2.patch`（V2 + V3）
+
+### V2：BAGEL 一个提示放多张图
 
 上游 BAGEL 一个提示最多 1 张图，三种接口都报 `At most 1 image(s) may be provided in one prompt`。只放开上限不够，要改两处（都在 `vllm_omni/model_executor/models/bagel/bagel.py`，14 行）：
 
@@ -49,3 +51,8 @@ python scripts/patches/v2/make_mstar_v2.py --upto M4
 验证（`bench/two_image_probe.py`，24 对颜色不同的图，问两张各是什么颜色 / 最新一张是什么颜色）：只做第 1 处 11/24、12/24（颜色都认出来了，先后像抛硬币）；两处都做 24/24、21/24。数据 `results/g6-v2-bagel2/5880/`。
 
 用法：`git -C external/vllm-omni apply ../../patches/v2/vllm-omni-v0.34.0-v2.patch`，服务启动前 `export VLLM_OMNI_BAGEL_MAX_IMAGES=2`。
+
+### V3：`/v1/video/chat/stream` 中途换指令
+
+上游 `session.config` 只在连接开头收一次，中途再发报 `Unknown type`；`/v1/realtime` 原生支持中途 `session.update`，不用改。
+V3（`vllm_omni/entrypoints/openai/video_stream_base.py`，15 行）：消息循环里加 `session.update {"system_prompt": ...}`——等当前回答结束、取消预热，换 `system_prompt`，清掉旧指令下的问答历史（帧保留），回 `session.updated`，再按新指令预热已缓冲的帧。实验 `results/g6-v2-switch/`。

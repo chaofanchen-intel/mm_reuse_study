@@ -1,0 +1,13 @@
+[18:03:54] g6s-qms：等待 3 张稳定空闲的卡（第 1 次）
+[18:05:06] g6s-qms：GPU 0,1,2
+mv: cannot stat 'results/g6-v2-switch/5880/mstar-qwen/server': No such file or directory
+[18:05:06] g6s-qms：启动失败（多半是别人的任务同时占了卡），重试
+[18:05:06] g6s-qms：等待 3 张稳定空闲的卡（第 2 次）
+[18:06:17] g6s-qms：GPU 0,1,2
+serve: g6s-qms 已启动（PID 1547875，GPU 0,1,2，端口 18502，日志 results/g6-v2-switch/5880/mstar-qwen/server/server.log）
+serve: g6s-qms 启动出错，日志：
+ncclSystemError: System call (e.g. socket, malloc) or external library call failed or device error. 
+Traceback (most recent call last):
+torch.distributed.DistBackendError: NCCL error in: /pytorch/torch/csrc/distributed/c10d/NCCLUtils.cpp:93, unhandled system error (run with NCCL_DEBUG=INFO for details), NCCL version 2.28.9
+[18:06:45] g6s-qms：启动失败（多半是别人的任务同时占了卡），重试
+[18:06:45] g6s-qms：等待 3 张稳定空闲的卡（第 3 次）

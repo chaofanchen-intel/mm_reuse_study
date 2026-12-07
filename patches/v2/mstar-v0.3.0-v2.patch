@@ -849,10 +849,10 @@ index 47e5e1dc6..a20e94d0a 100644
          .layer(axum::middleware::from_fn_with_state(
 diff --git a/rust/server/src/video_session.rs b/rust/server/src/video_session.rs
 new file mode 100644
-index 000000000..1fd6f3aa4
+index 000000000..4a8fe6b40
 --- /dev/null
 +++ b/rust/server/src/video_session.rs
-@@ -0,0 +1,195 @@
+@@ -0,0 +1,225 @@
 +//! mm_reuse_study C7: `/v1/video/stream`, a standing-instruction video session
 +//! (upstream M* has no route for it: `/v1/realtime` takes audio only).
 +//!
@@ -861,7 +861,17 @@ index 000000000..1fd6f3aa4
 +//!   {"type": "session.config", "instructions": str, "frames_per_turn": 2,
 +//!    "max_tokens": 8, "prewarm": false, "model": str?}
 +//!   {"type": "video.frame", "data": "<base64 JPEG>"}            (repeated)
++//!   {"type": "session.update", "instructions": str}            (any time)
 +//!   {"type": "video.done"}
++//!
++//! `session.update` replaces the instruction for every later answer; frames
++//! already received and not yet answered are kept (a second `session.config`
++//! instead starts over and drops them). With `prewarm`, it also warms the new
++//! instruction at once: a max_tokens=1 request over [new instructions + the
++//! frames waiting, or else the last frame answered]. A frame keeps the request
++//! the same shape as a turn, so its instruction tokens are the turn's head
++//! (an instruction-only request renders differently for some models, BAGEL's
++//! image-only turns among them).
 +//!
 +//! Every `frames_per_turn` frames the server answers on its own, with no text
 +//! or trigger from the client: it renders [system: instructions] + [user: the
@@ -875,7 +885,7 @@ index 000000000..1fd6f3aa4
 +//! itself only prefills its last frame (vLLM-Omni's video stream warms the
 +//! same way). Prewarms run in order with the turns, on this socket's task.
 +//!
-+//! Server events: session.created, response.start {frames},
++//! Server events: session.created, session.updated, response.start {frames},
 +//! response.text.delta {delta}, response.done {text}, session.done, error.
 +
 +use axum::extract::ws::{Message, WebSocket};
@@ -913,6 +923,7 @@ index 000000000..1fd6f3aa4
 +async fn serve(mut socket: WebSocket, st: AppState) {
 +    let mut cfg: Option<Config> = None;
 +    let mut frames: Vec<String> = Vec::new(); // data URLs of the frames not answered yet
++    let mut last: Option<String> = None; // the last frame answered, to warm a new instruction with
 +    while let Some(Ok(msg)) = socket.recv().await {
 +        let text = match msg {
 +            Message::Text(t) => t,
@@ -940,7 +951,25 @@ index 000000000..1fd6f3aa4
 +                    model: v["model"].as_str().map(str::to_string),
 +                });
 +                frames.clear();
++                last = None;
 +                send(&mut socket, json!({"type": "session.created"})).await;
++            }
++            "session.update" => {
++                let Some(c) = cfg.as_mut() else {
++                    send(&mut socket, json!({"type": "error", "message": "send session.config first"})).await;
++                    continue;
++                };
++                let Some(instructions) = v["instructions"].as_str() else {
++                    send(&mut socket, json!({"type": "error", "message": "session.update needs instructions"})).await;
++                    continue;
++                };
++                c.instructions = instructions.to_string();
++                send(&mut socket, json!({"type": "session.updated"})).await;
++                let warm: Vec<String> = if !frames.is_empty() { frames.clone() } else { last.iter().cloned().collect() };
++                if c.prewarm && !warm.is_empty() {
++                    let c = cfg.as_ref().unwrap();
++                    run(&st, c, &warm, 1, &mut socket, false).await;
++                }
 +            }
 +            "video.frame" => {
 +                let Some(c) = cfg.as_ref() else {
@@ -955,6 +984,7 @@ index 000000000..1fd6f3aa4
 +                if frames.len() >= c.frames_per_turn {
 +                    let turn = std::mem::take(&mut frames);
 +                    run(&st, c, &turn, c.max_tokens, &mut socket, true).await;
++                    last = turn.last().cloned();
 +                } else if c.prewarm {
 +                    run(&st, c, &frames, 1, &mut socket, false).await;
 +                }

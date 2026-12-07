@@ -16,8 +16,11 @@ free_gpus() {  # 打印空闲卡（逗号分隔）；MM_PLATFORM=xpu 时用 xpu-
     (IFS=,; echo "${out[*]}")
     return 0
   fi
-  nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits |
-    awk -F', *' -v t="$GPU_BUSY_MIB" '$2 < t {print $1}' | paste -sd, -
+  local rows
+  rows="$(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits 2>/dev/null)" ||
+    rows="$(timeout -s KILL 120 envs/mstar/bin/python scripts/probes/cuda_used_mib.py 2>/dev/null)"   # NVML 坏了时
+  # 后备查询自己占约 350 MiB，低于 GPU_BUSY_MIB，不影响判断
+  awk -F', *' -v t="$GPU_BUSY_MIB" '$2 < t {print $1}' <<< "$rows" | paste -sd, -
 }
 
 allowed() {  # allowed LIST → LIST 与 ALLOWED_GPUS 的交集（ALLOWED_GPUS 为空时原样输出）

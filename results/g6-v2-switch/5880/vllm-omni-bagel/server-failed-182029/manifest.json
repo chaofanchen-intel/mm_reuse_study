@@ -1,0 +1,43 @@
+{
+  "name": "g6s-bvo",
+  "framework": "vllm-omni",
+  "machine": "5880",
+  "platform": "cuda",
+  "host": "edgeaihost210",
+  "port": 18504,
+  "base_url": "http://localhost:18504",
+  "gpus": "0,1",
+  "gpu_info": [
+    "0,1, (nvidia-smi 不可用：NVRM version: NVIDIA UNIX x86_64 Kernel Module  580.178.04  Tue Jul  7 12:38:21 UTC 2026)"
+  ],
+  "config": "configs/bagel_vllm_omni_audit.yaml",
+  "config_sha256": "585f24c82f55c51e5562a1dcc3530762fde209b6d7bd5baddc7dc7f121d655fe",
+  "shim_mode": "count",
+  "framework_commit": "06a28821a7f72bdb436c3df656b10f67fded0846",
+  "framework_dirty": true,
+  "framework_diff_sha256": "0acaf76485c049d9df5e74328ded44e7c8c5da4fecbc9977a33e2f5afffd37d2",
+  "framework_untracked": 0,
+  "study_env": {
+    "VO_AUDIT_LOG": "/home/chaofan/workspaces/mm_reuse_study/results/g6-v2-switch/5880/vllm-omni-bagel/server/shim.log",
+    "VO_AUDIT_MODE": "count"
+  },
+  "device_env": {
+    "CUDA_VISIBLE_DEVICES": "0,1"
+  },
+  "command": [
+    "/home/chaofan/workspaces/mm_reuse_study/envs/vllm-omni/bin/vllm",
+    "serve",
+    "/home/chaofan/workspaces/mm_reuse_study/models/cache/models--ByteDance-Seed--BAGEL-7B-MoT/snapshots/5019f57d168e5816e8f3f701b17cc816bb7cf24b",
+    "--omni",
+    "--port",
+    "18504",
+    "--deploy-config",
+    "configs/bagel_vllm_omni_audit.yaml",
+    "--served-model-name",
+    "bagel"
+  ],
+  "cwd": "/home/chaofan/workspaces/mm_reuse_study",
+  "pid": 1627814,
+  "started_at": "2026-12-07T18:20:13+0800",
+  "log": "results/g6-v2-switch/5880/vllm-omni-bagel/server/server.log"
+}

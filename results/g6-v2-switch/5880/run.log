@@ -1,0 +1,99 @@
+[18:07:54] g6s-bms：等待 1 张稳定空闲的卡（第 1 次）
+[18:09:05] g6s-bms：GPU 0
+serve: g6s-bms 已启动（PID 1564259，GPU 0，端口 18503，日志 results/g6-v2-switch/5880/mstar-bagel/server/server.log）
+serve: g6s-bms 就绪（http://localhost:18503/metrics）
+sw-msess-0-short-s0-1796638228: 前缀命中 0/39410 token，完成 21.0
+sw-chat-sys-0-short-s0-1796638251: 前缀命中 0/39431 token，完成 21.0
+sw-msess-1-short-s0-1796638273: 前缀命中 0/39410 token，完成 21.0
+sw-chat-sys-1-short-s0-1796638296: 前缀命中 0/39431 token，完成 21.0
+sw-msess-2-short-s0-1796638319: 前缀命中 0/39410 token，完成 21.0
+sw-chat-sys-2-short-s0-1796638342: 前缀命中 0/39431 token，完成 21.0
+sw-msess-0-long-s0-1796638365: 前缀命中 13824/55048 token，完成 21.0
+sw-chat-sys-0-long-s0-1796638388: 前缀命中 13824/55069 token，完成 21.0
+sw-msess-1-long-s0-1796638410: 前缀命中 13824/55048 token，完成 21.0
+sw-chat-sys-1-long-s0-1796638433: 前缀命中 13824/55069 token，完成 21.0
+sw-msess-2-long-s0-1796638456: 前缀命中 13824/55048 token，完成 21.0
+sw-chat-sys-2-long-s0-1796638479: 前缀命中 13824/55069 token，完成 21.0
+sw-msess-0-xlong-s0-1796638501: 前缀命中 59136/105049 token，完成 21.0
+sw-chat-sys-0-xlong-s0-1796638524: 前缀命中 59136/105070 token，完成 21.0
+sw-msess-1-xlong-s0-1796638547: 前缀命中 59136/105049 token，完成 21.0
+sw-chat-sys-1-xlong-s0-1796638570: 前缀命中 59136/105070 token，完成 21.0
+sw-msess-2-xlong-s0-1796638593: 前缀命中 59136/105049 token，完成 21.0
+sw-chat-sys-2-xlong-s0-1796638616: 前缀命中 59136/105070 token，完成 21.0
+stop: g6s-bms 已停止
+[18:17:20] g6s-bvo：等待 2 张稳定空闲的卡（第 1 次）
+[18:18:31] g6s-bvo：GPU 0,1
+serve: g6s-bvo 已启动（PID 1618562，GPU 0,1，端口 18504，shim count，日志 results/g6-v2-switch/5880/vllm-omni-bagel/server/server.log）
+serve: g6s-bvo 进程已退出，日志末尾：
+    AsyncOmniBase.__init__(self, *args, model=model, **kwargs)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/entrypoints/async_omni_base.py", line 121, in __init__
+    OmniBase.__init__(self, model=model, **kwargs)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/entrypoints/omni_base.py", line 224, in __init__
+    self.engine = self._create_engine(
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/entrypoints/async_omni.py", line 110, in _create_engine
+    return AsyncOmniEngine(**engine_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/engine/omni_engine_base.py", line 384, in __init__
+    self._wait_for_orchestrator_init(startup_future, startup_timeout)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/engine/omni_engine_base.py", line 618, in _wait_for_orchestrator_init
+    self.orchestrator_loop = startup_future.result(timeout=min(remaining, _STARTUP_POLL_INTERVAL_S))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: Orchestrator initialization failed: 
+[18:18:54] g6s-bvo：启动失败（多半是别人的任务同时占了卡），重试
+[18:18:54] g6s-bvo：等待 2 张稳定空闲的卡（第 2 次）
+[18:20:06] g6s-bvo：GPU 0,1
+serve: g6s-bvo 已启动（PID 1627814，GPU 0,1，端口 18504，shim count，日志 results/g6-v2-switch/5880/vllm-omni-bagel/server/server.log）
+serve: g6s-bvo 进程已退出，日志末尾：
+    AsyncOmniBase.__init__(self, *args, model=model, **kwargs)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/entrypoints/async_omni_base.py", line 121, in __init__
+    OmniBase.__init__(self, model=model, **kwargs)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/entrypoints/omni_base.py", line 224, in __init__
+    self.engine = self._create_engine(
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/entrypoints/async_omni.py", line 110, in _create_engine
+    return AsyncOmniEngine(**engine_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/engine/omni_engine_base.py", line 384, in __init__
+    self._wait_for_orchestrator_init(startup_future, startup_timeout)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/engine/omni_engine_base.py", line 618, in _wait_for_orchestrator_init
+    self.orchestrator_loop = startup_future.result(timeout=min(remaining, _STARTUP_POLL_INTERVAL_S))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: Orchestrator initialization failed: 
+[18:20:29] g6s-bvo：启动失败（多半是别人的任务同时占了卡），重试
+[18:20:29] g6s-bvo：等待 2 张稳定空闲的卡（第 3 次）
+[18:21:40] g6s-bvo：GPU 0,1
+serve: g6s-bvo 已启动（PID 1637038，GPU 0,1，端口 18504，shim count，日志 results/g6-v2-switch/5880/vllm-omni-bagel/server/server.log）
+serve: g6s-bvo 进程已退出，日志末尾：
+    AsyncOmniBase.__init__(self, *args, model=model, **kwargs)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/entrypoints/async_omni_base.py", line 121, in __init__
+    OmniBase.__init__(self, model=model, **kwargs)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/entrypoints/omni_base.py", line 224, in __init__
+    self.engine = self._create_engine(
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/entrypoints/async_omni.py", line 110, in _create_engine
+    return AsyncOmniEngine(**engine_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/engine/omni_engine_base.py", line 384, in __init__
+    self._wait_for_orchestrator_init(startup_future, startup_timeout)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/engine/omni_engine_base.py", line 618, in _wait_for_orchestrator_init
+    self.orchestrator_loop = startup_future.result(timeout=min(remaining, _STARTUP_POLL_INTERVAL_S))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: Orchestrator initialization failed: 
+[18:22:03] g6s-bvo：启动失败（多半是别人的任务同时占了卡），重试
+[18:22:03] bvo 启动失败

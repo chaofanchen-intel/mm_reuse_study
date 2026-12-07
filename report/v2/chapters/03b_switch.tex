@@ -1,0 +1,66 @@
+% 中途换指令：只发新指令（不带帧），之后照旧只推帧
+\setpart{中途换指令}
+
+\begin{frame}[t]{中途换指令：只发一条新指令，之后照旧只推帧}
+\scriptsize
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.60\textwidth}
+{\bfseries 各接口能不能中途换指令}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+接口 & 上游 & 本次改动 \\
+\midrule
+vLLM-Omni \code{/v1/realtime} & \hl{能}（\code{session.update}），帧保留 & 不用改 \\
+vLLM-Omni 视频流接口 & \warn{不能}：配置只在开头收一次，中途再发报错 & 补丁 V3（15 行）：能换，帧保留，旧指令下的问答历史清掉 \\
+M* 会话接口（C7） & 再发一次配置能换，但\warn{已到未答的帧被清掉} & 新增 \code{session.update}：只换指令，帧保留；可选换指令时立即预热新指令 \\
+聊天接口（对照） & 客户端每次带指令，直接换文本 & -- \\
+\bottomrule
+\end{tabularx}
+\end{column}
+\begin{column}{0.37\textwidth}
+\begin{nbox}{Teal}{怎么测}
+先给指令 A，之后只推帧；第 7 次回答前只发新指令 B（不重发帧），第 14 次前换回 A。\par\vspace{2pt}
+A：报最新一帧的颜色；B：报冷暖（warm / cool / neutral）。从答案就能看出新指令有没有马上生效。\par\vspace{2pt}
+每个会话的指令文本唯一，换上的 B 不会命中别的会话留下的缓存（真实场景里新指令一般是没见过的）。
+\end{nbox}
+\end{column}
+\end{columns}
+\takeaway{M* 预热新指令时带一帧（待答帧，没有就用上一轮最后一帧）：BAGEL 只有图的轮和只有文字的轮写法不同，只预热指令文本命中不了之后的回答。}
+\end{frame}
+
+\begin{frame}[t]{中途换指令实测（M* BAGEL）：立即生效，预热藏掉大半}
+\scriptsize
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.60\textwidth}
+{\bfseries 首 token（ms）：平时 / 换上新指令后第 1 次 / 换回 A 后第 1 次}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+ & 短指令 & 长（800 token） & 很长（3100 token） \\
+\midrule
+M* 会话接口，不预热 & 331 / 327 / 316 & 336 / \warn{419} / 328 & 356 / \warn{801} / 339 \\
+M* 会话接口，换指令时预热 & 327 / 326 / 333 & 337 / \hl{336} / 336 & 358 / \hl{563} / 364 \\
+聊天接口（客户端直接换文本） & 329 / 335 / 328 & 343 / \warn{405} / 337 & 369 / \warn{810} / 344 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{4pt}
+\begin{itemize}\setlength\itemsep{2pt}
+  \item \textbf{立即生效}：换后第一次回答全部按新指令的格式答（每格 6/6）；少数答错是 BAGEL 自己把冷暖判错（紫色说成 warm）。
+  \item \textbf{换上没见过的指令要整段重算}：长指令多约 80 ms，很长指令多约 450 ms。\textbf{换回用过的 A 不多花时间}：A 还在缓存里。
+\end{itemize}
+\end{column}
+\begin{column}{0.35\textwidth}
+\begin{nbox}{Teal}{换指令时预热}
+长指令：代价全部藏掉（419 → 336，与平时相同）。\par\vspace{2pt}
+很长指令：801 → 563。预热本身要约 830 ms，而从换指令到下一帧只有约 640 ms，下一帧要等预热算完，所以还剩约 200 ms。缓存是命中了的（前缀命中数对得上）。
+\end{nbox}
+\vspace{3pt}
+\begin{nbox}{Orange}{还没测}
+Qwen3-Omni（两框架）和 vLLM-Omni BAGEL：本机 12-07 驱动升级后未重启，多卡通信和 vLLM 都起不来。修好后补测。
+\end{nbox}
+\end{column}
+\end{columns}
+\takeaway{RTX 5880，M* 1 卡；每秒 1 帧、每帧回答一次；每格 3 个会话、每个会话换 2 次。“平时”为除第一次与换后第一次以外的中位数。M* 两行在同一个服务里交替测，聊天接口是另一次运行。}
+\end{frame}

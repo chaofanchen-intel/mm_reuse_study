@@ -1,0 +1,487 @@
+
+  ✓ mstar serving 'bagel' on http://localhost:18503
+
+  Python SDK:
+    from mstar import MStarClient
+    client = MStarClient("http://localhost:18503")
+    print(client.chat("Hello!").text)
+    open("out.png","wb").write(client.generate_image("a cat in a hat"))
+
+  OpenAI-compatible:
+    from openai import OpenAI
+    oai = OpenAI(base_url="http://localhost:18503/v1", api_key="none")
+    oai.chat.completions.create(model="bagel", messages=[{"role":"user","content":"hi"}])
+    oai.images.generate(model="bagel", prompt="a cat")
+
+2026-12-07 18:35:29,809 INFO [api_server] mstar.api_server.entrypoint: API server: result threads not pinned (not pinned: the deepest idle state is C1_ACPI at 1 µs on CPUs 0-255, under the 100 µs from which pinning could pay (step_thread_core always pins anyway))
+2026-12-07 18:35:29,812 INFO [api_server] mstar.communication.tensors: SHM: swept 0 entries of dead deployment namespace 27fb6c9d79ac
+2026-12-07 18:35:29,813 INFO [api_server] mstar.communication.arena: ARENA: /dev/shm has 450964 MiB free for 2 arenas and their spill files; each arena grows to 32 segments of 256 MiB (MSTAR_SHM_ARENA_MAX_SEGMENTS and _SEGMENT_MB override)
+2026-12-07 18:35:29,813 INFO [api_server] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-07 18:35:29,884 INFO [api_server] mstar.communication.arena: ARENA: grew to 1 segments (256 MiB total, 256 MiB free, largest free block 256 MiB, 0 MiB pinned)
+2026-12-07 18:35:29,887 INFO [api_server] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-07 18:35:29,900 INFO [api_server] mstar.api_server.entrypoint: Conductor process started (pid=1712092, model=bagel)
+2026-12-07 18:35:29,900 INFO [api_server] mstar.api_server.entrypoint: Waiting for workers to finish setup (loading weights, capturing accelerator graphs)...
+2026-12-07 18:35:32,400 INFO [conductor] mstar.api_server.entrypoint: yaml configs/bagel_mstar_i2t.yaml has no model_kwargs section; using model defaults
+2026-12-07 18:35:33,680 INFO [conductor] mstar.conductor.conductor: Detected worker device type: cuda
+2026-12-07 18:35:33,680 INFO [conductor] mstar.conductor.conductor: Compile caches: Inductor /home/chaofan/.cache/mstar/torchinductor, Triton /home/chaofan/.cache/mstar/torchinductor/triton
+2026-12-07 18:35:37,159 INFO [conductor] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-07 18:35:37,160 INFO [conductor] mstar.conductor.conductor: Conductor waiting for 1 worker(s) to finish setup
+/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/cuda/__init__.py:1007: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+2026-12-07 18:35:37,408 INFO [worker_0] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-07 18:35:37,635 INFO [worker_0] mstar.communication.arena: ARENA: grew to 1 segments (256 MiB total, 256 MiB free, largest free block 256 MiB, 256 MiB pinned)
+2026-12-07 18:35:44,359 INFO [worker_0] mstar.model.bagel.bagel_model: Successfully loaded in BAGEL submodule for LLM
+2026-12-07 18:35:44,456 INFO [worker_0] mstar.model.bagel.bagel_model: Successfully loaded in BAGEL submodule for vae_decoder
+2026-12-07 18:35:44,458 INFO [worker_0] mstar.model.bagel.bagel_model: Successfully loaded in BAGEL submodule for vae_encoder
+2026-12-07 18:35:44,879 INFO [worker_0] mstar.model.bagel.bagel_model: Successfully loaded in BAGEL submodule for vit_encoder
+/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/cuda/__init__.py:1007: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+2026-12-07 18:35:44,935 INFO [worker_0] mstar.kernels.registry: kernel table: no ragged_attention bfloat16 num_qo_heads=16,num_kv_heads=16,head_dim=72 entry for NVIDIA RTX 5880 Ada Generation; built-in configs. To tune it: python -m benchmark.kernels.sweep ragged_attention --dtype bfloat16 --shape num_qo_heads=16,num_kv_heads=16,head_dim=72
+2026-12-07 18:35:44,944 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 14.00 GiB on this rank, 2048 pages of 128 slots
+2026-12-07 18:35:44,952 INFO [worker_0] mstar.engine.engine: KV kv: prefix cache open for main on LLM
+2026-12-07 18:35:44,952 WARNING [worker_0] mstar.engine.engine: KV kv: prefix cache on with cpu_offload_pages 0: a decode step that finds nothing to evict holds its requests until they time out. Set max_concurrent_requests to the pool's pages over the pages one request needs. cpu_offload_pages gives the worker a victim, but one that shares most of its prompt frees little
+2026-12-07 18:35:44,967 INFO [worker_0] mstar.worker.engine_manager: Engine loaded on device cuda:0 for nodes ['LLM', 'vae_decoder', 'vae_encoder', 'vit_encoder']
+2026-12-07 18:35:50,313 INFO [worker_0] mstar.engine.accelerator_graph_runner: LLM prefill_text[bs=64,tokens=2048,key=False] slot=0: graph executable memory, 10749 bytes a node, 15 MiB held for the walk's graphs
+2026-12-07 18:35:56,163 INFO [worker_0] mstar.engine.accelerator_graph_runner: LLM decode[bs=64,tokens=128,key=True] slot=0: graph executable memory, 10798 bytes a node, 15 MiB held for the walk's graphs
+2026-12-07 18:35:58,054 INFO [worker_0] mstar.engine.accelerator_graph_runner: LLM decode[bs=64,tokens=64,key=False] slot=0: graph executable memory, 11565 bytes a node, 15 MiB held for the walk's graphs
+2026-12-07 18:36:37,003 INFO [worker_0] mstar.engine.accelerator_graph_runner: LLM decode[bs=64,tokens=128,key=True,lean=sampler] slot=0: graph executable memory, 13443 bytes a node, 20 MiB held for the walk's graphs
+2026-12-07 18:36:37,133 INFO [worker_0] mstar.engine.accelerator_graph_runner: LLM decode[bs=64,tokens=64,key=False,lean=sampler] slot=0: graph executable memory, 11796 bytes a node, 15 MiB held for the walk's graphs
+2026-12-07 18:36:39,728 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0]: -4525 MiB free, 278 for the largest eager step
+2026-12-07 18:36:39,728 WARNING [worker_0] mstar.engine.engine: CapturePlan[cuda:0]: no room for graphs beside the largest eager step (gpu_memory_fraction 0.85)
+2026-12-07 18:36:39,728 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0] LLM: 0 of 63 buckets (0 of 14 lean twins), 0 MiB predicted, 0 outside the allocator
+2026-12-07 18:36:39,728 INFO [worker_0] mstar.engine.resources.attn.workspace: FlashInfer workspaces of kv: 4, 2048 MiB in all
+2026-12-07 18:36:39,742 ERROR [worker_0] mstar.engine.accelerator_graph_runner: AcceleratorGraphRunner[LLM]: captured 0 of 49 buckets; these run eagerly: [BucketKey(graph_walk='prefill_text', bs=64, num_tokens=2048, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=64, num_tokens=1024, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=64, num_tokens=512, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=64, num_tokens=256, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='decode', bs=64, num_tokens=128, cg_key_info=True, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=64, num_tokens=128, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='decode', bs=64, num_tokens=64, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=32, num_tokens=2048, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=32, num_tokens=1024, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=32, num_tokens=512, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=32, num_tokens=256, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=32, num_tokens=128, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='decode', bs=32, num_tokens=64, cg_key_info=True, lean=frozenset()), BucketKey(graph_walk='decode', bs=32, num_tokens=32, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=16, num_tokens=2048, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=16, num_tokens=1024, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=16, num_tokens=512, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=16, num_tokens=256, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=16, num_tokens=128, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='decode', bs=16, num_tokens=32, cg_key_info=True, lean=frozenset()), BucketKey(graph_walk='decode', bs=16, num_tokens=16, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=8, num_tokens=2048, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=8, num_tokens=1024, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=8, num_tokens=512, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=8, num_tokens=256, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=8, num_tokens=128, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='decode', bs=8, num_tokens=16, cg_key_info=True, lean=frozenset()), BucketKey(graph_walk='decode', bs=8, num_tokens=8, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=4, num_tokens=2048, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=4, num_tokens=1024, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=4, num_tokens=512, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=4, num_tokens=256, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=4, num_tokens=128, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='decode', bs=4, num_tokens=8, cg_key_info=True, lean=frozenset()), BucketKey(graph_walk='decode', bs=4, num_tokens=4, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=2, num_tokens=2048, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=2, num_tokens=1024, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=2, num_tokens=512, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=2, num_tokens=256, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=2, num_tokens=128, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='decode', bs=2, num_tokens=4, cg_key_info=True, lean=frozenset()), BucketKey(graph_walk='decode', bs=2, num_tokens=2, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=1, num_tokens=2048, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=1, num_tokens=1024, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=1, num_tokens=512, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=1, num_tokens=256, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='prefill_text', bs=1, num_tokens=128, cg_key_info=False, lean=frozenset()), BucketKey(graph_walk='decode', bs=1, num_tokens=2, cg_key_info=True, lean=frozenset()), BucketKey(graph_walk='decode', bs=1, num_tokens=1, cg_key_info=False, lean=frozenset())]
+2026-12-07 18:36:39,743 INFO [worker_0] mstar.engine.accelerator_graph_runner: AcceleratorGraphRunner[LLM]: warmup_and_capture done. shared_static_buffers: 3 entries, 0.02 MB resident (would have been 0.62 MB with per-capture clones — saved 0.60 MB). Total accelerator alloc delta during warmup: 0.00 MB.
+2026-12-07 18:36:39,743 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0] LLM: capture took 0 MiB, 0 predicted
+2026-12-07 18:36:39,743 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0] LLM piecewise: capture took 0 MiB, 0 predicted
+2026-12-07 18:36:39,743 INFO [worker_0] mstar.engine.accelerator_graph_runner: AcceleratorGraphRunner[vae_decoder]: warmup_and_capture done. shared_static_buffers: 0 entries, 0.00 MB resident (would have been 0.00 MB with per-capture clones — saved 0.00 MB). Total accelerator alloc delta during warmup: 0.00 MB.
+2026-12-07 18:36:39,744 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0] vae_decoder: capture took 0 MiB, 0 predicted
+2026-12-07 18:36:39,744 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0] vae_decoder piecewise: capture took 0 MiB, 0 predicted
+2026-12-07 18:36:39,744 INFO [worker_0] mstar.engine.accelerator_graph_runner: AcceleratorGraphRunner[vae_encoder]: warmup_and_capture done. shared_static_buffers: 0 entries, 0.00 MB resident (would have been 0.00 MB with per-capture clones — saved 0.00 MB). Total accelerator alloc delta during warmup: 0.00 MB.
+2026-12-07 18:36:39,744 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0] vae_encoder: capture took 0 MiB, 0 predicted
+2026-12-07 18:36:39,744 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0] vae_encoder piecewise: capture took 0 MiB, 0 predicted
+2026-12-07 18:36:39,745 INFO [worker_0] mstar.engine.accelerator_graph_runner: AcceleratorGraphRunner[vit_encoder]: warmup_and_capture done. shared_static_buffers: 0 entries, 0.00 MB resident (would have been 0.00 MB with per-capture clones — saved 0.00 MB). Total accelerator alloc delta during warmup: 0.00 MB.
+2026-12-07 18:36:39,745 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0] vit_encoder: capture took 0 MiB, 0 predicted
+2026-12-07 18:36:39,745 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0] vit_encoder piecewise: capture took 0 MiB, 0 predicted
+2026-12-07 18:36:39,745 INFO [worker_0] mstar.engine.engine: CapturePlan[cuda:0]: 2206 MiB free after capture, 278 for the largest eager step
+2026-12-07 18:36:39,748 INFO [worker_0] mstar.engine.engine: Engine: torch.compile applied to LLM
+2026-12-07 18:36:39,751 INFO [worker_0] mstar.engine.engine: Engine: torch.compile applied to vae_decoder
+2026-12-07 18:36:39,754 INFO [worker_0] mstar.engine.engine: Engine: torch.compile applied to vae_encoder
+2026-12-07 18:36:39,756 INFO [worker_0] mstar.engine.engine: Engine: torch.compile applied to vit_encoder
+2026-12-07 18:36:40,441 INFO [worker_0] mstar.worker.worker: Worker worker_0: gc.freeze() after warmup — 1446162 objects moved to the permanent generation
+2026-12-07 18:36:40,442 INFO [worker_0] mstar.worker.step_executor: Worker worker_0: engine runs on dedicated GPU thread
+2026-12-07 18:36:40,442 INFO [worker_0] mstar.worker.step_executor: Worker worker_0: plan_executor enabled — speculative plan() pre-runs on a dedicated thread
+2026-12-07 18:36:40,446 INFO [conductor] mstar.conductor.conductor: Conductor: all 1 worker(s) ready
+2026-12-07 18:36:40,551 INFO [conductor] mstar.utils.gc_freeze: Conductor: gc.freeze() after setup, 395651 objects in the permanent generation
+2026-12-07 18:36:40,564 INFO [api_server] mstar.api_server.entrypoint: All workers ready
+2026-12-07 18:36:40,708 INFO [api_server] mstar.utils.gc_freeze: API server: gc.freeze() after setup, 394696 objects in the permanent generation
+2026-12-07 18:36:40,717 INFO [api_server] mstar.api_server.rust_frontend: Rust frontend started (pid=1719412, port=18503)
+2026-12-07 18:36:40,717 INFO [api_server] mstar.api_server.entrypoint: Starting mstar API server (mstar-server) on port 18503
+2026-12-07 18:36:40,718 INFO [api_server] mstar.api_server.rust_frontend: Rust-frontend bridge serving
+bridging to conductor at /tmp/mstar_rust_frontend_bn4tpj5s
+compressed speech output (mp3, flac, opus) through /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/_soundfile_data/libsndfile_x86_64.so
+WARNING: no API key set (--api-key or MSTAR_API_KEY): any client that can reach 0.0.0.0:18503 can run requests. Set a key, or bind --host 127.0.0.1, unless a gateway in front of this server authenticates clients.
+mstar-server (Rust frontend) for model "bagel" on http://0.0.0.0:18503
+2026-12-07 18:36:41,890 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:48,265 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:48,695 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:49,071 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:49,462 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:49,826 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:50,348 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:50,746 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:51,130 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:51,518 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:51,900 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:52,760 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:53,760 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:54,740 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:55,750 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:56,748 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:57,750 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:58,752 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:36:59,760 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:00,760 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:01,760 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:04,780 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:05,763 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:06,760 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:07,754 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:08,751 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:09,754 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:10,753 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:11,135 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:11,752 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:12,759 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:13,760 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:14,759 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:15,753 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:16,760 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:17,751 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:18,111 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:18,757 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:19,753 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:20,738 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:21,750 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:22,749 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:23,758 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:24,757 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:27,773 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:28,755 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:29,753 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:30,752 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:31,756 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:32,759 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:33,754 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:34,745 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:35,738 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:36,737 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:37,756 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:38,753 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:39,754 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:40,447 INFO [conductor] mstar.conductor.conductor: Last 60 s: 57 requests done, 0 queued for admission; 0 running, 0 waiting
+2026-12-07 18:37:40,755 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:41,748 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:42,751 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:43,752 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:44,748 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:45,758 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:46,755 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:47,733 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:50,715 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:51,692 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:52,699 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:53,704 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:54,702 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:55,711 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:56,713 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:57,090 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:57,714 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:58,714 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:37:59,715 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:00,711 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:01,702 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:02,707 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:03,702 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:04,077 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:04,698 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:05,703 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:06,702 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:07,713 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:08,709 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:09,710 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:10,710 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:13,787 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:14,757 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:15,773 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:16,759 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:17,776 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:18,768 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:19,768 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:20,768 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:21,769 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:22,768 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:23,776 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:24,775 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:25,776 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:26,770 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:27,758 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:28,756 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:29,758 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:30,755 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:31,766 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:32,772 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:33,772 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:36,794 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:37,774 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:38,776 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:39,776 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:40,448 INFO [conductor] mstar.conductor.conductor: Last 60 s: 56 requests done, 0 queued for admission; 0 running, 0 waiting
+2026-12-07 18:38:40,774 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:41,755 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:42,756 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:43,124 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:43,755 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:44,765 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:45,765 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:46,764 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:47,765 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:48,774 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:49,776 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:50,148 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:50,775 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:51,775 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:52,775 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:53,775 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:54,753 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:55,757 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:56,753 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 14 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:38:59,762 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:00,735 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:01,735 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:02,736 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:03,737 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:04,736 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:05,739 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:06,740 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:07,716 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:08,729 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:09,738 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:10,717 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:11,724 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:12,727 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:13,727 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:14,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:15,727 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:16,731 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:17,733 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:18,738 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:19,736 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:22,742 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:23,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:24,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:25,727 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:26,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:27,727 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:28,729 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:29,096 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:29,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:30,729 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:31,726 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:32,730 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:33,704 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:34,718 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:35,716 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:36,081 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:36,713 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:37,724 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:38,721 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:39,726 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:40,449 INFO [conductor] mstar.conductor.conductor: Last 60 s: 60 requests done, 0 queued for admission; 0 running, 0 waiting
+2026-12-07 18:39:40,727 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:41,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:42,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:45,777 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:46,739 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:47,751 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:48,736 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:49,743 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:50,743 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:51,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:52,748 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:53,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:54,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:55,749 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:56,756 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:57,759 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:58,764 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:39:59,756 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:00,735 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:01,742 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:02,732 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:03,737 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:04,749 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:05,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:08,765 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:09,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:10,748 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:11,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:12,746 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:13,735 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:14,737 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:15,113 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:15,722 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:16,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:17,748 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:18,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:19,745 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:20,744 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:21,745 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:22,118 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:22,749 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:23,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:24,748 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:25,751 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:26,721 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:27,726 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:28,736 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:31,745 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:32,719 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:33,727 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:34,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:35,729 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:36,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:37,732 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:38,726 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:39,726 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:40,450 INFO [conductor] mstar.conductor.conductor: Last 60 s: 56 requests done, 0 queued for admission; 0 running, 0 waiting
+2026-12-07 18:40:40,716 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:41,727 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:42,709 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:43,717 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:44,709 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:45,709 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:46,709 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:47,717 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:48,719 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:49,727 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:50,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:51,729 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:54,730 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:55,696 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:56,712 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:57,711 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:58,715 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:40:59,719 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:00,719 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:01,085 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:01,708 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:02,717 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:03,717 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:04,716 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:05,722 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:06,692 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:07,708 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 5 of its 19 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:08,058 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:08,722 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:09,717 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:10,716 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:11,719 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:12,716 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:13,717 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:14,717 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 6 of its 20 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:17,736 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:18,711 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:19,712 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:20,710 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:21,724 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:22,724 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:23,723 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:24,726 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:25,725 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:26,728 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:27,724 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:28,725 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:29,724 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:30,724 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:31,711 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:32,713 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:33,704 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:34,714 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:35,713 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:36,713 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:37,722 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:40,451 INFO [conductor] mstar.conductor.conductor: Last 60 s: 56 requests done, 0 queued for admission; 0 running, 0 waiting
+2026-12-07 18:41:40,779 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:41,758 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:42,757 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:43,760 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:44,732 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:45,733 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:46,750 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:47,136 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:47,942 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:48,756 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:49,754 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:50,752 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:51,753 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:52,758 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:53,757 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:54,161 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:54,756 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:55,753 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:56,759 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:57,732 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:58,747 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:41:59,776 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:00,757 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:03,815 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:04,797 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:05,797 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:06,800 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:07,802 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:08,800 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:09,803 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:10,777 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:11,780 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:12,778 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:13,790 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:14,780 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:15,794 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:16,789 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:17,800 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:18,799 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:19,800 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:20,803 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:21,800 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:22,809 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:23,786 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:26,825 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:27,810 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:28,807 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:29,811 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:30,813 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:31,812 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:32,809 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 1/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:33,220 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:34,038 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:34,808 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:35,810 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:36,792 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:37,797 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:38,807 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:39,807 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:40,202 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:40,452 INFO [conductor] mstar.conductor.conductor: Last 60 s: 59 requests done, 0 queued for admission; 1 running, 0 waiting
+2026-12-07 18:42:40,807 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:41,807 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:42,807 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:43,810 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:44,811 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:45,809 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:46,808 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:49,846 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:50,836 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:51,835 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:52,830 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:53,834 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:54,847 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:55,846 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:56,848 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:57,844 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:58,846 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:42:59,849 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:00,849 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:01,847 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:02,832 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:03,841 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:04,846 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:05,846 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:06,847 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:07,847 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:08,850 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:09,848 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:12,965 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:13,944 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:14,934 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:15,934 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:16,920 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:17,934 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:18,933 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:19,336 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 0 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:20,137 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:20,934 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:21,933 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:22,941 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:23,944 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:24,945 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:25,945 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 25 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:26,322 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:26,943 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:27,919 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:28,944 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:29,943 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:30,932 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:31,933 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+2026-12-07 18:43:32,943 INFO [worker_0] mstar.engine.resources.kv.manager: KV kv: 0/main matched 24 of its 39 pages, 0 from the host, whole prompt already cached False, replica worker_0
+mstar-server: shutting down (draining in-flight, 30s cap)

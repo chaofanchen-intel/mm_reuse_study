@@ -5,8 +5,9 @@ _ENV_CUDA_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export HF_HUB_CACHE="$_ENV_CUDA_ROOT/models/cache"
 export HF_HUB_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
-_gpu_name="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | sed -n '1p' || true)"
-_gpu_arch="$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader 2>/dev/null | sed -n '1p' | tr -d '[:space:]' || true)"
+# nvidia-smi 失败时（如 NVML 与驱动版本不匹配）它的报错在 stdout 上，不能当 GPU 名用
+_gpu_name="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null)" && _gpu_name="${_gpu_name%%$'\n'*}" || _gpu_name=""
+_gpu_arch="$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader 2>/dev/null)" && _gpu_arch="$(sed -n 1p <<< "$_gpu_arch" | tr -d '[:space:]')" || _gpu_arch=""
 case "$_gpu_name" in
 	*H200*) _machine_default=H200 ;;
 	*5880*) _machine_default=5880 ;;

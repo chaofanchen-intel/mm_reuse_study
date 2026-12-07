@@ -1,0 +1,41 @@
+{
+  "name": "g6s-bms",
+  "framework": "mstar",
+  "machine": "5880",
+  "platform": "cuda",
+  "host": "edgeaihost210",
+  "port": 18503,
+  "base_url": "http://localhost:18503",
+  "gpus": "0",
+  "gpu_info": [
+    "0, (nvidia-smi 不可用：NVRM version: NVIDIA UNIX x86_64 Kernel Module  580.178.04  Tue Jul  7 12:38:21 UTC 2026)"
+  ],
+  "config": "configs/bagel_mstar_i2t.yaml",
+  "config_sha256": "275e3461fdb9e295bf9989e9f598aa86bed333a2a17cd9d1c3002ac575de0ef3",
+  "shim_mode": "off",
+  "framework_commit": "d9fd26d792844a2034362cf8afc2cb967c727ab4",
+  "framework_dirty": true,
+  "framework_diff_sha256": "10f623d89d67fa75b74ca6aff677e8a35ab3254537899576453854f6f8df3e8f",
+  "framework_untracked": 3,
+  "study_env": {
+    "MSTAR_ENCODER_CACHE_LOG": "/home/chaofan/workspaces/mm_reuse_study/results/g6-v2-switch/5880/mstar-bagel-w/server/encoder_cache.log",
+    "MSTAR_ENCODER_CACHE_MB": "0"
+  },
+  "device_env": {
+    "CUDA_VISIBLE_DEVICES": "0"
+  },
+  "command": [
+    "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/bin/mstar",
+    "serve",
+    "bagel",
+    "--config",
+    "configs/bagel_mstar_i2t.yaml",
+    "--port",
+    "18503",
+    "--enable-metrics"
+  ],
+  "cwd": "/home/chaofan/workspaces/mm_reuse_study",
+  "pid": 1711715,
+  "started_at": "2026-12-07T18:35:26+0800",
+  "log": "results/g6-v2-switch/5880/mstar-bagel-w/server/server.log"
+}

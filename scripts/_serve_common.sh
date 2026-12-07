@@ -40,7 +40,13 @@ gpu_used_mib() {  # gpu_used_mib IDX → 该卡已用显存（MiB），读不到
   case "${MM_PLATFORM:-cuda}" in
     xpu) timeout -s KILL 20 xpu-smi stats -d "$1" 2>/dev/null |
            awk -F'|' '/GPU Memory Used/ {gsub(/ /,"",$3); print $3}' ;;
-    *) nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i "$1" | tr -d ' ' ;;
+    *) local v
+       if v="$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i "$1" 2>/dev/null)"; then
+         tr -d ' ' <<< "$v"
+       else   # NVML 坏了时（报错在 stdout 上）用 CUDA 查
+         timeout -s KILL 120 "$ROOT/envs/mstar/bin/python" "$ROOT/scripts/probes/cuda_used_mib.py" 2>/dev/null |
+           awk -F', *' -v g="$1" '$1 == g {print $2}'
+       fi ;;
   esac
 }
 
@@ -51,7 +57,12 @@ gpu_info() {  # gpu_info GPUS → 每卡一行（编号、型号、驱动或 PCI
            timeout -s KILL 20 xpu-smi discovery -d "$g" 2>/dev/null |
              awk -F'|' -v g="$g" '/Device Name|PCI BDF|Driver Version/ {gsub(/^ +| +$/,"",$3); v=v", "$3} END {print g v}'
          done ;;
-    *) nvidia-smi --query-gpu=index,name,driver_version --format=csv,noheader -i "$1" ;;
+    *) local v
+       if v="$(nvidia-smi --query-gpu=index,name,driver_version --format=csv,noheader -i "$1" 2>/dev/null)"; then
+         echo "$v"
+       else
+         echo "$1, (nvidia-smi 不可用：$(head -1 /proc/driver/nvidia/version 2>/dev/null))"
+       fi ;;
   esac
 }
 
