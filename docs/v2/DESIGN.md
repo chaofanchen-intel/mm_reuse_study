@@ -50,7 +50,7 @@ v1 的 C1 / C2 试过（逐项叠加 d），本场景没有收益（不预热慢
 
 ## 5. 方法
 
-- 客户端 `bench/instr_once.py`：`--mode msess`（M\* C7）、`rt`、`vws`（vLLM-Omni），对照 `chat-sys`（聊天接口，指令每次重发、只带新帧）。
+- 客户端 `bench/instr_once.py`：`--mode msess`（M\* C7）、`rt`、`vws`（vLLM-Omni），对照 `chat-sys`（聊天接口，指令每次重发、只带新帧）。`rt` 显式设 `truncation=disabled`：默认自动截断在 80% 预算触发，xlong 会丢掉唯一图像；超过真实模型上限时则报错，不静默丢帧。
 - 负载：640x480 JPEG，2 fps，每秒换一种颜色（每次回答的两帧颜色不同），答“最新一帧的颜色”；20 s，约 20 次回答；max_tokens 8，temperature 0。指令 short / long / xlong（约 20 / 805 / 3136 token，`bench/monitor_texts.py` 任务 A）。
 - 指标：首 token 时延（从凑满一轮的那一帧发出、或触发消息发出算起），稳态 = 除第一次以外的中位数；每请求前缀命中 token（`/metrics` 差值）；正确率。
 - 每格 3 个会话。所有记录 `gpu_foreign_procs` 为空才算数。

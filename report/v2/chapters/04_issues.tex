@@ -97,7 +97,7 @@ realtime，跳过长度探测 & \hl{180} & 49 \\
 \scriptsize
 \begin{itemize}\setlength\itemsep{2pt}
   \item 上游带了 H100 / H200 / B300 / GB200 的 fused MoE 分块表，\textbf{没有 RTX 5880}，于是用默认分块。单层 MoE（300 token）：默认 1.31 ms，调优后 \hl{0.82} ms，vLLM 0.89 ms；Thinker 有 48 层。
-  \item 在本机扫出表（K1），放进包内，按 GPU 名自动读取。
+  \item 在 RTX 5880 Ada 上扫出表（K1），放进包内，按 GPU 名自动读取。
   \item 本场景：预热 251 $\to$ \hl{226} ms（只加 K1）；v2 全部补丁后与 vLLM-Omni 基本持平（131--137 对 121--139）。
   \item 单步仍慢 15--36 ms：注意力核在 5880 上也没有调优表（扫描没有产出），未继续。
 \end{itemize}

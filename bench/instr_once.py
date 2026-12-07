@@ -8,6 +8,7 @@
 - rt         vLLM-Omni WS /v1/realtime（OpenAI Realtime 协议）：session.update 把指令存进会话（instructions），之后不再发
              任何文本。每帧一到就 conversation.item.create（一条只含这张图的 user 消息）；每秒 response.create（不带 input，
              用会话内容）；回答完 conversation.item.delete 删掉本次用过的帧与模型的回答，下次会话里只剩新到的帧。
+             session.update 显式禁用 auto truncation，避免长指令触发 80% 预算阈值后丢掉唯一帧。
              （response.input 里的 item_reference 在 vLLM-Omni v0.34.0 被拒为无效事件，2026-12-02 实测。）
 - vws        vLLM-Omni WS /v1/video/chat/stream：session.config 的 system_prompt = 指令，max_frames = 2（缓冲只留最近 2 帧），
              每秒发 video.query、text 为空。注意该端点把上一轮问答（文本）放在帧之前。
@@ -173,7 +174,7 @@ async def run_ws(a, adapter, model, name, instr) -> list[dict]:
         if a.mode == "rt":
             await ws.send(json.dumps({"type": "session.update", "session": {
                 "type": "realtime", "instructions": SYSTEM + "\n\n" + instr, "output_modalities": ["text"],
-                "max_output_tokens": a.max_tokens}}))
+                "max_output_tokens": a.max_tokens, "truncation": "disabled"}}))
         else:
             await ws.send(json.dumps({"type": "session.config", "model": model, "modalities": ["text"],
                                       "system_prompt": SYSTEM + "\n\n" + instr, "max_frames": a.per_turn, "num_frames": a.per_turn,

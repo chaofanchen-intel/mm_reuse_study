@@ -19,6 +19,42 @@
 \takeaway{RTX 5880；M* 1 卡，vLLM-Omni 2 卡（第二张是图像生成阶段，图生文不用）。每格 3 个会话、约 63 次回答；正确率 vLLM-Omni 视频流接口 95--98\%，其余 100\%。}
 \end{frame}
 
+\begin{frame}[t]{BAGEL：B70 XPU 同场景实测}
+\scriptsize
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.68\textwidth}
+{\bfseries 每秒 1 帧、每帧回答一次：稳态 TTFT（ms）/ 正确数（n=63）}\par\vspace{2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+框架 / 做法 & short & long & xlong \\
+\midrule
+M* 聊天（指令重发） & 383 / 63 & 399 / 63 & 414 / 63 \\
+M* C7 \code{/v1/video/stream} & 373 / 63 & 402 / 63 & 414 / 63 \\
+vLLM-Omni 聊天（指令重发） & 306 / 63 & 315 / 63 & 342 / 63 \\
+vLLM-Omni \code{/v1/realtime} & 337 / 63 & 350 / 63 & 360 / 63 \\
+vLLM-Omni \code{/v1/video/chat/stream} & 303 / 63 & 316 / 61 & 331 / 61 \\
+\bottomrule
+\end{tabular}}
+\vspace{3pt}
+\begin{itemize}\setlength\itemsep{2pt}
+  \item M* C7 与 realtime 均 100\%；realtime 在 xlong 下显式关闭自动截断。
+  \item Omni 视频流接口的 long、xlong 各有 2 次颜色误判（61/63）。
+\end{itemize}
+\end{column}
+\begin{column}{0.30\textwidth}
+\begin{nbox}{Teal}{测试口径}
+M* 用 1 张 B70；vLLM-Omni 用 2 张 B70 的两阶段配置。每种做法、每种指令 3 个会话，每会话 21 次回答。数据取每会话首答之后的 TTFT 中位数。
+\end{nbox}
+\vspace{3pt}
+\begin{nbox}{Orange}{Realtime 截断修正}
+默认自动截断会在长指令时移除唯一图像。关闭后 xlong 从 8/63 恢复到 63/63，TTFT 为 360 ms；初测数据不纳入比较。
+\end{nbox}
+\end{column}
+\end{columns}
+\takeaway{B70：M* C7 为 373--414 ms；vLLM-Omni realtime 为 337--360 ms（Omni 快 36--54 ms），两边正确率均 100\%。}
+\end{frame}
+
 \begin{frame}[t]{BAGEL 一次看 2 帧：上游 vLLM-Omni 不行，改两处后可以}
 \scriptsize
 \begin{columns}[T,totalwidth=\textwidth]

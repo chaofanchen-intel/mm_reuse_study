@@ -18,7 +18,7 @@ BAGEL & \bagelAnswer \\
 三件遗留问题 & 原生 M* 崩溃：提示超过每步 1024 token、分步 prefill 时 TP 两卡的前缀租约不一致（上游 bug，v2 用配置避开）。vLLM-Omni \code{/v1/realtime} 慢约 50 ms：其中约 30 ms 是每次回答把提示渲染两遍。M* 预热慢：主要是 5880 没有 MoE 核的调优表（补上后 $-$23 ms）。 \\
 \bottomrule
 \end{tabularx}
-\takeaway{Qwen3-Omni，RTX 5880：vLLM-Omni 2 卡，M* 3 卡；每格 3 个会话、约 60 次回答，正确率均 100\%。}
+\takeaway{Qwen3-Omni 结果为 RTX 5880；BAGEL 同时报告 RTX 5880 与 Intel Arc Pro B70 XPU 实测。每格 3 个会话。}
 \end{frame}
 
 \begin{frame}[t]{Qwen3-Omni：M* v2 与 vLLM-Omni（稳态首 token）}
