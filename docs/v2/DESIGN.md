@@ -75,6 +75,7 @@ v1 的 C1 / C2 试过（逐项叠加 d），本场景没有收益（不预热慢
 | 6.3x | BAGEL：B70 XPU 复测 6.3，M\* C7 对比 vLLM-Omni | `scripts/run_g6_v2_bagel_xpu.sh` | `results/g6-v2-bagel/B70` |
 | 6.4 | 三件事的诊断 | 见第 7 节 | `results/g6-crash*`、`results/g6-diag`、`results/g6-step-cost` |
 | 6.5 | 中途换指令（第 8 节） | `scripts/run_g6_v2_switch_cuda.sh` | `results/g6-v2-switch/5880` |
+| 6.5x | 中途换指令：B70 XPU BAGEL（M\*、vLLM-Omni） | `scripts/run_g6_v2_switch_xpu.sh` | `results/g6-v2-switch/B70` |
 
 ## 7. 三件事（Q5）
 
@@ -117,7 +118,8 @@ v1 的 C1 / C2 试过（逐项叠加 d），本场景没有收益（不预热慢
 - 只发新指令就立即生效：换后第一次回答全部按新指令的格式答。
 - 不预热时，换上没见过的新指令那次回答要整段 prefill 新指令：长指令多约 80 ms，很长指令多约 450 ms（约 800 vs 356 ms）；换回用过的 A 不多花时间（A 的 KV 还在前缀缓存里）。
 - 换指令时预热：长指令的代价完全藏掉（336 ms，与稳态相同）；很长指令 801 → 563 ms。剩下约 200 ms 是下一帧在等预热算完：预热要约 830 ms，而从换指令到下一帧只有约 640 ms（客户端时间戳推算）；前缀命中数证明预热之后那次回答命中了整段新指令。
-- 未测（12-07 本机 NVML 与驱动版本不匹配，NCCL 与 vLLM 都起不来）：Qwen3-Omni 两框架、vLLM-Omni BAGEL。驱动修好后 `PHASES="qms qvo bvo" scripts/run_g6_v2_switch_cuda.sh`。
+- B70 XPU 复测：6 种 BAGEL 接口的切换首答全部跟随新指令（108/108）。完整 TTFT 与正确率见 `results/g6-v2-switch/B70/NOTES.md`；其中 vLLM-Omni realtime 与聊天对照在 xlong 切回 A 后仍分别为 676 / 658 ms，高于稳态 369 / 338 ms，原因尚未单独追踪。
+- RTX 5880 上 vLLM-Omni BAGEL 和两框架 Qwen3-Omni 未测：当时 NVIDIA 用户态与内核驱动版本不匹配。B70 本次只补 BAGEL；Qwen3-Omni 中途换指令仍未测。
 
 ## 9. 复现
 
@@ -133,6 +135,7 @@ scripts/run_g6_v2_bagel2_cuda.sh           # 6.3b BAGEL 一次 2 帧（vLLM-Omni
 scripts/run_g6_crash_probe_cuda.sh         # 7.1
 scripts/run_g6_step_cost_tuned_cuda.sh     # 7.3
 scripts/run_g6_v2_switch_cuda.sh           # 8 中途换指令（PHASES 选段；BMS_DIR / MODES_BMS 选 M* BAGEL 的目录与接口）
+scripts/run_g6_v2_switch_xpu.sh            # 8 中途换指令 B70 XPU 复测（仅 BAGEL：bms、bvo）
 python scripts/patches/v2/make_mstar_v2.py # 补丁
 scripts/summarize_g6_v2.sh && envs/mstar/bin/python report/v2/figs/g6v2_figs.py && bash report/v2/build.sh   # 汇报
 ```

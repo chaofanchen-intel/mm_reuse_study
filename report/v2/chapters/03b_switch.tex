@@ -29,7 +29,7 @@ A：报最新一帧的颜色；B：报冷暖（warm / cool / neutral）。从答
 \takeaway{M* 预热新指令时带一帧（待答帧，没有就用上一轮最后一帧）：BAGEL 只有图的轮和只有文字的轮写法不同，只预热指令文本命中不了之后的回答。}
 \end{frame}
 
-\begin{frame}[t]{中途换指令实测（M* BAGEL）：立即生效，预热藏掉大半}
+\begin{frame}[t]{M* BAGEL：换指令立即生效，长指令预热藏掉大半}
 \scriptsize
 \begin{columns}[T,totalwidth=\textwidth]
 \begin{column}{0.60\textwidth}
@@ -45,22 +45,55 @@ M* 会话接口，换指令时预热 & 327 / 326 / 333 & 337 / \hl{336} / 336 & 
 聊天接口（客户端直接换文本） & 329 / 335 / 328 & 343 / \warn{405} / 337 & 369 / \warn{810} / 344 \\
 \bottomrule
 \end{tabular}}
-\par\vspace{4pt}
+\par\vspace{2pt}
 \begin{itemize}\setlength\itemsep{2pt}
-  \item \textbf{立即生效}：换后第一次回答全部按新指令的格式答（每格 6/6）；少数答错是 BAGEL 自己把冷暖判错（紫色说成 warm）。
-  \item \textbf{换上没见过的指令要整段重算}：长指令多约 80 ms，很长指令多约 450 ms。\textbf{换回用过的 A 不多花时间}：A 还在缓存里。
+  \item \textbf{立即生效}：换后首答全按新指令格式（每格 6/6）；少数错误来自冷暖判断。
+  \item 新指令需重新 prefill：长指令约多 80 ms，xlong 约多 450 ms；切回 A 后时延回到稳态。
 \end{itemize}
 \end{column}
-\begin{column}{0.35\textwidth}
+\begin{column}{0.37\textwidth}
 \begin{nbox}{Teal}{换指令时预热}
-长指令：代价全部藏掉（419 → 336，与平时相同）。\par\vspace{2pt}
-很长指令：801 → 563。预热本身要约 830 ms，而从换指令到下一帧只有约 640 ms，下一帧要等预热算完，所以还剩约 200 ms。缓存是命中了的（前缀命中数对得上）。
+长指令：419 → 336 ms，与稳态相同。xlong：801 → 563 ms；预热约 830 ms，切换到下一帧只有约 640 ms，因此仍多约 200 ms。前缀命中已确认。
 \end{nbox}
-\vspace{3pt}
-\begin{nbox}{Orange}{还没测}
-Qwen3-Omni（两框架）和 vLLM-Omni BAGEL：本机 12-07 驱动升级后未重启，多卡通信和 vLLM 都起不来。修好后补测。
+\vspace{1pt}
+\begin{nbox}{Orange}{RTX 5880 未测}
+驱动错配导致 RTX 5880 上两框架 Qwen3-Omni 和 vLLM-Omni BAGEL 未启动；BAGEL 已在 B70 XPU 补测，Qwen3-Omni 换指令仍未测。
 \end{nbox}
 \end{column}
 \end{columns}
-\takeaway{RTX 5880，M* 1 卡；每秒 1 帧、每帧回答一次；每格 3 个会话、每个会话换 2 次。“平时”为除第一次与换后第一次以外的中位数。M* 两行在同一个服务里交替测，聊天接口是另一次运行。}
+\takeaway{RTX 5880 Ada；每接口/指令 3 个会话、每会话两次切换。稳态排除首次回答与切换后的首答。}
+\end{frame}
+
+\begin{frame}[t]{Intel Arc Pro B70 XPU：6 种接口切换均生效}
+\scriptsize
+{\bfseries TTFT 中位数（ms）：稳态 / 切 B 后首答 / 切回 A 后首答；每格 3 个会话}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+接口 & 短指令 & 长指令（约 800 token） & 很长指令（约 3100 token） \\
+\midrule
+M* C7，不预热 & 387 / 386 / 393 & 396 / 443 / 402 & 427 / \warn{838} / 427 \\
+M* C7，换指令时预热 & 384 / 390 / 379 & 403 / \hl{396} / 404 & 424 / \hl{777} / 424 \\
+M* 聊天接口 & 366 / 356 / 377 & 401 / 446 / 400 & 425 / \warn{837} / 426 \\
+vLLM-Omni realtime & 334 / 326 / 336 & 349 / 411 / 431 & 369 / \warn{679} / \warn{676} \\
+vLLM-Omni 视频流 V3 & 306 / 309 / 304 & 315 / 311 / 312 & 338 / \hl{491} / 482 \\
+vLLM-Omni 聊天接口 & 307 / 305 / 308 & 315 / 365 / 400 & 338 / \warn{645} / \warn{658} \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.52\textwidth}
+\begin{itemize}\setlength\itemsep{2pt}
+  \item \textbf{切换立即生效}：18 格首答格式跟随率均为 6/6（108/108）；无请求错误。
+  \item 任务正确率为 51/60--60/60；颜色/冷暖判断与是否跟随指令是两个指标。
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{nbox}{Orange}{切回 A 不总是免费}
+M* C7 xlong 切回 A 为 427 ms，与稳态相同。Omni realtime / chat 为 676 / 658 ms，高于稳态 369 / 338 ms（3/3 会话）；视频流为 482 ms（稳态 338 ms）。缓存原因未验证。
+\end{nbox}
+\end{column}
+\end{columns}
+\takeaway{B70 XPU ×3；M* 1 卡、vLLM-Omni 2 卡；每格 3 个会话，每会话两次切换。}
 \end{frame}

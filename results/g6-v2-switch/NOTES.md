@@ -60,3 +60,7 @@ C7 收到 `session.update` 且开了 `prewarm` 时，立即发一个 max_tokens=
 - 不是没命中：xlong 每个会话的前缀命中，不预热 59136 token / 21 请求，预热 65408 / 23 请求；多出的 6272 ≈ 换上 B 那次回答从只命中 768 变成 3072，加上换回 A 那次预热命中 A 的 3072。
 - 推论（未测）：换指令离下一帧超过约 830 ms 时能全部藏掉；帧更密时藏得更少。
 - 汇总：`python -m bench.switch_summary results/g6-v2-switch/5880/mstar-bagel-w/records.jsonl`。
+
+## B70 XPU 复测
+
+详细配置、结果表与记录校验见 [`B70/NOTES.md`](B70/NOTES.md)。正式矩阵由 `scripts/run_g6_v2_switch_xpu.sh` 运行，仅覆盖 BAGEL 的 M\* 与 vLLM-Omni 接口；Qwen3-Omni 不在本次范围内。
