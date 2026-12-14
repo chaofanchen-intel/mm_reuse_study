@@ -56,12 +56,39 @@ M* 会话接口，换指令时预热 & 327 / 326 / 333 & 337 / \hl{336} / 336 & 
 长指令：419 → 336 ms，与稳态相同。xlong：801 → 563 ms；预热约 830 ms，切换到下一帧只有约 640 ms，因此仍多约 200 ms。前缀命中已确认。
 \end{nbox}
 \vspace{1pt}
-\begin{nbox}{Orange}{RTX 5880 未测}
-驱动错配导致 RTX 5880 上两框架 Qwen3-Omni 和 vLLM-Omni BAGEL 未启动；BAGEL 已在 B70 XPU 补测，Qwen3-Omni 换指令仍未测。
+\begin{nbox}{Gold}{其他模型与接口}
+Qwen3-Omni 与 vLLM-Omni BAGEL 在机器重启后补测，见下一页。
 \end{nbox}
 \end{column}
 \end{columns}
 \takeaway{RTX 5880 Ada；每接口/指令 3 个会话、每会话两次切换。稳态排除首次回答与切换后的首答。}
+\end{frame}
+
+\begin{frame}[t]{RTX 5880 补测：Qwen3-Omni 与 vLLM-Omni BAGEL}
+\scriptsize
+{\bfseries 首 token（ms）：平时 / 换上很长新指令后第 1 次 / 换回 A 后第 1 次；每格 3 个会话；Qwen 每秒 2 帧、每次回答 2 帧；BAGEL 每秒 1 帧}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+模型 & 接口 & 短指令 & 长（800 token） & 很长（3100 token） \\
+\midrule
+Qwen3-Omni & M* 会话接口，不预热 & 169 / 172 / 172 & 173 / 225 / 168 & 178 / \warn{318} / 172 \\
+ & M* 会话接口，换指令时预热 & 133 / 129 / 134 & 135 / 130 / 134 & 136 / \hl{134} / 129 \\
+ & vLLM-Omni realtime & 200 / 204 / 198 & 209 / 247 / 193 & 229 / \warn{385} / 223 \\
+ & vLLM-Omni 视频流（补丁 V3） & 120 / 114 / 118 & 126 / 124 / 125 & 140 / \hl{126} / 141 \\
+ & 聊天接口（M* / vLLM-Omni） & 175 / 179 / 174 & 172 / 223 / 180 & 180 / \warn{303} / 181 \\
+\midrule
+BAGEL & vLLM-Omni realtime & 380 / 377 / 377 & 395 / 498 / 397 & 443 / \warn{992} / 436 \\
+ & vLLM-Omni 视频流（补丁 V3） & 334 / 344 / 345 & 349 / 384 / 354 & 402 / \warn{735} / 462 \\
+ & vLLM-Omni 聊天接口 & 336 / 329 / 317 & 343 / 454 / 332 & 400 / \warn{941} / 397 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{3pt}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \textbf{立即生效}：27 格换后首答全按新指令格式答（162/162）。不预热：很长新指令首答 Qwen 多约 125--155 ms，BAGEL 多约 540 ms；切回 A 与平时相同。
+  \item \textbf{预热}：Qwen 的 M* 预热、vLLM-Omni 视频流都藏到平时水平；BAGEL 视频流只藏一部分（992 $\to$ 735）：换指令时缓冲无帧，预热要等下一帧（代码推断）。
+\end{itemize}
 \end{frame}
 
 \begin{frame}[t]{Intel Arc Pro B70 XPU：6 种接口切换均生效}

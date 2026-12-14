@@ -15,13 +15,12 @@ A 报最新一帧的颜色，B 报冷暖（warm / cool / neutral），答案能�
 | vLLM-Omni `/v1/video/chat/stream` | 不能：`session.config` 只在开头收一次，中途发报 `Unknown type` | 补丁 V3（15 行）：`session.update` 换 `system_prompt`，清掉旧指令下的问答历史，帧保留，按新指令预热 |
 | 聊天接口 | 客户端每次带指令，换文本即可（对照） | |
 
-## 机器状态：只跑成了 M\* BAGEL
+## 机器状态与补测（2026-12-14）
 
-12-07 起本机 NVIDIA 用户态驱动是 580.196.07、内核模块仍是 580.178.04，NVML 初始化失败（`Driver/library version mismatch`）。
-- NCCL 2.28 初始化必须调 NVML：2 卡最小 all_reduce 也失败 → Qwen3-Omni（两框架都是 TP2）起不来（`run-qms-nccl-fail.log`）。
-- vLLM 靠 NVML 识别 CUDA 平台：识别不出 → `NotImplementedError`（`get_omni_ar_worker_cls`）→ vLLM-Omni 单卡也起不来（`vllm-omni-bagel/server-failed-*`）。
-- M\* 单卡（BAGEL）正常。需要管理员重载 nvidia 内核模块或重启；之后 `PHASES="qms qvo bvo" scripts/run_g6_v2_switch_cuda.sh`。
-- 期间挑卡 / 启动检查改用 CUDA 读显存（`scripts/probes/cuda_used_mib.py`），记录里 `gpu_foreign_procs` 为 None（查不了，不等于没有）。
+12-07 起本机 NVIDIA 用户态驱动与内核模块版本不一致，NVML 初始化失败，NCCL 与 vLLM 平台识别都起不来（`run-qms-nccl-fail.log`、`vllm-omni-bagel/server-failed-*`），当时只跑成了 M\* BAGEL。
+机器重启后（12-14）驱动正常，用 `PHASES="qms qvo bvo" scripts/run_g6_v2_switch_cuda.sh` 补测（GPU 0–3 空闲，4–7 有别人的作业，没有动；`run-retry.log`）。
+补测的 3 段：M\* v2 Qwen3-Omni（3 卡）、vLLM-Omni Qwen3-Omni（2 卡）、vLLM-Omni BAGEL（2 卡）；每格 3 个会话、每会话 2 次换指令；全部 2403 个请求 0 错误；补测期间无他人进程占用所用的卡（`gpu_foreign_procs`）。
+总汇总：`python -m bench.switch_summary results/g6-v2-switch/5880/*/records.jsonl`（`5880/summary.json`，含 M\* BAGEL 两份）。
 
 ## 结果：M\* BAGEL（1 卡，每秒 1 帧、每帧回答一次；每格 3 个会话，每会话 2 次换指令）
 
@@ -60,6 +59,44 @@ C7 收到 `session.update` 且开了 `prewarm` 时，立即发一个 max_tokens=
 - 不是没命中：xlong 每个会话的前缀命中，不预热 59136 token / 21 请求，预热 65408 / 23 请求；多出的 6272 ≈ 换上 B 那次回答从只命中 768 变成 3072，加上换回 A 那次预热命中 A 的 3072。
 - 推论（未测）：换指令离下一帧超过约 830 ms 时能全部藏掉；帧更密时藏得更少。
 - 汇总：`python -m bench.switch_summary results/g6-v2-switch/5880/mstar-bagel-w/records.jsonl`。
+
+## 结果：Qwen3-Omni（RTX 5880，TP2，每秒 2 帧、每次回答 2 帧；每格 3 个会话）
+
+首 token 中位数 ms：稳态 / 换到新指令后第 1 次 / 换回 A 后第 1 次。
+
+| 接口 | short | long（约 800 token） | xlong（约 3100 token） |
+|---|---|---|---|
+| M\* v2 C7，不预热 | 169 / 172 / 172 | 173 / **225** / 168 | 178 / **318** / 172 |
+| M\* v2 C7，预热（`+W`） | 133 / 129 / 134 | 135 / 130 / 134 | 136 / **134** / 129 |
+| M\* v2 聊天接口 | 175 / 179 / 174 | 172 / 223 / 180 | 180 / 303 / 181 |
+| vLLM-Omni realtime | 200 / 204 / 198 | 209 / 247 / 193 | 229 / **385** / 223 |
+| vLLM-Omni 视频流（V3） | 120 / 114 / 118 | 126 / 124 / 125 | 140 / **126** / 141 |
+| vLLM-Omni 聊天接口 | 150 / 154 / 156 | 157 / 190 / 164 | 170 / 321 / 182 |
+
+- 立即生效：18 格（两框架×3 接口×3 种指令）换后首答全部按新指令格式答（6/6，共 108/108）；全部答对 54/57–57/57，错的集中在 short 的冷暖判断。
+- 不预热时换上新的 xlong 指令，首答多 140–155 ms（M\* 318 vs 178，vLLM-Omni realtime 385 vs 229，聊天 303/321 vs 180/170）；long 多约 35–55 ms；short 无差别。换回 A 与稳态相同（A 的 KV 仍在前缀缓存）。
+- M\* 开预热：换指令的代价全部藏掉（xlong 134 ms，等于稳态 136）。推论（未测）：Qwen 每次回答前有 2 帧、回答约 130 ms，换指令到下一次回答的空档比 BAGEL 长，足够预热完 3100 token。
+- vLLM-Omni 视频流（V3）也全部藏掉（xlong 126 vs 稳态 140）：换指令后它按缓冲帧预热；Qwen 每次回答前先到 2 帧，第 1 帧到后即开始预热。机制由代码得出（`_maybe_start_warmup` 需要缓冲里有帧），未单独验证。
+
+## 结果：vLLM-Omni BAGEL（RTX 5880，2 卡，每秒 1 帧、每帧回答一次；每格 3 个会话）
+
+| 接口 | short | long（约 800 token） | xlong（约 3100 token） |
+|---|---|---|---|
+| realtime | 380 / 377 / 377 | 395 / 498 / 397 | 443 / **992** / 436 |
+| 视频流（V3） | 334 / 344 / 345 | 349 / 384 / 354 | 402 / **735** / 462 |
+| 聊天接口 | 336 / 329 / 317 | 343 / 454 / 332 | 400 / **941** / 397 |
+
+- 立即生效：9 格换后首答 6/6 全部跟随新指令（54/54）。全部答对：realtime 57–60/60，聊天 58–60/60，视频流 short 51/60、long 55/60、xlong 59/60（视频流的短指令颜色答对率偏低，与此前未解释的 vLLM-Omni BAGEL 短指令颜色准确率偏低一致，与换指令无关；未追查）。
+- 换上新的 xlong 指令，首答多约 540–550 ms（realtime 992 vs 443，聊天 941 vs 400）；long 多约 100 ms。比 M\* BAGEL（801 vs 356，多约 450）略大。
+- 视频流（V3）xlong 735 vs 402，只多约 330 ms：换指令后缓冲里没有帧（BAGEL 每帧回答一次，上一帧已答），预热要等下一帧到达才开始，所以只藏掉一部分；换回 A 为 462（稳态 402，多约 60 ms，原因未追）。
+- 换回 A：realtime / 聊天与稳态相同。这与 B70 上的"切回 A 不免费"不同：5880 上没有重现。
+
+## 对比：xlong 换上新指令后首答比稳态多多少（ms）
+
+| 模型 | M\* 不预热 | M\* 预热 | vLLM-Omni realtime | vLLM-Omni 视频流（V3） | 聊天 |
+|---|---|---|---|---|---|
+| Qwen3-Omni | +140 | −2 | +156 | −14 | +123（M\*）/ +151（vLLM-Omni） |
+| BAGEL | +445 | +205 | +549 | +333 | +441（M\*）/ +541（vLLM-Omni） |
 
 ## B70 XPU 复测
 
