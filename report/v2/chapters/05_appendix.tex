@@ -1,16 +1,23 @@
 % 附录：全部数据、方法、复现
 \setpart{附录}
 
-\begin{frame}[t]{A1 Qwen3-Omni：全部数据（稳态 / 第一个首 token，ms）}
-\centering\tiny\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{3pt}
-\adjustbox{max width=\linewidth,max totalheight=0.7\textheight}{\tabQwen}
-\takeaway{vLLM-Omni 的数据与 M* 原生的数据是 2026-12-02 下午同机所测（results/g6-instr-once/5880）；M* v2 为同日晚上（results/g6-v2/5880/mstar-v2）。M* 原生的长 / 很长指令会话崩溃，没有行。}
-\end{frame}
-
-\begin{frame}[t]{A2 M* 逐项叠加：全部长度}
-\centering\tiny\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{3pt}
-\adjustbox{max width=\linewidth,max totalheight=0.7\textheight}{\tabAbl}
-\takeaway{a0 只有 C7；a 加 K1；b 加 M1；c 加 M3/M3b/M4；d 再加 C1/C2。都用每步预算 16384。results/g6-v2-ablation/5880。}
+\begin{frame}[t]{A1 Qwen3-Omni 单路：全部指令长度（稳态首 token，ms）}
+\fontsize{6.6}{7.8}\selectfont
+每格：M* 原生 / \textbf{M* 最终} / vLLM-Omni 原生 / \textbf{vLLM-Omni 最终}（“--”= 该状态没有这个接口或做法）\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.4cm} Y Y Y}
+\toprule
+\rowcolor{Mist}
+接口 / 做法 & 短（约 20 token） & 长（约 800 token） & 很长（约 3100 token） \\
+\midrule
+视频流，预热 & -- / \gfMsFinVwsWShort / \gfVoNatVwsShort / \gfVoFinVwsWShort & -- / \gfMsFinVwsWLong / \gfVoNatVwsLong / \gfVoFinVwsWLong & -- / \gfMsFinVwsWXlong / \gfVoNatVwsXlong / \gfVoFinVwsWXlong \\
+视频流，不预热 & -- / \gfMsFinVwsShort / -- / \gfVoFinVwsShort & -- / \gfMsFinVwsLong / -- / \gfVoFinVwsLong & -- / \gfMsFinVwsXlong / -- / \gfVoFinVwsXlong \\
+realtime，预热 & -- / \gfMsFinRtWShort / -- / \gfVoFinRtWShort & -- / \gfMsFinRtWLong / -- / \gfVoFinRtWLong & -- / \gfMsFinRtWXlong / -- / \gfVoFinRtWXlong \\
+realtime，不预热 & -- / \gfMsFinRtShort / \gfVoNatRtShort / \gfVoFinRtShort & -- / \gfMsFinRtLong / \gfVoNatRtLong / \gfVoFinRtLong & -- / \gfMsFinRtXlong / \gfVoNatRtXlong / \gfVoFinRtXlong \\
+聊天接口 & \gfMsNatChatShort / \gfMsFinChatShort / \gfVoNatChatShort / \gfVoFinChatShort & \gfMsNatChatLong / \gfMsFinChatLong / \gfVoNatChatLong / \gfVoFinChatLong & \gfMsNatChatXlong / \gfMsFinChatXlong / \gfVoNatChatXlong / \gfVoFinChatXlong \\
+\bottomrule
+\end{tabularx}
+\takeaway{2026-12-17 重测，results/g6-final/5880/*/records.jsonl；每格 2--3 个会话 × 20 次回答，全部答对。vLLM-Omni 原生“视频流，预热”一格是它自带的预热。}
 \end{frame}
 
 \begin{frame}[t]{A3 BAGEL：全部数据}
@@ -22,9 +29,9 @@
 \begin{frame}[t]{A4 测量方法与复现}
 \scriptsize
 \begin{itemize}\setlength\itemsep{2pt}
-  \item 客户端 \code{bench/instr\_once.py}：帧按到达时刻发；首 token 从凑满一轮的那一帧（或触发消息）发出算起；稳态 = 除第一次外的中位数；每格 3 个会话。会话前后取 \code{/metrics} 求前缀命中。正确 = 回答含最新一帧的颜色。
-  \item 负载：640x480 JPEG；Qwen3-Omni 每秒 2 帧、每次 2 帧；BAGEL 每秒 1 帧、每次 1 帧（M* 另测每次 2 帧）。max\_tokens 8，temperature 0。所有记录里“卡上有他人进程”为空。
-  \item 机器：RTX 5880 Ada 48 GB。M* v0.3.0（d9fd26d7）+ v2 补丁；vLLM-Omni v0.34.0。
+  \item 客户端 \code{bench/instr\_once.py}：帧按到达时刻发；第一次提问在第 2 帧到达时（0.5 s），之后每秒一次，每次正好 2 帧；首 token 从提问发出算起；稳态 = 去掉每会话第一次后的中位数。正确 = 回答含最新一帧的颜色。
+  \item 负载：640x480 JPEG；max\_tokens 8，temperature 0。所有记录里“卡上有他人进程”为空。nsys：2026.6.1 版（PATH 上的 2022.4 版读不了当前驱动的跟踪）。
+  \item 机器：RTX 5880 Ada 48 GB。M* v0.3.0（d9fd26d7）原生 / 最终版；vLLM-Omni v0.34.0 原生 / 最终版。
 \end{itemize}
 \vspace{2pt}
 \begin{tabularx}{\textwidth}{>{\ttfamily\scriptsize}p{6.6cm} Y}
@@ -32,15 +39,13 @@
 \rowcolor{Mist}
 \normalfont 命令 & 内容 \\
 \midrule
-scripts/run\_g6\_instr\_once\_cuda.sh & vLLM-Omni 各接口（\code{PHASES=vo}） \\
-scripts/run\_g6\_v2\_final\_cuda.sh & M* v2（干净检出 + v2 补丁） \\
-scripts/run\_g6\_v2\_ablation\_cuda.sh & M* 逐项叠加 \\
-scripts/run\_g6\_v2\_bagel\_cuda.sh & BAGEL 两框架（每帧回答一次） \\
-scripts/run\_g6\_v2\_bagel2\_cuda.sh & BAGEL 一次 2 帧（vLLM-Omni 补丁 V2）与两图探针 \\
-scripts/run\_g6\_crash\_probe\_cuda.sh & 崩溃条件 \\
-scripts/run\_g6\_step\_cost\_tuned\_cuda.sh & 单步 prefill 时延 \\
-python -m bench.instr\_once\_summary ... -{}-json & 汇总；图表 report/v2/figs/g6v2\_figs.py \\
+scripts/run\_g6\_final\_cuda.sh & 单路：STATE=ms-native / ms-native-prefix / ms-final / vo-native / vo-final \\
+scripts/run\_g6\_final\_multi\_cuda.sh & 3 路同时 \\
+scripts/run\_g6\_final\_switch\_cuda.sh & 中途换指令 \\
+scripts/run\_g6\_nsys\_cuda.sh & nsys 一次回答的时间线 \\
+python report/v2/deep/build.py & 详细报告（HTML）与本汇报的数字宏 \\
+scripts/run\_g6\_v2\_bagel\_cuda.sh 等 & BAGEL（12-07 数据，见 docs/v2/DESIGN\_round1-2.md） \\
 \bottomrule
 \end{tabularx}
-\takeaway{设计与细节：docs/v2/DESIGN.md、results/g6-v2/NOTES.md、patches/v2/README.md。v1 全部归档在 docs/v1、patches/v1、report/v1。}
+\takeaway{设计：docs/v2/DESIGN.md；补丁：patches/g6final/（README 里有改动清单和旧编号对照）；详细报告 report/v2/deep/g6\_deep\_dive.html。}
 \end{frame}

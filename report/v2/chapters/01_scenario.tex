@@ -12,7 +12,7 @@
 vLLM-Omni \newline \code{/v1/realtime} & 存进会话，只发一次 & 客户端发 \code{response.create}（不带文本） & 回答后客户端删掉用过的帧 & \hl{原生} \\
 vLLM-Omni \newline \code{/v1/video/chat/stream} & \code{system\_prompt}，只发一次 & 客户端发 \code{video.query}（空文本） & 缓冲只留 2 帧；帧到即预热 & \hl{原生} \\
 M*（上游） & \multicolumn{3}{l}{没有视频会话接口（realtime 只接音频）；只能每次重发指令} & \warn{不支持} \\
-M* + v2 补丁 \newline \code{/v1/video/stream} & 只发一次 & \textbf{服务端每 2 帧自动回答} & 回答后清空；可选预热 & 补丁 C7 \\
+M* 最终版 \newline \code{/v1/video/chat/stream} \newline \code{/v1/realtime?duplex=0} & 与 vLLM-Omni 两个接口的消息完全相同 & 同左 & 视频流回答后取走帧；realtime 客户端删；可预热 & 补丁 \\
 \bottomrule
 \end{tabularx}
 \vspace{5pt}
@@ -29,5 +29,5 @@ M* + v2 补丁 \newline \code{/v1/video/stream} & 只发一次 & \textbf{服务�
 \end{nbox}
 \end{column}
 \end{columns}
-\takeaway{测法：640x480，每秒 2 帧、每秒换一种颜色，问最新一帧的颜色；20 秒约 20 次回答；指令 20 / 800 / 3100 token。}
+\takeaway{测法：640x480，每秒 2 帧、每秒换颜色，问最新一帧的颜色；第一次提问在第 2 帧到达时（0.5 s），之后每秒一次、每次 2 帧；指令 20 / 800 / 3100 token。}
 \end{frame}

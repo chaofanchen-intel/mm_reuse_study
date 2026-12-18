@@ -1,0 +1,22 @@
+# 原生：上游 external/mstar-v2/configs/qwen3omni_thinker_tp2.yaml（TP2 下前缀缓存默认关闭），只加 max_num_pages: 1024。
+# 原因：上游默认 Thinker KV 2048 页（每卡 12 GiB），在 48 GB 的 RTX 5880 上 rank 0 还放视觉编码器，启动预热分配 16384 token 的缓冲时显存不够
+# （2026-12-17 三次启动均 OOM，日志 results/g6-final/5880/ms-native/server-failed-*）。1024 页（6 GiB）与“原生 + 前缀缓存”相同。
+model: "qwen3_omni"
+max_seq_len: 32768
+node_groups:
+  - node_names: [Thinker]
+    ranks: [0, 1]
+    tp_size: 2
+  
+  - node_names: [audio_encoder, vision_encoder]
+    ranks: [0]
+
+  - node_names: [Talker]
+    ranks: [2]
+  
+  - node_names: [Code2Wav]
+    ranks: [2]
+
+resources:
+  thinker_kv:
+    max_num_pages: 1024

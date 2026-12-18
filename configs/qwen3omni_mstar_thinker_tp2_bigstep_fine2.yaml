@@ -1,0 +1,29 @@
+# 本研究用（G6 v2，2026-12-16）：同 qwen3omni_mstar_thinker_tp2_bigstep.yaml，只在本场景实际出现的步长附近加几个捕获档位。
+# 第一版（_finebk，1024 以内每 64 一档）档位太多：rank 0 显存只够捕获 33/224 个 Thinker 档，≥256 token 的步全部 eager，
+# 测到的是"捕获+补齐 vs 不捕获不补齐"。这一版每种只多 5 个档（320/384/640/704/768），让捕获能装下，单独看补齐的代价。
+# 本场景的步长：预热后 1 帧 ≈ 312 token；不预热 2 帧 ≈ 643–696；视觉编码 1 帧 1200 patch、2 帧 2400 patch。
+model: "qwen3_omni"
+max_seq_len: 32768
+node_groups:
+  - node_names: [Thinker]
+    ranks: [0, 1]
+    tp_size: 2
+  - node_names: [audio_encoder, vision_encoder]
+    ranks: [0]
+  - node_names: [Talker]
+    ranks: [2]
+  - node_names: [Code2Wav]
+    ranks: [2]
+max_batch_tokens:
+  Thinker:
+    thinker_mixed: 16384
+resources:
+  thinker_kv:
+    prefix_cache_tp: true
+    max_num_pages: 1024
+prefill_token_buckets:
+  Thinker:
+    prefill_vision: [128, 256, 320, 384, 512, 640, 704, 768, 1024, 2048, 4096, 8192, 16384]
+    prefill_text: [128, 256, 320, 384, 512, 640, 704, 768, 1024, 2048]
+  vision_encoder:
+    vision_block_loop: [256, 512, 1024, 1280, 2048, 2560, 4096, 8192]

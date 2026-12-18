@@ -1,48 +1,93 @@
-% Qwen3-Omni：M* 要哪些改动（逐项叠加）
-\setpart{M* 的 v2 补丁}
+% Qwen3-Omni 第三轮（2026-12-17 重测）：两边只分“原生”和“最终版”。数字宏来自 chapters/g6final_numbers.tex（report/v2/deep/build.py 生成）。
+\setpart{Qwen3-Omni：原生与最终版}
 
-\begin{frame}[t]{M* 需要哪些改动：逐项叠加（约 3100 token 指令）}
-\begin{columns}[T,totalwidth=\textwidth]
-\begin{column}{0.56\textwidth}
-{\scriptsize\bfseries 稳态首 token（ms），每组：不预热 / 预热}\par\vspace{1pt}
-\resizebox{\linewidth}{!}{\ablXlong}
-\par\vspace{1pt}{\tiny\color{Muted}参照 \ablRefXlong}
-\end{column}
-\begin{column}{0.42\textwidth}
-\scriptsize
-\begin{itemize}\setlength\itemsep{2pt}
-  \item \textbf{C7}：会话接口。每步预算改成 16384 后不再崩，但慢（298 / 251）。
-  \item \textbf{+K1}：5880 的 MoE 核调优表。\hl{$-$45 / $-$25 ms}。
-  \item \textbf{+M1}：编码结果缓存，预热时编过的帧回答时不再编。预热 \hl{$-$27 ms}。
-  \item \textbf{+M3/M3b/M4}：两帧一次编码、预处理缓存、少搬数据。\hl{$-$74 / $-$61 ms}。
-  \item \textbf{+C1/C2}（v1 的跳过编码、提前编码）：\warn{没有收益}，不预热反而慢 17 ms，\textbf{不放进 v2}。
-  \item \textbf{v2 补丁}：上游 v0.3.0 干净检出 + v2 补丁重测，与叠加到 M3/M4 的结果一致（178 / 137）。
-\end{itemize}
-\end{column}
-\end{columns}
-\takeaway{v2 补丁 = M0 + M1 + M3 + M3b + M4 + C7 + K1，另加配置“每步预算 16384”。全部长度的数据见附录。}
-\end{frame}
-
-\begin{frame}[t]{v2 补丁清单（patches/v2/）}
-\scriptsize
-\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{>{\bfseries}p{1.0cm} Y p{1.3cm} p{4.6cm}}
+\begin{frame}[t]{两边的原生状态，最终版改了什么}
+\fontsize{6.6}{7.8}\selectfont
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.3cm} Y Y}
 \toprule
 \rowcolor{Mist}
-编号 & 做什么 & 改动行 & 开关 \\
+ & \textcolor{Teal}{M*}（v0.3.0，3 卡） & \textcolor{Orange}{vLLM-Omni}（v0.34.0，2 卡） \\
 \midrule
-M0 & Talker 不建 CUDA 图（5880 上不开则启动失败，与复用无关） & 10 & \code{MSTAR\_SPEECH\_NODES\_EAGER=1} \\
-M1 & 视觉编码结果缓存（按图像内容） & 226 & \code{--encoder-cache-mb 2048} \\
-M3 & 相邻的图合成一次编码、一次 prefill & 107 & \code{MSTAR\_GROUP\_IMAGES=16} \\
-M3b & 图像预处理缓存 & 78 & \code{MSTAR\_PREPROCESS\_CACHE\_MB=4096} \\
-M4 & 图像键随图发送、bf16 像素、不存解码图 & 111 & \code{MSTAR\_MEDIA\_KEYS=1} \\
-C7 & 会话接口 \code{/v1/video/stream}：指令只发一次、服务端每 N 帧自动回答、可选预热 & 199 & 路由总在 \\
-K1 & RTX 5880 的 MoE 核调优表（上游只有 H100 / H200 / B300 / GB200） & 40 & 按 GPU 名自动读取 \\
-配置 & Thinker 每步预算 16384（上游默认 1024 会崩，见第 4 部分） & -- & \code{configs/...\_tp2\_bigstep.yaml} \\
+原生：接口 & \warn{只有聊天接口}（realtime 只收音频，没有视频会话），每次重发指令 & 视频流、realtime、聊天都有 \\
+原生：缓存 & TP2 下前缀缓存默认关；打开后长指令\warn{服务崩溃} & 前缀缓存默认开；视频流自带预热，但只省较早那帧的解码，省不下它的计算 \\
+原生：其他 & 没有 RTX 5880 的 MoE 表；CUDA 图档位只有 2 的幂；编码器与 Thinker 同卡 & realtime 每次回答把提示渲染两遍；没有 RTX 5880 的 MoE 表 \\
+\midrule
+最终版改动 & 新增视频流接口（与 vLLM-Omni 同协议）和半双工 realtime，都可预热；修好 TP2 前缀缓存的崩溃并打开；较早那帧到达时就解码、编码、算进缓存；指令分词缓存；编码器放第 3 卡；档位贴近本场景的步长；补 MoE 表 & 视频流回答后取走帧（预热才能命中）；realtime 只渲染一遍、可预热；补 MoE 表 \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+
+试过、没采用：换更快的卡间 allreduce（FlashInfer 不支持这张卡；另一种实现在 CUDA 图里没生效）；vLLM-Omni 编码器单独放卡（部署配置不接受）。
+\takeaway{每边一个补丁文件：patches/g6final/；开关不打开时等于上游。原生 M* 另需两处最小改动才能在 48 GB 卡上启动（Talker 不建 CUDA 图、KV 池 1024 页）。}
+\end{frame}
+
+\begin{frame}[t]{单路：同一接口、同一客户端（很长指令，稳态首 token，ms）}
+\fontsize{7}{8.4}\selectfont
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} Y Y Y Y}
+\toprule
+\rowcolor{Mist}
+接口 / 做法 & M* 原生 & \textcolor{Teal}{M* 最终} & vLLM-Omni 原生 & \textcolor{Orange}{vLLM-Omni 最终} \\
+\midrule
+视频流，预热 & 无此接口 & \textbf{\gfMsFinVwsWXlong} & \gfVoNatVwsXlong\textsuperscript{*} & \textbf{\gfVoFinVwsWXlong} \\
+视频流，不预热 & 无此接口 & \gfMsFinVwsXlong & -- & \gfVoFinVwsXlong \\
+realtime，预热 & 无此接口 & \textbf{\gfMsFinRtWXlong} & 无预热 & \textbf{\gfVoFinRtWXlong} \\
+realtime，不预热 & 无此接口 & \gfMsFinRtXlong & \gfVoNatRtXlong & \gfVoFinRtXlong \\
+聊天接口 & \gfMsNatChatXlong & \gfMsFinChatXlong & \gfVoNatChatXlong & \gfVoFinChatXlong \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item 两边最终版：\hl{realtime 和聊天 M* 快}，视频流预热 vLLM-Omni 快几毫秒、不预热持平。
+  \item M* 原生只有聊天接口、没有前缀缓存，指令每次重算（短 / 长 / 很长：\gfMsNatChatShort{} / \gfMsNatChatLong{} / \gfMsNatChatXlong{} ms）。
+  \item \textsuperscript{*}vLLM-Omni 原生视频流的预热总开着，但只省较早那帧的解码和处理。
+\end{itemize}
+\takeaway{RTX 5880；M* 3 卡、vLLM-Omni 2 卡；每格 2--3 个会话、每会话 20 次回答，全部答对。短 / 长指令见附录。}
+\end{frame}
+
+\begin{frame}[t]{为什么预热只省约 40 ms：一次回答的时间构成}
+\fontsize{6.6}{7.8}\selectfont
+首 token 不是“每帧 40 ms × 帧数”，而是\textbf{固定部分 + 每帧部分}。M*：不预热（现算 2 帧）\gfMsFinVwsXlong{}、预热（现算 1 帧）\gfMsFinVwsWXlong{} ms → 每帧约 40、固定约 84 ms。
+\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} p{1.3cm} p{1.3cm} p{1.5cm} Y}
+\toprule
+\rowcolor{Mist}
+段（nsys，ms） & M* 预热 & M* 不预热 & vLLM 预热 & 跟帧数的关系 \\
+\midrule
+提问 → GPU 开始 & \gfPhMsWFront & \gfPhMsNFront & \gfPhVoWFront & 接请求、解码新帧、拼提示、调度；大部分与帧数无关 \\
+视觉编码 & \gfPhMsWEnc & \gfPhMsNEnc & \gfPhVoWEnc & 按帧算 \\
+编码完 → Thinker & \gfPhMsWGap & \gfPhMsNGap & \gfPhVoWGap & 每次都要（M* 两个节点之间的交接） \\
+Thinker：MoE & \gfPhMsWMoe & \gfPhMsNMoe & \gfPhVoWMoe & \textbf{几乎固定}：每次要把全部专家权重读一遍 \\
+Thinker：两卡 allreduce & \gfPhMsWAr & \gfPhMsNAr & \gfPhVoWAr & 按 token 数 \\
+\textbf{首 token} & \textbf{\gfPhMsWTtft} & \textbf{\gfPhMsNTtft} & \textbf{\gfPhVoWTtft} & \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+
+\textbf{MoE 为什么固定约 30 ms}：Thinker 48 层 × 128 个专家 × 3 个 2048×768 矩阵 ≈ 290 亿参数，每卡约 29 GB；一步有几百个 token 时全部专家都会被用到，权重要整个读一遍；显存带宽 960 GB/s → 约 30 ms。算 1 帧还是 2 帧都一样，任何框架在这张卡上都省不掉。
+\takeaway{很长指令、视频流，各 9 次回答的中位数；nsys 2026.6.1 逐核计时，与客户端提问时刻对齐。}
+\end{frame}
+
+\begin{frame}[t]{M* 的优势：多路摄像头（3 路同时，很长指令，ms）}
+\fontsize{7}{8.4}\selectfont
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} Y Y Y}
+\toprule
+\rowcolor{Mist}
+接口 & \textcolor{Teal}{M* 最终（编码器在第 3 卡）} & M* 最终，编码器与 Thinker 同卡 & \textcolor{Orange}{vLLM-Omni 最终} \\
+\midrule
+视频流，预热 & \textbf{\gfMultiMsFinVwsW} & \gfMultiMsSameVwsW & \gfMultiVoFinVwsW \\
+realtime，预热 & \textbf{\gfMultiMsFinRtW} & \gfMultiMsSameRtW & \gfMultiVoFinRtW \\
+聊天接口 & \textbf{\gfMultiMsFinChat} & \gfMultiMsSameChat & \gfMultiVoFinChat \\
 \bottomrule
 \end{tabularx}
 \vspace{4pt}
-
-不在 v2：C1 / C2（本场景无收益）；C4 / C6（客户端整包重发的场景用的）。vLLM-Omni 不需要补丁。
-\takeaway{合并补丁 \code{patches/v2/mstar-v0.3.0-v2.patch}；生成脚本 \code{scripts/patches/v2/make\_mstar\_v2.py}。}
+\begin{itemize}\setlength\itemsep{2pt}
+  \item 多路时 \hl{M* 每次回答快 40--103 ms}。其中 27--59 ms 来自放置：编码器是单独的节点，放到第 3 张卡后，一路编码时别的路的 Thinker 可以同时算（推断，来自只改放置的对照）；编码器同卡时 M* 也快 13--55 ms。
+  \item 第 3 张卡是 M* 上游部署本来就占着的（给语音部分），只出文字时空着。vLLM-Omni 的部署不能把编码器单独放卡，第 3 张卡对它没用。
+  \item 单路时这样放没有好处：一条串行的链，挪开编码器反而多一次交接（约 18 ms）。
+\end{itemize}
+\takeaway{3 个客户端同时连同一服务，每路都和单路相同；每格 3 轮 × 3 路 × 20 次回答，全部答对。M* 3 卡、vLLM-Omni 2 卡。}
 \end{frame}

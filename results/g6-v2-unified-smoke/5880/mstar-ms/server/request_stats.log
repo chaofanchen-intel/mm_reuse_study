@@ -1,0 +1,2623 @@
+============================================================
+ Request profile: vidturn-19dfd9d59bd74465affc651366dfb98c
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.9 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                      117.2 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → first chunk              391.4 ms
+   first chunk → conductor done                  6.8 ms
+   conductor done → last chunk                   0.6 ms
+   last chunk → finish                           0.9 ms
+   total                                       517.5 ms
+   worker span (same-host clocks)              312.1 ms
+   last chunk after last output read             8.9 ms
+   output postprocess (sum)                      1.3 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          87.9 (   87.9)      85.8 (   85.8)      1.56 (   1.56)      0.51 (   0.51)
+     thinker_text_decode n=1         7.64 (   7.64)      6.59 (   6.59)      0.82 (   0.82)      0.24 (   0.24)
+   vision_encoder
+     prefill_vision     n=1         188.9 (  188.9)     173.2 (  173.2)      7.21 (   7.21)      8.50 (   8.50)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      15.1 ms  (x1)
+       image_keys                   32 B      15.1 ms  (x1)
+       pixel_values              7.0 MiB      15.1 ms  (x1)
+       text_inputs                 392 B      15.1 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      37.1 ms  (x1)
+       text_inputs                 392 B      37.1 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.52 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      10.0 ms  (x3)
+       vision_embeds             2.3 MiB      10.0 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.01 ms  (x1)
+       image_keys.0                 32 B      0.03 ms  (x1)
+       pixel_values.0            7.0 MiB      3.05 ms  (x1)
+       text_inputs.0               392 B      0.23 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      0.91 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.31 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-cf8e888eaf92490c84ae5c5bd99992f1
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.7 KiB
+ Outputs:
+   text         x2           3 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       17.0 ms
+   preprocess done → conductor ingest            0.2 ms
+   conductor ingest → first chunk              208.1 ms
+   first chunk → last chunk                     11.2 ms
+   last chunk → conductor done                   0.5 ms
+   conductor done → finish                       0.4 ms
+   total                                       237.4 ms
+   worker span (same-host clocks)              214.2 ms
+   last chunk after last output read            11.3 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          89.1 (   89.1)      85.9 (   85.9)      1.53 (   1.53)      1.66 (   1.66)
+     thinker_text_decode n=1         7.57 (   7.57)      6.16 (   6.16)      0.87 (   0.87)      0.54 (   0.54)
+   vision_encoder
+     prefill_vision     n=1         110.5 (  110.5)      99.8 (   99.8)      8.55 (   8.55)      2.22 (   2.22)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.06 ms  (x1)
+       image_keys                   32 B      0.06 ms  (x1)
+       pixel_values              7.0 MiB      0.06 ms  (x1)
+       text_inputs                 392 B      0.06 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.22 ms  (x1)
+       text_inputs                 392 B      0.22 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.09 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.14 ms  (x3)
+       vision_embeds             2.3 MiB      0.14 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.04 ms  (x1)
+       image_keys.0                 32 B      0.06 ms  (x1)
+       pixel_values.0            7.0 MiB      1.79 ms  (x1)
+       text_inputs.0               392 B      0.23 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      0.93 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.30 ms  (x1)
+     worker_1
+       new_token                     8 B      0.19 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-9f82e855cb48440c8fe05c7eb1100c2b
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.9 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       16.0 ms
+   preprocess done → conductor ingest            0.2 ms
+   conductor ingest → first chunk              156.9 ms
+   first chunk → conductor done                  9.0 ms
+   conductor done → last chunk                   0.3 ms
+   last chunk → finish                           0.5 ms
+   total                                       183.0 ms
+   worker span (same-host clocks)              155.2 ms
+   last chunk after last output read             9.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          86.3 (   86.3)      83.1 (   83.1)      2.69 (   2.69)      0.47 (   0.47)
+     thinker_text_decode n=1         8.60 (   8.60)      6.24 (   6.24)      2.12 (   2.12)      0.23 (   0.23)
+   vision_encoder
+     prefill_vision     n=1          52.0 (   52.0)      48.9 (   48.9)      0.89 (   0.89)      2.25 (   2.25)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.15 ms  (x1)
+       image_keys                   32 B      0.15 ms  (x1)
+       pixel_values              7.0 MiB      0.15 ms  (x1)
+       text_inputs                 392 B      0.15 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.30 ms  (x1)
+       text_inputs                 392 B      0.30 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.28 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.30 ms  (x3)
+       vision_embeds             2.3 MiB      0.30 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.01 ms  (x1)
+       image_keys.0                 32 B      0.02 ms  (x1)
+       pixel_values.0            7.0 MiB      0.77 ms  (x1)
+       text_inputs.0               392 B      0.10 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      0.96 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.32 ms  (x1)
+     worker_1
+       new_token                     8 B      0.07 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-e791e3ffe73b4783abce33bfb685a910
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     146.0 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       17.3 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              198.6 ms
+   first chunk → last chunk                     10.0 ms
+   last chunk → conductor done                   0.8 ms
+   conductor done → finish                       0.7 ms
+   total                                       227.8 ms
+   worker span (same-host clocks)              198.3 ms
+   last chunk after last output read            10.2 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          85.0 (   85.0)      82.9 (   82.9)      1.59 (   1.59)      0.51 (   0.51)
+     thinker_text_decode n=1         7.75 (   7.75)      6.07 (   6.07)      0.92 (   0.92)      0.76 (   0.76)
+   vision_encoder
+     prefill_vision     n=1          93.5 (   93.5)      90.1 (   90.1)      0.83 (   0.83)      2.53 (   2.53)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.13 ms  (x1)
+       image_keys                   32 B      0.13 ms  (x1)
+       pixel_values              7.0 MiB      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.29 ms  (x1)
+       text_inputs                 392 B      0.29 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.11 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.37 ms  (x3)
+       vision_embeds             2.3 MiB      0.37 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.01 ms  (x1)
+       image_keys.0                 32 B      0.03 ms  (x1)
+       pixel_values.0            7.0 MiB      1.07 ms  (x1)
+       text_inputs.0               392 B      0.09 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.18 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.37 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-6260c9dfefc44baf80cab726dd041eee
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      73.0 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       19.4 ms
+   preprocess done → conductor ingest            0.4 ms
+   conductor ingest → first chunk              127.5 ms
+   first chunk → conductor done                 11.2 ms
+   conductor done → last chunk                   0.7 ms
+   last chunk → finish                           0.6 ms
+   total                                       159.9 ms
+   worker span (same-host clocks)              130.5 ms
+   last chunk after last output read            12.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          70.0 (   70.0)      67.8 (   67.8)      1.65 (   1.65)      0.53 (   0.53)
+     thinker_text_decode n=1         9.43 (   9.43)      8.01 (   8.01)      0.93 (   0.93)      0.49 (   0.49)
+   vision_encoder
+     prefill_vision     n=1          43.0 (   43.0)      30.8 (   30.8)      0.22 (   0.22)      12.0 (   12.0)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.15 ms  (x1)
+       image_keys                   16 B      0.15 ms  (x1)
+       pixel_values              3.5 MiB      0.15 ms  (x1)
+       text_inputs                 392 B      0.15 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.15 ms  (x1)
+       text_inputs                 392 B      0.15 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.22 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.81 ms  (x3)
+       vision_embeds             1.2 MiB      0.81 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.02 ms  (x1)
+       image_keys.0                 16 B      0.04 ms  (x1)
+       pixel_values.0            3.5 MiB      0.49 ms  (x1)
+       text_inputs.0               392 B      0.13 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      0.53 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             1.2 MiB      0.22 ms  (x1)
+     worker_1
+       new_token                     8 B      0.07 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-d7c50c0f64294167b3aa158fc41610d4
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.9 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       20.0 ms
+   preprocess done → conductor ingest            0.2 ms
+   conductor ingest → first chunk              117.1 ms
+   first chunk → conductor done                  8.5 ms
+   conductor done → last chunk                   0.6 ms
+   last chunk → finish                           0.6 ms
+   total                                       147.0 ms
+   worker span (same-host clocks)              117.4 ms
+   last chunk after last output read             9.4 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          64.8 (   64.8)      62.7 (   62.7)      1.43 (   1.43)      0.73 (   0.73)
+     thinker_text_decode n=1         8.47 (   8.47)      7.18 (   7.18)      0.98 (   0.98)      0.31 (   0.31)
+   vision_encoder
+     prefill_vision     n=1          35.7 (   35.7)      31.3 (   31.3)      0.30 (   0.30)      4.03 (   4.03)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.12 ms  (x1)
+       image_keys                   32 B      0.12 ms  (x1)
+       pixel_values              7.0 MiB      0.12 ms  (x1)
+       text_inputs                 392 B      0.12 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.28 ms  (x1)
+       text_inputs                 392 B      0.28 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.37 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.12 ms  (x3)
+       vision_embeds             2.3 MiB      0.12 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.02 ms  (x1)
+       image_keys.0                 32 B      0.04 ms  (x1)
+       pixel_values.0            7.0 MiB      1.22 ms  (x1)
+       text_inputs.0               392 B      0.14 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.92 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.62 ms  (x1)
+     worker_1
+       new_token                     8 B      0.09 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-78f069e8f0bb423cb1750450c1cb2238
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.8 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.7 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              135.1 ms
+   first chunk → conductor done                  9.5 ms
+   conductor done → last chunk                   0.0 ms
+   last chunk → finish                           0.6 ms
+   total                                       156.1 ms
+   worker span (same-host clocks)              133.1 ms
+   last chunk after last output read             9.6 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          86.3 (   86.3)      84.5 (   84.5)      1.34 (   1.34)      0.50 (   0.50)
+     thinker_text_decode n=1         7.70 (   7.70)      6.18 (   6.18)      1.24 (   1.24)      0.28 (   0.28)
+   vision_encoder
+     prefill_vision     n=1          33.2 (   33.2)      30.4 (   30.4)      0.36 (   0.36)      2.36 (   2.36)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.06 ms  (x1)
+       image_keys                   32 B      0.06 ms  (x1)
+       pixel_values              7.0 MiB      0.06 ms  (x1)
+       text_inputs                 392 B      0.06 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.27 ms  (x1)
+       text_inputs                 392 B      0.27 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.09 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.21 ms  (x3)
+       vision_embeds             2.3 MiB      0.21 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.01 ms  (x1)
+       image_keys.0                 32 B      0.03 ms  (x1)
+       pixel_values.0            7.0 MiB      1.32 ms  (x1)
+       text_inputs.0               392 B      0.14 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.04 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.36 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-91ed4b3114c94e35ba322b5d348a16fd
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.8 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.0 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              109.1 ms
+   first chunk → last chunk                      9.4 ms
+   last chunk → conductor done                   0.3 ms
+   conductor done → finish                       0.7 ms
+   total                                       129.8 ms
+   worker span (same-host clocks)              112.2 ms
+   last chunk after last output read             9.5 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          62.5 (   62.5)      60.7 (   60.7)      1.43 (   1.43)      0.39 (   0.39)
+     thinker_text_decode n=1         7.57 (   7.57)      6.66 (   6.66)      0.68 (   0.68)      0.23 (   0.23)
+   vision_encoder
+     prefill_vision     n=1          33.5 (   33.5)      30.3 (   30.3)      0.36 (   0.36)      2.77 (   2.77)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.06 ms  (x1)
+       image_keys                   16 B      0.06 ms  (x1)
+       pixel_values              3.5 MiB      0.06 ms  (x1)
+       text_inputs                 392 B      0.06 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.09 ms  (x1)
+       text_inputs                 392 B      0.09 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.13 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.17 ms  (x3)
+       vision_embeds             1.2 MiB      0.17 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.01 ms  (x1)
+       image_keys.0                 16 B      0.02 ms  (x1)
+       pixel_values.0            3.5 MiB      0.64 ms  (x1)
+       text_inputs.0               392 B      0.13 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      1.00 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             1.2 MiB      0.36 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-88289bcc92814e41b75a429ba8daae99
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.7 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       15.5 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              118.8 ms
+   first chunk → conductor done                  9.8 ms
+   conductor done → last chunk                   0.6 ms
+   last chunk → finish                           0.5 ms
+   total                                       145.5 ms
+   worker span (same-host clocks)              115.6 ms
+   last chunk after last output read            10.6 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.7 (   63.7)      61.2 (   61.2)      1.84 (   1.84)      0.66 (   0.66)
+     thinker_text_decode n=1         8.53 (   8.53)      7.35 (   7.35)      0.87 (   0.87)      0.31 (   0.31)
+   vision_encoder
+     prefill_vision     n=1          34.5 (   34.5)      30.6 (   30.6)      0.35 (   0.35)      3.57 (   3.57)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.16 ms  (x1)
+       image_keys                   32 B      0.16 ms  (x1)
+       pixel_values              7.0 MiB      0.16 ms  (x1)
+       text_inputs                 392 B      0.16 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.37 ms  (x1)
+       text_inputs                 392 B      0.37 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.10 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.12 ms  (x3)
+       vision_embeds             2.3 MiB      0.12 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.01 ms  (x1)
+       image_keys.0                 32 B      0.02 ms  (x1)
+       pixel_values.0            7.0 MiB      1.03 ms  (x1)
+       text_inputs.0               392 B      0.07 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.84 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.52 ms  (x1)
+     worker_1
+       new_token                     8 B      0.07 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-8458646bcb834517954784d09e2327c6
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.8 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       21.8 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              105.0 ms
+   first chunk → last chunk                     12.4 ms
+   last chunk → conductor done                   0.3 ms
+   conductor done → finish                       0.9 ms
+   total                                       140.8 ms
+   worker span (same-host clocks)              110.7 ms
+   last chunk after last output read            12.6 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.5 (   63.5)      60.8 (   60.8)      1.57 (   1.57)      1.13 (   1.13)
+     thinker_text_decode n=1         8.61 (   8.61)      6.26 (   6.26)      1.98 (   1.98)      0.38 (   0.38)
+   vision_encoder
+     prefill_vision     n=1          31.0 (   31.0)      29.0 (   29.0)      0.36 (   0.36)      1.59 (   1.59)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.06 ms  (x1)
+       image_keys                   16 B      0.06 ms  (x1)
+       pixel_values              3.5 MiB      0.06 ms  (x1)
+       text_inputs                 392 B      0.06 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.25 ms  (x1)
+       text_inputs                 392 B      0.25 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.10 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.17 ms  (x3)
+       vision_embeds             1.2 MiB      0.17 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.01 ms  (x1)
+       image_keys.0                 16 B      0.02 ms  (x1)
+       pixel_values.0            3.5 MiB      0.39 ms  (x1)
+       text_inputs.0               392 B      0.07 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      0.59 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             1.2 MiB      0.22 ms  (x1)
+     worker_1
+       new_token                     8 B      0.08 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-e47a95bbb41a4705ac134246f751f852
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.6 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       25.0 ms
+   preprocess done → conductor ingest            0.7 ms
+   conductor ingest → first chunk              118.0 ms
+   first chunk → last chunk                     10.4 ms
+   last chunk → conductor done                   0.2 ms
+   conductor done → finish                       0.7 ms
+   total                                       155.1 ms
+   worker span (same-host clocks)              118.8 ms
+   last chunk after last output read            10.5 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          64.5 (   64.5)      61.7 (   61.7)      2.35 (   2.35)      0.43 (   0.43)
+     thinker_text_decode n=1         8.00 (   8.00)      6.23 (   6.23)      1.31 (   1.31)      0.46 (   0.46)
+   vision_encoder
+     prefill_vision     n=1          35.5 (   35.5)      30.5 (   30.5)      0.36 (   0.36)      4.66 (   4.66)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.15 ms  (x1)
+       image_keys                   32 B      0.15 ms  (x1)
+       pixel_values              7.0 MiB      0.15 ms  (x1)
+       text_inputs                 392 B      0.15 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.25 ms  (x1)
+       text_inputs                 392 B      0.25 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.07 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.32 ms  (x3)
+       vision_embeds             2.3 MiB      0.32 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.01 ms  (x1)
+       image_keys.0                 32 B      0.02 ms  (x1)
+       pixel_values.0            7.0 MiB      0.98 ms  (x1)
+       text_inputs.0               392 B      0.07 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      2.14 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.71 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-bf1e28eca3524c70a508ad0a9b6f6f8c
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.8 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       15.4 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → first chunk              111.9 ms
+   first chunk → last chunk                      9.9 ms
+   last chunk → conductor done                   0.4 ms
+   conductor done → finish                       0.7 ms
+   total                                       138.9 ms
+   worker span (same-host clocks)              111.7 ms
+   last chunk after last output read            10.1 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.6 (   63.6)      61.3 (   61.3)      1.63 (   1.63)      0.66 (   0.66)
+     thinker_text_decode n=1         8.01 (   8.01)      6.24 (   6.24)      1.43 (   1.43)      0.35 (   0.35)
+   vision_encoder
+     prefill_vision     n=1          32.5 (   32.5)      30.7 (   30.7)      0.33 (   0.33)      1.51 (   1.51)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.16 ms  (x1)
+       image_keys                   16 B      0.16 ms  (x1)
+       pixel_values              3.5 MiB      0.16 ms  (x1)
+       text_inputs                 392 B      0.16 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.09 ms  (x1)
+       text_inputs                 392 B      0.09 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.13 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.32 ms  (x3)
+       vision_embeds             1.2 MiB      0.32 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.01 ms  (x1)
+       image_keys.0                 16 B      0.03 ms  (x1)
+       pixel_values.0            3.5 MiB      0.46 ms  (x1)
+       text_inputs.0               392 B      0.06 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      0.54 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             1.2 MiB      0.19 ms  (x1)
+     worker_1
+       new_token                     8 B      0.21 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-e5994a31479e495f800a7d74898b6e5e
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.7 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       18.1 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              115.6 ms
+   first chunk → last chunk                     11.5 ms
+   last chunk → conductor done                   1.2 ms
+   conductor done → finish                       1.1 ms
+   total                                       148.0 ms
+   worker span (same-host clocks)              119.1 ms
+   last chunk after last output read            11.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          62.6 (   62.6)      60.5 (   60.5)      1.75 (   1.75)      0.43 (   0.43)
+     thinker_text_decode n=1         9.14 (   9.14)      6.30 (   6.30)      2.44 (   2.44)      0.40 (   0.40)
+   vision_encoder
+     prefill_vision     n=1          39.1 (   39.1)      36.1 (   36.1)      0.36 (   0.36)      2.56 (   2.56)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.06 ms  (x1)
+       image_keys                   32 B      0.06 ms  (x1)
+       pixel_values              7.0 MiB      0.06 ms  (x1)
+       text_inputs                 392 B      0.06 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.09 ms  (x1)
+       text_inputs                 392 B      0.09 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.11 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.11 ms  (x3)
+       vision_embeds             2.3 MiB      0.11 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.01 ms  (x1)
+       image_keys.0                 32 B      0.03 ms  (x1)
+       pixel_values.0            7.0 MiB      1.21 ms  (x1)
+       text_inputs.0               392 B      0.08 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.24 ms  (x3)
+       new_token                     8 B      0.06 ms  (x1)
+       vision_embeds             2.3 MiB      0.41 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: rtturn-994805930b05433fa622771c4307a86c
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x3     218.7 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       39.2 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              173.0 ms
+   first chunk → last chunk                     10.6 ms
+   last chunk → conductor done                   1.5 ms
+   conductor done → finish                       0.8 ms
+   total                                       225.6 ms
+   worker span (same-host clocks)              175.9 ms
+   last chunk after last output read            10.8 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          86.2 (   86.2)      83.2 (   83.2)      2.65 (   2.65)      0.42 (   0.42)
+     thinker_text_decode n=1         10.1 (   10.1)      7.36 (   7.36)      2.21 (   2.21)      0.58 (   0.58)
+   vision_encoder
+     prefill_vision     n=1          70.1 (   70.1)      63.6 (   63.6)      0.56 (   0.56)      5.96 (   5.96)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               72 B      0.16 ms  (x1)
+       image_keys                   48 B      0.16 ms  (x1)
+       pixel_values             10.5 MiB      0.16 ms  (x1)
+       text_inputs                 392 B      0.16 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               72 B      0.30 ms  (x1)
+       text_inputs                 392 B      0.30 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.14 ms  (x1)
+     worker_0 → worker_1
+       deepstack                10.5 MiB      0.16 ms  (x3)
+       vision_embeds             3.5 MiB      0.16 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             72 B      0.04 ms  (x1)
+       image_keys.0                 48 B      0.06 ms  (x1)
+       pixel_values.0           10.5 MiB      5.93 ms  (x1)
+       text_inputs.0               392 B      0.25 ms  (x2)
+     worker_0
+       deepstack                10.5 MiB      2.96 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             3.5 MiB      1.04 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: rtturn-09c332b683b248e8825361aa84e2cbc9
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.9 KiB
+ Outputs:
+   text         x2           3 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       28.3 ms
+   preprocess done → conductor ingest            0.8 ms
+   conductor ingest → first chunk              161.5 ms
+   first chunk → conductor done                 12.5 ms
+   conductor done → last chunk                   0.4 ms
+   last chunk → finish                           0.4 ms
+   total                                       203.9 ms
+   worker span (same-host clocks)              162.5 ms
+   last chunk after last output read            13.5 ms
+   output postprocess (sum)                      0.3 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          86.9 (   86.9)      83.4 (   83.4)      3.02 (   3.02)      0.53 (   0.53)
+     thinker_text_decode n=1         9.73 (   9.73)      7.84 (   7.84)      1.53 (   1.53)      0.36 (   0.36)
+   vision_encoder
+     prefill_vision     n=1          54.2 (   54.2)      48.5 (   48.5)      0.67 (   0.67)      5.02 (   5.02)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.16 ms  (x1)
+       image_keys                   32 B      0.16 ms  (x1)
+       pixel_values              7.0 MiB      0.16 ms  (x1)
+       text_inputs                 392 B      0.16 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.47 ms  (x1)
+       text_inputs                 392 B      0.47 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.09 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.18 ms  (x3)
+       vision_embeds             2.3 MiB      0.18 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.07 ms  (x1)
+       image_keys.0                 32 B      0.45 ms  (x1)
+       pixel_values.0            7.0 MiB      2.47 ms  (x1)
+       text_inputs.0               392 B      0.25 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      2.22 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.90 ms  (x1)
+     worker_1
+       new_token                     8 B      0.21 ms  (x1)
+============================================================
+============================================================
+ Request profile: rtturn-1c6dbe95dc68457fa5daf8dc37dc4687
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.8 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       31.6 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              161.7 ms
+   first chunk → conductor done                 10.1 ms
+   conductor done → last chunk                   0.0 ms
+   last chunk → finish                           1.3 ms
+   total                                       205.2 ms
+   worker span (same-host clocks)              161.3 ms
+   last chunk after last output read            10.8 ms
+   output postprocess (sum)                      0.4 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          85.9 (   85.9)      82.4 (   82.4)      2.82 (   2.82)      0.65 (   0.65)
+     thinker_text_decode n=1         8.28 (   8.28)      6.18 (   6.18)      1.48 (   1.48)      0.61 (   0.61)
+   vision_encoder
+     prefill_vision     n=1          56.1 (   56.1)      49.0 (   49.0)      2.12 (   2.12)      4.92 (   4.92)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.15 ms  (x1)
+       image_keys                   32 B      0.15 ms  (x1)
+       pixel_values              7.0 MiB      0.15 ms  (x1)
+       text_inputs                 392 B      0.15 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.31 ms  (x1)
+       text_inputs                 392 B      0.31 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.32 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.31 ms  (x3)
+       vision_embeds             2.3 MiB      0.31 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.04 ms  (x1)
+       image_keys.0                 32 B      0.06 ms  (x1)
+       pixel_values.0            7.0 MiB      2.42 ms  (x1)
+       text_inputs.0               392 B      0.28 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      2.25 ms  (x3)
+       new_token                     8 B      0.06 ms  (x1)
+       vision_embeds             2.3 MiB      0.86 ms  (x1)
+     worker_1
+       new_token                     8 B      0.22 ms  (x1)
+============================================================
+============================================================
+ Request profile: rtturn-58e8ad2465d643ddaa89b0671a1c97d5
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.8 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       33.8 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              166.6 ms
+   first chunk → conductor done                 11.6 ms
+   conductor done → last chunk                   0.0 ms
+   last chunk → finish                           0.4 ms
+   total                                       213.0 ms
+   worker span (same-host clocks)              167.9 ms
+   last chunk after last output read            12.3 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          88.2 (   88.2)      85.0 (   85.0)      1.88 (   1.88)      1.26 (   1.26)
+     thinker_text_decode n=1         9.64 (   9.64)      7.02 (   7.02)      1.84 (   1.84)      0.78 (   0.78)
+   vision_encoder
+     prefill_vision     n=1          57.9 (   57.9)      51.8 (   51.8)      0.63 (   0.63)      5.47 (   5.47)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.14 ms  (x1)
+       image_keys                   32 B      0.14 ms  (x1)
+       pixel_values              7.0 MiB      0.14 ms  (x1)
+       text_inputs                 392 B      0.14 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.25 ms  (x1)
+       text_inputs                 392 B      0.25 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.29 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.12 ms  (x3)
+       vision_embeds             2.3 MiB      0.12 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.05 ms  (x1)
+       image_keys.0                 32 B      0.05 ms  (x1)
+       pixel_values.0            7.0 MiB      1.73 ms  (x1)
+       text_inputs.0               392 B      0.19 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      2.09 ms  (x3)
+       new_token                     8 B      0.12 ms  (x1)
+       vision_embeds             2.3 MiB      0.83 ms  (x1)
+     worker_1
+       new_token                     8 B      0.15 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-7f9dab3a99c245b8a5a506f689d258ef
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.9 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       11.2 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              118.8 ms
+   first chunk → last chunk                     10.2 ms
+   last chunk → conductor done                   0.7 ms
+   conductor done → finish                       0.9 ms
+   total                                       142.3 ms
+   worker span (same-host clocks)              120.6 ms
+   last chunk after last output read            10.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          66.5 (   66.5)      63.8 (   63.8)      1.55 (   1.55)      1.20 (   1.20)
+     thinker_text_decode n=1         8.80 (   8.80)      6.24 (   6.24)      2.10 (   2.10)      0.46 (   0.46)
+   vision_encoder
+     prefill_vision     n=1          37.0 (   37.0)      34.8 (   34.8)      0.35 (   0.35)      1.86 (   1.86)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.07 ms  (x1)
+       image_keys                   16 B      0.07 ms  (x1)
+       pixel_values              3.5 MiB      0.07 ms  (x1)
+       text_inputs                 392 B      0.07 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.96 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.39 ms  (x3)
+       vision_embeds             1.2 MiB      0.39 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.04 ms  (x1)
+       image_keys.0                 16 B      0.06 ms  (x1)
+       pixel_values.0            3.5 MiB      0.90 ms  (x1)
+       text_inputs.0               392 B      0.25 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      0.75 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             1.2 MiB      0.28 ms  (x1)
+     worker_1
+       new_token                     8 B      0.20 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-e4da630bb1c1467abd3a27b97435282d
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.8 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       21.7 ms
+   preprocess done → conductor ingest            0.4 ms
+   conductor ingest → first chunk              119.2 ms
+   first chunk → last chunk                     10.8 ms
+   last chunk → conductor done                   0.5 ms
+   conductor done → finish                       0.7 ms
+   total                                       153.3 ms
+   worker span (same-host clocks)              119.2 ms
+   last chunk after last output read            11.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          65.3 (   65.3)      60.1 (   60.1)      3.99 (   3.99)      1.23 (   1.23)
+     thinker_text_decode n=1         7.67 (   7.67)      6.19 (   6.19)      0.89 (   0.89)      0.58 (   0.58)
+   vision_encoder
+     prefill_vision     n=1          35.1 (   35.1)      30.9 (   30.9)      0.42 (   0.42)      3.80 (   3.80)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.26 ms  (x1)
+       image_keys                   32 B      0.26 ms  (x1)
+       pixel_values              7.0 MiB      0.26 ms  (x1)
+       text_inputs                 392 B      0.26 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.31 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.14 ms  (x3)
+       vision_embeds             2.3 MiB      0.14 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.03 ms  (x1)
+       image_keys.0                 32 B      0.05 ms  (x1)
+       pixel_values.0            7.0 MiB      2.15 ms  (x1)
+       text_inputs.0               392 B      0.24 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.83 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.61 ms  (x1)
+     worker_1
+       new_token                     8 B      0.08 ms  (x1)
+============================================================
+============================================================
+ Request profile: rtturn-eb9f15675bc84dcfa16468590fd7b8e0
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x3     218.6 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       24.8 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              117.6 ms
+   first chunk → last chunk                     11.2 ms
+   last chunk → conductor done                   1.0 ms
+   conductor done → finish                       0.8 ms
+   total                                       156.0 ms
+   worker span (same-host clocks)              119.5 ms
+   last chunk after last output read            11.4 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          66.2 (   66.2)      63.2 (   63.2)      1.53 (   1.53)      1.42 (   1.42)
+     thinker_text_decode n=1         7.70 (   7.70)      6.25 (   6.25)      0.77 (   0.77)      0.68 (   0.68)
+   vision_encoder
+     prefill_vision     n=1          35.9 (   35.9)      29.7 (   29.7)      0.25 (   0.25)      5.95 (   5.95)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               72 B      0.13 ms  (x1)
+       image_keys                   48 B      0.13 ms  (x1)
+       pixel_values             10.5 MiB      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               72 B      0.14 ms  (x1)
+       text_inputs                 392 B      0.14 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.08 ms  (x1)
+     worker_0 → worker_1
+       deepstack                10.5 MiB      0.31 ms  (x3)
+       vision_embeds             3.5 MiB      0.31 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             72 B      0.04 ms  (x1)
+       image_keys.0                 48 B      0.06 ms  (x1)
+       pixel_values.0           10.5 MiB      2.81 ms  (x1)
+       text_inputs.0               392 B      0.26 ms  (x2)
+     worker_0
+       deepstack                10.5 MiB      3.15 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             3.5 MiB      0.97 ms  (x1)
+     worker_1
+       new_token                     8 B      0.15 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-96e6e06089e24caa951ae02a41aa727f
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.9 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       19.5 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              104.7 ms
+   first chunk → last chunk                      8.8 ms
+   last chunk → conductor done                   0.1 ms
+   conductor done → finish                       0.4 ms
+   total                                       133.9 ms
+   worker span (same-host clocks)              108.5 ms
+   last chunk after last output read             9.0 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.0 (   63.0)      61.0 (   61.0)      1.55 (   1.55)      0.43 (   0.43)
+     thinker_text_decode n=1         7.62 (   7.62)      6.61 (   6.61)      0.74 (   0.74)      0.27 (   0.27)
+   vision_encoder
+     prefill_vision     n=1          31.1 (   31.1)      29.4 (   29.4)      0.25 (   0.25)      1.47 (   1.47)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.04 ms  (x1)
+       image_keys                   16 B      0.04 ms  (x1)
+       pixel_values              3.5 MiB      0.04 ms  (x1)
+       text_inputs                 392 B      0.04 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.28 ms  (x1)
+       text_inputs                 392 B      0.28 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.12 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.35 ms  (x3)
+       vision_embeds             1.2 MiB      0.35 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.04 ms  (x1)
+       image_keys.0                 16 B      0.06 ms  (x1)
+       pixel_values.0            3.5 MiB      1.36 ms  (x1)
+       text_inputs.0               392 B      0.25 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      0.61 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             1.2 MiB      0.20 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: rtturn-a23c0bee3dbc43dc861a2e77138d3012
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.8 KiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       18.2 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              111.7 ms
+   first chunk → conductor done                  8.4 ms
+   conductor done → last chunk                   0.4 ms
+   last chunk → finish                           0.4 ms
+   total                                       139.4 ms
+   worker span (same-host clocks)              115.2 ms
+   last chunk after last output read             9.4 ms
+   output postprocess (sum)                      0.3 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          62.9 (   62.9)      60.0 (   60.0)      2.51 (   2.51)      0.36 (   0.36)
+     thinker_text_decode n=1         8.26 (   8.26)      6.44 (   6.44)      1.50 (   1.50)      0.32 (   0.32)
+   vision_encoder
+     prefill_vision     n=1          34.1 (   34.1)      29.5 (   29.5)      0.24 (   0.24)      4.39 (   4.39)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.04 ms  (x1)
+       image_keys                   32 B      0.04 ms  (x1)
+       pixel_values              7.0 MiB      0.04 ms  (x1)
+       text_inputs                 392 B      0.04 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.27 ms  (x1)
+       text_inputs                 392 B      0.27 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.35 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.13 ms  (x3)
+       vision_embeds             2.3 MiB      0.13 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.04 ms  (x1)
+       image_keys.0                 32 B      0.06 ms  (x1)
+       pixel_values.0            7.0 MiB      1.87 ms  (x1)
+       text_inputs.0               392 B      0.34 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      2.07 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.71 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-26795d1eb91a43238f2ffa497d66e1db
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.9 KiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       12.6 ms
+   preprocess done → conductor ingest            0.4 ms
+   conductor ingest → first chunk              108.8 ms
+   first chunk → last chunk                     11.7 ms
+   last chunk → conductor done                   0.2 ms
+   conductor done → finish                       0.4 ms
+   total                                       134.1 ms
+   worker span (same-host clocks)              114.1 ms
+   last chunk after last output read            11.8 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.8 (   63.8)      61.2 (   61.2)      2.28 (   2.28)      0.34 (   0.34)
+     thinker_text_decode n=1         8.90 (   8.90)      7.21 (   7.21)      1.44 (   1.44)      0.25 (   0.25)
+   vision_encoder
+     prefill_vision     n=1          32.5 (   32.5)      29.4 (   29.4)      0.25 (   0.25)      2.87 (   2.87)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.05 ms  (x1)
+       image_keys                   16 B      0.05 ms  (x1)
+       pixel_values              3.5 MiB      0.05 ms  (x1)
+       text_inputs                 392 B      0.05 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.26 ms  (x1)
+       text_inputs                 392 B      0.26 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.07 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.25 ms  (x3)
+       vision_embeds             1.2 MiB      0.25 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.03 ms  (x1)
+       image_keys.0                 16 B      0.06 ms  (x1)
+       pixel_values.0            3.5 MiB      0.90 ms  (x1)
+       text_inputs.0               392 B      0.18 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      1.05 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             1.2 MiB      0.36 ms  (x1)
+     worker_1
+       new_token                     8 B      0.14 ms  (x1)
+============================================================
+============================================================
+ Request profile: rtturn-6fa913b6190442b9ba98ff9fba4bf2ca
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.7 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       21.4 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              129.2 ms
+   first chunk → conductor done                  9.8 ms
+   conductor done → last chunk                   0.0 ms
+   last chunk → finish                           0.3 ms
+   total                                       161.3 ms
+   worker span (same-host clocks)              128.8 ms
+   last chunk after last output read            10.1 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          61.5 (   61.5)      59.8 (   59.8)      1.29 (   1.29)      0.36 (   0.36)
+     thinker_text_decode n=1         8.13 (   8.13)      6.83 (   6.83)      0.78 (   0.78)      0.52 (   0.52)
+   vision_encoder
+     prefill_vision     n=1          51.8 (   51.8)      47.4 (   47.4)      0.27 (   0.27)      4.13 (   4.13)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.14 ms  (x1)
+       image_keys                   32 B      0.14 ms  (x1)
+       pixel_values              7.0 MiB      0.14 ms  (x1)
+       text_inputs                 392 B      0.14 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.11 ms  (x1)
+       text_inputs                 392 B      0.11 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.11 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.11 ms  (x3)
+       vision_embeds             2.3 MiB      0.11 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.04 ms  (x1)
+       image_keys.0                 32 B      0.06 ms  (x1)
+       pixel_values.0            7.0 MiB      2.23 ms  (x1)
+       text_inputs.0               392 B      0.26 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.97 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.64 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-91f30f9c9a4840009e8469443c1d3798
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.8 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       10.1 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              112.5 ms
+   first chunk → last chunk                      9.7 ms
+   last chunk → conductor done                   0.2 ms
+   conductor done → finish                       0.7 ms
+   total                                       133.5 ms
+   worker span (same-host clocks)              114.6 ms
+   last chunk after last output read             9.8 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          64.8 (   64.8)      61.2 (   61.2)      3.03 (   3.03)      0.55 (   0.55)
+     thinker_text_decode n=1         7.62 (   7.62)      6.48 (   6.48)      0.82 (   0.82)      0.32 (   0.32)
+   vision_encoder
+     prefill_vision     n=1          34.0 (   34.0)      30.8 (   30.8)      0.36 (   0.36)      2.81 (   2.81)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.07 ms  (x1)
+       image_keys                   16 B      0.07 ms  (x1)
+       pixel_values              3.5 MiB      0.07 ms  (x1)
+       text_inputs                 392 B      0.07 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.12 ms  (x1)
+       text_inputs                 392 B      0.12 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.07 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.20 ms  (x3)
+       vision_embeds             1.2 MiB      0.20 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.01 ms  (x1)
+       image_keys.0                 16 B      0.02 ms  (x1)
+       pixel_values.0            3.5 MiB      0.50 ms  (x1)
+       text_inputs.0               392 B      0.09 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      1.02 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             1.2 MiB      0.36 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: rtturn-d173b26335db44e6a539eb01058adc3c
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.7 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       13.5 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              117.5 ms
+   first chunk → last chunk                     11.0 ms
+   last chunk → conductor done                   0.2 ms
+   conductor done → finish                       0.6 ms
+   total                                       143.3 ms
+   worker span (same-host clocks)              119.3 ms
+   last chunk after last output read            11.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.9 (   63.9)      60.4 (   60.4)      3.06 (   3.06)      0.40 (   0.40)
+     thinker_text_decode n=1         9.53 (   9.53)      7.46 (   7.46)      1.74 (   1.74)      0.32 (   0.32)
+   vision_encoder
+     prefill_vision     n=1          36.6 (   36.6)      31.9 (   31.9)      0.36 (   0.36)      4.38 (   4.38)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.13 ms  (x1)
+       image_keys                   32 B      0.13 ms  (x1)
+       pixel_values              7.0 MiB      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.29 ms  (x1)
+       text_inputs                 392 B      0.29 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.13 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.12 ms  (x3)
+       vision_embeds             2.3 MiB      0.12 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.03 ms  (x1)
+       image_keys.0                 32 B      0.05 ms  (x1)
+       pixel_values.0            7.0 MiB      1.68 ms  (x1)
+       text_inputs.0               392 B      0.15 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      2.06 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.65 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-8948631f0da2480db5a226047e6a998d
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.7 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       35.0 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → first chunk              153.8 ms
+   first chunk → last chunk                     10.7 ms
+   last chunk → conductor done                   1.0 ms
+   conductor done → finish                       1.5 ms
+   total                                       202.6 ms
+   worker span (same-host clocks)              152.6 ms
+   last chunk after last output read            11.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          86.3 (   86.3)      84.1 (   84.1)      1.54 (   1.54)      0.64 (   0.64)
+     thinker_text_decode n=1         8.33 (   8.33)      6.23 (   6.23)      1.44 (   1.44)      0.66 (   0.66)
+   vision_encoder
+     prefill_vision     n=1          49.3 (   49.3)      44.7 (   44.7)      0.97 (   0.97)      3.57 (   3.57)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.16 ms  (x1)
+       image_keys                   32 B      0.16 ms  (x1)
+       pixel_values              7.0 MiB      0.16 ms  (x1)
+       text_inputs                 392 B      0.16 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.30 ms  (x1)
+       text_inputs                 392 B      0.30 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.24 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.29 ms  (x3)
+       vision_embeds             2.3 MiB      0.29 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.04 ms  (x1)
+       image_keys.0                 32 B      0.06 ms  (x1)
+       pixel_values.0            7.0 MiB      1.93 ms  (x1)
+       text_inputs.0               392 B      0.35 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.60 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.53 ms  (x1)
+     worker_1
+       new_token                     8 B      0.07 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-73c9be7091ce4b88ad5d84b96196ec90
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.6 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       32.5 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              148.2 ms
+   first chunk → conductor done                 10.7 ms
+   conductor done → last chunk                   0.0 ms
+   last chunk → finish                           0.5 ms
+   total                                       192.4 ms
+   worker span (same-host clocks)              147.8 ms
+   last chunk after last output read            11.1 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          84.9 (   84.9)      82.9 (   82.9)      1.62 (   1.62)      0.39 (   0.39)
+     thinker_text_decode n=1         8.99 (   8.99)      7.25 (   7.25)      1.45 (   1.45)      0.29 (   0.29)
+   vision_encoder
+     prefill_vision     n=1          45.9 (   45.9)      42.3 (   42.3)      0.79 (   0.79)      2.76 (   2.76)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.15 ms  (x1)
+       image_keys                   32 B      0.15 ms  (x1)
+       pixel_values              7.0 MiB      0.15 ms  (x1)
+       text_inputs                 392 B      0.15 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.33 ms  (x1)
+       text_inputs                 392 B      0.33 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.30 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.33 ms  (x3)
+       vision_embeds             2.3 MiB      0.33 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.04 ms  (x1)
+       image_keys.0                 32 B      0.06 ms  (x1)
+       pixel_values.0            7.0 MiB      1.91 ms  (x1)
+       text_inputs.0               392 B      0.21 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.47 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.46 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-d7f16168579742b5812fec19c5848717
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.6 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       42.0 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              151.6 ms
+   first chunk → conductor done                 12.5 ms
+   conductor done → last chunk                   0.2 ms
+   last chunk → finish                           1.2 ms
+   total                                       208.1 ms
+   worker span (same-host clocks)              152.7 ms
+   last chunk after last output read            13.3 ms
+   output postprocess (sum)                      0.3 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          85.3 (   85.3)      81.9 (   81.9)      2.93 (   2.93)      0.45 (   0.45)
+     thinker_text_decode n=1         9.14 (   9.14)      6.31 (   6.31)      2.16 (   2.16)      0.67 (   0.67)
+   vision_encoder
+     prefill_vision     n=1          48.4 (   48.4)      43.5 (   43.5)      0.73 (   0.73)      4.15 (   4.15)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.14 ms  (x1)
+       image_keys                   32 B      0.14 ms  (x1)
+       pixel_values              7.0 MiB      0.14 ms  (x1)
+       text_inputs                 392 B      0.14 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.21 ms  (x1)
+       text_inputs                 392 B      0.21 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.24 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.12 ms  (x3)
+       vision_embeds             2.3 MiB      0.12 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.06 ms  (x1)
+       image_keys.0                 32 B      0.88 ms  (x1)
+       pixel_values.0            7.0 MiB      5.22 ms  (x1)
+       text_inputs.0               392 B      0.24 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.98 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.67 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-c526bd25c5c5429b80678ebb09db9dbc
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.8 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       32.6 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              166.1 ms
+   first chunk → conductor done                 11.1 ms
+   conductor done → last chunk                   0.0 ms
+   last chunk → finish                           0.8 ms
+   total                                       211.2 ms
+   worker span (same-host clocks)              166.7 ms
+   last chunk after last output read            11.6 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          83.9 (   83.9)      82.0 (   82.0)      1.39 (   1.39)      0.56 (   0.56)
+     thinker_text_decode n=1         7.35 (   7.35)      6.03 (   6.03)      0.78 (   0.78)      0.55 (   0.55)
+   vision_encoder
+     prefill_vision     n=1          66.1 (   66.1)      62.3 (   62.3)      0.80 (   0.80)      3.05 (   3.05)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.12 ms  (x1)
+       image_keys                   32 B      0.12 ms  (x1)
+       pixel_values              7.0 MiB      0.12 ms  (x1)
+       text_inputs                 392 B      0.12 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.09 ms  (x1)
+       text_inputs                 392 B      0.09 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.11 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.30 ms  (x3)
+       vision_embeds             2.3 MiB      0.30 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.03 ms  (x1)
+       image_keys.0                 32 B      0.05 ms  (x1)
+       pixel_values.0            7.0 MiB      1.70 ms  (x1)
+       text_inputs.0               392 B      0.25 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.42 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.45 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-51d6c932deb14b44a2643b9c286c9708
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.9 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       17.1 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              140.2 ms
+   first chunk → conductor done                  9.6 ms
+   conductor done → last chunk                   0.3 ms
+   last chunk → finish                           0.3 ms
+   total                                       168.1 ms
+   worker span (same-host clocks)              141.7 ms
+   last chunk after last output read            10.1 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.5 (   63.5)      60.7 (   60.7)      2.32 (   2.32)      0.41 (   0.41)
+     thinker_text_decode n=1         7.92 (   7.92)      6.47 (   6.47)      1.13 (   1.13)      0.32 (   0.32)
+   vision_encoder
+     prefill_vision     n=1          62.5 (   62.5)      59.3 (   59.3)      0.18 (   0.18)      3.02 (   3.02)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.10 ms  (x1)
+       image_keys                   16 B      0.10 ms  (x1)
+       pixel_values              3.5 MiB      0.10 ms  (x1)
+       text_inputs                 392 B      0.10 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.11 ms  (x1)
+       text_inputs                 392 B      0.11 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.16 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.18 ms  (x3)
+       vision_embeds             1.2 MiB      0.18 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.04 ms  (x1)
+       image_keys.0                 16 B      0.06 ms  (x1)
+       pixel_values.0            3.5 MiB      0.89 ms  (x1)
+       text_inputs.0               392 B      0.25 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      1.10 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             1.2 MiB      0.39 ms  (x1)
+     worker_1
+       new_token                     8 B      0.07 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-ead2f1381713467cacbb505affcb754a
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.7 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       24.0 ms
+   preprocess done → conductor ingest            0.6 ms
+   conductor ingest → first chunk              114.5 ms
+   first chunk → conductor done                 10.0 ms
+   conductor done → last chunk                   0.9 ms
+   last chunk → finish                           0.7 ms
+   total                                       150.8 ms
+   worker span (same-host clocks)              113.6 ms
+   last chunk after last output read            11.1 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          62.3 (   62.3)      59.9 (   59.9)      2.06 (   2.06)      0.34 (   0.34)
+     thinker_text_decode n=1         8.60 (   8.60)      6.20 (   6.20)      2.06 (   2.06)      0.33 (   0.33)
+   vision_encoder
+     prefill_vision     n=1          35.3 (   35.3)      30.8 (   30.8)      0.37 (   0.37)      4.14 (   4.14)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.13 ms  (x1)
+       image_keys                   32 B      0.13 ms  (x1)
+       pixel_values              7.0 MiB      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.26 ms  (x1)
+       text_inputs                 392 B      0.26 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.15 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.10 ms  (x3)
+       vision_embeds             2.3 MiB      0.10 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.06 ms  (x1)
+       image_keys.0                 32 B      0.41 ms  (x1)
+       pixel_values.0            7.0 MiB      2.24 ms  (x1)
+       text_inputs.0               392 B      0.23 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.97 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.66 ms  (x1)
+     worker_1
+       new_token                     8 B      0.04 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-5b7a2bba050b406688daba72f145171b
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.9 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       24.9 ms
+   preprocess done → conductor ingest            0.2 ms
+   conductor ingest → first chunk              108.0 ms
+   first chunk → last chunk                     10.7 ms
+   last chunk → conductor done                   0.3 ms
+   conductor done → finish                       0.6 ms
+   total                                       144.8 ms
+   worker span (same-host clocks)              113.8 ms
+   last chunk after last output read            10.9 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.7 (   63.7)      60.8 (   60.8)      2.24 (   2.24)      0.62 (   0.62)
+     thinker_text_decode n=1         8.67 (   8.67)      6.22 (   6.22)      2.15 (   2.15)      0.30 (   0.30)
+   vision_encoder
+     prefill_vision     n=1          32.7 (   32.7)      29.6 (   29.6)      0.26 (   0.26)      2.83 (   2.83)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.04 ms  (x1)
+       image_keys                   16 B      0.04 ms  (x1)
+       pixel_values              3.5 MiB      0.04 ms  (x1)
+       text_inputs                 392 B      0.04 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.25 ms  (x1)
+       text_inputs                 392 B      0.25 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.10 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.27 ms  (x3)
+       vision_embeds             1.2 MiB      0.27 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.04 ms  (x1)
+       image_keys.0                 16 B      0.06 ms  (x1)
+       pixel_values.0            3.5 MiB      0.94 ms  (x1)
+       text_inputs.0               392 B      0.24 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      1.05 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             1.2 MiB      0.37 ms  (x1)
+     worker_1
+       new_token                     8 B      0.07 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-e3cc22186a274d8ea37a6fb215bd69a8
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.9 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       19.7 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              115.1 ms
+   first chunk → last chunk                     10.6 ms
+   last chunk → conductor done                   0.2 ms
+   conductor done → finish                       0.5 ms
+   total                                       146.7 ms
+   worker span (same-host clocks)              115.0 ms
+   last chunk after last output read            10.8 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.3 (   63.3)      61.5 (   61.5)      1.47 (   1.47)      0.38 (   0.38)
+     thinker_text_decode n=1         8.59 (   8.59)      6.22 (   6.22)      2.04 (   2.04)      0.33 (   0.33)
+   vision_encoder
+     prefill_vision     n=1          34.6 (   34.6)      30.7 (   30.7)      0.38 (   0.38)      3.58 (   3.58)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.15 ms  (x1)
+       image_keys                   32 B      0.15 ms  (x1)
+       pixel_values              7.0 MiB      0.15 ms  (x1)
+       text_inputs                 392 B      0.15 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.23 ms  (x1)
+       text_inputs                 392 B      0.23 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.10 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.33 ms  (x3)
+       vision_embeds             2.3 MiB      0.33 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.01 ms  (x1)
+       image_keys.0                 32 B      0.02 ms  (x1)
+       pixel_values.0            7.0 MiB      1.46 ms  (x1)
+       text_inputs.0               392 B      0.08 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.64 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.63 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-e724e22bd8dc4518bb63ab5e991de6ea
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.9 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       19.7 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              110.7 ms
+   first chunk → last chunk                      9.5 ms
+   last chunk → conductor done                   0.3 ms
+   conductor done → finish                       0.6 ms
+   total                                       141.4 ms
+   worker span (same-host clocks)              111.6 ms
+   last chunk after last output read             9.7 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          63.8 (   63.8)      62.0 (   62.0)      1.37 (   1.37)      0.40 (   0.40)
+     thinker_text_decode n=1         7.49 (   7.49)      6.15 (   6.15)      1.04 (   1.04)      0.30 (   0.30)
+   vision_encoder
+     prefill_vision     n=1          32.8 (   32.8)      29.8 (   29.8)      0.28 (   0.28)      2.81 (   2.81)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.15 ms  (x1)
+       image_keys                   16 B      0.15 ms  (x1)
+       pixel_values              3.5 MiB      0.15 ms  (x1)
+       text_inputs                 392 B      0.15 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.16 ms  (x1)
+       text_inputs                 392 B      0.16 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.08 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.13 ms  (x3)
+       vision_embeds             1.2 MiB      0.13 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.01 ms  (x1)
+       image_keys.0                 16 B      0.02 ms  (x1)
+       pixel_values.0            3.5 MiB      0.57 ms  (x1)
+       text_inputs.0               392 B      0.09 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      1.04 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             1.2 MiB      0.45 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-c075e9ceb3e74f3787b630ff5326d2d5
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.9 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       24.1 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              118.8 ms
+   first chunk → last chunk                     10.6 ms
+   last chunk → conductor done                   0.1 ms
+   conductor done → finish                       1.0 ms
+   total                                       155.1 ms
+   worker span (same-host clocks)              118.9 ms
+   last chunk after last output read            10.9 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          64.3 (   64.3)      59.9 (   59.9)      4.06 (   4.06)      0.35 (   0.35)
+     thinker_text_decode n=1         8.71 (   8.71)      6.40 (   6.40)      2.12 (   2.12)      0.19 (   0.19)
+   vision_encoder
+     prefill_vision     n=1          35.5 (   35.5)      30.8 (   30.8)      0.36 (   0.36)      4.37 (   4.37)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.13 ms  (x1)
+       image_keys                   32 B      0.13 ms  (x1)
+       pixel_values              7.0 MiB      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.27 ms  (x1)
+       text_inputs                 392 B      0.27 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.16 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.31 ms  (x3)
+       vision_embeds             2.3 MiB      0.31 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.03 ms  (x1)
+       image_keys.0                 32 B      0.05 ms  (x1)
+       pixel_values.0            7.0 MiB      1.89 ms  (x1)
+       text_inputs.0               392 B      0.62 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.93 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.66 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-e0e9fa94d1594dbd925fa38b20738c40
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.8 KiB
+ Outputs:
+   text         x2           3 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       21.6 ms
+   preprocess done → conductor ingest            0.4 ms
+   conductor ingest → first chunk              111.4 ms
+   first chunk → conductor done                 10.1 ms
+   conductor done → last chunk                   0.2 ms
+   last chunk → finish                           1.0 ms
+   total                                       144.7 ms
+   worker span (same-host clocks)              113.5 ms
+   last chunk after last output read            10.9 ms
+   output postprocess (sum)                      0.2 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          66.3 (   66.3)      63.9 (   63.9)      2.09 (   2.09)      0.34 (   0.34)
+     thinker_text_decode n=1         8.55 (   8.55)      6.19 (   6.19)      2.02 (   2.02)      0.34 (   0.34)
+   vision_encoder
+     prefill_vision     n=1          31.4 (   31.4)      29.3 (   29.3)      0.22 (   0.22)      1.93 (   1.93)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.13 ms  (x1)
+       image_keys                   16 B      0.13 ms  (x1)
+       pixel_values              3.5 MiB      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.26 ms  (x1)
+       text_inputs                 392 B      0.26 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.22 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.25 ms  (x3)
+       vision_embeds             1.2 MiB      0.25 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.01 ms  (x1)
+       image_keys.0                 16 B      0.02 ms  (x1)
+       pixel_values.0            3.5 MiB      0.57 ms  (x1)
+       text_inputs.0               392 B      0.09 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      0.72 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             1.2 MiB      0.25 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidturn-bd312d2afe62478b8e6856d582155cba
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.7 KiB
+ Outputs:
+   text         x2           3 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       20.5 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              115.7 ms
+   first chunk → conductor done                  9.8 ms
+   conductor done → last chunk                   0.1 ms
+   last chunk → finish                           0.6 ms
+   total                                       147.2 ms
+   worker span (same-host clocks)              115.0 ms
+   last chunk after last output read             9.9 ms
+   output postprocess (sum)                      0.0 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          66.4 (   66.4)      63.6 (   63.6)      2.39 (   2.39)      0.34 (   0.34)
+     thinker_text_decode n=1         7.75 (   7.75)      6.15 (   6.15)      1.22 (   1.22)      0.38 (   0.38)
+   vision_encoder
+     prefill_vision     n=1          33.2 (   33.2)      30.0 (   30.0)      0.30 (   0.30)      2.99 (   2.99)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.13 ms  (x1)
+       image_keys                   32 B      0.13 ms  (x1)
+       pixel_values              7.0 MiB      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.29 ms  (x1)
+       text_inputs                 392 B      0.29 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.08 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.17 ms  (x3)
+       vision_embeds             2.3 MiB      0.17 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.03 ms  (x1)
+       image_keys.0                 32 B      0.05 ms  (x1)
+       pixel_values.0            7.0 MiB      2.18 ms  (x1)
+       text_inputs.0               392 B      0.19 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.39 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.46 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================
+============================================================
+ Request profile: vidwarm-c0ee69b0bcd04d0391b284d7a6c1602f
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x1      72.8 KiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       17.2 ms
+   preprocess done → conductor ingest            0.5 ms
+   conductor ingest → first chunk              113.2 ms
+   first chunk → last chunk                      8.9 ms
+   last chunk → conductor done                   0.3 ms
+   conductor done → finish                       0.6 ms
+   total                                       140.7 ms
+   worker span (same-host clocks)              113.6 ms
+   last chunk after last output read             9.2 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          65.0 (   65.0)      62.6 (   62.6)      1.95 (   1.95)      0.39 (   0.39)
+     thinker_text_decode n=1         8.33 (   8.33)      7.10 (   7.10)      1.04 (   1.04)      0.19 (   0.19)
+   vision_encoder
+     prefill_vision     n=1          33.0 (   33.0)      29.8 (   29.8)      0.35 (   0.35)      2.82 (   2.82)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               24 B      0.13 ms  (x1)
+       image_keys                   16 B      0.13 ms  (x1)
+       pixel_values              3.5 MiB      0.13 ms  (x1)
+       text_inputs                 392 B      0.13 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               24 B      0.10 ms  (x1)
+       text_inputs                 392 B      0.10 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.22 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 3.5 MiB      0.09 ms  (x3)
+       vision_embeds             1.2 MiB      0.09 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             24 B      0.01 ms  (x1)
+       image_keys.0                 16 B      0.03 ms  (x1)
+       pixel_values.0            3.5 MiB      0.61 ms  (x1)
+       text_inputs.0               392 B      0.12 ms  (x2)
+     worker_0
+       deepstack                 3.5 MiB      1.07 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             1.2 MiB      0.38 ms  (x1)
+     worker_1
+       new_token                     8 B      0.04 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-b825c0ec7d4441519e16c178a1139360
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x3     218.5 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       31.0 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              161.3 ms
+   first chunk → last chunk                     11.2 ms
+   last chunk → conductor done                   0.1 ms
+   conductor done → finish                       0.5 ms
+   total                                       204.4 ms
+   worker span (same-host clocks)              167.3 ms
+   last chunk after last output read            11.4 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          90.9 (   90.9)      88.7 (   88.7)      1.70 (   1.70)      0.41 (   0.41)
+     thinker_text_decode n=1         9.22 (   9.22)      6.99 (   6.99)      0.73 (   0.73)      1.50 (   1.50)
+   vision_encoder
+     prefill_vision     n=1          60.2 (   60.2)      56.5 (   56.5)      0.73 (   0.73)      2.99 (   2.99)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               72 B      0.06 ms  (x1)
+       image_keys                   48 B      0.06 ms  (x1)
+       pixel_values             10.5 MiB      0.06 ms  (x1)
+       text_inputs                 392 B      0.06 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               72 B      0.14 ms  (x1)
+       text_inputs                 392 B      0.14 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.20 ms  (x1)
+     worker_0 → worker_1
+       deepstack                10.5 MiB      0.09 ms  (x3)
+       vision_embeds             3.5 MiB      0.09 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             72 B      0.04 ms  (x1)
+       image_keys.0                 48 B      0.06 ms  (x1)
+       pixel_values.0           10.5 MiB      2.78 ms  (x1)
+       text_inputs.0               392 B      0.29 ms  (x2)
+     worker_0
+       deepstack                10.5 MiB      1.46 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             3.5 MiB      0.44 ms  (x1)
+     worker_1
+       new_token                     8 B      0.11 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-014ecdee772f4a2294c88d95dec90d4b
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.8 KiB
+ Outputs:
+   text         x2           4 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       27.2 ms
+   preprocess done → conductor ingest            0.3 ms
+   conductor ingest → first chunk              154.5 ms
+   first chunk → conductor done                  9.3 ms
+   conductor done → last chunk                   0.0 ms
+   last chunk → finish                           0.5 ms
+   total                                       191.8 ms
+   worker span (same-host clocks)              153.3 ms
+   last chunk after last output read             9.6 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          87.3 (   87.3)      82.3 (   82.3)      4.60 (   4.60)      0.38 (   0.38)
+     thinker_text_decode n=1         7.96 (   7.96)      6.33 (   6.33)      1.17 (   1.17)      0.46 (   0.46)
+   vision_encoder
+     prefill_vision     n=1          47.3 (   47.3)      41.7 (   41.7)      0.84 (   0.84)      4.71 (   4.71)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.16 ms  (x1)
+       image_keys                   32 B      0.16 ms  (x1)
+       pixel_values              7.0 MiB      0.16 ms  (x1)
+       text_inputs                 392 B      0.16 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.28 ms  (x1)
+       text_inputs                 392 B      0.28 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.12 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.12 ms  (x3)
+       vision_embeds             2.3 MiB      0.12 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.03 ms  (x1)
+       image_keys.0                 32 B      0.06 ms  (x1)
+       pixel_values.0            7.0 MiB      1.74 ms  (x1)
+       text_inputs.0               392 B      0.22 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      2.23 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.71 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-752ab904176643beb7e11bc09b4a3fb2
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.8 KiB
+ Outputs:
+   text         x2           6 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       26.8 ms
+   preprocess done → conductor ingest            0.4 ms
+   conductor ingest → first chunk              147.7 ms
+   first chunk → last chunk                      9.7 ms
+   last chunk → conductor done                   0.3 ms
+   conductor done → finish                       0.4 ms
+   total                                       185.1 ms
+   worker span (same-host clocks)              150.3 ms
+   last chunk after last output read             9.9 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          87.3 (   87.3)      82.7 (   82.7)      4.12 (   4.12)      0.52 (   0.52)
+     thinker_text_decode n=1         8.46 (   8.46)      6.29 (   6.29)      1.82 (   1.82)      0.35 (   0.35)
+   vision_encoder
+     prefill_vision     n=1          45.1 (   45.1)      40.0 (   40.0)      0.58 (   0.58)      4.46 (   4.46)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.15 ms  (x1)
+       image_keys                   32 B      0.15 ms  (x1)
+       pixel_values              7.0 MiB      0.15 ms  (x1)
+       text_inputs                 392 B      0.15 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.10 ms  (x1)
+       text_inputs                 392 B      0.10 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.10 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.11 ms  (x3)
+       vision_embeds             2.3 MiB      0.11 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.01 ms  (x1)
+       image_keys.0                 32 B      0.02 ms  (x1)
+       pixel_values.0            7.0 MiB      1.28 ms  (x1)
+       text_inputs.0               392 B      0.10 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.66 ms  (x3)
+       new_token                     8 B      0.04 ms  (x1)
+       vision_embeds             2.3 MiB      0.79 ms  (x1)
+     worker_1
+       new_token                     8 B      0.06 ms  (x1)
+============================================================
+============================================================
+ Request profile: chatcmpl-e75874eda8774280952ff8ddb85a4a4d
+============================================================
+ Inputs:
+   text         x1         173 B
+   image        x2     145.8 KiB
+ Outputs:
+   text         x2           5 B
+------------------------------------------------------------
+ Timeline:
+   recv → preprocess done                       30.3 ms
+   preprocess done → conductor ingest            0.4 ms
+   conductor ingest → first chunk              141.4 ms
+   first chunk → conductor done                  9.0 ms
+   conductor done → last chunk                   0.3 ms
+   last chunk → finish                           0.4 ms
+   total                                       182.0 ms
+   worker span (same-host clocks)              144.8 ms
+   last chunk after last output read             9.6 ms
+   output postprocess (sum)                      0.1 ms
+------------------------------------------------------------
+ Graph timings (CPU, ms) — total over request (avg per exec):
+                                       all                 fwd                 pre                post*        
+   Thinker
+     prefill_vision     n=1          87.3 (   87.3)      82.8 (   82.8)      4.11 (   4.11)      0.43 (   0.43)
+     thinker_text_decode n=1         7.62 (   7.62)      6.18 (   6.18)      1.05 (   1.05)      0.39 (   0.39)
+   vision_encoder
+     prefill_vision     n=1          41.6 (   41.6)      38.9 (   38.9)      0.31 (   0.31)      2.38 (   2.38)
+
+   * post overlaps the next step / another in-flight batch under
+     speculative scheduling, so it is not necessarily additive.
+------------------------------------------------------------
+ Tensor transfer   size / transport-time / count:
+   rx (received over the wire), by source → dest:
+     api_server_preprocess_worker → worker_0
+       image_grid_thw               48 B      0.05 ms  (x1)
+       image_keys                   32 B      0.05 ms  (x1)
+       pixel_values              7.0 MiB      0.05 ms  (x1)
+       text_inputs                 392 B      0.05 ms  (x2)
+     api_server_preprocess_worker → worker_1
+       image_grid_thw               48 B      0.28 ms  (x1)
+       text_inputs                 392 B      0.28 ms  (x2)
+     worker_0 → api_server_preprocess_worker
+       text_output                   8 B      0.09 ms  (x1)
+     worker_0 → worker_1
+       deepstack                 7.0 MiB      0.21 ms  (x3)
+       vision_embeds             2.3 MiB      0.21 ms  (x1)
+
+   tx (registered/written for send), by source:
+     api_server_preprocess_worker
+       image_grid_thw.0             48 B      0.04 ms  (x1)
+       image_keys.0                 32 B      0.06 ms  (x1)
+       pixel_values.0            7.0 MiB      1.89 ms  (x1)
+       text_inputs.0               392 B      0.22 ms  (x2)
+     worker_0
+       deepstack                 7.0 MiB      1.08 ms  (x3)
+       new_token                     8 B      0.05 ms  (x1)
+       vision_embeds             2.3 MiB      0.50 ms  (x1)
+     worker_1
+       new_token                     8 B      0.05 ms  (x1)
+============================================================

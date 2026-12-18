@@ -1,144 +1,145 @@
-# 多模态复用实验 v2：指令只给一次，之后只推帧
+# 多模态复用实验 v2：指令只给一次，之后只推帧（第三轮，2026-12-17）
 
-v1（场景一到六、全部补丁与汇报）已归档：`docs/v1/DESIGN.md`、`patches/v1/`、`report/v1/`。v2 只做下面这一个场景，补丁、汇报、结果都从这里重新开始。
+本文件只写第三轮：**每个框架只有两种状态——原生、最终版**，全部数据在 2026-12-17 重新测过。
+第一、二轮的做法、编号（C7、C8、M1–M4、K1、F1、F2、V2–V5、“M\* v2”）和数字已归档到 `docs/v2/DESIGN_round1-2.md`，本文正文不再用这些编号；对照表在 `patches/g6final/README.md` 末尾。
+详细报告：`report/v2/deep/g6_deep_dive.html`（`python report/v2/deep/build.py` 生成）。
 
 ## 1. 场景
 
-1. 第一次请求：指令 + 开头几帧。
-2. 之后客户端**不再发任何文本**，只推帧（每秒 2 帧，帧到就发）。
-3. 每次回答沿用第一次的指令；只算上次回答之后新到的帧，处理过的帧不再参与。
-4. 客户端**不重发**“指令 + 全部帧”。指令只在服务端存一份，指令的 KV 由服务端缓存复用。
-5. 中途可以换指令：客户端只发一条新指令（不带帧、不重发旧帧），之后照旧只推帧，每次回答改用新指令（第 8 节）。
+1. 第一次请求：指令 + 开头的帧。
+2. 之后客户端**不再发任何文本**，只推帧（每秒 2 帧，帧到就发），每秒问一次“最新一帧是什么颜色”。
+3. 每次回答沿用第一次的指令；只算上次回答之后新到的帧。
+4. 客户端不重发“指令 + 全部帧”。指令只在服务端存一份，指令的 KV 由服务端的前缀缓存复用。
+5. 中途可以换指令：客户端只发一条新指令（不带帧），之后照旧只推帧。
 
-不是本场景：v1 的场景五（G5 / G5b / G5c）——客户端每秒用聊天接口整包重发“系统提示 + 指令 + 全部帧”，服务端靠缓存跳过。v2 不含这类改动（v1 的 C4 发引用、C6 预热组）。
+模型 Qwen3-Omni（只出文字）。机器 RTX 5880 Ada 48 GB。M\* v0.3.0（`d9fd26d7`），vLLM-Omni v0.34.0（`06a28821`）。
 
 ## 2. 要回答的问题
 
 | # | 问题 |
 |---|---|
-| Q1 | 后续只来帧时，能否沿用最初的指令？指令的 KV 能否复用？ |
-| Q2 | 原生支持还是要改代码？用哪个接口？ |
-| Q3 | M\* 打补丁后与 vLLM-Omni 比怎么样（首 token 时延、正确率）？ |
-| Q4 | 换成 BAGEL-7B-MoT（image→text）是否同样能做？ |
-| Q6 | 中途换指令：各接口能否只发新指令就生效？换上新指令的那次回答慢多少，能否藏掉？ |
-| Q5 | 三件 v1 留下的事：原生 M\* 崩溃的触发条件；vLLM-Omni `/v1/realtime` 为什么比它自己的聊天接口慢约 50 ms；M\* 预热时慢的 26–37 ms 花在哪里。 |
+| Q1 | 两边原生能不能做这个场景，用哪个接口？ |
+| Q2 | 最终版相对原生改了什么，各改动值多少？ |
+| Q3 | 同一接口、同一客户端下，最终版 M\* 与最终版 vLLM-Omni 的首 token 时延和正确率；M\* 的优势在哪里，没有优势的地方原因是什么？ |
+| Q4 | 单次回答的时间花在哪里（nsys 核函数时间线）？ |
+| Q5 | 中途换指令能否只发新指令就生效、代价多大？ |
+| Q6 | 原生 M\* 打开前缀缓存后为什么会崩，修好没有？ |
 
-## 3. 各接口怎么做到（代码依据）
+## 3. 两种状态
 
-| 框架 / 接口 | 指令 | 帧 | 谁触发回答 | 旧帧 | 原生？ |
-|---|---|---|---|---|---|
-| vLLM-Omni `/v1/realtime` | `session.update.instructions`，只发一次 | 每帧一条 `conversation.item.create` | 客户端发 `response.create`（不带文本） | 回答后客户端 `conversation.item.delete` | 原生（`entrypoints/openai/realtime/connection.py`） |
-| vLLM-Omni `/v1/video/chat/stream` | `session.config.system_prompt`，只发一次 | `video.frame` | 客户端发 `video.query`（空文本；Qwen 的 `should_trigger_turn` 恒为 False） | `max_frames=2` 缓冲只留 2 帧 | 原生（`serving_video_stream.py`，`QwenOmniStreamingVideoHandler`）；帧到达时服务端预热 |
-| M\* 原生 | — | — | — | — | 不支持：`/v1/realtime` 只接音频，没有视频会话接口 |
-| M\* + v2 补丁 C7 `/v1/video/stream` | `session.config.instructions`，只发一次 | `video.frame` | **服务端每 2 帧自动回答**，客户端不发任何触发 | 回答后清空 | 补丁（Rust 前端，229 行）；可选 `prewarm`：攒够前每来一帧先算 [指令 + 已到的帧]；中途 `session.update` 换指令（第 8 节） |
+### 3.1 原生（上游原样）
 
-指令的 KV 复用在所有做法里都靠服务端原生的前缀缓存（指令总在提示开头，按整块命中：vLLM-Omni 64 token 一块，M\* 128 token 一页）。约 20 token 的短指令不到一块，不缓存（本来也几乎不花时间）。
-
-## 4. v2 补丁（`patches/v2/`）
-
-| 编号 | 内容 | 为什么 |
+| | M\* 原生 | vLLM-Omni 原生 |
 |---|---|---|
-| M0 | Qwen3-Omni Talker / Code2Wav 不建 CUDA 图（`MSTAR_SPEECH_NODES_EAGER=1`） | 5880 上 Talker 的 Triton 核超共享内存上限，不开则启动失败；与复用无关 |
-| C7 | Rust 前端 `/v1/video/stream`：指令只发一次、之后只推帧、每 N 帧自动回答；`session.update` 中途换指令（帧保留，开预热时立即预热新指令） | M\* 没有视频会话接口 |
-| M1 / M3 / M3b / M4 | v1 的编码结果缓存、相邻图合成一次编码、预处理缓存、媒体键 | 逐项叠加（6.2）证明有用：很长指令 不预热 / 预热 253 / 226 → 182 / 138 ms |
-| K1 | RTX 5880 的 fused MoE 分块表（`mstar/kernels/tables/moe_gemm/NVIDIA_RTX_5880_Ada_Generation.json`） | 上游只有 H100 / H200 / B300 / GB200 的表，5880 用默认分块，prefill 慢（第 7.3 节） |
-| 配置 | Thinker 每步预算 16384（`configs/qwen3omni_mstar_thinker_tp2_bigstep.yaml`） | 避开原生 TP2 前缀缓存的崩溃（第 7.1 节）；不是代码补丁 |
+| 能用的接口 | 只有聊天接口（每次重发指令 + 新帧）；`/v1/realtime` 只收音频，没有视频会话接口 | `/v1/video/chat/stream`（帧到就解码，回答时带缓冲里的 2 帧，缓冲回答后不清空）、`/v1/realtime`（每帧一条图像条目，`response.create` 触发）、聊天接口 |
+| 部署 | 上游 `qwen3omni_thinker_tp2.yaml`：3 卡，视觉编码器与 Thinker rank 0 同卡，第 3 卡放 Talker / Code2Wav；TP2 下前缀缓存默认关；CUDA 图档位只有 2 的幂 | Thinker TP2，2 卡 |
+| 5880 上要的最小改动 | `MSTAR_SPEECH_NODES_EAGER=1`（Talker 的 Triton 核超共享内存，不开启动失败）；Thinker KV 池 1024 页（上游 2048 页每卡 12 GiB，rank 0 还放编码器，启动预热时 OOM，2026-12-17 三次复现） | 无 |
+| MoE 分块表 | 上游没有 5880 的表，用默认分块 | vLLM 0.34.0 没有 5880 的表 |
+| 配置文件 | `configs/g6final/mstar_native.yaml`；打开前缀缓存的对照 `mstar_native_prefix.yaml` | — |
 
-v1 的 C1 / C2 试过（逐项叠加 d），本场景没有收益（不预热慢 11–17 ms，预热持平），不进 v2。生成：`python scripts/patches/v2/make_mstar_v2.py --upto M4`。
+### 3.2 最终版（相对原生的全部改动）
 
-### vLLM-Omni 补丁 V2（BAGEL 一个提示放多张图）
+M\*（补丁 `patches/g6final/mstar-v0.3.0-final.patch`，配置 `configs/g6final/mstar_final.yaml`）：
 
-上游不能一次看 2 帧，原因两处：上限写死 1 张；聊天模板让几张图的 token 连成一段，位置计算把整段合成一个位置（几张图共用一个位置）。V2（14 行）：上限可配（`VLLM_OMNI_BAGEL_MAX_IMAGES`，默认 1），按每张图的起点断开位置。见 `patches/v2/README.md`、`results/g6-v2/NOTES.md`。
+| 改动 | 作用 |
+|---|---|
+| 视频流 `/v1/video/chat/stream`（与 vLLM-Omni 同协议）、半双工 `/v1/realtime?duplex=0`，都可预热 | 能做本场景，并能和 vLLM-Omni 用同一个客户端比 |
+| 帧到达就处理：预热（较早那一帧到达时算 [指令 + 该帧]）+ 编码器输出按内容缓存 + 处理过的图像文件按内容记住 + 前缀缓存 | 回答时较早那一帧不再解码、处理、编码、prefill |
+| 相邻图合成一次编码；图像预处理缓存；指令分词缓存（第三轮） | 减少前端与编码的次数 |
+| TP2 分块 prefill 的前缀缓存修复（`MSTAR_F1` 默认开、`MSTAR_F2=1`） | 打开前缀缓存后不崩，且分块请求也能命中（第 7 节） |
+| 编码器放第 3 卡；CUDA 图档位在本场景的步长附近加档 | 少补齐；rank 0 显存够捕获；多路时编码与 Thinker 并行 |
+| 5880 的 MoE 分块表（`configs/kernel_tables`，`MSTAR_KERNEL_TABLES`） | MoE prefill 快约 40% |
+| 编码器输出缓存的存储改为预先分配的锁页内存 + 异步拷贝（第三轮） | 存储不再占关键路径（单次约 5 ms → 0.2 ms；端到端在噪声内） |
 
-### vLLM-Omni 补丁 V3（`/v1/video/chat/stream` 中途换指令）
+vLLM-Omni（补丁 `patches/g6final/vllm-omni-v0.34.0-final.patch`，`configs/vllm_tuned`）：
 
-上游 `session.config` 只在开头收一次，中途再发报 `Unknown type`。V3（15 行，`video_stream_base.py`）：`session.update {"system_prompt"}` 换指令，清掉旧指令下的问答历史，帧保留，按新指令预热已缓冲的帧。与 V2 合在 `patches/v2/vllm-omni-v0.34.0-v2.patch`。
+| 改动 | 作用 |
+|---|---|
+| 视频流：`consume_frames`（回答后取走帧，预热的 KV 能命中）、`prewarm`、`history_messages`；`session.update` 中途换指令 | 与 M\* 同口径；原生缓冲错开一位，预热只省较早帧的解码、处理，省不到它的 KV |
+| realtime：`prewarm`、`single_render`（关截断时只渲染一遍提示） | 原生每次回答渲染两遍，各约 30 ms |
+| 5880 的 MoE 表（`VLLM_TUNED_CONFIG_FOLDER`） | 快 2–18 ms |
 
-## 5. 方法
+试过、不进最终版：FlashInfer allreduce（不支持 sm_89）；torch 对称内存 one-shot allreduce（单测只快约 10%，nsys 显示图回放里仍是 NCCL）；vLLM-Omni 编码器单独一张卡（阶段配置拒绝 `mm_encoder_tp_mode`，连接器是 D2H2D）。
 
-- 客户端 `bench/instr_once.py`：`--mode msess`（M\* C7）、`rt`、`vws`（vLLM-Omni），对照 `chat-sys`（聊天接口，指令每次重发、只带新帧）。`rt` 显式设 `truncation=disabled`：默认自动截断在 80% 预算触发，xlong 会丢掉唯一图像；超过真实模型上限时则报错，不静默丢帧。
-- 负载：640x480 JPEG，2 fps，每秒换一种颜色（每次回答的两帧颜色不同），答“最新一帧的颜色”；20 s，约 20 次回答；max_tokens 8，temperature 0。指令 short / long / xlong（约 20 / 805 / 3136 token，`bench/monitor_texts.py` 任务 A）。
-- 指标：首 token 时延（从凑满一轮的那一帧发出、或触发消息发出算起），稳态 = 除第一次以外的中位数；每请求前缀命中 token（`/metrics` 差值）；正确率。
-- 每格 3 个会话。所有记录 `gpu_foreign_procs` 为空才算数。
-- 机器：RTX 5880 Ada（48 GB）。Qwen3-Omni：vLLM-Omni Thinker TP2（2 卡），M\* Thinker TP2 + 编码器（3 卡）。BAGEL：M\* 1 卡，vLLM-Omni 2 卡（阶段 0 与 DiT 各一张）。
-- 版本：M\* v0.3.0（`d9fd26d7`），vLLM-Omni v0.34.0。
-- B70 XPU 复测（6.3x）：Arc Pro B70 ×3；M\* 1 卡，vLLM-Omni 2 卡。主对比沿用每秒 1 帧、每帧回答一次，另测 M\* 每次 2 帧；M\* 使用独立干净 worktree `external/mstar-v2` 和完整 v2 补丁。
+## 4. 方法
 
-## 6. 实验
+- 客户端 `bench/instr_once.py`。接口：`vws`（视频流）、`rt`（realtime）、`chat-sys`（聊天，对照）；`+W` = 预热。统一口径 `--vws-knobs --consume --history 0`（回答后取走帧、不带问答历史）。
+- 发帧节奏（第三轮起）：第 i 帧在 i × 0.5 s 发出；**第一次提问在 0.5 s（第 2 帧 f1 到达时）**，之后每秒一次，到 19.5 s，共 20 次，每次正好 2 帧（f0 f1、f2 f3 …）。第一、二轮从 1.0 s 开始，第一次带 3 帧（视频流缓冲只留 2 帧），已改（`--start` 默认 0.5）。
+- realtime / 视频流：每帧在到达时刻单独发；第 2k+1 帧发出后紧跟触发。较早的一帧提前 0.5 s 到服务端，**较新那一帧与提问同时到，任何一边都不可能提前处理它**——预热最多省较早那一帧。
+- 负载：640x480 JPEG，每秒换一种颜色；max_tokens 8，temperature 0。指令 short / long / xlong（约 20 / 805 / 3136 token）。
+- 每格 2 个会话（40 次回答）；每台服务先跑一个 4 s 的聊天会话热身（不计）。首 token 取中位数，去掉每个会话第一次回答（稳态）。所有记录 `gpu_foreign_procs` 为空才算数。
+- 卡数：M\* 3 卡（Thinker TP2 + 编码器一张），vLLM-Omni 2 卡（Thinker TP2，编码器在 rank 0 上）。TP2 放在同一 NUMA 的一对卡上（0/1、2/3、4/5、6/7）。
+- nsys：本机 2022.4 版读不了当前驱动的跟踪；改用 2026.6.1（`scripts/env_cuda.sh` 设 `NSYS`），`--cuda-graph-trace=node` 能看到图里每个核。分析脚本 `scripts/probes/nsys_{turns,phases,window}.py`：按客户端时间戳对齐每次回答，切成 前端（提问到第一个 GPU 核）/ 编码 / 交接 / Thinker 四段。
+
+## 5. 实验
 
 | 编号 | 内容 | 脚本 | 结果目录 |
 |---|---|---|---|
-| 6.1 | Qwen3-Omni：vLLM-Omni 两个原生接口 | `scripts/run_g6_instr_once_cuda.sh`（`PHASES=vo`） | `results/g6-instr-once/5880/vllm-omni` |
-| 6.2 | Qwen3-Omni：M\* C7 逐项叠加（a0 C7 / a +K1 / b +M1 / c +M3·M3b·M4 / d +C1·C2） | `scripts/run_g6_v2_ablation_cuda.sh` | `results/g6-v2-ablation/5880` |
-| 6.2b | Qwen3-Omni：M\* v2（上游 v0.3.0 干净检出 + v2 补丁，`external/mstar-v2`） | `scripts/run_g6_v2_final_cuda.sh` | `results/g6-v2/5880/mstar-v2` |
-| 6.3 | BAGEL：两框架（vLLM-Omni 的 BAGEL 每个提示最多 1 张图，所以每帧回答一次；M\* 另测每次 2 帧） | `scripts/run_g6_v2_bagel_cuda.sh` | `results/g6-v2-bagel/5880` |
-| 6.3x | BAGEL：B70 XPU 复测 6.3，M\* C7 对比 vLLM-Omni | `scripts/run_g6_v2_bagel_xpu.sh` | `results/g6-v2-bagel/B70` |
-| 6.4 | 三件事的诊断 | 见第 7 节 | `results/g6-crash*`、`results/g6-diag`、`results/g6-step-cost` |
-| 6.5 | 中途换指令（第 8 节） | `scripts/run_g6_v2_switch_cuda.sh` | `results/g6-v2-switch/5880` |
-| 6.5x | 中途换指令：B70 XPU BAGEL（M\*、vLLM-Omni） | `scripts/run_g6_v2_switch_xpu.sh` | `results/g6-v2-switch/B70` |
+| E1 | 单路：M\* 原生、M\* 原生 + 前缀缓存、M\* 最终；vLLM-Omni 原生、最终。3 种指令 × 各接口 ± 预热 | `scripts/run_g6_final_cuda.sh`（`STATE=…`） | `results/g6-final/5880/<状态>` |
+| E2 | 3 路同时（xlong）：M\* 最终、M\* 最终但编码器与 Thinker 同卡、vLLM-Omni 最终 | `scripts/run_g6_final_multi_cuda.sh` | `results/g6-final-multi/5880` |
+| E3 | 中途换指令（第 7、14 次回答前换） | `scripts/run_g6_final_switch_cuda.sh` | `results/g6-final-switch/5880` |
+| E4 | nsys 单次回答时间线（xlong，视频流 ± 预热） | `scripts/run_g6_nsys_cuda.sh` | `results/g6-nsys/5880`、`results/g6-nsys-final/5880` |
+| E5 | 小改动 A/B（allreduce、同步 / 异步存编码输出） | `scripts/run_g6_final_cuda.sh`（`STATE=ms-final-nccl / ms-final-syncenc`，`EXP=g6-ab`） | `results/g6-ab/5880` |
 
-## 7. 三件事（Q5）
+批量顺序：`scripts/chains/chain{A,B,C}.sh`（每组卡一条链，串行）。
 
-数字与来源见 `results/g6-v2/NOTES.md`。
+## 6. 结果
 
-### 7.1 原生 M\* 崩溃的触发条件
+数字以报告为准（报告直接读结果目录生成）。要点：
 
-方法：同一批会话（聊天接口与 C7，长 / 很长指令）在不同服务配置上跑，每个会话后查服务是否活着（`scripts/run_g6_crash_probe_cuda.sh`）；再临时给 KV 管理器加日志（`results/g6-diag/kv-diag.diff`，已还原）看两卡的租约与提交顺序。
+稳态首 token 中位数（ms），很长指令；M\* 3 卡、vLLM-Omni 2 卡；全部答对。
 
-结论：Thinker 每步预算 1024，指令 + 帧超过 1024 token 时分步 prefill；rank 0 在第 1 步还没提交时又为后一步发出前缀租约，rank 1 已按没有租约存了 1024 token，`adopt_cached_prefix` 判定两卡不一致、退出。默认 5/5 崩，预算 16384 0/18，关投机调度 0/4。v2 用预算 16384 避开（指令 + 2 帧一步算完）。
+| | M\* 原生 | M\* 最终 | vLLM-Omni 原生 | vLLM-Omni 最终 |
+|---|---|---|---|---|
+| 视频流 + 预热 | 无接口 | 124 | 134（自带预热） | 119 |
+| 视频流 不预热 | 无接口 | 164 | — | 165 |
+| realtime + 预热 | 无接口 | 123 | 无预热 | 160 |
+| realtime 不预热 | 无接口 | 163 | 230 | 192 |
+| 聊天 | 598（无前缀缓存） | 166 | 176 | 169 |
+| 3 路同时：视频流 + 预热 / realtime + 预热 / 聊天 | — | 158 / 156 / 226 | — | 198 / 236 / 329 |
 
-### 7.2 vLLM-Omni `/v1/realtime` 比聊天接口慢约 50 ms
+- 短 / 长指令时视频流 + 预热 vLLM-Omni 快 18–21 ms（M\* 130 / 132，vLLM-Omni 109 / 114）；M\* 很长指令反而更快，原因未查。
+- 时间构成：首 token ≈ 固定部分 + 每帧部分。M\* 固定约 84、每帧约 40 ms（vLLM-Omni 73 / 46）。预热只能挪走较早那帧。固定部分中 MoE 约 30 ms 是显存带宽下限：48 层 × 128 专家 × 3 × 2048 × 768 ≈ 29B 参数，TP2 每卡 29 GB，960 GB/s → 30 ms；nsys 实测 31–32 ms（预热）、36 ms（不预热，token 翻倍）。
+- nsys（预热，很长指令，`results/g6-nsys-final/5880/phases.json`）：提问 → GPU 开始 M\* 35 / vLLM-Omni 51 ms；编码完 → 首 token M\* 72 / vLLM-Omni 57 ms；首 token 126 / 129。M\* 多出来的是编码器 → Thinker 的节点交接（GPU 空闲 12–17 ms，两次采集间与 Thinker allreduce 里等另一张卡的时间此消彼长）。
+- vLLM-Omni 视频流 vs realtime（预热，很长指令，会话层临时计时，38 次回答中位数，`results/g6-vo-iface*/5880/vo-final/iface.json`，计时代码 `diag-full.diff`，已还原）：引擎内“调度 → 首 token”两边都约 81 ms（同样新算约 312–317 token，编码器缓存都命中）；差别在进引擎之前：触发送到会话层 6 vs 20 ms（realtime 每个图像条目把整图回送两遍 item.added + item.done，逐条处理，单条约 16 ms，`g6-vo-iface-rtitem`），渲染提示 31 vs 37，交给引擎前 0.4 vs 8.6，进调度 9 vs 13（推断：realtime 的 base64 图到这里才解码）。关 WebSocket 压缩（`--disable-websocket-compression`）后触发延迟 2 vs 11 ms，首 token 122 vs 154，仍差 32 ms。计时这一轮视频流波动（渲染提示 31 / 21 ms 两轮），首 token 133 比正式 119 慢。M\* realtime 回送只带 id，故与视频流一样（123 / 124）。
+- 单次无缓存 prefill（`results/g6-final-stepcost/5880/*.jsonl`，每格 20 次中位数，ms）：文本约 300 / 680 / 1330 / 2580 token：M\* 原生 90 / 115 / 190 / 299，M\* 最终 64 / 86 / 143 / 245，vLLM-Omni 原生 54 / 70 / 100 / 175，最终 54 / 69 / 100 / 174；1 图 / 2 图：M\* 原生 153 / 294，最终 126 / 169，vLLM-Omni 108 / 155、110 / 157。vLLM-Omni 原生日志 “Using default MoE config”，最终版读 `configs/vllm_tuned/`，但单路 prefill 无差别。
+- 3 路时编码器放第 3 卡比同卡快 27–59 ms；编码器同卡的 M\* 也比 vLLM-Omni 快 13–55 ms。
+- 换指令（很长新指令）：所有格子换后第一次都按新指令答（6/6）。不预热时 M\* 多 258 ms、vLLM-Omni 多 153–160 ms（推断：M\* 每步 1024 token 要分 4 步，vLLM-Omni 每步 32768）；预热时两边都藏掉。
+- 原生 + 前缀缓存：短指令 0/3 出错；长、很长 3/3（第一次请求即 `TP ranks diverged`）。
+- 小改动 A/B（`results/g6-ab`）：异步存编码输出、one-shot allreduce 端到端都在 ±5 ms 波动内；最终版用 NCCL。one-shot 没效果的原因：`OneShotAllReduce` 在 torch.compile 的前向里退回 NCCL，而 Thinker 是编译的。
 
-方法：临时计时（`results/g6-diag/rt-trace.diff`，已还原），并用一个开关跳过 token 长度探测，三种做法交替各 3 个会话。
+### 6.1 第四轮（2026-12-18）：M\* 的 allreduce 与交接
 
-结论：`_handle_response_create` 每次先 `_truncate_prompt_items`（把整段会话渲染成提示算长度）再 `_build_full_prompt`（再渲染一遍），各约 30 ms。跳过探测 212 → 180 ms（聊天 158）。剩下约 22 ms 未拆。
+补丁 `patches/g6final/mstar-v0.3.0-round4.patch`（打在最终版补丁之后），A/B 脚本 `scripts/run_g6_handoff_ab_cuda.sh`，结果 `results/g6-handoff/5880/`。同一组卡（0、1、6）依次跑，第一组同日重测最终版作基线；每格 3 会话 × 19 次回答，全部答对。
 
-### 7.3 M\* 预热慢的 26–37 ms
+- A1：Thinker TP allreduce 用 FlashInfer 0.7.2 的 PCIe IPC 实现（`tp_allreduce: pcie_ipc`），经自定义算子进 torch.compile 和 CUDA 图。微基准 320 token 110 → 70 µs（`results/g6-ar-bench`）；nsys 里 Thinker 段 allreduce 17.6 → 8.8 ms（vLLM-Omni 8.2）。
+- A2：分组图像行的 MRoPE 位置在主机上一次算好（`MSTAR_A2=1`），去掉每张图的 `.item()` 同步和十几个小核函数；与原实现逐位相同。
+- 视频流 + 预热短 / 长 / 很长：基线 134 / 134 / 121 → A1 126 / 128 / 122 → A1+A2 125 / 123 / 118 ms；vLLM-Omni 最终 109 / 114 / 119。
+- 编码器与 Thinker rank 0 同卡（只用 2 张卡计算，`configs/g6final/mstar_final_enc0.yaml`）单路反而更快：122 / 123 / 126（同日 3 卡 134 / 134 / 121）。推断：编码输出不经共享内存交给 rank 0；rank 0 显存紧，1024 token 与 batch 32 的部分档位捕获不下。再加 A1+A2（`configs/g6final/mstar_final_enc0_pcie.yaml`，`ms-final-enc0-a1a2`）：视频流 + 预热 122 / 124 / 116，realtime + 预热 122 / 122 / 114，聊天 150 / 154 / 160；卡数对等下除视频流 + 预热短、长指令（差 13 / 10 ms）外，各格都比 vLLM-Omni 快。3 路未测。
+- 短指令 nsys（`results/g6-nsys-short`）：vLLM-Omni 前端 51 → 37 ms（每次渲染的指令短），与 M\* 的 36 持平，M\* 很长指令下前端的优势消失；剩下的差在交接（GPU 空闲 12–15 ms：编码器收尾 3、Thinker 收消息与调度约 5、admit / plan 3、preprocess 1 ms）。
+- 3 路摄像头用第四轮代码重测（12-18，GPU 0、1、6，M* 与 vLLM-Omni 同日，很长指令，每格 171 次回答全部答对）：视频流 + 预热 / realtime + 预热 / 聊天，M* 2 卡 176 / 164 / 269，M* 3 卡 135 / 158 / 234，vLLM-Omni 2 卡 230 / 256 / 313 ms。第三轮代码（12-17）为 M* 2 卡 185 / 215 / 274、3 卡 158 / 156 / 226，vLLM-Omni 198 / 236 / 329；vLLM-Omni 同一配置两天差 32 ms（视频流 + 预热），3 路对主机负载敏感，名次不变。脚本 `STATE=ms-final-enc0-r4 / ms-final-r4 NCAM=3 scripts/run_g6_final_multi_cuda.sh`；vLLM-Omni 的 12-17 记录改名为 `old-1217-records-c*.jsonl`（脚本追加写入，同目录混了两次）。
+- 微基准的坑：FlashInfer 的 JIT 要 CUDA 13 的 nvcc（`scripts/env_cuda_mstar.sh` 的 `CUDA_HOME`）；系统 `/usr/bin/nvcc` 12.0 不认 `--compress-mode`。
 
-方法：不带缓存的单步 prefill（`bench/step_cost.py`，文本 60–600 词、1–2 张图，max_tokens 1）两框架对比；-O2 编译；单层 MoE 计时（`scripts/probes/moe_prefill_bench.py`）；在本机扫 moe_gemm 表（`scripts/run_g6_kernel_sweep_cuda.sh`）。
+## 7. 原生 M\* 打开前缀缓存后崩溃
 
-结论：上游没有 RTX 5880 的 fused MoE 表，用默认分块；单层 300 token 1.31 → 0.82 ms（vLLM 0.89）。场景里只加表：预热 −23–25 ms；v2 全部补丁后与 vLLM-Omni 基本持平。-O2 无变化。单步仍慢 15–36 ms（注意力核也无表，扫描未产出）。
+机制（代码依据见报告第 9 节）：Thinker 每步预算 1024，指令 + 帧超过 1024 token 时分块 prefill。TP2 下非 leader 只认 leader 的前缀租约，而租约在发这一步时才拿，晚于量行长度；第 2 块时 rank 0 还没提交第 1 块（异步预取）又租一次，rank 1 判定两卡不一致（`TP ranks diverged`）退出。
+修复：一个 walk 的前缀只在第 1 块决定（`MSTAR_F1`，默认开）；leader 先租前缀再量长度（`MSTAR_F2=1`），分块请求也能命中。
 
-## 8. 中途换指令（Q6）
+## 8. 中途换指令
 
-数字与来源见 `results/g6-v2-switch/NOTES.md`。
-
-| 接口 | 上游 | v2 |
-|---|---|---|
-| M\* C7 | 再发 `session.config` 能换，但清空已到未答的帧 | `session.update {"instructions"}`：只换指令，帧保留；开 `prewarm` 时立即发一个 max_tokens=1 的预热：[新指令 + 待答帧，没有则上一轮回答过的最后一帧] |
-| vLLM-Omni `/v1/realtime` | 原生：`session.update` 改 `instructions` | 不改 |
-| vLLM-Omni `/v1/video/chat/stream` | 不能 | 补丁 V3 |
-| 聊天接口 | 客户端换文本即可（对照） | |
-
-预热为什么带一帧：BAGEL 的“只有图”的轮按无角色格式渲染（`_render_bare`），只有指令的请求按角色轮渲染，两者 token 不同，单独预热指令命中不了之后的回答。带一帧时提示结构与正式回答相同，新指令那段 KV 能被下一次回答复用；那一帧的 KV 用不上。
-
-方法：第一次给指令 A，第 7 次回答前只发 B（不重发帧），第 14 次前换回 A。A 报颜色，B 报冷暖（warm / cool / neutral，`bench/monitor_texts.py` 任务 B），从答案能看出新指令是否立即生效（“跟随”，与判得对不对分开）。`--nonce`：指令前加会话名，B 不会命中别的会话留下的缓存。汇总 `python -m bench.switch_summary`。
-
-结论（M\* BAGEL，1 卡，每秒 1 帧、每帧回答一次）：
-- 只发新指令就立即生效：换后第一次回答全部按新指令的格式答。
-- 不预热时，换上没见过的新指令那次回答要整段 prefill 新指令：长指令多约 80 ms，很长指令多约 450 ms（约 800 vs 356 ms）；换回用过的 A 不多花时间（A 的 KV 还在前缀缓存里）。
-- 换指令时预热：长指令的代价完全藏掉（336 ms，与稳态相同）；很长指令 801 → 563 ms。剩下约 200 ms 是下一帧在等预热算完：预热要约 830 ms，而从换指令到下一帧只有约 640 ms（客户端时间戳推算）；前缀命中数证明预热之后那次回答命中了整段新指令。
-- B70 XPU 复测：6 种 BAGEL 接口的切换首答全部跟随新指令（108/108）。完整 TTFT 与正确率见 `results/g6-v2-switch/B70/NOTES.md`；其中 vLLM-Omni realtime 与聊天对照在 xlong 切回 A 后仍分别为 676 / 658 ms，高于稳态 369 / 338 ms，原因尚未单独追踪。
-- Qwen3-Omni（5880，TP2，每秒 2 帧、每次回答 2 帧）补测：两框架 18 格换后首答全部跟随新指令（108/108）。不预热时换上新的 xlong 指令首答多 140–155 ms（M\* 318 vs 178；vLLM-Omni realtime 385 vs 229；聊天 303 / 321 vs 180 / 170），long 多约 35–55 ms；M\* 开预热后 xlong 134 ms，等于稳态；vLLM-Omni 视频流（V3）126 vs 140，也藏掉。换回 A 与稳态相同。
-- vLLM-Omni BAGEL（5880，2 卡，每帧回答一次）补测：9 格换后首答全部跟随（54/54）。换上新的 xlong 指令首答多约 540–550 ms（realtime 992 vs 443，聊天 941 vs 400），视频流（V3）735 vs 402：BAGEL 每帧回答一次，换指令时缓冲里没有帧，预热要等下一帧到，只藏掉一部分（来自 `_maybe_start_warmup` 的代码条件，未单独验证）。
-- 5880 上换回 A 不多花时间（vLLM-Omni 视频流 xlong 多约 60 ms 除外）；B70 上 realtime / 聊天的切回 A 变慢在 5880 没有重现。
-- 数据：`results/g6-v2-switch/5880`（`NOTES.md`）；补测前 12-07 起的 NVIDIA 驱动错配已随重启消失。
+各接口都只发新指令：M\* 视频流 / realtime 与 vLLM-Omni realtime 原生支持 `session.update`；vLLM-Omni 视频流原生不能，最终版补上。从答案格式判断新指令是否立即生效（A 报颜色，B 报冷暖）。`--nonce` 防止命中别的会话的缓存。结果见报告第 8 节。
 
 ## 9. 复现
 
 ```bash
-scripts/run_g6_instr_once_cuda.sh          # 6.1（PHASES=vo）
-scripts/run_g6_v2_ablation_cuda.sh         # 6.2
-git -C external/mstar worktree add --detach ../mstar-v2 d9fd26d7 && git -C external/mstar-v2 apply ../../patches/v2/mstar-v0.3.0-v2.patch
-(cd external/mstar-v2/rust/server && cargo build --release --locked) # C7 Rust 前端（XPU）
-scripts/run_g6_v2_final_cuda.sh            # 6.2b（用 external/mstar-v2）
-scripts/run_g6_v2_bagel_cuda.sh            # 6.3
-scripts/run_g6_v2_bagel_xpu.sh             # 6.3x（需要 1 张 M* 卡和 2 张 Omni 卡空闲）
-scripts/run_g6_v2_bagel2_cuda.sh           # 6.3b BAGEL 一次 2 帧（vLLM-Omni 先打 patches/v2/vllm-omni-v0.34.0-v2.patch）
-scripts/run_g6_crash_probe_cuda.sh         # 7.1
-scripts/run_g6_step_cost_tuned_cuda.sh     # 7.3
-scripts/run_g6_v2_switch_cuda.sh           # 8 中途换指令（PHASES 选段；BMS_DIR / MODES_BMS 选 M* BAGEL 的目录与接口）
-scripts/run_g6_v2_switch_xpu.sh            # 8 中途换指令 B70 XPU 复测（仅 BAGEL：bms、bvo）
-python scripts/patches/v2/make_mstar_v2.py # 补丁
-scripts/summarize_g6_v2.sh && envs/mstar/bin/python report/v2/figs/g6v2_figs.py && bash report/v2/build.sh   # 汇报
+git -C external/mstar worktree add --detach ../mstar-v2 d9fd26d7
+git -C external/mstar-v2 apply ../../patches/g6final/mstar-v0.3.0-final.patch
+(cd external/mstar-v2/rust/server && cargo build --release)
+git -C external/vllm-omni apply ../../patches/g6final/vllm-omni-v0.34.0-final.patch
+STATE=ms-native ALLOWED_GPUS=0,1,6 scripts/run_g6_final_cuda.sh      # E1，其余 STATE 同理
+NCAM=3 STATE=ms-final ALLOWED_GPUS=0,1,6 scripts/run_g6_final_multi_cuda.sh   # E2（第四轮：STATE=ms-final-r4 或 ms-final-enc0-r4）
+STATE=ms-final scripts/run_g6_final_switch_cuda.sh                    # E3
+PHASES=ms-final scripts/run_g6_nsys_cuda.sh                           # E4
+python scripts/probes/nsys_turns.py … && python scripts/probes/nsys_phases.py …
+python report/v2/deep/build.py
 ```

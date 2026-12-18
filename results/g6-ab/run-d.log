@@ -1,0 +1,58 @@
+[17:49:51] g6f-vo-final-encdp：等待 2 张稳定空闲的卡（第 1 次）
+[17:50:51] g6f-vo-final-encdp：GPU 2,3
+serve: g6f-vo-final-encdp 已启动（PID 615217，GPU 2,3，端口 18574，shim off，日志 results/g6-ab/5880/vo-final-encdp/server/server.log）
+serve: g6f-vo-final-encdp 启动出错，日志：
+Traceback (most recent call last):
+    raise ValueError(
+ValueError: Stage 0 (llm_ar) has explicit engine argument(s) with no structured config owner: mm_encoder_tp_mode
+[17:51:07] g6f-vo-final-encdp：启动失败（多半是别人的任务同时占了卡），重试
+[17:51:07] g6f-vo-final-encdp：等待 2 张稳定空闲的卡（第 2 次）
+[17:52:08] g6f-vo-final-encdp：GPU 2,3
+serve: g6f-vo-final-encdp 已启动（PID 625541，GPU 2,3，端口 18574，shim off，日志 results/g6-ab/5880/vo-final-encdp/server/server.log）
+serve: g6f-vo-final-encdp 进程已退出，日志末尾：
+    load_and_resolve_stage_configs(
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/engine/omni_engine_base.py", line 122, in load_and_resolve_stage_configs
+    return resolve_omni_config(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/resolver.py", line 242, in resolve_omni_config
+    structured_config = StageConfigFactory.create_from_model(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/config_factory.py", line 435, in create_from_model
+    return VllmOmniConfig.from_pipeline_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/omni_config.py", line 2678, in from_pipeline_config
+    stage_configs = tuple(
+                    ^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/omni_config.py", line 2684, in <genexpr>
+    _stage_engine_values(
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/omni_config.py", line 1818, in _stage_engine_values
+    _validate_stage_engine_override_ownership(
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/omni_config.py", line 1597, in _validate_stage_engine_override_ownership
+    raise ValueError(
+ValueError: Stage 0 (llm_ar) has explicit engine argument(s) with no structured config owner: mm_encoder_tp_mode
+[17:52:24] g6f-vo-final-encdp：启动失败（多半是别人的任务同时占了卡），重试
+[17:52:24] g6f-vo-final-encdp：等待 2 张稳定空闲的卡（第 3 次）
+[17:53:25] g6f-vo-final-encdp：GPU 2,3
+serve: g6f-vo-final-encdp 已启动（PID 633696，GPU 2,3，端口 18574，shim off，日志 results/g6-ab/5880/vo-final-encdp/server/server.log）
+serve: g6f-vo-final-encdp 进程已退出，日志末尾：
+    load_and_resolve_stage_configs(
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/engine/omni_engine_base.py", line 122, in load_and_resolve_stage_configs
+    return resolve_omni_config(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/resolver.py", line 242, in resolve_omni_config
+    structured_config = StageConfigFactory.create_from_model(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/config_factory.py", line 435, in create_from_model
+    return VllmOmniConfig.from_pipeline_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/omni_config.py", line 2678, in from_pipeline_config
+    stage_configs = tuple(
+                    ^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/omni_config.py", line 2684, in <genexpr>
+    _stage_engine_values(
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/omni_config.py", line 1818, in _stage_engine_values
+    _validate_stage_engine_override_ownership(
+  File "/home/chaofan/workspaces/mm_reuse_study/external/vllm-omni/vllm_omni/config/omni_config.py", line 1597, in _validate_stage_engine_override_ownership
+    raise ValueError(
+ValueError: Stage 0 (llm_ar) has explicit engine argument(s) with no structured config owner: mm_encoder_tp_mode
+[17:53:41] g6f-vo-final-encdp：启动失败（多半是别人的任务同时占了卡），重试

@@ -1,5 +1,5 @@
 % 三件遗留问题
-\setpart{三件遗留问题}
+\setpart{遗留问题}
 
 \begin{frame}[t]{一、原生 M* 崩溃：长提示导致 TP 缓存分叉}
 \begin{columns}[T,totalwidth=\textwidth]
@@ -17,10 +17,14 @@
 上游默认：每步 1024 token & \warn{5 / 5} \\
 每步 16384 token & \hl{0 / 18} \\
 每步 1024，关掉投机调度 & \hl{0 / 4} \\
+每步 1024 + 修复（最终版） & \hl{0 / 18} \\
+12-17 重测：原生 + 打开前缀缓存，短 / 长 / 很长 & \gfCrashShort{} / \warn{\gfCrashLong} / \warn{\gfCrashXlong} \\
 \bottomrule
 \end{tabular}
 \par\vspace{2pt}
-{\tiny\color{Muted}会话：聊天接口与 C7、长 / 很长指令；研究改动全关。}
+{\tiny\color{Muted}会话：聊天接口与会话接口、长 / 很长指令；研究改动全关。12-17 重测只用聊天接口（原生只有它），长指令第 1 次请求就崩、之后连不上。}
+\par\vspace{3pt}
+\textbf{已修（最终版里）}：一个 walk 的前缀只在第 1 块决定，后续块不再租——不再崩；主 rank 先拿租约再量长度——分块照样命中缓存。最终版每步预算保持上游 1024，第 2 部分的全部数据都在这个设置下测得，没有会话出错。
 \end{column}
 \begin{column}{0.48\textwidth}
 \scriptsize
@@ -34,10 +38,10 @@
 \end{enumerate}
 \end{nbox}
 \vspace{2pt}
-上游 bug（TP + 前缀缓存 + 分步 prefill + 投机调度）。v2 \textbf{用配置避开}：每步预算 16384，指令 + 2 帧一步算完；没有改引擎。
+上游 bug（TP + 前缀缓存 + 分步 prefill + 投机调度）。最早用每步预算 16384 避开，现在是代码修复。
 \end{column}
 \end{columns}
-\takeaway{RTX 5880，Thinker TP2。崩溃 / 会话数来自 results/g6-crash*/5880/*/probe.log；日志摘录 results/g6-crash/5880/diag-log/kvdiag-crash.log。}
+\takeaway{RTX 5880，Thinker TP2，3 卡。数据 results/g6-crash*（早期）、results/g6-final/5880/ms-native-prefix（12-17）；补丁 patches/g6final/。}
 \end{frame}
 
 \begin{frame}[t]{二、vLLM-Omni realtime 为何比聊天接口慢约 50 ms}
@@ -72,7 +76,7 @@ realtime，跳过长度探测 & \hl{180} & 49 \\
 \takeaway{计时代码是临时加的（results/g6-diag/rt-trace.diff），测完已还原。数据：results/g6-diag/5880/run1-rt-trace。}
 \end{frame}
 
-\begin{frame}[t]{三、M* 预热慢 26--37 ms：5880 缺 MoE 核的调优表}
+\begin{frame}[t]{三、上游没有 5880 的 MoE 核调优表（已补 K1）}
 \begin{columns}[T,totalwidth=\textwidth]
 \begin{column}{0.5\textwidth}
 \scriptsize
@@ -96,10 +100,10 @@ realtime，跳过长度探测 & \hl{180} & 49 \\
 \begin{column}{0.48\textwidth}
 \scriptsize
 \begin{itemize}\setlength\itemsep{2pt}
-  \item 上游带了 H100 / H200 / B300 / GB200 的 fused MoE 分块表，\textbf{没有 RTX 5880}，于是用默认分块。单层 MoE（300 token）：默认 1.31 ms，调优后 \hl{0.82} ms，vLLM 0.89 ms；Thinker 有 48 层。
-  \item 在 RTX 5880 Ada 上扫出表（K1），放进包内，按 GPU 名自动读取。
-  \item 本场景：预热 251 $\to$ \hl{226} ms（只加 K1）；v2 全部补丁后与 vLLM-Omni 基本持平（131--137 对 121--139）。
-  \item 单步仍慢 15--36 ms：注意力核在 5880 上也没有调优表（扫描没有产出），未继续。
+  \item 上游 M* 只带 H100 / H200 / B300 / GB200 的 MoE 表，\textbf{没有 RTX 5880}。单层 MoE（300 token）：默认 1.31 ms，调优后 \hl{0.82} ms（vLLM 0.89）；Thinker 48 层。
+  \item 本研究在 5880 上扫出表（K1），按 GPU 名自动读取。预热 251 $\to$ \hl{226} ms（只加 K1）。
+  \item 单步仍慢 15--36 ms。12-16 复查：主因是 CUDA 图档位按 2 的幂补齐（1330 token 补到 2048，比不捕获慢约 30 ms），不是注意力缺表（Thinker 注意力不查表）。
+  \item 左表的 vLLM-Omni 也没有 5880 的 MoE 表；补上后每次回答再快 2--18 ms（多数 2--6）。
 \end{itemize}
 \end{column}
 \end{columns}

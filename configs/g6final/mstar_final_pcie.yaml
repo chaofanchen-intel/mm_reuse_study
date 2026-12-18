@@ -1,0 +1,28 @@
+# 最终版 + PCIe allreduce 对照（2026-12-18）：其余同 mstar_final.yaml。
+# Thinker 的 TP allreduce 用 FlashInfer 0.7.2 的 PCIe IPC 实现（M* 补丁 A1：mstar/distributed/all_reduce.py PcieIpcAllReduce，
+# 经自定义算子进入 torch.compile 与 CUDA 图）；超过 4 MiB（1024 token × 2048 × bf16）或形状不支持时回落 NCCL。
+# 微基准（results/g6-ar-bench/5880/ar_bench.json）：320 token 一次 110 → 70 µs。启动时需 CUDA_HOME（scripts/env_cuda_mstar.sh 已设）。
+model: "qwen3_omni"
+tp_allreduce: "pcie_ipc"
+tp_allreduce_max_kb: 4096
+max_seq_len: 32768
+node_groups:
+  - node_names: [Thinker]
+    ranks: [0, 1]
+    tp_size: 2
+  - node_names: [audio_encoder, vision_encoder]
+    ranks: [2]
+  - node_names: [Talker]
+    ranks: [2]
+  - node_names: [Code2Wav]
+    ranks: [2]
+prefill_token_buckets:
+  Thinker:
+    prefill_vision: [128, 256, 320, 384, 512, 640, 704, 768, 1024]
+    prefill_text: [128, 256, 320, 384, 512, 640, 704, 768, 1024]
+  vision_encoder:
+    vision_block_loop: [256, 512, 1024, 1280, 2048, 2560, 4096, 8192]
+resources:
+  thinker_kv:
+    prefix_cache_tp: true
+    max_num_pages: 1024

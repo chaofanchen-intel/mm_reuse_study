@@ -1,0 +1,340 @@
+
+  ✓ mstar serving 'qwen3_omni' on http://localhost:18583
+
+  Python SDK:
+    from mstar import MStarClient
+    client = MStarClient("http://localhost:18583")
+    print(client.chat("Hello!").text)
+    client.chat("Say hi", output_modalities=("text","audio")).save_audio("out.wav")
+    client.tts("Hello there", voice="Ethan").to_wav("out.wav")
+
+  OpenAI-compatible:
+    from openai import OpenAI
+    oai = OpenAI(base_url="http://localhost:18583/v1", api_key="none")
+    oai.chat.completions.create(model="qwen3_omni", messages=[{"role":"user","content":"hi"}])
+    oai.audio.speech.create(model="qwen3_omni", input="hi", voice="Ethan")
+
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+2026-12-17 18:17:24,208 INFO [api_server] mstar.api_server.entrypoint: API server: result threads not pinned (not pinned: the deepest idle state is C1_ACPI at 1 µs on CPUs 0-255, under the 100 µs from which pinning could pay (step_thread_core always pins anyway))
+2026-12-17 18:17:24,209 INFO [api_server] mstar.communication.tensors: SHM: swept 0 entries of dead deployment namespace 991756c1b4b1
+2026-12-17 18:17:24,210 INFO [api_server] mstar.communication.arena: ARENA: /dev/shm has 450287 MiB free for 4 arenas and their spill files; each arena grows to 32 segments of 256 MiB (MSTAR_SHM_ARENA_MAX_SEGMENTS and _SEGMENT_MB override)
+2026-12-17 18:17:24,210 INFO [api_server] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-17 18:17:24,309 INFO [api_server] mstar.communication.arena: ARENA: grew to 1 segments (256 MiB total, 256 MiB free, largest free block 256 MiB, 0 MiB pinned)
+2026-12-17 18:17:24,310 INFO [api_server] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-17 18:17:24,318 INFO [api_server] mstar.api_server.entrypoint: Conductor process started (pid=791473, model=qwen3_omni)
+2026-12-17 18:17:24,318 INFO [api_server] mstar.api_server.entrypoint: Waiting for workers to finish setup (loading weights, capturing accelerator graphs)...
+2026-12-17 18:17:26,905 INFO [conductor] mstar.api_server.entrypoint: yaml configs/g6final/mstar_native.yaml has no model_kwargs section; using model defaults
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'interleaved', 'mrope_section'}
+2026-12-17 18:17:29,149 INFO [conductor] mstar.conductor.conductor: Detected worker device type: cuda
+2026-12-17 18:17:29,149 INFO [conductor] mstar.conductor.conductor: Compile caches: Inductor /home/chaofan/.cache/mstar/torchinductor, Triton /home/chaofan/.cache/mstar/torchinductor/triton
+2026-12-17 18:17:42,647 INFO [conductor] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-17 18:17:42,649 INFO [conductor] mstar.conductor.conductor: Conductor waiting for 3 worker(s) to finish setup
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+[Gloo] Rank 1 is connected to 1 peer ranks. Expected number of connected peer ranks is : 1
+2026-12-17 18:17:43,586 INFO [worker_2] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-17 18:17:43,601 INFO [worker_0] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-17 18:17:43,612 INFO [worker_1] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-17 18:17:43,797 INFO [worker_1] mstar.communication.arena: ARENA: grew to 1 segments (256 MiB total, 256 MiB free, largest free block 256 MiB, 256 MiB pinned)
+2026-12-17 18:17:43,803 INFO [worker_2] mstar.communication.arena: ARENA: grew to 1 segments (256 MiB total, 256 MiB free, largest free block 256 MiB, 256 MiB pinned)
+2026-12-17 18:17:43,816 INFO [worker_0] mstar.communication.arena: ARENA: grew to 1 segments (256 MiB total, 256 MiB free, largest free block 256 MiB, 256 MiB pinned)
+2026-12-17 18:17:45,944 INFO [worker_2] mstar.model.qwen3_omni.qwen3_omni_model: Successfully loaded Qwen3-Omni submodule for Code2Wav
+2026-12-17 18:17:49,138 INFO [worker_2] mstar.model.qwen3_omni.submodules: TalkerSubmodule: pre-computed TTS special embeddings via Thinker embed_tokens + Talker text_projection
+2026-12-17 18:17:49,153 INFO [worker_2] mstar.model.qwen3_omni.qwen3_omni_model: Successfully loaded Qwen3-Omni submodule for Talker
+2026-12-17 18:17:49,158 INFO [worker_2] mstar.engine.resources.kv.manager: KV talker_kv: 5.00 GiB on this rank, 2048 pages of 128 slots
+2026-12-17 18:17:49,182 INFO [worker_2] mstar.worker.engine_manager: Engine loaded on device cuda:2 for nodes ['Code2Wav', 'Talker']
+2026-12-17 18:17:53,592 INFO [worker_0] mstar.model.loader.base: Qwen3OmniThinkerModel: 876 checkpoint keys matched no parameter (e.g. ['audio_tower.conv2d1.bias', 'audio_tower.conv2d1.weight', 'audio_tower.conv2d2.bias']); 0 of 435 parameters got no weight
+2026-12-17 18:17:53,594 INFO [worker_0] mstar.model.qwen3_omni.qwen3_omni_model: Successfully loaded Qwen3-Omni submodule for Thinker
+2026-12-17 18:17:54,125 INFO [worker_0] mstar.model.qwen3_omni.qwen3_omni_model: Successfully loaded Qwen3-Omni submodule for audio_encoder
+2026-12-17 18:17:54,374 INFO [worker_1] mstar.model.loader.base: Qwen3OmniThinkerModel: 876 checkpoint keys matched no parameter (e.g. ['audio_tower.conv2d1.bias', 'audio_tower.conv2d1.weight', 'audio_tower.conv2d2.bias']); 0 of 435 parameters got no weight
+2026-12-17 18:17:54,378 INFO [worker_1] mstar.model.qwen3_omni.qwen3_omni_model: Successfully loaded Qwen3-Omni submodule for Thinker
+2026-12-17 18:17:54,380 INFO [worker_0] mstar.model.qwen3_omni.qwen3_omni_model: Successfully loaded Qwen3-Omni submodule for vision_encoder
+2026-12-17 18:17:54,415 INFO [worker_1] mstar.engine.resources.kv.manager: KV thinker_kv: 12.00 GiB on this rank, 2048 pages of 128 slots
+2026-12-17 18:17:54,417 INFO [worker_0] mstar.engine.resources.kv.manager: KV thinker_kv: 12.00 GiB on this rank, 2048 pages of 128 slots
+2026-12-17 18:17:54,424 INFO [worker_1] mstar.engine.engine: KV thinker_kv: prefix cache off at world size 2 (prefix_cache_tp opts in)
+2026-12-17 18:17:54,431 INFO [worker_0] mstar.kernels.registry: kernel table: no ragged_attention bfloat16 num_qo_heads=20,num_kv_heads=20,head_dim=64 entry for NVIDIA RTX 5880 Ada Generation; built-in configs. To tune it: python -m benchmark.kernels.sweep ragged_attention --dtype bfloat16 --shape num_qo_heads=20,num_kv_heads=20,head_dim=64
+2026-12-17 18:17:54,432 INFO [worker_0] mstar.kernels.registry: kernel table: no ragged_attention bfloat16 num_qo_heads=16,num_kv_heads=16,head_dim=72 entry for NVIDIA RTX 5880 Ada Generation; built-in configs. To tune it: python -m benchmark.kernels.sweep ragged_attention --dtype bfloat16 --shape num_qo_heads=16,num_kv_heads=16,head_dim=72
+2026-12-17 18:17:54,439 INFO [worker_0] mstar.engine.engine: KV thinker_kv: prefix cache off at world size 2 (prefix_cache_tp opts in)
+2026-12-17 18:17:54,439 INFO [worker_1] mstar.worker.engine_manager: Engine loaded on device cuda:1 for nodes ['Thinker']
+2026-12-17 18:17:54,456 INFO [worker_0] mstar.worker.engine_manager: Engine loaded on device cuda:0 for nodes ['Thinker', 'audio_encoder', 'vision_encoder']
+2026-12-17 18:17:54,477 INFO [worker_0] mstar.worker.lockstep: Worker worker_0: TP async scheduling ON for ['Thinker'] (leader)
+2026-12-17 18:17:54,481 INFO [worker_1] mstar.worker.lockstep: Worker worker_1: TP async scheduling ON for ['Thinker'] (follower)
+2026-12-17 18:17:54,907 INFO [worker_2] mstar.engine.engine: CapturePlan[cuda:2]: 35426 MiB free, 0 for the largest eager step
+2026-12-17 18:17:54,910 INFO [worker_2] mstar.engine.accelerator_graph_runner: AcceleratorGraphRunner[Code2Wav]: warmup_and_capture done. shared_static_buffers: 0 entries, 0.00 MB resident (would have been 0.00 MB with per-capture clones — saved 0.00 MB). Total accelerator alloc delta during warmup: 0.00 MB.
+2026-12-17 18:17:54,910 INFO [worker_2] mstar.engine.engine: CapturePlan[cuda:2] Code2Wav: capture took 0 MiB, 0 predicted
+2026-12-17 18:17:54,910 INFO [worker_2] mstar.engine.engine: CapturePlan[cuda:2] Code2Wav piecewise: capture took 0 MiB, 0 predicted
+2026-12-17 18:17:54,911 INFO [worker_2] mstar.engine.accelerator_graph_runner: AcceleratorGraphRunner[Talker]: warmup_and_capture done. shared_static_buffers: 0 entries, 0.00 MB resident (would have been 0.00 MB with per-capture clones — saved 0.00 MB). Total accelerator alloc delta during warmup: 0.00 MB.
+2026-12-17 18:17:54,911 INFO [worker_2] mstar.engine.engine: CapturePlan[cuda:2] Talker: capture took 0 MiB, 0 predicted
+2026-12-17 18:17:54,911 INFO [worker_2] mstar.engine.engine: CapturePlan[cuda:2] Talker piecewise: capture took 0 MiB, 0 predicted
+2026-12-17 18:17:54,911 INFO [worker_2] mstar.engine.engine: CapturePlan[cuda:2]: 35426 MiB free after capture, 0 for the largest eager step
+2026-12-17 18:17:54,911 INFO [worker_2] mstar.engine.engine: Engine: torch.compile disabled for Code2Wav (submodule opt-out)
+2026-12-17 18:17:54,916 INFO [worker_2] mstar.engine.engine: Engine: torch.compile applied to Talker
+/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+  torch._dynamo.utils.warn_once(msg)
+/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+  torch._dynamo.utils.warn_once(msg)
+2026-12-17 18:17:58,293 INFO [worker_1] mstar.kernels.registry: kernel table: no moe_decode bfloat16 H=2048,E=128,I=384,K=8 entry for NVIDIA RTX 5880 Ada Generation; built-in configs. To tune it: the sweep doesn't time this dtype; measure an entry end to end (benchmark/kernels/README.md)
+2026-12-17 18:17:58,294 INFO [worker_0] mstar.kernels.registry: kernel table: no moe_decode bfloat16 H=2048,E=128,I=384,K=8 entry for NVIDIA RTX 5880 Ada Generation; built-in configs. To tune it: the sweep doesn't time this dtype; measure an entry end to end (benchmark/kernels/README.md)
+2026-12-17 18:17:58,796 INFO [worker_0] mstar.kernels.registry: kernel table: no moe_gemm bfloat16 E=128,N=768,K=2048,top_k=8 entry for NVIDIA RTX 5880 Ada Generation; built-in configs. To tune it: python -m benchmark.kernels.sweep moe_gemm --dtype bfloat16 --shape E=128,N=768,K=2048,top_k=8
+2026-12-17 18:17:58,895 INFO [worker_1] mstar.kernels.registry: kernel table: no moe_gemm bfloat16 E=128,N=768,K=2048,top_k=8 entry for NVIDIA RTX 5880 Ada Generation; built-in configs. To tune it: python -m benchmark.kernels.sweep moe_gemm --dtype bfloat16 --shape E=128,N=768,K=2048,top_k=8
+2026-12-17 18:18:01,819 INFO [worker_1] mstar.engine.accelerator_graph_runner: Thinker prefill_vision[bs=32,tokens=16384,key=deepstack] slot=0: graph executable memory, 21269 bytes a node, 28 MiB held for the walk's graphs
+2026-12-17 18:18:01,836 INFO [worker_0] mstar.engine.accelerator_graph_runner: Thinker prefill_vision[bs=32,tokens=16384,key=deepstack] slot=0: graph executable memory, 21269 bytes a node, 28 MiB held for the walk's graphs
+2026-12-17 18:18:08,623 INFO [worker_1] mstar.engine.accelerator_graph_runner: Thinker prefill_text[bs=32,tokens=2048] slot=0: graph executable memory, 19436 bytes a node, 28 MiB held for the walk's graphs
+2026-12-17 18:18:08,630 INFO [worker_0] mstar.engine.accelerator_graph_runner: Thinker prefill_text[bs=32,tokens=2048] slot=0: graph executable memory, 19436 bytes a node, 28 MiB held for the walk's graphs
+2026-12-17 18:18:18,277 INFO [worker_0] mstar.engine.accelerator_graph_runner: Thinker thinker_text_decode[bs=32,tokens=32] slot=0: graph executable memory, 20400 bytes a node, 28 MiB held for the walk's graphs
+2026-12-17 18:18:18,278 INFO [worker_1] mstar.engine.accelerator_graph_runner: Thinker thinker_text_decode[bs=32,tokens=32] slot=0: graph executable memory, 20400 bytes a node, 28 MiB held for the walk's graphs
+2026-12-17 18:18:19,244 INFO [worker_0] mstar.engine.accelerator_graph_runner: Thinker thinker_decode[bs=32,tokens=32] slot=0: graph executable memory, 20361 bytes a node, 28 MiB held for the walk's graphs
+2026-12-17 18:18:19,245 INFO [worker_1] mstar.engine.accelerator_graph_runner: Thinker thinker_decode[bs=32,tokens=32] slot=0: graph executable memory, 20361 bytes a node, 28 MiB held for the walk's graphs
+Process SpawnProcess-1:1:
+Traceback (most recent call last):
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/accelerator_graph_runner.py", line 1017, in size_captures
+    with self._warmed(spec, self.NUM_WARMUP) as warmed:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/accelerator_graph_runner.py", line 1383, in _warmed
+    returned = _tensor_bytes(run_forward())
+                             ^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/accelerator_graph_runner.py", line 1361, in run_forward
+    out = forward(
+          ^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/__init__.py", line 82, in forward
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 953, in compile_wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/model/qwen3_omni/submodules.py", line 1172, in forward_batched
+    hidden, layer_0_embed, layer_n_hidden = self.model(
+                                            ^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/model/qwen3_omni/components/thinker.py", line 321, in forward
+    hidden_states, residual = decoder_layer(
+                              ^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/model/qwen3_omni/components/thinker.py", line 187, in forward
+    hidden_states = self.self_attn(
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/model/qwen3_omni/components/thinker.py", line 187, in torch_dynamo_resume_in_forward_at_187
+    hidden_states = self.self_attn(
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1148, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1962, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 357, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 134, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 531, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 638, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3220, in run
+    out = model(new_inputs)
+          ^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/.cache/mstar/torchinductor/nd/cndq4ajboucwedh6zhhctqgv7f5psj6lsmzmhyitl4xkpjeyp6il.py", line 497, in call
+    buf18 = empty_strided_cuda((16384, 8, 2048), (16384, 2048, 1), torch.bfloat16)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 496.06 MiB is free. Including non-PyTorch memory, this process has 46.86 GiB memory in use. Of the allocated memory 45.46 GiB is allocated by PyTorch, and 742.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/conductor/conductor.py", line 373, in _worker_process_target
+    _run_worker(worker)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/conductor/conductor.py", line 278, in _run_worker
+    raise stop
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/conductor/conductor.py", line 249, in _run_worker
+    worker.run()
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/worker/worker.py", line 555, in run
+    self.engine_manager.warmup_all()
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/worker/engine_manager.py", line 542, in warmup_all
+    self.engine.warmup()
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/engine.py", line 1177, in warmup
+    plan = self._plan_captures(ag_runners, piecewise)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/engine.py", line 1281, in _plan_captures
+    pools, free, plan = planned(lambda runner: runner.size_captures())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/engine.py", line 1261, in planned
+    pools[node_name] = size(ag_runners[node_name])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/engine.py", line 1281, in <lambda>
+    pools, free, plan = planned(lambda runner: runner.size_captures())
+                                               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/accelerator_graph_runner.py", line 1036, in size_captures
+    raise RuntimeError(
+RuntimeError: AcceleratorGraphRunner[Thinker]: could not run prefill_vision[bs=16,tokens=16384,key=deepstack] slot=0 eagerly to size its capture, with 1476 MiB free before it: CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 496.06 MiB is free. Including non-PyTorch memory, this process has 46.86 GiB memory in use. Of the allocated memory 45.46 GiB is allocated by PyTorch, and 742.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2026-12-17 18:18:21,926 ERROR [conductor] mstar.conductor.conductor: Worker worker_0 (pid 791778) exited with exit code 1. It hosted nodes ['Thinker', 'audio_encoder', 'vision_encoder']. Shutting the deployment down.
+2026-12-17 18:18:21,926 INFO [conductor] mstar.conductor.conductor: Shutting down conductor...
+[rank1]:[W1217 18:18:21.024065601 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[localhost]:45536, remote=[localhost]:47573): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f7f14f72fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a3327d (0x7f7e7ea9127d in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x273 (0x7f7e7ea8f213 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7e5aa37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f7ee546edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f7f167dd874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f7f1686ab0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1217 18:18:21.031191101 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank2]:[W1217 18:18:22.465548481 TCPStore.cpp:125] [c10d] recvValue failed on SocketImpl(fd=73, addr=[localhost]:45538, remote=[localhost]:47573): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:682 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f781d172fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a3327d (0x7f7786c9127d in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x273 (0x7f7786c8f213 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7762c37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f77ed66edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f781ea2f874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f781eabcb0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank2]:[W1217 18:18:22.472757872 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 2] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+[rank1]:[W1217 18:18:22.031345091 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45536, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f7f14f72fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7e7ea906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7e7ea8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7e5aa37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f7ee546edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f7f167dd874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f7f1686ab0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1217 18:18:22.038369681 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+2026-12-17 18:18:23,043 ERROR [worker_1] mstar.utils.orphan: Worker worker_1: the conductor process is gone, exiting
+2026-12-17 18:18:23,102 ERROR [worker_2] mstar.utils.orphan: Worker worker_2: the conductor process is gone, exiting
+[rank2]:[W1217 18:18:23.473027028 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45538, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f781d172fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7786c906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7786c8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7762c37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f77ed66edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f781ea2f874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f781eabcb0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank2]:[W1217 18:18:23.480106813 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 2] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1217 18:18:23.038501617 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45536, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f7f14f72fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7e7ea906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7e7ea8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7e5aa37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f7ee546edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f7f167dd874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f7f1686ab0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1217 18:18:23.045332352 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank2]:[W1217 18:18:24.480243168 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45538, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f781d172fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7786c906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7786c8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7762c37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f77ed66edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f781ea2f874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f781eabcb0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank2]:[W1217 18:18:24.487096253 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 2] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1217 18:18:24.045494757 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45536, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f7f14f72fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7e7ea906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7e7ea8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7e5aa37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f7ee546edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f7f167dd874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f7f1686ab0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1217 18:18:25.052313343 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank2]:[W1217 18:18:25.487214389 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45538, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f781d172fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7786c906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7786c8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7762c37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f77ed66edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f781ea2f874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f781eabcb0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank2]:[W1217 18:18:25.494002560 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 2] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1217 18:18:26.052526265 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45536, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f7f14f72fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7e7ea906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7e7ea8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7e5aa37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f7ee546edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f7f167dd874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f7f1686ab0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1217 18:18:26.059537655 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank2]:[W1217 18:18:26.494165156 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45538, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f781d172fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7786c906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7786c8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7762c37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f77ed66edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f781ea2f874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f781eabcb0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank2]:[W1217 18:18:26.501281105 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 2] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1217 18:18:27.059710485 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45536, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f7f14f72fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7e7ea906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7e7ea8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7e5aa37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f7ee546edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f7f167dd874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f7f1686ab0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1217 18:18:27.066772781 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank2]:[W1217 18:18:27.501451701 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45538, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f781d172fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7786c906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7786c8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7762c37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f77ed66edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f781ea2f874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f781eabcb0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank2]:[W1217 18:18:27.508571201 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 2] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+[rank1]:[W1217 18:18:28.066989792 TCPStore.cpp:106] [c10d] sendBytes failed on SocketImpl(fd=73, addr=[localhost]:45536, remote=[localhost]:47573): Broken pipe
+Exception raised from sendBytes at /pytorch/torch/csrc/distributed/c10d/Utils.hpp:653 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7f7f14f72fdd in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x6a326f1 (0x7f7e7ea906f1 in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #2: c10d::TCPStore::check(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&) + 0x24d (0x7f7e7ea8f1ed in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #3: c10d::ProcessGroupNCCL::HeartbeatMonitor::runLoop() + 0x44c (0x7f7e5aa37f1c in /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xecdb4 (0x7f7ee546edb4 in /lib/x86_64-linux-gnu/libstdc++.so.6)
+frame #5: <unknown function> + 0x9c874 (0x7f7f167dd874 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #6: <unknown function> + 0x129b0c (0x7f7f1686ab0c in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[W1217 18:18:28.074108812 ProcessGroupNCCL.cpp:1802] [PG ID 0 PG GUID 0(default_pg) Rank 1] Failed to check the "should dump" flag on TCPStore, (maybe TCPStore server has shut down too early), with error: Broken pipe
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

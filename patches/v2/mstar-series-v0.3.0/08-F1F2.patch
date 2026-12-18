@@ -1,0 +1,78 @@
+diff --git a/mstar/engine/engine.py b/mstar/engine/engine.py
+index 7817b287b..eb977533a 100644
+--- a/mstar/engine/engine.py
++++ b/mstar/engine/engine.py
+@@ -1787,15 +1796,31 @@ class Engine:
+         ):
+             return {}
+         hits = {}
++        chunks = batch.chunk_ranges
+         for rid in batch.request_ids:
+             walk = ctx.walk_of(rid)
+             if walk not in keyed:
+                 continue
++            chunk = chunks.get(rid) if chunks else None
++            if chunk is not None and not chunk.is_first:
++                # mm_reuse_study F1: a walk's cached prefix is settled on its first chunk (taken, or
++                # declined when its chunks were cut from 0). A later chunk's stream holds that chunk's
++                # tokens on a follower that has committed it, while this rank, still running ahead of
++                # its own commit, would see none and lease the prefix again.
++                continue
+             leases = self._runner.lease_cached_prefix(rid, batch.node_name, walk)
+             if leases:
+                 hits[self._graph_runtime.get_rid_string(rid)] = leases
+         return hits
+ 
++    def lease_before_measure(self, rid: int, node_name: str, graph_walk: str) -> None:
++        """mm_reuse_study F2: on a TP leader, take a row's cached-prefix lease before the row is measured.
++        Above one rank `resolve_cached_prefix` answers only from a lease, so a row measured before
++        `decide_cached_prefix` leases counts its whole prompt, its chunks are cut from 0, and its first chunk
++        declines the hit. `decide_cached_prefix` returns this same lease and sends it with the step."""
++        if graph_walk in self._keyed_walks.get(node_name, ()) and self._runner.prefix_chain_keys(node_name):
++            self._runner.lease_cached_prefix(rid, node_name, graph_walk)
++
+     def prefix_cache_open(self, node_name: str) -> bool:
+         return bool(self._runner.prefix_chain_keys(node_name))
+ 
+diff --git a/mstar/worker/micro_scheduler.py b/mstar/worker/micro_scheduler.py
+index e273ec5bc..810b886ca 100644
+--- a/mstar/worker/micro_scheduler.py
++++ b/mstar/worker/micro_scheduler.py
+@@ -1,6 +1,7 @@
+ import functools
+ import itertools
+ import logging
++import os
+ import time
+ from collections import Counter, defaultdict
+ from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
+@@ -51,6 +52,9 @@ _AHEAD = 1 << 62
+ # between `_AHEAD`'s rows and the rest: a row mid-prefill under a token budget
+ _MID_PREFILL = 1 << 61
+ 
++# mm_reuse_study F2 (MSTAR_F2=1): a TP leader leases a row's cached prefix before measuring it (Engine.lease_before_measure).
++_F2 = os.environ.get("MSTAR_F2") == "1"
++
+ 
+ @dataclass
+ class ReadyNodeEntry:
+@@ -743,6 +747,8 @@ class MicroScheduler:
+             if rid not in only:
+                 continue
+             cursor = self.rebuilds.cursor(rid, node)
++            if _F2 and node in self.parallel_leader_nodes:  # mm_reuse_study F2
++                engine.lease_before_measure(rid, node, batch.walk_of(rid))
+             info = engine.unserved_len(
+                 node, batch.walk_of(rid), request_state.get_fwd_info(rid, partition), rid, cursor.length,
+                 cursor.total,
+@@ -991,7 +997,10 @@ class MicroScheduler:
+             inputs = batch.input_edges.to_input_tensors(
+                 self.get_tensor, unmeasured, skip_missing=True,
+             ).by_rid
++            leads = _F2 and batch.node_name in self.parallel_leader_nodes
+             for rid in unmeasured:
++                if leads:  # mm_reuse_study F2
++                    engine.lease_before_measure(rid, batch.node_name, batch.walk_of(rid))
+                 batch.row_lens[rid] = engine.input_sequence_len(
+                     batch.node_name, batch.walk_of(rid),
+                     self.request_state.get_fwd_info(rid, partition), inputs.get(rid, {}),

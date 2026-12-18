@@ -1,0 +1,14 @@
+# ragged_attention bfloat16 num_qo_heads=16,num_kv_heads=16,head_dim=72 on NVIDIA RTX 5880 Ada Generation (sm_89), buckets [4608]
+# now: built-in configs
+ seq_len  current  default     best   chosen  row
+#   flashinfer {"backend": "fa2"}: RuntimeError: Ninja build failed. Ninja output:
+cuDNN Frontend warning: Multiple libcudart libraries found: libcudart.so.12 and libcudart.so.13. Using libcudart.so.12. Set CUDNN_FRONTEND_CUDART_LIB_NAME to select one explicitly.
+backend could not build this graph, treating as a decline: THD (ragged offset) is only supported in Hopper and above : 89
+#   flashinfer {"backend": "cudnn"}: cudnnGraphNotSupportedError: no engine — python or backend — proposed a plan for this graph (the backend declined: THD (ragged offset) is only supported in Hopper and above : 89; python eng
+#   flashinfer: RuntimeError: Ninja build failed. Ninja output:
+#   4608: cudnn                                          nan us (geomean over (1, 8) segments), rel L2 nan
+#   4608: flashinfer {"backend": "fa2"}                  nan us (geomean over (1, 8) segments), rel L2 nan
+#   4608: flashinfer {"backend": "cudnn"}                nan us (geomean over (1, 8) segments), rel L2 nan
+#   4608: flashinfer                                     nan us (geomean over (1, 8) segments), rel L2 nan
+    4608  no candidate passed the reference check; no row
+# no rows: nothing to write

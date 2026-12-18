@@ -1,6 +1,7 @@
 """G6：指令只给一次，之后只来视频流；每次只算新到的帧，按第一次的指令回答。
 
-每秒一个提问，只带上一次提问之后新到的帧（2 fps 即 2 帧；第一次带开头的 3 帧），旧帧不参与。问题是指令的 KV 能否复用、
+每秒一个提问，只带上一次提问之后新到的帧（2 fps 即每次正好 2 帧：第 2k、2k+1 帧，第 2k+1 帧一到就提问，
+第一次在 0.5 s、带 f0 f1），旧帧不参与。问题是指令的 KV 能否复用、
 是原生支持还是要改代码。四种做法（--mode）：
 
 - chat-sys   聊天接口（无状态）：[系统提示 + 指令] + [新帧]。客户端每次重发指令文本，服务端靠前缀缓存命中指令。两框架都测。
@@ -195,14 +196,21 @@ async def run_ws(a, adapter, model, name, instr) -> list[dict]:
 
         task = asyncio.create_task(recv())
         if a.mode == "rt":
-            await ws.send(json.dumps({"type": "session.update", "session": {
-                "type": "realtime", "instructions": instr_text(a, name, 0), "output_modalities": ["text"],
-                "max_output_tokens": a.max_tokens, "truncation": "disabled"}}))
+            sess = {"type": "realtime", "instructions": instr_text(a, name, 0), "output_modalities": ["text"],
+                    "max_output_tokens": a.max_tokens, "truncation": "disabled"}
+            if a.prewarm:   # 扩展字段（vLLM-Omni 补丁 V5 / M* 补丁 C8）：图像条目一到就预热
+                sess["prewarm"] = True
+            if a.single_render:   # vLLM-Omni 补丁 V5：截断关闭时不做长度探测渲染
+                sess["single_render"] = True
+            await ws.send(json.dumps({"type": "session.update", "session": sess}))
         else:
-            await ws.send(json.dumps({"type": "session.config", "model": model, "modalities": ["text"],
-                                      "system_prompt": instr_text(a, name, 0), "max_frames": a.per_turn, "num_frames": a.per_turn,
-                                      "enable_frame_filter": False, "use_audio_in_video": False,
-                                      "sampling_params_list": [{"temperature": 0.0, "max_tokens": a.max_tokens}]}))
+            cfg = {"type": "session.config", "model": model, "modalities": ["text"],
+                   "system_prompt": instr_text(a, name, 0), "max_frames": a.per_turn, "num_frames": a.per_turn,
+                   "enable_frame_filter": False, "use_audio_in_video": False,
+                   "sampling_params_list": [{"temperature": 0.0, "max_tokens": a.max_tokens}]}
+            if a.vws_knobs:   # vLLM-Omni 补丁 V4 / M* 补丁 C8 的会话字段；不给时 vLLM-Omni 按原生（预热开、滑动缓冲、带 2 条历史）
+                cfg.update(prewarm=a.prewarm, consume_frames=a.consume, history_messages=a.history)
+            await ws.send(json.dumps(cfg))
         await asyncio.sleep(0.3)
         last, sent = None, 0
         for k, tick in enumerate(a.ticks):
@@ -268,7 +276,7 @@ def main() -> None:
     p.add_argument("--mode", choices=["chat-sys", "chat-tail", "rt", "vws", "msess"], required=True)
     p.add_argument("--instr", choices=sorted(TEXTS), default="short")
     p.add_argument("--fps", type=float, default=2.0)
-    p.add_argument("--start", type=float, default=1.0)
+    p.add_argument("--start", type=float, default=0.5, help="第一次提问的时刻：0.5 = 第 2 帧（f1）到达时（2026-12-17 起；之前是 1.0，第一次带 3 帧）")
     p.add_argument("--end", type=float, default=20.0)
     p.add_argument("--scene-len", type=int, default=2, help="每几帧换一次场景颜色（2 = 每秒一种，每次提问的新帧颜色都不同）")
     p.add_argument("--res", default="640x480")
@@ -278,7 +286,12 @@ def main() -> None:
     p.add_argument("--variant", default="")
     p.add_argument("--per-turn", type=int, default=2,
                    help="每次回答用几帧（BAGEL 在 vLLM-Omni 上每个提示最多 1 张图：用 1，并配 --fps 1 --start 0 --scene-len 1）")
-    p.add_argument("--prewarm", action="store_true", help="msess：服务端在攒够一轮前逐帧预热")
+    p.add_argument("--prewarm", action="store_true",
+                   help="msess / rt：服务端逐帧预热；vws 需同时给 --vws-knobs（不给时按原生，预热总开）")
+    p.add_argument("--vws-knobs", action="store_true", help="vws：显式发送 prewarm / consume_frames / history_messages")
+    p.add_argument("--consume", action="store_true", help="vws：一次提问取走缓冲里的帧（之后只用新帧）")
+    p.add_argument("--history", type=int, default=2, help="vws：帧之前放几条文本历史（原生 2）")
+    p.add_argument("--single-render", action="store_true", help="rt：vLLM-Omni 补丁 V5，截断关闭时只渲染一遍")
     p.add_argument("--switch", default="", help="在第几次回答前换指令（逗号分隔，A/B 交替；只发新指令、不重发帧）")
     p.add_argument("--nonce", action="store_true", help="指令前加会话名，换上的指令不会命中别的会话留下的缓存")
     p.add_argument("--model", default=None)
@@ -303,7 +316,8 @@ def main() -> None:
             reqs = asyncio.run(run(a, adapter, model, name, instr))
             time.sleep(SETTLE_S)
             obs = adapter.observe(before, adapter.snapshot(), has_media=True)
-            rec = {"session": name, "mode": a.mode + ("+W" if a.prewarm else ""), "instr": a.instr, "switch": a.switch, "framework": adapter.framework,
+            rec = {"session": name, "mode": a.mode + ("+W" if a.prewarm else ""), "knobs": {
+                       "vws_knobs": a.vws_knobs, "consume": a.consume, "history": a.history, "single_render": a.single_render}, "instr": a.instr, "switch": a.switch, "framework": adapter.framework,
                    "variant": a.variant or adapter.framework, "requests": reqs,
                    "prefix_query_tokens": obs.prefix_query_tokens, "prefix_hit_tokens": obs.prefix_hit_tokens,
                    "requests_done": obs.requests_done, "gpu_foreign_procs": foreign_procs(manifest)}

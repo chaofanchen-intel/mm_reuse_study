@@ -1,0 +1,55 @@
+{
+  "name": "g6-nsys-vo",
+  "framework": "vllm-omni",
+  "machine": "5880",
+  "platform": "cuda",
+  "host": "edgeaihost210",
+  "port": 18531,
+  "base_url": "http://localhost:18531",
+  "gpus": "5,6",
+  "gpu_info": [
+    "5, NVIDIA RTX 5880 Ada Generation, 580.196.07",
+    "6, NVIDIA RTX 5880 Ada Generation, 580.196.07"
+  ],
+  "config": "configs/qwen3omni_vllm_omni_thinker.yaml",
+  "config_sha256": "200a8fe7a1425596f10c33f22e8d28458a5e9e26ba510a8434b3af41fa21916b",
+  "shim_mode": "count",
+  "framework_commit": "06a28821a7f72bdb436c3df656b10f67fded0846",
+  "framework_dirty": true,
+  "framework_diff_sha256": "4c27c0b59fea11194551dcc56e8cf768a0d8974f344d2cbd08b3cbe5bcf01922",
+  "framework_untracked": 0,
+  "study_env": {
+    "MSTAR_MEDIA_KEYS": "1",
+    "MSTAR_GROUP_IMAGES": "16",
+    "VO_AUDIT_LOG": "/home/chaofan/workspaces/mm_reuse_study/results/g6-v2-nsys/5880/vllm-omni/server/shim.log",
+    "MSTAR_MAX_MEDIA_FILES": "64",
+    "VO_AUDIT_MODE": "count",
+    "MSTAR_SPEECH_NODES_EAGER": "1",
+    "MSTAR_PREPROCESS_CACHE_MB": "4096"
+  },
+  "device_env": {
+    "CUDA_VISIBLE_DEVICES": "5,6"
+  },
+  "command": [
+    "nsys",
+    "launch",
+    "--session-new=mm-vo",
+    "--trace=cuda,nvtx",
+    "--trace-fork-before-exec=true",
+    "--cuda-graph-trace=node",
+    "/home/chaofan/workspaces/mm_reuse_study/envs/vllm-omni/bin/vllm",
+    "serve",
+    "/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695",
+    "--omni",
+    "--port",
+    "18531",
+    "--deploy-config",
+    "configs/qwen3omni_vllm_omni_thinker.yaml",
+    "--served-model-name",
+    "qwen3_omni"
+  ],
+  "cwd": "/home/chaofan/workspaces/mm_reuse_study",
+  "pid": 690290,
+  "started_at": "2026-12-16T17:44:36+0800",
+  "log": "results/g6-v2-nsys/5880/vllm-omni/server/server.log"
+}

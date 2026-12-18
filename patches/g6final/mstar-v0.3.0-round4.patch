@@ -1,0 +1,207 @@
+diff -ruN a/mstar/distributed/all_reduce.py b/mstar/distributed/all_reduce.py
+--- a/mstar/distributed/all_reduce.py	2026-12-18 19:59:50.486448578 +0800
++++ b/mstar/distributed/all_reduce.py	2026-12-18 19:59:50.490448578 +0800
+@@ -60,8 +60,8 @@
+             return AllReduce()
+         backend = None
+         try:
+-            if backend_cls is FlashInferAllReduce:
+-                backend = FlashInferAllReduce(group, max_kb * 1024)
++            if backend_cls in (FlashInferAllReduce, PcieIpcAllReduce):
++                backend = backend_cls(group, max_kb * 1024)
+             else:
+                 backend = backend_cls(
+                     group, torch.device("cuda", torch.cuda.current_device()), max_kb * 1024,
+@@ -240,7 +240,79 @@
+         return super().all_reduce(input_, pg)
+ 
+ 
++# mm_reuse_study A1: PCIe all-reduce. Workspaces by id, so the custom op below
++# takes a plain int and stays opaque to torch.compile.
++_PCIE_IPC: dict[int, "PcieIpcAllReduce"] = {}
++# token counts whose launch configuration is resolved (tuned, collectively) at
++# start-up: the Thinker's prefill buckets and small decode batches. Other sizes
++# take the seed configuration, a pure function of the shape.
++PCIE_IPC_PREPARE_TOKENS = (1, 2, 4, 8, 16, 32, 64, 128, 256, 320, 384, 512, 640, 704, 768, 1024)
++
++
++@torch.library.custom_op("mstar::pcie_ipc_all_reduce", mutates_args=())
++def _pcie_ipc_all_reduce(inp: torch.Tensor, ws_id: int) -> torch.Tensor:
++    return _PCIE_IPC[ws_id].reduce(inp)
++
++
++@_pcie_ipc_all_reduce.register_fake
++def _(inp: torch.Tensor, ws_id: int) -> torch.Tensor:
++    return torch.empty_like(inp)
++
++
++class PcieIpcAllReduce(AllReduce):
++    """FlashInfer's PCIe IPC all-reduce (``flashinfer.comm.pcie_ipc_ar``) for
++    GPUs joined only by PCIe, NCCL for what it can't take. On RTX 5880 Ada TP2 a
++    320 x 2048 bf16 message takes 70 us against NCCL's 110 us
++    (scripts/probes/ar_bench.py in mm_reuse_study).
++
++    The kernels spin on peer flags, so every rank must issue the same calls in
++    the same order with the same launch configuration: the configuration and the
++    fallback decision depend only on the shape and on start-up agreement. Called
++    through a custom op, so compiled forwards and captured graphs use it too."""
++
++    mode = "pcie_ipc"
++
++    def __init__(self, group: "CommGroup", max_bytes: int):
++        from flashinfer.comm.pcie_ipc_ar import PcieIpcAllReduceWorkspace
++
++        self.max_numel = (max_bytes // 2) // 8 * 8
++        self.ws = PcieIpcAllReduceWorkspace(group=group.cpu_group, max_numel=self.max_numel,
++                                            dtype=torch.bfloat16)
++        self.ws_id = id(self)
++        _PCIE_IPC[self.ws_id] = self
++        self._pg = group.device_group
++        self._stream: torch.cuda.Stream | None = None
++        hidden = 2048
++        shapes = [(t, hidden) for t in PCIE_IPC_PREPARE_TOKENS if t * hidden <= self.max_numel]
++        self._cfg: dict[int, object] = {b * h: c for (b, h), c in self.ws.prepare(shapes).items()}
++
++    def all_reduce(self, input_: torch.Tensor, pg: "dist.ProcessGroup") -> torch.Tensor:
++        if input_.is_cuda and input_.dtype in (torch.bfloat16, torch.float16):
++            return torch.ops.mstar.pcie_ipc_all_reduce(input_, self.ws_id)
++        return super().all_reduce(input_, pg)
++
++    def reduce(self, inp: torch.Tensor) -> torch.Tensor:
++        numel = inp.numel()
++        cfg = self._cfg.get(numel, False)
++        if cfg is False:
++            cfg = self.ws.launch_config(inp) if inp.is_contiguous() else None
++            self._cfg[numel] = cfg
++        if cfg is None or not inp.is_contiguous():
++            out = inp.clone()
++            dist.all_reduce(out, group=self._pg)
++            return out
++        if not torch.cuda.is_current_stream_capturing():
++            # one stream at a time: order a new stream after the old one first
++            cur = torch.cuda.current_stream(inp.device)
++            if self._stream is not None and cur != self._stream:
++                cur.wait_stream(self._stream)
++                self.ws.rebind_stream()
++            self._stream = cur
++        return self.ws.all_reduce(inp, config=cfg)
++
++
+ # ``tp_allreduce`` -> its backend; "nccl" is ``AllReduce`` itself
+ SYMM_BACKENDS: dict[str, type[AllReduce]] = {
+-    backend.mode: backend for backend in (OneShotAllReduce, MultimemAllReduce, FlashInferAllReduce)
++    backend.mode: backend
++    for backend in (OneShotAllReduce, MultimemAllReduce, FlashInferAllReduce, PcieIpcAllReduce)
+ }
+diff -ruN a/mstar/model/qwen3_omni/submodules.py b/mstar/model/qwen3_omni/submodules.py
+--- a/mstar/model/qwen3_omni/submodules.py	2026-12-18 20:00:03.618449047 +0800
++++ b/mstar/model/qwen3_omni/submodules.py	2026-12-18 19:59:50.506448578 +0800
+@@ -126,6 +126,9 @@
+ # ===================================================================
+ 
+ 
++# mm_reuse_study A2: build a grouped image row's positions on the host (see _grouped_image_row)
++_A2 = os.environ.get("MSTAR_A2") == "1"
++
+ class AudioEncoderSubmodule(AuTEncoderSubmodule):
+     """The AuT encoder (see ``AuTEncoderSubmodule``) over the unpadded
+     ``(num_mel_bins, frames)`` log-mel features ``process_prompt`` made."""
+@@ -379,6 +382,15 @@
+             self._vision_eos_embed
+         ], dim=0)
+ 
++    def _wrap_images(self, image_embeds: list[torch.Tensor]) -> torch.Tensor:
++        """Each image between its own sentinels, in one concatenation (A2)."""
++        if self._vision_bos_embed is None:
++            self._wrap_vision_input(image_embeds[0][:0])
++        parts = []
++        for emb in image_embeds:
++            parts += [self._vision_bos_embed, emb, self._vision_eos_embed]
++        return torch.cat(parts, dim=0)
++
+     # multimodal spans carry a start and an end sentinel around the embeds
+     _EMBED_INPUTS = {"prefill_audio": "audio_embeds", "prefill_vision": "vision_embeds"}
+ 
+@@ -447,7 +459,8 @@
+             return self._audio_row(fwd_info, inputs, start_pos)
+ 
+         if graph_walk == "prefill_vision" and inputs["image_grid_thw"][0].reshape(-1, 3).shape[0] > 1:
+-            return self._grouped_image_row(fwd_info, inputs, start_pos)   # mm_reuse_study M3
++            build = self._grouped_image_row if _A2 else self._grouped_image_row_legacy   # mm_reuse_study M3 / A2
++            return build(fwd_info, inputs, start_pos)
+ 
+         if graph_walk == "prefill_vision":
+             before, after = self._text_around(fwd_info, inputs)
+@@ -520,6 +533,48 @@
+         merge = self.config.vision.spatial_merge_size
+         before, after = self._text_around(fwd_info, inputs)
+         vision_embeds = inputs["vision_embeds"][0].to(device)
++        # mm_reuse_study A2: the grids are read once on the host and every
++        # image's positions are built there, then copied in one transfer. Same
++        # values as get_rope_index_text / get_rope_index_vision per image, which
++        # read each grid entry with .item() and launch a dozen small kernels.
++        grids = inputs["image_grid_thw"][0].reshape(-1, 3).tolist()
++        counts = [t * h * w // merge ** 2 for t, h, w in grids]
++        assert sum(counts) == vision_embeds.shape[0], (counts, vision_embeds.shape)
++        media_pos = start_pos + before.shape[0]
++        pos = media_pos
++        embeds, pos_ids, offsets = [], [], []
++        row_start = 0
++        at = before.shape[0]   # row offset of the current image's BOS within the spliced row
++        for (t, h, w), n in zip(grids, counts, strict=True):
++            emb = vision_embeds[row_start:row_start + n]
++            embeds.append(emb)
++            lh, lw = h // merge, w // merge
++            s = float(pos + 1)
++            end_base = pos + image_span((t, h, w), merge).advance - 1
++            ids = torch.empty(3, n + 2)
++            ids[:, 0] = float(pos)
++            ids[0, 1:n + 1] = s
++            ids[1, 1:n + 1] = torch.arange(lh, dtype=torch.float).view(1, -1, 1).expand(t, -1, lw).flatten() + s
++            ids[2, 1:n + 1] = torch.arange(lw, dtype=torch.float).view(1, 1, -1).expand(t, lh, -1).flatten() + s
++            ids[:, n + 1] = float(end_base)
++            pos_ids.append(ids)
++            offsets.append((at + 1, row_start, n))
++            at += n + 2
++            row_start += n
++            pos = end_base + 1
++        pos_ids = [torch.cat(pos_ids, dim=1).to(device, non_blocking=False)]
++        embeds = [self._wrap_images(embeds)]
++        return self._finish_grouped_row(fwd_info, inputs, before, after, embeds, pos_ids, offsets, counts,
++                                        start_pos, media_pos, pos)
++
++    def _grouped_image_row_legacy(
++        self, fwd_info: CurrentForwardPassInfo, inputs: NameToTensorList, start_pos: int,
++    ) -> ARNodeInputs:
++        """M3 as first written (positions on the device, per image); kept for the A2 A/B."""
++        device = self.get_device()
++        merge = self.config.vision.spatial_merge_size
++        before, after = self._text_around(fwd_info, inputs)
++        vision_embeds = inputs["vision_embeds"][0].to(device)
+         grids = inputs["image_grid_thw"][0].reshape(-1, 3)
+         counts = [int(g.prod()) // merge ** 2 for g in grids]
+         assert sum(counts) == vision_embeds.shape[0], (counts, vision_embeds.shape)
+@@ -527,8 +582,8 @@
+         pos = media_pos
+         embeds, pos_ids, offsets = [], [], []
+         row_start = 0
+-        at = before.shape[0]   # row offset of the current image's BOS within the spliced row
+-        for grid, n in zip(grids, counts):
++        at = before.shape[0]
++        for grid, n in zip(grids, counts, strict=True):
+             emb = vision_embeds[row_start:row_start + n]
+             embeds.append(self._wrap_vision_input(emb))
+             vis = get_rope_index_vision(
+@@ -542,6 +597,12 @@
+             at += n + 2
+             row_start += n
+             pos = end_base + 1
++        return self._finish_grouped_row(fwd_info, inputs, before, after, embeds, pos_ids, offsets, counts,
++                                        start_pos, media_pos, pos)
++
++    def _finish_grouped_row(self, fwd_info, inputs, before, after, embeds, pos_ids, offsets, counts,
++                            start_pos, media_pos, pos) -> ARNodeInputs:
++        device = self.get_device()
+         total = sum(counts) + 2 * len(counts)
+         mm_mask = None
+         if fwd_info.step_metadata.get("audio_output", True):

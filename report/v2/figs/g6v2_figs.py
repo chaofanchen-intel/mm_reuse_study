@@ -84,20 +84,20 @@ parts.append(ablation("ablXlong", "xlong"))
 parts.append(ref_lines("ablRefXlong", "xlong"))
 parts.append(bars_vmi("bagelOne", [(BVO, "rt", "vLLM-Omni /v1/realtime", "Orange", False),
                                    (BVO, "vws", "vLLM-Omni /v1/video/chat/stream", "Lav", False),
-                                   (BMS, "msess", "M* C7", "Teal", False),
+                                   (BMS, "msess", "M* 会话接口", "Teal", False),
                                    (BVO, "chat-sys", "vLLM-Omni 聊天（指令每次重发）", "Orange", True),
                                    (BMS, "chat-sys", "M* 聊天（指令每次重发）", "Teal", True)],
                       legend_cols=2, h=1.9, ylabel="稳态首 token 中位数（ms）"))
 BVO2 = "vllm-omni BAGEL 2 帧（V2）"
 parts.append(bars_vmi("bagelTwo", [(BVO2, "rt", "vLLM-Omni + V2 /v1/realtime", "Orange", False),
                                    (BVO2, "chat-sys", "vLLM-Omni + V2 聊天（指令每次重发）", "Orange", True),
-                                   (BMS2, "msess", "M* C7", "Teal", False),
-                                   (BMS2, "msess+W", "M* C7 + 预热", "Teal", True)],
+                                   (BMS2, "msess", "M* 会话接口", "Teal", False),
+                                   (BMS2, "msess+W", "M* 会话接口 + 预热", "Teal", True)],
                       legend_cols=2, h=1.9, ylabel="稳态首 token 中位数（ms）"))
 parts.append(bars_vmi("bagelTwoAcc", [(BVO2, "rt", "vLLM-Omni + V2 /v1/realtime", "Orange", False),
                                       (BVO2, "chat-sys", "vLLM-Omni + V2 聊天", "Orange", True),
                                       (BVO2, "vws", "vLLM-Omni + V2 视频流接口", "Lav", False),
-                                      (BMS2, "msess", "M* C7（预热同为 100\\%）", "Teal", False)],
+                                      (BMS2, "msess", "M* 会话接口（预热同为 100\\%）", "Teal", False)],
                       legend_cols=2, h=1.9, ylabel="最新一帧答对的比例（\\%）", key_override="acc"))
 parts.append(table("tabQwen", lambda r: not r["variant"].startswith(("M* C7 a", "M* C7 b", "M* C7 c", "M* C7 d"))
                    and "BAGEL" not in r["variant"], MODE_LAB))

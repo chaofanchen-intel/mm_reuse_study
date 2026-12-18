@@ -1,0 +1,17 @@
+{
+  "format": 2,
+  "op": "ragged_attention",
+  "entries": [
+    {
+      "dtype": "bfloat16",
+      "shape": {"head_dim": 64, "num_kv_heads": 20, "num_qo_heads": 20},
+      "provenance": {"device": "NVIDIA RTX 5880 Ada Generation", "arch": "sm_89", "date": "2026-12-16", "harness": "python -m benchmark.kernels.sweep ragged_attention --dtype bfloat16 --shape num_qo_heads=20,num_kv_heads=20,head_dim=64", "torch": "2.10.0+cu130", "triton": "3.6.0", "mstar": "d9fd26d79", "note": "Qwen3-Omni audio encoder (mm_reuse_study G6)"},
+      "rows": {
+        "*": {"impl": "cudnn"}
+      },
+      "measured": {
+        "4608": {"us": 1653.28, "cudnn_us": 1653.28}
+      }
+    }
+  ]
+}

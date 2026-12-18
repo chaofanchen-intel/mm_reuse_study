@@ -1,0 +1,41 @@
+{
+  "name": "g6f-vo-final-encdp",
+  "framework": "vllm-omni",
+  "machine": "5880",
+  "platform": "cuda",
+  "host": "edgeaihost210",
+  "port": 18574,
+  "base_url": "http://localhost:18574",
+  "gpus": "2,3",
+  "gpu_info": [
+    "2, NVIDIA RTX 5880 Ada Generation, 580.196.07",
+    "3, NVIDIA RTX 5880 Ada Generation, 580.196.07"
+  ],
+  "config": "configs/g6final/vllm_omni_encdp.yaml",
+  "config_sha256": "d9b90f5e9ce99b285b07b40cc3f683f223433aa14065fa59554dd7ff6d48d200",
+  "shim_mode": "off",
+  "framework_commit": "06a28821a7f72bdb436c3df656b10f67fded0846",
+  "framework_dirty": true,
+  "framework_diff_sha256": "4c27c0b59fea11194551dcc56e8cf768a0d8974f344d2cbd08b3cbe5bcf01922",
+  "framework_untracked": 0,
+  "study_env": {},
+  "device_env": {
+    "CUDA_VISIBLE_DEVICES": "2,3"
+  },
+  "command": [
+    "/home/chaofan/workspaces/mm_reuse_study/envs/vllm-omni/bin/vllm",
+    "serve",
+    "/home/chaofan/workspaces/mm_reuse_study/models/cache/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695",
+    "--omni",
+    "--port",
+    "18574",
+    "--deploy-config",
+    "configs/g6final/vllm_omni_encdp.yaml",
+    "--served-model-name",
+    "qwen3_omni"
+  ],
+  "cwd": "/home/chaofan/workspaces/mm_reuse_study",
+  "pid": 633696,
+  "started_at": "2026-12-17T17:53:26+0800",
+  "log": "results/g6-ab/5880/vo-final-encdp/server/server.log"
+}

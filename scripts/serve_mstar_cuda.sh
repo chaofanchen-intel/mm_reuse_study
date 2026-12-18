@@ -51,6 +51,11 @@ fi
 cmd=("$ROOT/envs/mstar/bin/mstar" serve "$model" --config "$config" --port "$port" --enable-metrics)
 # --log-stats：每个请求的节点/walk 时间线写入 <out>/request_stats.log（画像用，会增加少量主机开销）
 [[ "$log_stats" == 1 ]] && cmd+=(--log-stats-file "$(cd "$out" && pwd)/request_stats.log")
+# MSTAR_EXTRA_ARGS：额外的 mstar serve 参数（例如 "--enable-nvtx"），默认空
+[[ -n "${MSTAR_EXTRA_ARGS:-}" ]] && read -ra _extra <<< "$MSTAR_EXTRA_ARGS" && cmd+=("${_extra[@]}")
+# MM_NSYS_SESSION：在 nsys 会话里启动（只挂上，不采集；采集用 nsys start/stop --session=<名字>），默认空
+[[ -n "${MM_NSYS_SESSION:-}" ]] && cmd=("${NSYS:-nsys}" launch --session-new="$MM_NSYS_SESSION" --trace=cuda,nvtx \
+  --trace-fork-before-exec=true --cuda-graph-trace=node "${cmd[@]}")
 launch "$name" "$out" -- "${cmd[@]}"
 write_manifest "$out" "$name" mstar "$port" "$gpus" "$config" off "$LAUNCHED_PID" -- "${cmd[@]}"
 echo "serve: $name 已启动（PID $LAUNCHED_PID，GPU $gpus，端口 $port，日志 $out/server.log）"

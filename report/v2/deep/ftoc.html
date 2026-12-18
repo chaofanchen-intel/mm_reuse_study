@@ -1,0 +1,32 @@
+<nav id="ftoc" aria-label="目录"></nav><button id="ftoc-btn" type="button">目录</button>
+<script>
+(function () {
+  var hs = [].slice.call(document.querySelectorAll('main h2, main h3')).filter(function (h) { return h.textContent.trim(); });
+  var nav = document.getElementById('ftoc'), btn = document.getElementById('ftoc-btn');
+  nav.innerHTML = '<div class="t"><span>目录</span><button class="x" type="button" aria-label="关闭">×</button></div>';
+  var links = [], cur2 = null;
+  hs.forEach(function (h, i) {
+    if (!h.id) h.id = 'sec-' + i;
+    var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent.trim();
+    if (h.tagName === 'H3') { a.className = 's'; a.dataset.p = cur2; } else { cur2 = h.id; a.dataset.p = h.id; }
+    a.dataset.id = h.id; nav.appendChild(a); links.push({ a: a, h: h });
+  });
+  function hide() { nav.classList.remove('show'); }
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setTimeout(hide, 0); if (e.target.closest('.x')) hide(); });
+  btn.addEventListener('click', function () { nav.classList.toggle('show'); });
+  var tick = false;
+  function spy() {
+    tick = false; var y = window.scrollY + 90, act = null;
+    links.forEach(function (l) { if (l.h.getBoundingClientRect().top + window.scrollY <= y) act = l; });
+    links.forEach(function (l) { l.a.classList.remove('on'); });
+    if (!act) return;
+    act.a.classList.add('on');
+    var p = act.a.dataset.p;
+    links.forEach(function (l) { if (l.a.classList.contains('s')) l.a.classList.toggle('open', l.a.dataset.p === p); });
+    var top = links.filter(function (l) { return l.a.dataset.id === p; })[0]; if (top) top.a.classList.add('on');
+    if (nav.offsetParent && !nav.matches(':hover')) { var r = act.a.getBoundingClientRect(), n = nav.getBoundingClientRect(); if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - 60; }
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
+})();
+</script>

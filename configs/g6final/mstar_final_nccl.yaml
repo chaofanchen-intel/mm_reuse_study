@@ -1,0 +1,29 @@
+# 最终版的对照（allreduce 用 NCCL）（2026-12-17）：相对上游 qwen3omni_thinker_tp2.yaml 只改部署配置，代码改动见 patches/g6final/。
+# ① 编码器放第 3 卡（上游这张卡放 Talker / Code2Wav，只出文字时空闲）：rank 0 只放 Thinker，档位才捕获得下；
+# ② CUDA 图档位在本场景步长附近加档：Thinker 320/384/640/704/768，视觉编码 1280/2560（上游只有 2 的幂）；
+# ③ 前缀缓存在 TP2 下打开（prefix_cache_tp），每步预算保持上游 1024（分块的修复在代码里：F1 + F2）；
+# ④ Thinker 的 TP allreduce 用 FlashInfer 的点对点单核实现（上游默认 NCCL），消息上限 4 MiB（1024 token × 2048 × bf16）。
+model: "qwen3_omni"
+max_seq_len: 32768
+node_groups:
+  - node_names: [Thinker]
+    ranks: [0, 1]
+    tp_size: 2
+  - node_names: [audio_encoder, vision_encoder]
+    ranks: [2]
+  - node_names: [Talker]
+    ranks: [2]
+  - node_names: [Code2Wav]
+    ranks: [2]
+prefill_token_buckets:
+  Thinker:
+    prefill_vision: [128, 256, 320, 384, 512, 640, 704, 768, 1024]
+    prefill_text: [128, 256, 320, 384, 512, 640, 704, 768, 1024]
+  vision_encoder:
+    vision_block_loop: [256, 512, 1024, 1280, 2048, 2560, 4096, 8192]
+tp_allreduce: "nccl"
+tp_allreduce_max_kb: 4096
+resources:
+  thinker_kv:
+    prefix_cache_tp: true
+    max_num_pages: 1024

@@ -55,6 +55,11 @@ if [[ "$shim" != off ]]; then
 fi
 cmd=("$ROOT/envs/vllm-omni/bin/vllm" serve "$model_path" --omni --port "$port"
      --deploy-config "$config" --served-model-name "$served")
+# VO_EXTRA_ARGS：画像用的额外参数（例如 "--log-stats --enable-logging-iteration-details"），默认空
+[[ -n "${VO_EXTRA_ARGS:-}" ]] && read -ra _extra <<< "$VO_EXTRA_ARGS" && cmd+=("${_extra[@]}")
+# MM_NSYS_SESSION：在 nsys 会话里启动（只挂上，不采集；采集用 nsys start/stop --session=<名字>），默认空
+[[ -n "${MM_NSYS_SESSION:-}" ]] && cmd=("${NSYS:-nsys}" launch --session-new="$MM_NSYS_SESSION" --trace=cuda,nvtx \
+  --trace-fork-before-exec=true --cuda-graph-trace=node "${cmd[@]}")
 launch "$name" "$out" -- "${cmd[@]}"
 write_manifest "$out" "$name" vllm-omni "$port" "$gpus" "$config" "$shim" "$LAUNCHED_PID" -- "${cmd[@]}"
 echo "serve: $name 已启动（PID $LAUNCHED_PID，GPU $gpus，端口 $port，shim $shim，日志 $out/server.log）"

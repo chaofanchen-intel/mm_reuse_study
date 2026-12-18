@@ -1,0 +1,385 @@
+diff --git a/vllm_omni/entrypoints/openai/realtime/connection.py b/vllm_omni/entrypoints/openai/realtime/connection.py
+index 3bdd3499e..64ad6dc60 100644
+--- a/vllm_omni/entrypoints/openai/realtime/connection.py
++++ b/vllm_omni/entrypoints/openai/realtime/connection.py
+@@ -74,6 +74,15 @@ from vllm_omni.utils.speakers import (
+     validate_requested_speaker,
+ )
+ 
++
++# mm_reuse_study DIAG（临时计时，测完还原）
++def _mmdiag(tag, rid=""):
++    import os as _o, time as _t
++    _p = _o.environ.get("MM_DIAG_LOG")
++    if _p:
++        with open(_p, "a") as _f:
++            _f.write(f"{_t.time():.6f}\t{tag}\t{rid}\n")
++
+ logger = init_logger(__name__)
+ 
+ _CLIENT_EVENT_ADAPTER: TypeAdapter[types.RealtimeClientEvent] = TypeAdapter(types.RealtimeClientEvent)
+@@ -187,6 +196,10 @@ class OpenAIFullDuplexConnection:
+ 
+         self._connected = True
+         self._response_task: asyncio.Task | None = None
++        # mm_reuse_study V5: per-session opt-ins read from session.update extras.
++        self._mm_single_render = False
++        self._mm_prewarm = False
++        self._mm_warm_task: asyncio.Task | None = None
+         self._response_cancel_event = asyncio.Event()
+         self._send_lock = asyncio.Lock()
+         self._session_trace: SessionTrace | None = None
+@@ -217,12 +230,15 @@ class OpenAIFullDuplexConnection:
+                     break
+                 try:
+                     event = _CLIENT_EVENT_ADAPTER.validate_json(text, extra="ignore")
++                    _mmdiag("rt.rx", event.type)
+                 except Exception:
+                     await self._send_error(
+                         "Invalid or unrecognized client event",
+                         "invalid_event",
+                     )
+                     continue
++                if event.type == "session.update":
++                    self._mm_read_session_extras(text)
+                 await self._dispatch_event(event)
+         except asyncio.CancelledError:
+             outcome = "cancelled"
+@@ -293,6 +309,18 @@ class OpenAIFullDuplexConnection:
+     #  session.update                                                     #
+     # ------------------------------------------------------------------ #
+ 
++    def _mm_read_session_extras(self, text: str) -> None:
++        """mm_reuse_study V5: the opt-ins are extra session fields, which event parsing drops
++        (extra="ignore"), so read them from the raw event."""
++        try:
++            session = json.loads(text).get("session") or {}
++        except (ValueError, AttributeError):
++            return
++        if "single_render" in session:
++            self._mm_single_render = bool(session["single_render"])
++        if "prewarm" in session:
++            self._mm_prewarm = bool(session["prewarm"])
++
+     async def _handle_session_update(self, event: types.SessionUpdateEvent):
+         s = self.session
+         candidate_config = merge_session_config(s.config, event.session)
+@@ -828,6 +856,12 @@ class OpenAIFullDuplexConnection:
+         reserved_output = response.max_output_tokens if isinstance(response.max_output_tokens, int) else 0
+         limit = custom_limit if custom_limit is not None else max(0, max_model_len - reserved_output)
+ 
++        if mode == "disabled" and self._mm_single_render:
++            # mm_reuse_study V5: nothing is cut when truncation is disabled, and the render that
++            # _handle_response_create sends to the engine refuses an over-long prompt itself
++            # (prompt-limit VLLMValidationError), so the probe render is redundant.
++            return items
++
+         if mode == "auto":
+             trigger = int(limit * AUTO_TRUNCATION_TRIGGER_RATIO)
+             target = int(limit * AUTO_TRUNCATION_TARGET_RATIO)
+@@ -875,6 +909,7 @@ class OpenAIFullDuplexConnection:
+         return items
+ 
+     async def _handle_response_create(self, event: types.ResponseCreateEvent):
++        _mmdiag("rt.recv")
+         s = self.session
+         response_cfg = event.response
+ 
+@@ -893,8 +928,11 @@ class OpenAIFullDuplexConnection:
+             return
+ 
+         had_active_response = s.active_response is not None
++        await self._mm_cancel_warm()  # mm_reuse_study V5: the answer gets the GPU
++        _mmdiag("rt.warm_cancelled")
+         try:
+             preflight_items = await self._truncate_prompt_items(response)
++            _mmdiag("rt.probed")
+         except VLLMValidationError as exc:
+             await self._send_error(str(exc), "invalid_request_error", event_id=event.event_id)
+             return
+@@ -933,6 +971,7 @@ class OpenAIFullDuplexConnection:
+         except VLLMValidationError as exc:
+             await self._send_error(str(exc), "invalid_request_error", event_id=event.event_id)
+             return
++        _mmdiag("rt.built")
+         if response.input is None:
+             s.commit_model_context_items(preflight_items)
+ 
+@@ -1316,6 +1355,7 @@ class OpenAIFullDuplexConnection:
+         sampling_params_list = self.chat_handler._fix_audio_stream_output_kinds(sampling_params_list, modalities)
+         opt_kwargs = self._build_opt_kwargs_from_model_extras(s.config.model_extra)
+         output_speed = self.session.output_speed
++        _mmdiag("rt.gen", active.request_id)
+         gen = self.engine.generate(
+             prompt=engine_input,
+             request_id=active.request_id,
+@@ -1706,6 +1746,7 @@ class OpenAIFullDuplexConnection:
+ 
+     async def _handle_item_create(self, event: types.ConversationItemCreateEvent):
+         item = event.item
++        _mmdiag("rt.item.start")
+ 
+         if (getattr(item, "type", None) or "").startswith("mcp_"):
+             await self._send_unsupported_mcp(event.event_id)
+@@ -1721,6 +1762,47 @@ class OpenAIFullDuplexConnection:
+         prev_id = s.items[pos - 1].id if pos > 0 else None
+ 
+         await self._send_conversation_item_added_and_done(item, prev_id)
++        _mmdiag("rt.item.echoed")
++        if self._mm_prewarm and s.active_response is None and any(
++            getattr(part, "type", None) == "input_image" for part in getattr(item, "content", None) or []
++        ):
++            await self._mm_start_warm()
++        _mmdiag("rt.item.end")
++
++    # mm_reuse_study V5: warm the prefix cache with [instructions + conversation so far] when an image
++    # item arrives, as /v1/video/chat/stream does per frame, so response.create only prefills what is new.
++    async def _mm_start_warm(self) -> None:
++        await self._mm_cancel_warm()
++        request_id = _gen_id("rtwarm")
++
++        async def _warm() -> None:
++            try:
++                engine_input = await self._build_full_prompt(
++                    items=self.session.model_context_items(), skip_mm_cache=True
++                )
++                gen = self.engine.generate(
++                    prompt=engine_input,
++                    request_id=request_id,
++                    sampling_params=SamplingParams(max_tokens=1, temperature=0.0),
++                    output_modalities=["text"],
++                )
++                async for _ in gen:
++                    pass
++            except asyncio.CancelledError:
++                raise
++            except Exception:
++                logger.warning("[realtime] prewarm %s failed", request_id, exc_info=True)
++
++        task = asyncio.create_task(_warm())
++        self._mm_warm_task = task
++
++    async def _mm_cancel_warm(self) -> None:
++        task, self._mm_warm_task = self._mm_warm_task, None
++        if task is None or task.done():
++            return
++        # AsyncOmni.generate aborts the engine request itself when cancelled after submitting it.
++        task.cancel()
++        await asyncio.gather(task, return_exceptions=True)
+ 
+     def _validate_input_item(self, item: types.ConversationItem) -> None:
+         if isinstance(item, types.RealtimeConversationItemUserMessage):
+diff --git a/vllm_omni/entrypoints/openai/video_stream_base.py b/vllm_omni/entrypoints/openai/video_stream_base.py
+index 629636aed..92eeb44f5 100644
+--- a/vllm_omni/entrypoints/openai/video_stream_base.py
++++ b/vllm_omni/entrypoints/openai/video_stream_base.py
+@@ -28,6 +28,7 @@ Protocol:
+ """
+ 
+ import asyncio
++import os
+ import base64
+ import hashlib
+ import io
+@@ -55,6 +56,15 @@ from vllm_omni.entrypoints.openai.video_stream_context import (
+ from vllm_omni.entrypoints.utils import coerce_param_message_types
+ from vllm_omni.outputs import OmniRequestOutput
+ 
++
++# mm_reuse_study DIAG（临时计时，测完还原）
++def _mmdiag(tag, rid=""):
++    import os as _o, time as _t
++    _p = _o.environ.get("MM_DIAG_LOG")
++    if _p:
++        with open(_p, "a") as _f:
++            _f.write(f"{_t.time():.6f}\t{tag}\t{rid}\n")
++
+ logger = init_logger(__name__)
+ 
+ _DEFAULT_IDLE_TIMEOUT = 60.0
+@@ -193,6 +203,12 @@ class StreamingVideoSessionConfig(BaseModel):
+         le=1.0,
+         description="EVS similarity threshold (higher = keep more frames).",
+     )
++    # mm_reuse_study V4: knobs to run the same session shape as other servers. Defaults keep upstream behaviour.
++    prewarm: bool = Field(default=True, description="Warm the prefix cache as frames arrive (incremental prefill).")
++    consume_frames: bool = Field(
++        default=False, description="A query takes the buffered frames out of the buffer (later answers use only newer frames)."
++    )
++    history_messages: int = Field(default=2, ge=0, le=64, description="Text-only history messages put before the frames.")
+ 
+ 
+ class OmniStreamingVideoHandler:
+@@ -264,7 +280,8 @@ class OmniStreamingVideoHandler:
+         messages: list[dict[str, Any]] = []
+         if config.system_prompt:
+             messages.append({"role": "system", "content": config.system_prompt})
+-        recent_history = message_history[-2:] if len(message_history) > 2 else message_history
++        keep = config.history_messages  # mm_reuse_study V4 (upstream: 2)
++        recent_history = (message_history[-keep:] if len(message_history) > keep else message_history) if keep else []
+         for hist_msg in recent_history:
+             messages.append(self._text_only_message(hist_msg))
+         return messages
+@@ -295,7 +312,14 @@ class OmniStreamingVideoHandler:
+         return []
+ 
+     def _incremental_prefill_active(self, config: StreamingVideoSessionConfig) -> bool:
+-        """Incremental frame prefill: stage-0 prefix caching on, text-only output."""
++        """Incremental frame prefill: stage-0 prefix caching on, text-only output.
++
++        mm_reuse_study V1: with ``VLLM_OMNI_AUDIO_WARMUP=1`` audio-output sessions
++        warm up too; the warmup asks the engine for text only (thinker stage),
++        while the prompt is rendered as the session's, so its tokens match the query's.
++        """
++        if os.environ.get("VLLM_OMNI_AUDIO_WARMUP") == "1":
++            return self._incremental_prefill_supported
+         return self._incremental_prefill_supported and "audio" not in config.modalities
+ 
+     def on_frame_buffered(
+@@ -469,6 +493,8 @@ class OmniStreamingVideoHandler:
+                     return
+                 if self._engine_client is None or not self._incremental_prefill_active(config):
+                     return
++                if not config.prewarm:  # mm_reuse_study V4
++                    return
+                 if active_request_id is not None:
+                     return
+                 if warmup_task is not None and not warmup_task.done():
+@@ -551,6 +577,7 @@ class OmniStreamingVideoHandler:
+                 # Free prefill capacity for the query; completed warmup blocks
+                 # stay in the prefix cache and are reused by it.
+                 await _cancel_warmup()
++                _mmdiag("vws.warm_cancelled", request_id)
+ 
+                 if prev_was_interrupted and prev_request_id and self._engine_client:
+                     try:
+@@ -560,6 +587,11 @@ class OmniStreamingVideoHandler:
+                 prev_was_interrupted = False
+                 query_frames = list(frame_buffer)
+                 query_frame_metadata = list(frame_metadata)
++                if config.consume_frames:
++                    # mm_reuse_study V4: answered frames leave the buffer; their cache
++                    # entries go when the query unpins them (_unpin_frames).
++                    frame_buffer.clear()
++                    frame_metadata.clear()
+                 query_audio_buffer = bytearray(audio_buffer)
+                 audio_buffer.clear()
+                 # Legacy stride positions ignore decode status. Waiting on the
+@@ -575,6 +607,7 @@ class OmniStreamingVideoHandler:
+                     nonlocal active_request_id, prev_request_id
+                     try:
+                         await _await_frames_ready(wait_frames)
++                        _mmdiag("vws.frames_ready", request_id)
+                         query_prewarmed_frames = _snapshot_prewarmed(query_frames)
+                         process_kwargs: dict[str, Any] = {}
+                         if any(metadata.get("frame_id") for metadata in query_frame_metadata):
+@@ -605,7 +638,7 @@ class OmniStreamingVideoHandler:
+             async def _processor() -> None:
+                 """Process enqueued messages."""
+                 nonlocal active_request_id, prev_request_id, prev_was_interrupted, query_task
+-                nonlocal session_alive
++                nonlocal session_alive, warmed_signature
+ 
+                 while True:
+                     msg = await msg_queue.get()
+@@ -764,6 +797,7 @@ class OmniStreamingVideoHandler:
+                         audio_buffer.extend(pcm_bytes)
+ 
+                     elif msg_type == "video.query":
++                        _mmdiag("vws.recv")
+                         query_text = msg.get("text", "")
+                         audio_data_b64 = msg.get("audio_data")
+                         if audio_data_b64:
+@@ -779,6 +813,20 @@ class OmniStreamingVideoHandler:
+ 
+                         await _start_query_turn(query_text=query_text)
+ 
++                    elif msg_type == "session.update":
++                        # mm_reuse_study V3: replace the standing instruction mid-session.
++                        # Buffered frames stay; answers given under the old instruction are dropped.
++                        if query_task is not None and not query_task.done():
++                            await asyncio.gather(query_task, return_exceptions=True)
++                        await _cancel_warmup()
++                        if "system_prompt" in msg:
++                            config.system_prompt = msg.get("system_prompt")
++                        if isinstance(message_history, list):
++                            message_history.clear()
++                        warmed_signature = None
++                        await websocket.send_json({"type": "session.updated"})
++                        _maybe_start_warmup()
++
+                     elif msg_type == "video.done":
+                         session_alive = False
+                         if query_task is not None and not query_task.done():
+@@ -1000,6 +1048,7 @@ class OmniStreamingVideoHandler:
+ 
+             try:
+                 assert engine_client is not None
++                _mmdiag("vws.gen", request_id)
+                 result_gen = engine_client.generate(
+                     prompt=engine_prompt,
+                     request_id=request_id,
+@@ -1352,6 +1401,8 @@ class OmniStreamingVideoHandler:
+         from vllm import SamplingParams
+ 
+         submitted = asyncio.get_running_loop().create_future()
++        if os.environ.get("VLLM_OMNI_AUDIO_WARMUP") == "1":
++            modalities = ["text"]   # mm_reuse_study V1: the warmup only fills the thinker's prefix cache
+         result_gen = engine_client.generate(
+             prompt=engine_prompt,
+             request_id=request_id,
+@@ -1417,6 +1468,7 @@ class OmniStreamingVideoHandler:
+ 
+     async def _preprocess_to_engine_prompt(self, request) -> Any:
+         """Use the chat handler's preprocessing to build an engine prompt."""
++        _mmdiag("vws.preprocess_start")
+         handler = self._chat_service
+         renderer = handler.renderer
+ 
+@@ -1430,6 +1482,7 @@ class OmniStreamingVideoHandler:
+             continue_final_message=request.continue_final_message,
+             add_special_tokens=request.add_special_tokens,
+         )
++        _mmdiag("vws.preprocess_done")
+         return engine_prompts[0]
+ 
+     # ------------------------------------------------------------------
+diff --git a/vllm_omni/model_executor/models/bagel/bagel.py b/vllm_omni/model_executor/models/bagel/bagel.py
+index f6f4be824..3104e8f16 100644
+--- a/vllm_omni/model_executor/models/bagel/bagel.py
++++ b/vllm_omni/model_executor/models/bagel/bagel.py
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+ 
++import os  # mm_reuse_study V2
+ from collections.abc import Iterable, Mapping, Sequence
+ from dataclasses import replace
+ from math import isqrt
+@@ -114,7 +115,11 @@ class OmniBagelProcessor(BagelProcessor):
+ 
+ class OmniBagelProcessingInfo(BaseProcessingInfo):
+     def get_supported_mm_limits(self) -> Mapping[str, int | None]:
+-        return {"image": 1, "img2img": 1}
++        # mm_reuse_study V2: image→text with several images per prompt (VLLM_OMNI_BAGEL_MAX_IMAGES, default 1 =
++        # upstream). The understanding path already handles a list: one ViT encode and one start/end-marked block
++        # per image (_process_img2text_input), one prompt replacement per item, and the chat renderer puts "\n"
++        # between image placeholders so get_mrope_input_positions keeps each image its own position block.
++        return {"image": int(os.environ.get("VLLM_OMNI_BAGEL_MAX_IMAGES", "1")), "img2img": 1}
+ 
+     def get_hf_processor(self, **kwargs: object):
+         # These vary per request and are consumed by __call__; including them
+@@ -606,6 +611,13 @@ class OmniBagelForConditionalGeneration(BagelForConditionalGeneration):
+         positions = torch.arange(len(input_tokens), dtype=torch.long)
+         is_image = tokens == self._image_token_id
+         merged = is_image[1:] & is_image[:-1]
++        # mm_reuse_study V2: images placed back to back (the chat template writes one <|image_pad|> per image with
++        # nothing between) form one run of image tokens; without this every image in the run shares one position
++        # and the model loses their order. Each image block is its own position, +1 per image (as M*'s BAGEL port does).
++        for feature in mm_features or ():
++            start = feature.mm_position.offset
++            if feature.modality == "image" and 0 < start < len(input_tokens):
++                merged[start - 1] = False
+         positions[1:] -= merged.cumsum(0)
+         delta = int(positions[-1]) + 1 - len(input_tokens) if input_tokens else 0
+         return positions.unsqueeze(0), delta

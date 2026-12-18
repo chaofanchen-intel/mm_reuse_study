@@ -1,0 +1,28 @@
+# 本研究用（G6 v2，2026-12-16 晚）：编码器放第 3 卡（同 _enc2）+ 在本场景步长附近多加几档（同 _fine2）。
+# _fine2 在 rank 0 上显存不够：Thinker 只捕获到 512，视觉编码只捕获 256/512，1 帧 1200 patch 仍是 eager。
+# 编码器挪到 rank 2 后 rank 0 只放 Thinker，档位才装得下；对照组是 _enc2（同放置、上游 2 的幂档位封顶 2048）。
+model: "qwen3_omni"
+max_seq_len: 32768
+node_groups:
+  - node_names: [Thinker]
+    ranks: [0, 1]
+    tp_size: 2
+  - node_names: [audio_encoder, vision_encoder]
+    ranks: [2]
+  - node_names: [Talker]
+    ranks: [2]
+  - node_names: [Code2Wav]
+    ranks: [2]
+max_batch_tokens:
+  Thinker:
+    thinker_mixed: 16384
+prefill_token_buckets:
+  Thinker:
+    prefill_vision: [128, 256, 320, 384, 512, 640, 704, 768, 1024, 2048]
+    prefill_text: [128, 256, 320, 384, 512, 640, 704, 768, 1024, 2048]
+  vision_encoder:
+    vision_block_loop: [256, 512, 1024, 1280, 2048, 2560, 4096, 8192]
+resources:
+  thinker_kv:
+    prefix_cache_tp: true
+    max_num_pages: 1024

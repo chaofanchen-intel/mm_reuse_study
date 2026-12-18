@@ -12,8 +12,8 @@
 接口 & 上游 & 本次改动 \\
 \midrule
 vLLM-Omni \code{/v1/realtime} & \hl{能}（\code{session.update}），帧保留 & 不用改 \\
-vLLM-Omni 视频流接口 & \warn{不能}：配置只在开头收一次，中途再发报错 & 补丁 V3（15 行）：能换，帧保留，旧指令下的问答历史清掉 \\
-M* 会话接口（C7） & 再发一次配置能换，但\warn{已到未答的帧被清掉} & 新增 \code{session.update}：只换指令，帧保留；可选换指令时立即预热新指令 \\
+vLLM-Omni 视频流接口 & \warn{不能}：配置只在开头收一次，中途再发报错 & 补丁（15 行）：能换，帧保留，旧指令下的问答历史清掉 \\
+M* 会话接口 & 再发一次配置能换，但\warn{已到未答的帧被清掉} & 新增 \code{session.update}：只换指令，帧保留；可选换指令时立即预热新指令 \\
 聊天接口（对照） & 客户端每次带指令，直接换文本 & -- \\
 \bottomrule
 \end{tabularx}
@@ -64,30 +64,48 @@ Qwen3-Omni 与 vLLM-Omni BAGEL 在机器重启后补测，见下一页。
 \takeaway{RTX 5880 Ada；每接口/指令 3 个会话、每会话两次切换。稳态排除首次回答与切换后的首答。}
 \end{frame}
 
-\begin{frame}[t]{RTX 5880 补测：Qwen3-Omni 与 vLLM-Omni BAGEL}
+\begin{frame}[t]{Qwen3-Omni（12-17 重测）：两边最终版换上很长新指令}
+\fontsize{7}{8.4}\selectfont
+{\bfseries 首 token（ms）：平时 / 换上新指令（约 3100 token）后第 1 次 / 换回 A 后第 1 次}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} Y Y}
+\toprule
+\rowcolor{Mist}
+接口 & \textcolor{Teal}{M* 最终} & \textcolor{Orange}{vLLM-Omni 最终} \\
+\midrule
+视频流，预热 & \gfSwMsFinVwsWSteady{} / \hl{\gfSwMsFinVwsWNew} / \gfSwMsFinVwsWBack & \gfSwVoFinVwsWSteady{} / \hl{\gfSwVoFinVwsWNew} / \gfSwVoFinVwsWBack \\
+视频流，不预热 & \gfSwMsFinVwsSteady{} / \warn{\gfSwMsFinVwsNew} / \gfSwMsFinVwsBack & \gfSwVoFinVwsSteady{} / \warn{\gfSwVoFinVwsNew} / \gfSwVoFinVwsBack \\
+realtime，预热 & \gfSwMsFinRtWSteady{} / \hl{\gfSwMsFinRtWNew} / \gfSwMsFinRtWBack & \gfSwVoFinRtWSteady{} / \hl{\gfSwVoFinRtWNew} / \gfSwVoFinRtWBack \\
+realtime，不预热 & \gfSwMsFinRtSteady{} / \warn{\gfSwMsFinRtNew} / \gfSwMsFinRtBack & \gfSwVoFinRtSteady{} / \warn{\gfSwVoFinRtNew} / \gfSwVoFinRtBack \\
+聊天接口 & \gfSwMsFinChatSteady{} / \warn{\gfSwMsFinChatNew} / \gfSwMsFinChatBack & \gfSwVoFinChatSteady{} / \warn{\gfSwVoFinChatNew} / \gfSwVoFinChatBack \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \textbf{立即生效}：两边所有接口、所有长度，换后第一次回答都按新指令的格式答（每格 6/6）。
+  \item \textbf{预热把代价全部藏掉}：换指令到下一次提问约 0.5 s，够把新指令算完。换回 A 不多花时间（A 还在缓存里）。
+  \item 不预热时 M* 多付约 100 ms：vLLM-Omni 每步最多 32768 token，一步算完；M* 保持上游每步 1024，约 3700 token 分 4 步（推断）。
+\end{itemize}
+\takeaway{RTX 5880；M* 3 卡、vLLM-Omni 2 卡；每格 3 个会话，第 7、14 次回答前换指令。results/g6-final-switch/5880。}
+\end{frame}
+
+\begin{frame}[t]{RTX 5880：vLLM-Omni BAGEL 换指令（12-07 数据）}
 \scriptsize
-{\bfseries 首 token（ms）：平时 / 换上很长新指令后第 1 次 / 换回 A 后第 1 次；每格 3 个会话；Qwen 每秒 2 帧、每次回答 2 帧；BAGEL 每秒 1 帧}\par\vspace{2pt}
+{\bfseries 首 token（ms）：平时 / 换上很长新指令后第 1 次 / 换回 A 后第 1 次；每格 3 个会话；每秒 1 帧}\par\vspace{2pt}
 \renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{llccc}
 \toprule
 模型 & 接口 & 短指令 & 长（800 token） & 很长（3100 token） \\
 \midrule
-Qwen3-Omni & M* 会话接口，不预热 & 169 / 172 / 172 & 173 / 225 / 168 & 178 / \warn{318} / 172 \\
- & M* 会话接口，换指令时预热 & 133 / 129 / 134 & 135 / 130 / 134 & 136 / \hl{134} / 129 \\
- & vLLM-Omni realtime & 200 / 204 / 198 & 209 / 247 / 193 & 229 / \warn{385} / 223 \\
- & vLLM-Omni 视频流（补丁 V3） & 120 / 114 / 118 & 126 / 124 / 125 & 140 / \hl{126} / 141 \\
- & 聊天接口（M* / vLLM-Omni） & 175 / 179 / 174 & 172 / 223 / 180 & 180 / \warn{303} / 181 \\
-\midrule
 BAGEL & vLLM-Omni realtime & 380 / 377 / 377 & 395 / 498 / 397 & 443 / \warn{992} / 436 \\
- & vLLM-Omni 视频流（补丁 V3） & 334 / 344 / 345 & 349 / 384 / 354 & 402 / \warn{735} / 462 \\
+ & vLLM-Omni 视频流（补丁） & 334 / 344 / 345 & 349 / 384 / 354 & 402 / \warn{735} / 462 \\
  & vLLM-Omni 聊天接口 & 336 / 329 / 317 & 343 / 454 / 332 & 400 / \warn{941} / 397 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \par\vspace{3pt}
 \begin{itemize}\setlength\itemsep{1pt}
-  \item \textbf{立即生效}：27 格换后首答全按新指令格式答（162/162）。不预热：很长新指令首答 Qwen 多约 125--155 ms，BAGEL 多约 540 ms；切回 A 与平时相同。
-  \item \textbf{预热}：Qwen 的 M* 预热、vLLM-Omni 视频流都藏到平时水平；BAGEL 视频流只藏一部分（992 $\to$ 735）：换指令时缓冲无帧，预热要等下一帧（代码推断）。
+  \item 9 格换后首答全按新指令格式答（54/54）。不预热：很长新指令首答多约 540 ms；切回 A 与平时相同。
+  \item 视频流预热只藏一部分（992 $\to$ 735）：换指令后预热马上开始，但离下一次提问只有 0.2--0.5 s，预热要约 0.9 s，提问要等预热做完才进引擎（服务端日志时间戳）。
 \end{itemize}
 \end{frame}
 
@@ -100,11 +118,11 @@ BAGEL & vLLM-Omni realtime & 380 / 377 / 377 & 395 / 498 / 397 & 443 / \warn{992
 \toprule
 接口 & 短指令 & 长指令（约 800 token） & 很长指令（约 3100 token） \\
 \midrule
-M* C7，不预热 & 387 / 386 / 393 & 396 / 443 / 402 & 427 / \warn{838} / 427 \\
-M* C7，换指令时预热 & 384 / 390 / 379 & 403 / \hl{396} / 404 & 424 / \hl{777} / 424 \\
+M* 会话接口，不预热 & 387 / 386 / 393 & 396 / 443 / 402 & 427 / \warn{838} / 427 \\
+M* 会话接口，换指令时预热 & 384 / 390 / 379 & 403 / \hl{396} / 404 & 424 / \hl{777} / 424 \\
 M* 聊天接口 & 366 / 356 / 377 & 401 / 446 / 400 & 425 / \warn{837} / 426 \\
 vLLM-Omni realtime & 334 / 326 / 336 & 349 / 411 / 431 & 369 / \warn{679} / \warn{676} \\
-vLLM-Omni 视频流 V3 & 306 / 309 / 304 & 315 / 311 / 312 & 338 / \hl{491} / 482 \\
+vLLM-Omni 视频流（补丁） & 306 / 309 / 304 & 315 / 311 / 312 & 338 / \hl{491} / 482 \\
 vLLM-Omni 聊天接口 & 307 / 305 / 308 & 315 / 365 / 400 & 338 / \warn{645} / \warn{658} \\
 \bottomrule
 \end{tabular}}
@@ -118,7 +136,7 @@ vLLM-Omni 聊天接口 & 307 / 305 / 308 & 315 / 365 / 400 & 338 / \warn{645} / 
 \end{column}
 \begin{column}{0.45\textwidth}
 \begin{nbox}{Orange}{切回 A 不总是免费}
-M* C7 xlong 切回 A 为 427 ms，与稳态相同。Omni realtime / chat 为 676 / 658 ms，高于稳态 369 / 338 ms（3/3 会话）；视频流为 482 ms（稳态 338 ms）。缓存原因未验证。
+M* 会话接口 xlong 切回 A 为 427 ms，与稳态相同。Omni realtime / chat 为 676 / 658 ms，高于稳态 369 / 338 ms（3/3 会话）；视频流为 482 ms（稳态 338 ms）。缓存原因未验证。
 \end{nbox}
 \end{column}
 \end{columns}

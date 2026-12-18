@@ -1,0 +1,46 @@
+{
+  "name": "g6sc-enc2",
+  "framework": "mstar",
+  "machine": "5880",
+  "platform": "cuda",
+  "host": "edgeaihost210",
+  "port": 18542,
+  "base_url": "http://localhost:18542",
+  "gpus": "3,4,5",
+  "gpu_info": [
+    "3, NVIDIA RTX 5880 Ada Generation, 580.196.07",
+    "4, NVIDIA RTX 5880 Ada Generation, 580.196.07",
+    "5, NVIDIA RTX 5880 Ada Generation, 580.196.07"
+  ],
+  "config": "configs/qwen3omni_mstar_thinker_tp2_bigstep_enc2.yaml",
+  "config_sha256": "8a7b3b1f23841c47757a9e88f12b768039e4f5ba4cb2e276cbb31c704d1666e1",
+  "shim_mode": "off",
+  "framework_commit": "d9fd26d792844a2034362cf8afc2cb967c727ab4",
+  "framework_dirty": true,
+  "framework_diff_sha256": "10f623d89d67fa75b74ca6aff677e8a35ab3254537899576453854f6f8df3e8f",
+  "framework_untracked": 3,
+  "study_env": {
+    "MSTAR_ENCODER_CACHE_LOG": "/home/chaofan/workspaces/mm_reuse_study/results/g6-step-cost-buckets/5880/mstar-enc2/server/encoder_cache.log",
+    "MSTAR_ENCODER_CACHE_MB": "0",
+    "MSTAR_SPEECH_NODES_EAGER": "1"
+  },
+  "device_env": {
+    "CUDA_VISIBLE_DEVICES": "3,4,5"
+  },
+  "command": [
+    "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/bin/mstar",
+    "serve",
+    "qwen3_omni",
+    "--config",
+    "configs/qwen3omni_mstar_thinker_tp2_bigstep_enc2.yaml",
+    "--port",
+    "18542",
+    "--enable-metrics",
+    "--log-stats-file",
+    "/home/chaofan/workspaces/mm_reuse_study/results/g6-step-cost-buckets/5880/mstar-enc2/server/request_stats.log"
+  ],
+  "cwd": "/home/chaofan/workspaces/mm_reuse_study",
+  "pid": 934870,
+  "started_at": "2026-12-16T18:19:39+0800",
+  "log": "results/g6-step-cost-buckets/5880/mstar-enc2/server/server.log"
+}

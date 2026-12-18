@@ -1,0 +1,29 @@
+# 本研究用（G6 v2，2026-12-16）：同 qwen3omni_mstar_thinker_tp2_bigstep.yaml，只加更细的 prefill 捕获档位。
+# 上游 Thinker 的 prefill 捕获档位是 2 的幂（128/256/512/1024/2048/...），一次 312 token 的 prefill 补齐到 512 回放、
+# 643 token 补齐到 1024；这里 1024 以内每 64 一档，之后 1280/1536/1792/2048，再接上游的 4096–16384。
+# 视觉编码器的块循环同理：上游 256/512/.../8192 个 patch，一帧 640x480 = 1200 patch 补到 2048；这里加 1280 / 2560 / 3840（1 / 2 / 3 帧）等档。
+model: "qwen3_omni"
+max_seq_len: 32768
+node_groups:
+  - node_names: [Thinker]
+    ranks: [0, 1]
+    tp_size: 2
+  - node_names: [audio_encoder, vision_encoder]
+    ranks: [0]
+  - node_names: [Talker]
+    ranks: [2]
+  - node_names: [Code2Wav]
+    ranks: [2]
+max_batch_tokens:
+  Thinker:
+    thinker_mixed: 16384
+resources:
+  thinker_kv:
+    prefix_cache_tp: true
+    max_num_pages: 1024
+prefill_token_buckets:
+  Thinker:
+    prefill_vision: [64, 128, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 4096, 8192, 16384]
+    prefill_text: [64, 128, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048]
+  vision_encoder:
+    vision_block_loop: [256, 512, 1024, 1280, 1536, 2048, 2560, 3072, 3840, 4096, 5120, 6144, 8192]

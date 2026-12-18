@@ -13,6 +13,8 @@
 - prefix_lookup    vLLM KVCacheManager.get_computed_blocks（调度器接纳请求时）：请求 id、prompt token 数、前缀命中 token 数。
                    聚合计数器 vllm:prefix_cache_* 在请求紧接请求时会延迟到下一个请求才发布，按请求归因要用这一行。
                    同一请求等待期间可能被查询多次，按请求 id 取最后一次。
+- step             （仅 time 模式）OmniARModelRunner 每个非空引擎步：execute_model 开始到 sample_tokens 结束（前后设备同步）的 ms，
+                   本步各请求的调度 token 数（请求 id 前缀:token）。用于把一次回答拆成 prefill 步与 decode 步（2026-12-16 加）。
 """
 import importlib.abc
 import importlib.util
@@ -26,6 +28,7 @@ _BAGEL = "vllm_omni.model_executor.models.bagel.bagel"
 _ECM = "vllm.v1.core.encoder_cache_manager"
 _MS = "vllm.v1.worker.gpu.model_states.interface"
 _KVM = "vllm.v1.core.kv_cache_manager"
+_AR = "vllm_omni.worker_v2.omni_ar_model_runner"
 
 
 def _record(kind, detail):
@@ -121,7 +124,35 @@ def _patch_kvm(module):
     cls.get_computed_blocks = get_computed_blocks
 
 
-_PATCHERS = {_BAGEL: _patch_bagel, _ECM: _patch_ecm, _MS: _patch_model_state, _KVM: _patch_kvm}
+def _patch_ar_runner(module):
+    cls = getattr(module, "OmniARModelRunner", None)
+    if cls is None or not _TIME:
+        return
+    orig_exec, orig_sample = cls.execute_model, cls.sample_tokens
+
+    def execute_model(self, scheduler_output, *args, **kwargs):
+        if kwargs.get("dummy_run") or not getattr(scheduler_output, "total_num_scheduled_tokens", 0):
+            self._vo_step = None
+            return orig_exec(self, scheduler_output, *args, **kwargs)
+        _sync()
+        toks = ",".join(f"{r[:20]}:{n}" for r, n in sorted(scheduler_output.num_scheduled_tokens.items()))
+        self._vo_step = (time.perf_counter(), toks)
+        return orig_exec(self, scheduler_output, *args, **kwargs)
+
+    def sample_tokens(self, *args, **kwargs):
+        out = orig_sample(self, *args, **kwargs)
+        st = getattr(self, "_vo_step", None)
+        if st is not None:
+            _sync()
+            _record("step", f"ms={(time.perf_counter() - st[0]) * 1000:.3f} toks={st[1]}")
+            self._vo_step = None
+        return out
+
+    cls.execute_model = execute_model
+    cls.sample_tokens = sample_tokens
+
+
+_PATCHERS = {_BAGEL: _patch_bagel, _ECM: _patch_ecm, _MS: _patch_model_state, _KVM: _patch_kvm, _AR: _patch_ar_runner}
 
 
 class _Hook(importlib.abc.MetaPathFinder):

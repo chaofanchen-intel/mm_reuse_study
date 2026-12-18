@@ -1,5 +1,7 @@
 # v2 补丁：场景六（指令只发一次，之后只推帧）
 
+> 2026-12-17 起的最终版补丁（每边一个文件、原生 / 最终版两种状态）在 `patches/g6final/`；本目录是第一、二轮的分项补丁，编号对照见 `patches/g6final/README.md`。
+
 M\*（v0.3.0，`d9fd26d7`）的系列补丁见下；vLLM-Omni（v0.34.0）Qwen3-Omni 原生支持本场景，为 BAGEL 一次看多帧加了补丁 V2、为视频流接口中途换指令加了补丁 V3（文末，合在一个文件里）。v1 的全部补丁归档在 `../v1/`。
 
 | 文件 | 编号 | 内容 | 改动行 | 开关 |
@@ -12,8 +14,12 @@ M\*（v0.3.0，`d9fd26d7`）的系列补丁见下；vLLM-Omni（v0.34.0）Qwen3-
 | `05-C7.patch` | C7 | Rust 前端 WS `/v1/video/stream`：`session.config` 只发一次指令，之后客户端只发 `video.frame`；服务端每 `frames_per_turn` 帧自动回答（不需要任何触发消息），回答后清空；可选 `prewarm`；中途 `session.update` 只换指令（帧保留；开 `prewarm` 时立即按新指令预热：[新指令 + 待答帧，没有则上一轮最后一帧]） | 229 | 路由总在；不用就不影响其他接口 |
 | `06-K1.patch` | K1 | RTX 5880 Ada 的 fused MoE 分块表（`mstar/kernels/tables/moe_gemm/`），Qwen3-Omni Thinker 的形状 | 40 | 自动按 GPU 名读取 |
 | `mstar-v0.3.0-v2.patch` | | 以上合在一起 | | |
+| `07-C8.patch`（12-16，不在合并补丁里） | C8 | Rust 前端：`/v1/video/chat/stream`（vLLM-Omni 视频流协议；会话字段 `prewarm` / `consume_frames` / `history_messages`）与 `/v1/realtime?duplex=0`（半双工 realtime：图像 / 文本条目、`response.create`、可选 `prewarm`）。用于同一接口比两框架 | 399 | 路由总在；`?duplex=0` 才走半双工 |
+| `08-F1F2.patch`（12-16，不在合并补丁里） | F1 / F2 | TP2 + 前缀缓存 + 分块 prefill 的修复。F1：一个 walk 的前缀只在第 1 块决定（修 `TP ranks diverged`）；F2：TP leader 先租前缀再量长度（分块照样命中） | 23 | F1 总开；F2 `MSTAR_F2=1` |
 
-另需配置：Thinker 每步预算 16384，`configs/qwen3omni_mstar_thinker_tp2_bigstep.yaml`。上游默认 1024 时，指令 + 帧超过 1024 token 的提示分几步 prefill，原生 TP2 前缀缓存会崩（`TP ranks diverged`，见 `docs/v2/DESIGN.md` 第 7.1 节）。这是上游的 bug，v2 用配置避开，没有改引擎。
+07、08 在 06-K1 之上生成（`external/mstar-v2` 工作树相对 C7 / HEAD 的差）。打完 07 要重新 `cargo build --release`。
+
+另需配置（不打 08 时）：Thinker 每步预算 16384，`configs/qwen3omni_mstar_thinker_tp2_bigstep.yaml`。上游默认 1024 时，指令 + 帧超过 1024 token 的提示分几步 prefill，原生 TP2 前缀缓存会崩（`TP ranks diverged`，见 `docs/v2/DESIGN.md` 第 7.1 节）。这是上游的 bug，v2 用配置避开，没有改引擎。
 
 不在 v2 里（试过，或属于别的场景）：
 - C1 / C2（前缀覆盖的图不编码、提前编码）：在本场景没有收益（逐项叠加 d 比 c 不预热慢 11–17 ms，预热持平），去掉。
@@ -56,3 +62,9 @@ python scripts/patches/v2/make_mstar_v2.py --upto M4
 
 上游 `session.config` 只在连接开头收一次，中途再发报 `Unknown type`；`/v1/realtime` 原生支持中途 `session.update`，不用改。
 V3（`vllm_omni/entrypoints/openai/video_stream_base.py`，15 行）：消息循环里加 `session.update {"system_prompt": ...}`——等当前回答结束、取消预热，换 `system_prompt`，清掉旧指令下的问答历史（帧保留），回 `session.updated`，再按新指令预热已缓冲的帧。实验 `results/g6-v2-switch/`。
+
+## vLLM-Omni：`vllm-omni-v0.34.0-V4V5.patch`（12-16，打在 V2 + V3 之上）
+
+- V4（`video_stream_base.py`，+26 行）：`session.config` 加 `prewarm`（默认 true）、`consume_frames`（默认 false：回答后清空帧缓冲）、`history_messages`（默认 2）。上游缓冲满只丢最老一帧、回答后不清空，预热时的帧位置与回答时错开一位，预热的帧 KV 用不上；`consume_frames: true` 后能用上。
+- V5（`realtime/connection.py`，+64 行）：`session.update` 扩展字段 `prewarm`（图像条目到达且没有进行中的回答时，用 `max_tokens=1` 预热当前会话）与 `single_render`（`truncation: disabled` 时跳过为算长度的第一遍渲染，由正式渲染检查长度上限）。上游按 `extra="ignore"` 解析会话事件，扩展字段被丢掉，所以从原始 JSON 读。
+- 默认值都等于上游行为。实验 `results/g6-v2-unified/`，报告 `report/v2/deep/g6_deep_dive.html` 第 7 节。

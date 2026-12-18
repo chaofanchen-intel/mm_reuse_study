@@ -17,3 +17,7 @@ export MM_MACHINE="${MM_MACHINE:-${_machine_default:-5880}}"
 export MM_CUDA_ARCH="${MM_CUDA_ARCH:-${_gpu_arch:-8.9}}"
 export MM_PLATFORM=cuda
 unset _ENV_CUDA_ROOT _gpu_name _gpu_arch _machine_default
+# nsys：本机 PATH 上的 nsys 2022.4 读不了 580 驱动的跟踪，默认用 ~/.local/opt 下的 2026.6.1（2026-12-17 验证可用）
+_nsys_new="$HOME/.local/opt/nsys-2026.6.1/opt/nvidia/nsight-systems-cli/2026.6.1/bin/nsys"
+[[ -x "$_nsys_new" ]] && export NSYS="${NSYS:-$_nsys_new}"
+unset _nsys_new
