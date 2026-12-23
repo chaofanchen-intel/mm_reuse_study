@@ -1,0 +1,57 @@
+
+  ✓ mstar serving 'qwen3_omni' on http://localhost:18590
+
+  Python SDK:
+    from mstar import MStarClient
+    client = MStarClient("http://localhost:18590")
+    print(client.chat("Hello!").text)
+    client.chat("Say hi", output_modalities=("text","audio")).save_audio("out.wav")
+    client.tts("Hello there", voice="Ethan").to_wav("out.wav")
+
+  OpenAI-compatible:
+    from openai import OpenAI
+    oai = OpenAI(base_url="http://localhost:18590/v1", api_key="none")
+    oai.chat.completions.create(model="qwen3_omni", messages=[{"role":"user","content":"hi"}])
+    oai.audio.speech.create(model="qwen3_omni", input="hi", voice="Ethan")
+
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'mrope_section', 'interleaved'}
+2026-12-22 21:42:14,930 INFO [api_server] mstar.api_server.entrypoint: API server: result threads not pinned (not pinned: the deepest idle state is C1_ACPI at 1 µs on CPUs 0-255, under the 100 µs from which pinning could pay (step_thread_core always pins anyway))
+2026-12-22 21:42:14,953 INFO [api_server] mstar.communication.tensors: SHM: swept 1 entries of dead deployment namespace 3b02f013892d
+2026-12-22 21:42:14,953 INFO [api_server] mstar.communication.arena: ARENA: /dev/shm has 451142 MiB free for 4 arenas and their spill files; each arena grows to 32 segments of 256 MiB (MSTAR_SHM_ARENA_MAX_SEGMENTS and _SEGMENT_MB override)
+2026-12-22 21:42:14,954 INFO [api_server] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-22 21:42:15,046 INFO [api_server] mstar.communication.arena: ARENA: grew to 1 segments (256 MiB total, 256 MiB free, largest free block 256 MiB, 0 MiB pinned)
+2026-12-22 21:42:15,046 INFO [api_server] mstar.communication.communicator: control mesh transport: rust 0.2.0 from /home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/mstar_rust/__init__.py
+2026-12-22 21:42:15,054 INFO [api_server] mstar.api_server.entrypoint: Conductor process started (pid=3223118, model=qwen3_omni)
+2026-12-22 21:42:15,054 INFO [api_server] mstar.api_server.entrypoint: Waiting for workers to finish setup (loading weights, capturing accelerator graphs)...
+Exception in thread Thread-1 (_preprocess_loop):
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/utils/threads.py", line 68, in on_process_mask
+    run()
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/api_server/data_worker.py", line 234, in _preprocess_loop
+    worker = PreprocessWorkerThread(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/api_server/data_worker.py", line 760, in __init__
+    specs = serving_resources(model, model_config) if declared else []
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/model/base.py", line 663, in serving_resources
+    return built_resources(declared_resources(model, model_config, setup))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/model/base.py", line 612, in declared_resources
+    specs = enabled_resources(model, model_config, setup or deployment_setup(model, model_config))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/model/base.py", line 598, in enabled_resources
+    spec for spec in [*node_resources(model, setup=setup), *([lora] if lora is not None else [])]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/state/adapters.py", line 111, in node_resources
+    specs = build_specs(
+            ^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/state/adapters.py", line 150, in build_specs
+    _apply_kernel_settings(specs, arrays, resolved, kernel_settings)
+  File "/home/chaofan/workspaces/mm_reuse_study/external/mstar-v2/mstar/engine/state/adapters.py", line 323, in _apply_kernel_settings
+    raise ValueError(f"kernel_settings[{key!r}] names no read or update of the declarations that takes kernel "
+ValueError: kernel_settings['vision_attn'] names no read or update of the declarations that takes kernel settings, and no array, of ['audio_attn', 'audio_tokens', 'talker_attn', 'talker_kv', 'talker_text', 'thinker_attn', 'thinker_kv']

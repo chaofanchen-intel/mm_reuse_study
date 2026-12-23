@@ -5,7 +5,8 @@
 | 文件 | 上游版本 | 规模 |
 |---|---|---|
 | `mstar-v0.3.0-final.patch` | M\* v0.3.0，`d9fd26d7` | 10 个文件，+1236 / −14 行 |
-| `vllm-omni-v0.34.0-final.patch` | vLLM-Omni v0.34.0，`06a28821` | 3 个文件，+118 / −4 行 |
+| `vllm-omni-v0.34.0-final.patch` | vLLM-Omni v0.34.0，`06a28821` | 3 个文件，+118 / −4 行（12-17 版本） |
+| `vllm-omni-v0.34.0-final6.patch` | vLLM-Omni v0.34.0，`06a28821` | 4 个文件，+346 / −5 行（12-21，含第五轮 realtime 改动；取代上一行） |
 
 ## M\*：最终版相对原生改了什么
 
@@ -29,6 +30,7 @@ RTX 5880 的 MoE 表：`configs/kernel_tables/moe_gemm/NVIDIA_RTX_5880_Ada_Gener
 |---|---|---|
 | 视频流：`consume_frames`（回答后取走帧，预热的 KV 能命中）、`history_messages`、`prewarm`；中途 `session.update` 换指令 | `vllm_omni/entrypoints/openai/video_stream_base.py` | 会话字段 |
 | realtime：`single_render`（关闭截断时只渲染一遍）、`prewarm`（图像条目一到就预热） | `vllm_omni/entrypoints/openai/realtime/connection.py` | `session.update` 扩展字段 |
+| realtime（第五轮，12-21）：`decode_on_arrival`（图像条目一到就在线程里解码成 PIL、按内容 md5 作 uuid，回答与预热直接用；预热改为解码完才开始、一次一个、回答在等时不开始、取消时仍提交再中止，与视频流相同）、`slim_echo`（`conversation.item.added / done` 回送不带图）、`size_cache`（会话大小按条目缓存，不再每插一条就把整段历史含图重新序列化） | `realtime/connection.py`、`realtime/session.py` | `session.update` 扩展字段 |
 | BAGEL 一个提示多张图（本场景不用） | `vllm_omni/model_executor/models/bagel/bagel.py` | `VLLM_OMNI_BAGEL_MAX_IMAGES` |
 
 RTX 5880 的 MoE 表：`configs/vllm_tuned/`，`VLLM_TUNED_CONFIG_FOLDER=$PWD/configs/vllm_tuned`。
@@ -59,3 +61,21 @@ STATE=vo-final ALLOWED_GPUS=4,5 scripts/run_g6_final_cuda.sh
 
 视频流 / realtime 接口 = C7 + C8；编码器输出缓存 = M1；相邻图合成 = M3；预处理缓存、文件记忆 = M3b、M4；Talker 不建图 = M0；MoE 表 = K1；分块前缀修复 = F1、F2；
 vLLM-Omni 视频流字段 = V4（换指令 V3）、realtime 字段 = V5、BAGEL 多图 = V2。旧的分项补丁在 `patches/v2/`。
+
+## 第五轮（2026-12-21）：vLLM-Omni realtime
+
+`vllm-omni-v0.34.0-final6.patch` 直接打在上游上（包含 final.patch 的全部内容）。启动时加上游已有的 `--disable-websocket-compression`（M\* 用的 axum WebSocket 不压缩，关掉后两边一致）。
+运行：`STATE=vo-final6 scripts/run_g6_final_cuda.sh`；客户端 `bench/instr_once.py --mode rt --single-render --decode-on-arrival --slim-echo --size-cache [--prewarm]`。
+各项贡献和逐段计时见 `results/g6-rt6/NOTES.md`。
+
+## 第六轮（2026-12-22）：M\* 交接逐段实测、编码与 Thinker 合成一个节点
+
+`mstar-v0.3.0-round6.patch` 是相对上游 v0.3.0（d9fd26d7）的完整差异（12 个文件，含 final、round4 的全部内容），直接打在干净的 worktree 上。新增两项，都默认关：
+
+| 做了什么 | 文件 | 开关 |
+|---|---|---|
+| F3：编码与 Thinker 合成一个节点。`prefill_vision` 只剩 Thinker 一个 GraphNode，输入直接是像素；视觉编码器在 Thinker 的 `prepare_inputs` 里跑，两张 TP 卡各放一份权重（约 1.1 GB）、各算一份；注意力用 torch SDPA 逐帧（代替编码器节点的 ragged 注意力资源），不捕获 CUDA 图；编码输出缓存（M1）照用。没有编码器节点那一步、编码输出的登记 / 路由 / 发送和 Thinker 的第二次调度。此模式下 `prefill_vision` 不在 KV 重建策略里（只影响显存不够时的抢占重建） | `qwen3_omni_model.py`（`FUSE_VISION`：图、状态声明、kernel_settings、重建策略、Thinker 加载编码器）、`submodules.py`（`FusedVision`、`_SdpaFrames`） | `MSTAR_FUSE_VISION=1` + `configs/g6final/mstar_fused_pcie.yaml`（配置里没有 vision_encoder 节点） |
+| F4：提示里第一张图之前的文字（系统指令）单独一个 `prefill_text` walk，图和后面的文字在之后的 walk 里（只为测 walk 的固定开销，不推荐） | `qwen3_omni_model.py`（`_thinker_steps`） | `MSTAR_SPLIT_LEAD_TEXT=1` |
+
+运行：`scripts/chain_g6_fuse.sh`（单路 → nsys → 多路，卡 0,1,2）；逐段分析 `scripts/probes/g6_handoff_nsys.py prof-warm.sqlite records-warm.jsonl`；单路汇总 `bench/fuse_summary.py results/g6-fuse/5880`。
+`scripts/run_g6_final_cuda.sh` 新增 `MS_GROUP`（覆盖 `MSTAR_GROUP_IMAGES`，0 = 每帧一对 walk）；`scripts/run_g6_phase_multi_cuda.sh` 新增 `STATE=ms-fused-r4`。

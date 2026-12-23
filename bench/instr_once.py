@@ -45,8 +45,14 @@ def data_url(jpg: bytes) -> str:
 
 
 class Clock:
-    def __init__(self):
-        self.t0 = time.perf_counter()
+    def __init__(self, a=None):
+        # 研究补丁（12-21）：--epoch 给所有客户端同一个绝对起点（Unix 秒），--phase-ms 给这一路加偏移，
+        # 这样多路的到达相位是受控的，不取决于各进程启动的先后。不给时与原来相同。
+        epoch = getattr(a, "epoch", 0.0) or 0.0
+        if epoch > 0:
+            self.t0 = time.perf_counter() + (epoch + getattr(a, "phase_ms", 0.0) / 1000.0 - time.time())
+        else:
+            self.t0 = time.perf_counter()
 
     def now(self) -> float:
         return time.perf_counter() - self.t0
@@ -77,7 +83,7 @@ def frames_for(tick: float, fps: float, last_tick: float | None) -> list[int]:
 
 
 async def run_chat(a, adapter, model, name, instr) -> list[dict]:
-    clk, out, last = Clock(), [], None
+    clk, out, last = Clock(a), [], None
     for k, tick in enumerate(a.ticks):
         await clk.until(tick)
         ids = frames_for(tick, a.fps, last)
@@ -109,7 +115,7 @@ async def run_chat(a, adapter, model, name, instr) -> list[dict]:
 
 async def run_msess(a, adapter, model, name, instr) -> list[dict]:
     url = adapter.base.replace("http://", "ws://") + "/v1/video/stream"
-    clk, out = Clock(), []
+    clk, out = Clock(a), []
     n_frames = int(a.end * a.fps) + 1
     async with websockets.connect(url, max_size=None) as ws:
         await ws.send(json.dumps({"type": "session.config", "instructions": instr_text(a, name, 0),
@@ -170,7 +176,7 @@ async def run_ws(a, adapter, model, name, instr) -> list[dict]:
     url = base + ("/v1/realtime" if a.mode == "rt" else "/v1/video/chat/stream")
     if a.mode == "rt":
         url += f"?model={model}&duplex=0"
-    clk, out = Clock(), []
+    clk, out = Clock(a), []
     async with websockets.connect(url, max_size=None) as ws:
         cur: dict = {}
         done = asyncio.Event()
@@ -202,6 +208,12 @@ async def run_ws(a, adapter, model, name, instr) -> list[dict]:
                 sess["prewarm"] = True
             if a.single_render:   # vLLM-Omni 补丁 V5：截断关闭时不做长度探测渲染
                 sess["single_render"] = True
+            if a.decode_on_arrival:   # vLLM-Omni 补丁 V6：图像条目一到就在线程里解码，预热与回答共用处理缓存
+                sess["decode_on_arrival"] = True
+            if a.slim_echo:   # vLLM-Omni 补丁 V6：回送条目时不带图片数据
+                sess["slim_echo"] = True
+            if a.size_cache:   # vLLM-Omni 补丁 V6：会话历史大小按条目缓存，不再每次插入都把整段历史（含图片）序列化
+                sess["size_cache"] = True
             await ws.send(json.dumps({"type": "session.update", "session": sess}))
         else:
             cfg = {"type": "session.config", "model": model, "modalities": ["text"],
@@ -292,9 +304,15 @@ def main() -> None:
     p.add_argument("--consume", action="store_true", help="vws：一次提问取走缓冲里的帧（之后只用新帧）")
     p.add_argument("--history", type=int, default=2, help="vws：帧之前放几条文本历史（原生 2）")
     p.add_argument("--single-render", action="store_true", help="rt：vLLM-Omni 补丁 V5，截断关闭时只渲染一遍")
+    p.add_argument("--decode-on-arrival", action="store_true", help="rt：vLLM-Omni 补丁 V6，图像条目一到就解码（同视频流）")
+    p.add_argument("--slim-echo", action="store_true", help="rt：vLLM-Omni 补丁 V6，回送条目不带图片数据")
+    p.add_argument("--size-cache", action="store_true", help="rt：vLLM-Omni 补丁 V6，历史大小检查用缓存的条目大小")
+    p.add_argument("--arm", default="", help="记录里的臂名（默认 mode 加 +W）")
     p.add_argument("--switch", default="", help="在第几次回答前换指令（逗号分隔，A/B 交替；只发新指令、不重发帧）")
     p.add_argument("--nonce", action="store_true", help="指令前加会话名，换上的指令不会命中别的会话留下的缓存")
     p.add_argument("--model", default=None)
+    p.add_argument("--epoch", type=float, default=0.0, help="多路用：所有客户端共用的起点（Unix 秒）；0 = 各自从启动时刻算")
+    p.add_argument("--phase-ms", type=float, default=0.0, help="多路用：这一路相对起点推迟多少毫秒")
     p.add_argument("--out", required=True)
     a = p.parse_args()
     a.res = tuple(int(x) for x in a.res.split("x"))
@@ -316,8 +334,10 @@ def main() -> None:
             reqs = asyncio.run(run(a, adapter, model, name, instr))
             time.sleep(SETTLE_S)
             obs = adapter.observe(before, adapter.snapshot(), has_media=True)
-            rec = {"session": name, "mode": a.mode + ("+W" if a.prewarm else ""), "knobs": {
-                       "vws_knobs": a.vws_knobs, "consume": a.consume, "history": a.history, "single_render": a.single_render}, "instr": a.instr, "switch": a.switch, "framework": adapter.framework,
+            rec = {"session": name, "mode": a.arm or a.mode + ("+W" if a.prewarm else ""), "knobs": {
+                       "vws_knobs": a.vws_knobs, "consume": a.consume, "history": a.history, "single_render": a.single_render,
+                       "decode_on_arrival": a.decode_on_arrival, "slim_echo": a.slim_echo,
+                       "size_cache": a.size_cache}, "instr": a.instr, "switch": a.switch, "framework": adapter.framework,
                    "variant": a.variant or adapter.framework, "requests": reqs,
                    "prefix_query_tokens": obs.prefix_query_tokens, "prefix_hit_tokens": obs.prefix_hit_tokens,
                    "requests_done": obs.requests_done, "gpu_foreign_procs": foreign_procs(manifest)}

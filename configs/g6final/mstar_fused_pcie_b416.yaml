@@ -1,0 +1,28 @@
+# 2026-12-23 分页对齐验证：同 mstar_fused_pcie.yaml，只改 prefill_vision 档位：加 416、448 档。
+# 编码与 Thinker 合成一个节点（2026-12-22，M* 补丁 F3，环境变量 MSTAR_FUSE_VISION=1）：prefill_vision 只剩 Thinker 一个节点，
+# 视觉编码在 Thinker 的 prepare_inputs 里、两张 TP 卡各算一份（每卡多放一份视觉编码器权重，约 1.1 GB），
+# 没有编码器那一步、编码输出的登记 / 路由 / 发送和 Thinker 的第二次调度。
+# 计算只在 rank 0、1 两张卡上；合并模式下模型没有 vision_encoder 节点，配置里也不放（audio_encoder 放 rank 2，G6 不用）。
+# 其余同 mstar_final_pcie.yaml（PCIe allreduce，A2 由 MSTAR_A2=1 打开）。
+model: "qwen3_omni"
+tp_allreduce: "pcie_ipc"
+tp_allreduce_max_kb: 4096
+max_seq_len: 32768
+node_groups:
+  - node_names: [Thinker]
+    ranks: [0, 1]
+    tp_size: 2
+  - node_names: [audio_encoder]
+    ranks: [2]
+  - node_names: [Talker]
+    ranks: [2]
+  - node_names: [Code2Wav]
+    ranks: [2]
+prefill_token_buckets:
+  Thinker:
+    prefill_vision: [128, 256, 320, 384, 416, 448, 512, 640, 704, 768, 1024]
+    prefill_text: [128, 256, 320, 384, 512, 640, 704, 768, 1024]
+resources:
+  thinker_kv:
+    prefix_cache_tp: true
+    max_num_pages: 1024

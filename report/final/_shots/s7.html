@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>G6 最终对比：M* 与 vLLM-Omni</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>:root{--ink:#182230;--muted:#596579;--line:#d9e0e8;--bg:#f4f6f9;--card:#fff;--blue:#2457a7;--pale:#eaf1fc;--green:#24734b;--amber:#96620b;--red:#a33a3a;--ms:#0f766e;--vo:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif}
+main{max-width:1180px;margin:28px auto;padding:0 22px 60px}
+.hero{background:#172b49;color:#fff;padding:34px 40px;border-radius:16px}
+.hero h1{font-size:28px;line-height:1.35;margin:0 0 10px}
+.hero p{color:#dbe5f5;margin:5px 0}
+.meta{font-size:13px;color:#c6d5eb}
+h2{font-size:22px;margin:42px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{font-size:17.5px;margin:26px 0 8px}
+h4{font-size:15px;margin:16px 0 6px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}
+.card h4{margin-top:2px}
+.callout{background:var(--pale);border-left:4px solid var(--blue);padding:11px 16px;border-radius:7px;margin:12px 0}
+.warn{background:#fff7e7;border-left:4px solid #c58a22;padding:11px 16px;border-radius:7px;margin:12px 0}
+.good{background:#edf7f1;border-left:4px solid var(--green);padding:11px 16px;border-radius:7px;margin:12px 0}
+.bad{background:#fbeeee;border-left:4px solid var(--red);padding:11px 16px;border-radius:7px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:#edf1f6;font-weight:650}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-family:Consolas,"SFMono-Regular",monospace;font-size:.9em}
+pre{white-space:pre-wrap;background:#101b2a;color:#e8eef7;padding:13px 15px;border-radius:9px;overflow:auto;font:12.5px/1.55 Consolas,monospace;margin:8px 0}
+.small{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;border-radius:20px;padding:0 9px;font-size:12px;background:#e9eef6;color:#31445e;margin-right:4px;white-space:nowrap}
+.t-ms{background:#d7efec;color:#0b5b55}.t-vo{background:#fbe3d4;color:#8f3209}
+.t-ok{background:#e3f2e9;color:#1f5e3d}.t-no{background:#fbe1e1;color:#8a2a2a}.t-mid{background:#fff0d4;color:#7a5208}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+figure.diagram{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px;margin:14px 0}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+figcaption b{color:var(--ink)}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.kpi .v{font-size:26px;font-weight:700;line-height:1.2}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.ms{color:var(--ms)}.vo{color:var(--vo)}
+.q{font-weight:700;color:#1d4789}
+a{color:#2457a7;overflow-wrap:anywhere}
+.toc{columns:2;font-size:14px}.toc a{text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:14px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid,.grid3,.grid4{grid-template-columns:1fr}.toc{columns:1}}
+@media print{body{background:#fff}main{max-width:none}figure.diagram,.card{break-inside:avoid}}
+/* 悬浮目录（同参考报告）：宽屏在正文左侧空白处，窄屏收成右下角按钮；滚动时高亮当前一节 */
+html{scroll-behavior:smooth}
+#ftoc{position:fixed;top:72px;left:max(8px,calc((100vw - 1180px)/2 - 244px));width:230px;max-height:calc(100vh - 96px);overflow:auto;background:#fff;border:1px solid #d9dee7;border-radius:10px;padding:8px 6px;font-size:12.5px;line-height:1.45;box-shadow:0 2px 10px rgba(20,35,60,.08);z-index:50}
+#ftoc a{display:block;color:#31445e;text-decoration:none;padding:3px 8px;border-radius:5px;overflow-wrap:anywhere}
+#ftoc a:hover{background:#eef2f8}
+#ftoc a.on{background:#dbe8fb;color:#1d4789;font-weight:650}
+#ftoc a.s{padding-left:20px;color:#596579;font-size:12px;display:none}
+#ftoc a.s.open{display:block}
+#ftoc a.s.on{font-weight:650;color:#1d4789;background:#eef4fd}
+#ftoc .t{font-weight:650;padding:2px 8px 6px;color:#182230;display:flex;justify-content:space-between;align-items:center}
+#ftoc .x{display:none;cursor:pointer;color:#596579;border:0;background:none;font-size:15px}
+#ftoc-btn{display:none;position:fixed;right:16px;bottom:18px;z-index:60;border:0;border-radius:22px;background:#172b49;color:#fff;padding:9px 16px;font-size:13px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media(max-width:1639px){#ftoc{display:none;left:auto;right:16px;top:auto;bottom:62px;width:min(320px,calc(100vw - 32px));max-height:70vh;box-shadow:0 6px 24px rgba(20,35,60,.28)}#ftoc.show{display:block}#ftoc .x{display:inline}#ftoc-btn{display:block}}
+@media print{#ftoc,#ftoc-btn{display:none!important}}
+/* 第三轮重写：部分标题、代码摘录、问答卡 */
+.part{margin:52px 0 6px;padding:10px 16px;border-radius:10px;background:#172b49;color:#fff;font-size:15px;font-weight:650;letter-spacing:.5px}
+.part span{color:#c6d5eb;font-weight:400;margin-left:10px;font-size:13px}
+details{margin:8px 0}
+details>summary{cursor:pointer;color:#2457a7;font-size:13.5px}
+pre .ln{color:#7d8ba1;user-select:none}
+pre .hl{background:#2a3d58;display:inline-block;width:100%}
+.qa{background:#fff;border:1px solid var(--line);border-left:4px solid #1d4789;border-radius:8px;padding:10px 16px;margin:10px 0}
+.qa .q{display:block;margin-bottom:2px}
+.src{font-size:12px;color:var(--muted)}
+</style></head><body><div class="wrap"><h2 id="s7">7. vLLM-Omni realtime：改了什么、为什么、效果</h2><div class="callout"><ul><li>改动前（只有第一版的 realtime 补丁：单遍渲染 + 预热；WebSocket 压缩开），同一服务上 realtime + 预热 <b>167</b> ms，视频流 + 预热 132 ms，差 35 ms。</li><li>改了 3 处会话层代码、关掉 WebSocket 压缩之后：realtime + 预热 <b>132</b> ms，视频流 + 预热 128 ms，<b>只差 4 ms</b>。</li><li>引擎里那一段（调度 → 首 token）前后都是约 80 ms，新算的 token 都是约 317：<b>省下的全部在进引擎之前</b>，引擎、模型没动。</li><li>计时版：单路、很长指令、vLLM-Omni 2 卡，每格 3 个会话、57 次回答的中位数，全部答对。会话层临时加时间戳，测完已还原；正式数据（不带计时代码）见第 8 节。</li></ul></div><figure class="diagram"><svg viewBox="0 0 1100 238" width="1100" role="img" aria-label="视频流 vs realtime" xmlns="http://www.w3.org/2000/svg" font-size="12" fill="#182230"><title>视频流 vs realtime</title><rect x="250.0" y="8.0" width="14.0" height="14.0" rx="3" fill="#8a94a6" stroke="none" stroke-width="1"/><text x="269.0" y="20.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="normal">触发送到会话层</text><rect x="360.5" y="8.0" width="14.0" height="14.0" rx="3" fill="#c4cad4" stroke="none" stroke-width="1"/><text x="379.5" y="20.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="normal">等预热取消 / 等帧解码</text><rect x="514.0" y="8.0" width="14.0" height="14.0" rx="3" fill="#d9a441" stroke="none" stroke-width="1"/><text x="533.0" y="20.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="normal">渲染提示（+ 处理图）</text><rect x="660.9" y="8.0" width="14.0" height="14.0" rx="3" fill="#e7bf6e" stroke="none" stroke-width="1"/><text x="679.9" y="20.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="normal">交给引擎前</text><rect x="748.4" y="8.0" width="14.0" height="14.0" rx="3" fill="#b7862b" stroke="none" stroke-width="1"/><text x="767.4" y="20.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="normal">引擎前处理 → 进调度</text><rect x="890.4" y="8.0" width="14.0" height="14.0" rx="3" fill="#c2410c" stroke="none" stroke-width="1"/><text x="909.4" y="20.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="normal">调度 → 首 token（编码 + prefill）</text><text x="242.0" y="61.0" font-size="12" text-anchor="end" fill="#182230" font-weight="normal">改动前（压缩开）</text><rect x="250.0" y="44.0" width="82.8" height="24.0" rx="3" fill="#8a94a6" stroke="none" stroke-width="1"/><text x="292.1" y="60.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">20</text><rect x="334.3" y="44.0" width="179.7" height="24.0" rx="3" fill="#d9a441" stroke="none" stroke-width="1"/><text x="424.9" y="60.0" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">43</text><rect x="515.5" y="44.0" width="40.6" height="24.0" rx="3" fill="#e7bf6e" stroke="none" stroke-width="1"/><text x="536.5" y="60.0" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">10</text><rect x="557.6" y="44.0" width="53.3" height="24.0" rx="3" fill="#b7862b" stroke="none" stroke-width="1"/><text x="585.0" y="60.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">13</text><rect x="612.4" y="44.0" width="339.8" height="24.0" rx="3" fill="#c2410c" stroke="none" stroke-width="1"/><text x="783.0" y="60.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">81</text><text x="959.7" y="61.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="bold">167 ms</text><text x="242.0" y="99.0" font-size="12" text-anchor="end" fill="#182230" font-weight="normal">① 关 WebSocket 压缩</text><rect x="250.0" y="82.0" width="44.9" height="24.0" rx="3" fill="#8a94a6" stroke="none" stroke-width="1"/><text x="273.2" y="98.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">11</text><rect x="296.4" y="82.0" width="175.5" height="24.0" rx="3" fill="#d9a441" stroke="none" stroke-width="1"/><text x="384.8" y="98.0" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">42</text><rect x="473.3" y="82.0" width="36.4" height="24.0" rx="3" fill="#e7bf6e" stroke="none" stroke-width="1"/><text x="492.3" y="98.0" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">9</text><rect x="511.3" y="82.0" width="49.1" height="24.0" rx="3" fill="#b7862b" stroke="none" stroke-width="1"/><text x="536.5" y="98.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">12</text><rect x="561.8" y="82.0" width="335.6" height="24.0" rx="3" fill="#c2410c" stroke="none" stroke-width="1"/><text x="730.4" y="98.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">80</text><text x="904.9" y="99.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="bold">153 ms</text><text x="242.0" y="137.0" font-size="12" text-anchor="end" fill="#182230" font-weight="normal">② + 图像条目到达即解码</text><rect x="250.0" y="120.0" width="44.9" height="24.0" rx="3" fill="#8a94a6" stroke="none" stroke-width="1"/><text x="273.2" y="136.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">11</text><rect x="296.4" y="120.0" width="23.8" height="24.0" rx="3" fill="#c4cad4" stroke="none" stroke-width="1"/><rect x="321.6" y="120.0" width="99.6" height="24.0" rx="3" fill="#d9a441" stroke="none" stroke-width="1"/><text x="372.2" y="136.0" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">24</text><rect x="422.8" y="120.0" width="36.4" height="24.0" rx="3" fill="#e7bf6e" stroke="none" stroke-width="1"/><text x="441.7" y="136.0" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">9</text><rect x="460.7" y="120.0" width="36.4" height="24.0" rx="3" fill="#b7862b" stroke="none" stroke-width="1"/><text x="479.7" y="136.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">9</text><rect x="498.6" y="120.0" width="335.6" height="24.0" rx="3" fill="#c2410c" stroke="none" stroke-width="1"/><text x="667.2" y="136.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">80</text><text x="841.7" y="137.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="bold">142 ms</text><text x="242.0" y="175.0" font-size="12" text-anchor="end" fill="#182230" font-weight="normal">③ + 回送不带图、历史大小缓存 = 最终</text><rect x="250.0" y="158.0" width="23.8" height="24.0" rx="3" fill="#8a94a6" stroke="none" stroke-width="1"/><rect x="275.3" y="158.0" width="28.0" height="24.0" rx="3" fill="#c4cad4" stroke="none" stroke-width="1"/><text x="290.0" y="174.0" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">7</text><rect x="304.8" y="158.0" width="116.5" height="24.0" rx="3" fill="#d9a441" stroke="none" stroke-width="1"/><text x="363.8" y="174.0" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">28</text><rect x="422.8" y="158.0" width="6.9" height="24.0" rx="3" fill="#e7bf6e" stroke="none" stroke-width="1"/><rect x="431.2" y="158.0" width="36.4" height="24.0" rx="3" fill="#b7862b" stroke="none" stroke-width="1"/><text x="450.2" y="174.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">9</text><rect x="469.1" y="158.0" width="335.6" height="24.0" rx="3" fill="#c2410c" stroke="none" stroke-width="1"/><text x="637.7" y="174.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">80</text><text x="812.2" y="175.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="bold">132 ms</text><text x="242.0" y="213.0" font-size="12" text-anchor="end" fill="#182230" font-weight="normal">参照：视频流 + 预热（压缩关）</text><rect x="250.0" y="196.0" width="6.9" height="24.0" rx="3" fill="#8a94a6" stroke="none" stroke-width="1"/><rect x="258.4" y="196.0" width="23.8" height="24.0" rx="3" fill="#c4cad4" stroke="none" stroke-width="1"/><rect x="283.7" y="196.0" width="129.1" height="24.0" rx="3" fill="#d9a441" stroke="none" stroke-width="1"/><text x="349.0" y="212.0" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">31</text><rect x="414.3" y="196.0" width="36.4" height="24.0" rx="3" fill="#b7862b" stroke="none" stroke-width="1"/><text x="433.3" y="212.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">9</text><rect x="452.3" y="196.0" width="335.6" height="24.0" rx="3" fill="#c2410c" stroke="none" stroke-width="1"/><text x="620.8" y="212.0" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">80</text><text x="795.4" y="213.0" font-size="11.5" text-anchor="start" fill="#182230" font-weight="bold">128 ms</text></svg><figcaption>逐项叠加，每一行比上一行多一项改动。各段含义见下表。</figcaption><div class="small">来源：results/g6-rt6-diag/5880/vo-final6-comp、vo-final6-nocomp（diag.log、server/shim.log；scripts/probes/g6_vo_iface2.py；临时计时代码 results/g6-rt6/diag-full.diff）</div></figure><table class=""><thead><tr><th>改动（会话字段 / 启动参数）</th><th>原来的问题（上游代码）</th><th>改成什么</th><th>首 token 省多少</th><th>落在哪一段（改动前 → 最终，ms）</th></tr></thead><tbody><tr><td>① 关 WebSocket 压缩<br><code>--disable-websocket-compression</code>（上游已有的启动参数，不改代码）</td><td>上游默认按 permessage-deflate 压缩每条消息；realtime 每个图像条目要回送两份整图，单独压一份约 3.7 ms。M* 的 WebSocket 不压缩</td><td>服务启动时关掉；视频流、realtime 同时生效</td><td>realtime 14 ms；视频流 4 ms</td><td>提问发出 → 会话层读到：20.4 → 11.0</td></tr><tr><td>② 图像条目到达即解码<br><code>decode_on_arrival</code></td><td>图到回答时才从 base64 解码、过图像处理器；预热用的是另一份处理缓存（skip_mm_cache），回答时 2 张图都要重做，像素也要再传给引擎一次</td><td>条目一到就在线程里解成 PIL，uuid = md5（与视频流相同）；解码完再预热；预热与回答共用处理缓存，预热被取消时仍先把请求交给引擎再中止，缓存两端保持一致</td><td>10 ms</td><td>渲染 41.5 → 23.7（另加等解码 6.3）；进调度 12.4 → 8.8</td></tr><tr><td>③ 回送不带图<br><code>slim_echo</code></td><td>conversation.item.added / done 把整条消息原样回送，图像条目各带一份整图（客户端本来就有这张图）</td><td>回送只带 id、类型等，不带图片数据（retrieve 仍返回完整条目）</td><td>③④ 合计 10 ms</td><td>一个图像条目从读到 → 回送完：8.6 → 5.1</td></tr><tr><td>④ 会话大小检查用缓存<br><code>size_cache</code></td><td>每插入一条（图像条目、模型的回答条目）都把整段会话连图序列化一遍来量大小（上限 64 MB）：2 张图时每次约 4 ms，一次回答两次</td><td>每条用户条目的大小只算一次，总数 = 各条之和 + 逗号 + 括号，和原来逐字节相同（单测 240890 = 240890）</td><td>（同上）</td><td>回答条目入会话（交给引擎前）：9.0 → 1.9</td></tr></tbody></table><figure class="diagram"><svg viewBox="0 0 1100 348.4" width="1100" role="img" aria-label="vLLM-Omni realtime（改动前）" xmlns="http://www.w3.org/2000/svg" font-size="12" fill="#182230"><title>vLLM-Omni realtime（改动前）</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#182230"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#596579"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#eef1f5"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9aa4b2" stroke-width="2"/></pattern></defs><rect x="78.3" y="6.0" width="210.0" height="40.0" rx="8" fill="#fff" stroke="#182230" stroke-width="1.6"/><text x="183.3" y="23.0" font-size="13" text-anchor="middle" fill="#182230" font-weight="bold">客户端</text><text x="183.3" y="39.0" font-size="11" text-anchor="middle" fill="#596579" font-weight="normal">bench/instr_once.py</text><line x1="183.3" y1="46.0" x2="183.3" y2="340.4" stroke="#e8edf3" stroke-width="2"/><rect x="445.0" y="6.0" width="210.0" height="40.0" rx="8" fill="#fff" stroke="#c2410c" stroke-width="1.6"/><text x="550.0" y="23.0" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="bold">会话层（API 进程）</text><text x="550.0" y="39.0" font-size="11" text-anchor="middle" fill="#596579" font-weight="normal">realtime/connection.py</text><line x1="550.0" y1="46.0" x2="550.0" y2="340.4" stroke="#e8edf3" stroke-width="2"/><rect x="811.7" y="6.0" width="210.0" height="40.0" rx="8" fill="#fff" stroke="#c2410c" stroke-width="1.6"/><text x="916.7" y="23.0" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="bold">引擎（Thinker）</text><text x="916.7" y="39.0" font-size="11" text-anchor="middle" fill="#596579" font-weight="normal">调度器 + 前缀 / 编码器缓存</text><line x1="916.7" y1="46.0" x2="916.7" y2="340.4" stroke="#e8edf3" stroke-width="2"/><line x1="10.0" y1="78.0" x2="1090.0" y2="78.0" stroke="#d9e0e8" stroke-width="1" stroke-dasharray="4 4"/><rect x="14.0" y="66.0" width="380.0" height="22.0" rx="4" fill="#f4f6f9" stroke="none" stroke-width="1"/><text x="22.0" y="82.0" font-size="12" text-anchor="start" fill="#596579" font-weight="bold">改动前：t = 1.5 s，较新那帧 f3 和提问同时到</text><line x1="189.3" y1="108.0" x2="544.0" y2="108.0" stroke="#182230" stroke-width="1.4" marker-end="url(#ah)"/><text x="366.7" y="102.0" font-size="11.5" text-anchor="middle" fill="#182230" font-weight="normal">conversation.item.create f3，紧接着 response.create</text><rect x="230.0" y="124.0" width="640.0" height="49.6" rx="6" fill="#fde8e7" stroke="#b42318" stroke-width="1"/><text x="550.0" y="140.0" font-size="11" text-anchor="middle" fill="#b42318" font-weight="normal">f3：把整段会话（含 2 张图）序列化一遍量大小；回送 item.added + item.done 各带整图并压缩</text><text x="550.0" y="155.0" font-size="11" text-anchor="middle" fill="#b42318" font-weight="normal">→ 取消上一个预热、另起一个 → 才读到 response.create：发出 → 读到 20 ms</text><rect x="250.0" y="181.6" width="600.0" height="49.6" rx="6" fill="#fde8e7" stroke="#b42318" stroke-width="1"/><text x="550.0" y="197.6" font-size="11" text-anchor="middle" fill="#b42318" font-weight="normal">渲染整段会话：2 张图都从 base64 解码、过图像处理器（43 ms）</text><text x="550.0" y="212.6" font-size="11" text-anchor="middle" fill="#b42318" font-weight="normal">→ 回答条目入会话时再把整段会话序列化一遍（10 ms）</text><line x1="556.0" y1="255.2" x2="910.7" y2="255.2" stroke="#b42318" stroke-width="1.4" marker-end="url(#ahm)"/><text x="733.3" y="249.2" font-size="11.5" text-anchor="middle" fill="#b42318" font-weight="normal">engine.generate；预热与回答不共用处理缓存，2 张图的像素都要传给引擎：进调度 13 ms</text><rect x="746.7" y="271.2" width="340.0" height="27.2" rx="6" fill="#f4f6f9" stroke="#d9e0e8" stroke-width="1"/><text x="916.7" y="287.2" font-size="11" text-anchor="middle" fill="#182230" font-weight="normal">只算 f3 约 317 token；调度 → 首 token 81 ms</text></svg><figcaption>改动前，提问那一秒在会话层里发生的事（红色是后来改掉的开销）。改动后的完整流程见 3.3。</figcaption><div class="small">来源：results/g6-rt6-diag/5880/vo-final6-comp（rt+W5）</div></figure><details><summary>代码：② 条目一到就在线程里解码 · external/vllm-omni/vllm_omni/entrypoints/openai/realtime/connection.py:1812（点开）</summary><pre><span class="ln"> 1812</span>      def _mm_decode_item(self, item: Any) -&gt; None:
+<span class="ln"> 1813</span>          live = {it.id for it in self.session.items}
+<span class="ln"> 1814</span>          for item_id in [k for k in self._mm_frames if k not in live]:
+<span class="ln"> 1815</span>              del self._mm_frames[item_id]  # items dropped without conversation.item.delete
+<span class="ln"> 1816</span>          parts = getattr(item, &quot;content&quot;, None) or []
+<span class="ln"> 1817</span>          for index, part in enumerate(parts):
+<span class="ln"> 1818</span>              url = getattr(part, &quot;image_url&quot;, None) if getattr(part, &quot;type&quot;, None) == &quot;input_image&quot; else None
+<span class="ln"> 1819</span>              if not url or not url.startswith(&quot;data:&quot;):
+<span class="ln"> 1820</span>                  continue  # remote URLs keep the upstream path (fetched at render time)
+<span class="ln"> 1821</span>              frame = _MMFrame(url=url, ready=asyncio.Event())
+<span class="ln"> 1822</span>              self._mm_frames.setdefault(item.id, {})[index] = frame
+<span class="ln"> 1823</span>              task = asyncio.create_task(self._mm_decode(frame))
+<span class="ln"> 1824</span>              self._mm_bg_tasks.add(task)
+<span class="ln"> 1825</span>              task.add_done_callback(self._mm_bg_tasks.discard)
+<span class="ln"> 1826</span>  
+<span class="ln"> 1827</span>      async def _mm_decode(self, frame: _MMFrame) -&gt; None:
+<span class="ln"> 1828</span>          try:
+<span class="ln"> 1829</span>  <span class="hl">            frame.pil, frame.uuid = await asyncio.to_thread(_mm_decode_data_url, frame.url)</span>
+<span class="ln"> 1830</span>          except Exception:
+<span class="ln"> 1831</span>              # Left undecoded: the render loads the data URL itself and reports the error as upstream does.
+<span class="ln"> 1832</span>              logger.warning(&quot;[realtime] decode on arrival failed (len=%d)&quot;, len(frame.url), exc_info=True)
+<span class="ln"> 1833</span>          finally:</pre></details><details><summary>代码：② 预热的触发条件（同视频流） · external/vllm-omni/vllm_omni/entrypoints/openai/realtime/connection.py:1856（点开）</summary><pre><span class="ln"> 1856</span>      def _mm_maybe_warm(self) -&gt; None:
+<span class="ln"> 1857</span>          &quot;&quot;&quot;Start a warm-up of [instructions + conversation] when nothing else owns the session.
+<span class="ln"> 1858</span>  
+<span class="ln"> 1859</span>          Same gates as the video stream&#x27;s _maybe_start_warmup: prewarm on, no answer pending or running,
+<span class="ln"> 1860</span>          no warm-up running, conversation changed since the last warm-up, every image decoded.&quot;&quot;&quot;
+<span class="ln"> 1861</span>          s = self.session
+<span class="ln"> 1862</span>          if not (self._connected and self._mm_prewarm and self._mm_decode_on_arrival):
+<span class="ln"> 1863</span>              return
+<span class="ln"> 1864</span>  <span class="hl">        if self._mm_answer_pending or s.active_response is not None:</span>
+<span class="ln"> 1865</span>              return
+<span class="ln"> 1866</span>          if self._mm_warm_task is not None and not self._mm_warm_task.done():
+<span class="ln"> 1867</span>              return
+<span class="ln"> 1868</span>          items = list(s.model_context_items())
+<span class="ln"> 1869</span>          sig = tuple(it.id for it in items)
+<span class="ln"> 1870</span>  <span class="hl">        if not sig or sig == self._mm_warmed_sig or self._mm_pending(items):</span>
+<span class="ln"> 1871</span>              return
+<span class="ln"> 1872</span>          # Only when the conversation ends in an image (a new frame): right after an answer the old frames and
+<span class="ln"> 1873</span>          # the reply are still there until the client deletes them, and warming that would be wasted work.
+<span class="ln"> 1874</span>  <span class="hl">        last = items[-1]</span>
+<span class="ln"> 1875</span>          if getattr(last, &quot;role&quot;, None) != &quot;user&quot; or not any(
+<span class="ln"> 1876</span>              getattr(p, &quot;type&quot;, None) == &quot;input_image&quot; for p in getattr(last, &quot;content&quot;, None) or []
+<span class="ln"> 1877</span>          ):
+<span class="ln"> 1878</span>              return
+<span class="ln"> 1879</span>          self._mm_warm_task = asyncio.create_task(self._mm_warm(items, sig))
+<span class="ln"> 1880</span>  
+<span class="ln"> 1881</span>      async def _mm_warm(self, items: list[Any], sig: tuple[str, ...]) -&gt; None:
+<span class="ln"> 1882</span>          request_id = _gen_id(&quot;rtwarm&quot;)
+<span class="ln"> 1883</span>          cancelled = False
+<span class="ln"> 1884</span>          try:
+<span class="ln"> 1885</span>              # The render updates the processor cache the engine mirrors, so once it has run the request must</pre></details><details><summary>代码：② 预热被取消时仍先提交、再中止 · external/vllm-omni/vllm_omni/entrypoints/openai/realtime/connection.py:1881（点开）</summary><pre><span class="ln"> 1881</span>      async def _mm_warm(self, items: list[Any], sig: tuple[str, ...]) -&gt; None:
+<span class="ln"> 1882</span>          request_id = _gen_id(&quot;rtwarm&quot;)
+<span class="ln"> 1883</span>          cancelled = False
+<span class="ln"> 1884</span>          try:
+<span class="ln"> 1885</span>              # The render updates the processor cache the engine mirrors, so once it has run the request must
+<span class="ln"> 1886</span>              # reach the engine even if the answer cancels this warm-up (the video stream does the same).
+<span class="ln"> 1887</span>              render = asyncio.ensure_future(self._build_full_prompt(items=items))
+<span class="ln"> 1888</span>              try:
+<span class="ln"> 1889</span>  <span class="hl">                engine_input = await asyncio.shield(render)</span>
+<span class="ln"> 1890</span>              except asyncio.CancelledError:
+<span class="ln"> 1891</span>                  cancelled = True
+<span class="ln"> 1892</span>  <span class="hl">                engine_input = await asyncio.shield(render)</span>
+<span class="ln"> 1893</span>  <span class="hl">                await self._mm_submit_warm(engine_input, request_id, stop_after_submit=True)</span>
+<span class="ln"> 1894</span>                  raise
+<span class="ln"> 1895</span>              await self._mm_submit_warm(engine_input, request_id)
+<span class="ln"> 1896</span>              self._mm_warmed_sig = sig
+<span class="ln"> 1897</span>          except asyncio.CancelledError:
+<span class="ln"> 1898</span>              cancelled = True
+<span class="ln"> 1899</span>              raise
+<span class="ln"> 1900</span>          except Exception:
+<span class="ln"> 1901</span>              self._mm_warmed_sig = sig  # do not retry the same conversation in a loop
+<span class="ln"> 1902</span>              logger.warning(&quot;[realtime] prewarm %s failed&quot;, request_id, exc_info=True)
+<span class="ln"> 1903</span>          finally:
+<span class="ln"> 1904</span>              if not cancelled:
+<span class="ln"> 1905</span>                  asyncio.get_running_loop().call_soon(self._mm_maybe_warm)
+<span class="ln"> 1906</span>  </pre></details><details><summary>代码：③ 回送不带图 · external/vllm-omni/vllm_omni/entrypoints/openai/realtime/connection.py:2437（点开）</summary><pre><span class="ln"> 2437</span>          if self._mm_slim_echo and item_data.get(&quot;content&quot;):
+<span class="ln"> 2438</span>              # mm_reuse_study V6: the client already has the image; echo the part without its data
+<span class="ln"> 2439</span>              # (conversation.item.retrieve still returns the full item).
+<span class="ln"> 2440</span>              item_data[&quot;content&quot;] = [
+<span class="ln"> 2441</span>  <span class="hl">                {k: v for k, v in part.items() if k != &quot;image_url&quot;} if part.get(&quot;type&quot;) == &quot;input_image&quot; else part</span>
+<span class="ln"> 2442</span>                  for part in item_data[&quot;content&quot;]
+<span class="ln"> 2443</span>              ]</pre></details><details><summary>代码：④ 会话大小按条目缓存 · external/vllm-omni/vllm_omni/entrypoints/openai/realtime/session.py:149（点开）</summary><pre><span class="ln">  149</span>      def _mm_item_size(self, item: types.ConversationItem) -&gt; int:
+<span class="ln">  150</span>          &quot;&quot;&quot;mm_reuse_study V6: serialized size of one item; a user item&#x27;s size is cached by id (with an identity
+<span class="ln">  151</span>          check), since a user item does not change after insertion and re-serializing its base64 images on every
+<span class="ln">  152</span>          insert costs milliseconds per image.&quot;&quot;&quot;
+<span class="ln">  153</span>          user = getattr(item, &quot;role&quot;, None) == &quot;user&quot; and getattr(item, &quot;id&quot;, None) is not None
+<span class="ln">  154</span>          if user:
+<span class="ln">  155</span>  <span class="hl">            hit = self._mm_sizes.get(item.id)</span>
+<span class="ln">  156</span>              if hit is not None and hit[0] is item:
+<span class="ln">  157</span>                  return hit[1]
+<span class="ln">  158</span>          size = len(json.dumps(self._jsonable_item(item), ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;))
+<span class="ln">  159</span>          if user:
+<span class="ln">  160</span>              self._mm_sizes[item.id] = (item, size)
+<span class="ln">  161</span>              if len(self._mm_sizes) &gt; 2 * len(self.items) + 16:
+<span class="ln">  162</span>                  live = {it.id for it in self.items}
+<span class="ln">  163</span>                  self._mm_sizes = {k: v for k, v in self._mm_sizes.items() if k in live}
+<span class="ln">  164</span>          return size
+<span class="ln">  165</span>  
+<span class="ln">  166</span>      def _history_size(self, items: list[types.ConversationItem] | None = None) -&gt; int:
+<span class="ln">  167</span>          history = self.items if items is None else items
+<span class="ln">  168</span>          if self.mm_size_cache:
+<span class="ln">  169</span>              # Same number as the json.dumps below: &quot;[&quot; + &quot;,&quot;.join(items) + &quot;]&quot;.
+<span class="ln">  170</span>  <span class="hl">            return 2 + sum(self._mm_item_size(item) for item in history) + max(len(history) - 1, 0)</span>
+<span class="ln">  171</span>          serialized = json.dumps(
+<span class="ln">  172</span>              [self._jsonable_item(item) for item in history],
+<span class="ln">  173</span>              ensure_ascii=False,
+<span class="ln">  174</span>              separators=(&quot;,&quot;, &quot;:&quot;),</pre></details><div class="grid"><div class="card"><h4>还差的约 4 ms 在哪</h4><ul><li>提问发出 → 会话层读到：realtime 6.1、视频流 2.4 ms。realtime 的会话层逐条处理消息，最后那帧的条目要先解析一条约 100 KB 的 JSON、量一次大小（约 5 ms），提问排在它后面；视频流有单独的接收任务，帧只回一条几十字节的 ack。</li><li>交给引擎前：realtime 还要发 response.created 等三条事件，1.9 对 0.3 ms。</li><li>再往下省要改协议实现（条目改由单独的接收任务处理），属于会话层重构，没有做。</li></ul></div><div class="card"><h4>默认值与兼容</h4><ul><li>三项都是 session.update 里的扩展字段，默认关 = 上游行为；上游解析会话事件时会丢掉未知字段，所以从原始 JSON 读。</li><li>回送不带图只影响 conversation.item.added / done；OpenAI 协议的这两个事件用于告诉客户端条目已入会话、排在哪条之后，本测试客户端不读其中的图。</li><li>图像条目若是网址而不是 data URL，仍按上游的路径在渲染时取。</li><li>验证：ruff 通过；会话大小两种算法逐字节相同；4 个臂 × 3 个会话 × 20 次回答全部答对。没有跑上游单元测试。</li></ul></div></div></div></body></html>

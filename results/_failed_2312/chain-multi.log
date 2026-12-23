@@ -1,0 +1,38 @@
+[23:04:52] g6ph-vo-final6：等待 2 张稳定空闲的卡（第 1 次）
+[23:05:52] g6ph-vo-final6：GPU 4,5
+serve: g6ph-vo-final6 已启动（PID 3283365，GPU 4,5，端口 18640，shim count，日志 results/g6-rt6-b384/5880/vo-final6-b384/server/server.log）
+serve: g6ph-vo-final6 进程已退出，日志末尾：
+W1221 23:06:20.164000 3288531 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1221 23:06:20.165000 3288531 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[0;36m(Worker pid=3288531)[0;0m [32mINFO[0m [90m12-21 23:06:30[0m [90m[parallel_state.py:1935][0m world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_54a3d5a04d4543d18fdf344c1a65513c backend=nccl
+[0;36m(Worker pid=3288533)[0;0m [32mINFO[0m [90m12-21 23:06:30[0m [90m[parallel_state.py:1935][0m world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_54a3d5a04d4543d18fdf344c1a65513c backend=nccl
+[0;36m(Worker pid=3288531)[0;0m [32mINFO[0m [90m12-21 23:06:30[0m [90m[pynccl.py:148][0m vLLM is using nccl==2.30.7
+[0;36m(Worker pid=3288533)[0;0m [33mWARNING[0m [90m12-21 23:06:31[0m [90m[symm_mem.py:67][0m SymmMemCommunicator: Device capability 8.9 not supported, communicator is not available.
+[0;36m(Worker pid=3288531)[0;0m [33mWARNING[0m [90m12-21 23:06:31[0m [90m[symm_mem.py:67][0m SymmMemCommunicator: Device capability 8.9 not supported, communicator is not available.
+[0;36m(Worker pid=3288533)[0;0m [33mWARNING[0m [90m12-21 23:06:31[0m [90m[flashinfer_all_reduce.py:446][0m FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+[0;36m(Worker pid=3288531)[0;0m [33mWARNING[0m [90m12-21 23:06:31[0m [90m[flashinfer_all_reduce.py:446][0m FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+[0;36m(Worker pid=3288531)[0;0m [32mINFO[0m [90m12-21 23:06:31[0m [90m[cuda_communicator.py:380][0m Using ['CUSTOM', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+[0;36m(Worker pid=3288531)[0;0m [32mINFO[0m [90m12-21 23:06:31[0m [90m[cuda_communicator.py:380][0m Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+[0;36m(Worker pid=3288531)[0;0m [32mINFO[0m [90m12-21 23:06:31[0m [90m[parallel_state.py:2394][0m rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+[0;36m(Worker pid=3288533)[0;0m [32mINFO[0m [90m12-21 23:06:31[0m [90m[gpu_ar_worker.py:140][0m Using MR v2 OmniARModelRunner for omni AR stage (stage_id=0 model_stage=thinker).
+[0;36m(Worker pid=3288533)[0;0m [32mINFO[0m [90m12-21 23:06:31[0m [90m[cuda.py:239][0m NVIDIA Confidential Computing not detected via NVML
+[0;36m(Worker pid=3288531)[0;0m [32mINFO[0m [90m12-21 23:06:31[0m [90m[gpu_ar_worker.py:140][0m Using MR v2 OmniARModelRunner for omni AR stage (stage_id=0 model_stage=thinker).
+[0;36m(Worker pid=3288531)[0;0m [32mINFO[0m [90m12-21 23:06:31[0m [90m[cuda.py:239][0m NVIDIA Confidential Computing not detected via NVML
+[0;36m(Worker_TP1 pid=3288533)[0;0m [33mWARNING[0m [90m12-21 23:06:31[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP1 pid=3288533)[0;0m [33mWARNING[0m [90m12-21 23:06:31[0m [90m[base.py:473][0m [LLM Worker 1] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=3288531)[0;0m [33mWARNING[0m [90m12-21 23:06:31[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(Worker_TP0 pid=3288531)[0;0m [33mWARNING[0m [90m12-21 23:06:31[0m [90m[base.py:473][0m [LLM Worker 0] Sleep Mode DISABLED.
+[23:06:35] g6ph-vo-final6：启动失败（多半是别人的任务同时占了卡），重试
+[23:06:35] g6ph-vo-final6：等待 2 张稳定空闲的卡（第 2 次）
+[23:07:35] g6ph-vo-final6：GPU 4,5
+serve: 服务 g6ph-vo-final6 已在运行（PID 3301076）；先运行 scripts/stop_serve.sh g6ph-vo-final6
+mv: cannot stat 'results/g6-rt6-b384/5880/vo-final6-b384/server': No such file or directory
+[23:07:36] g6ph-vo-final6：启动失败（多半是别人的任务同时占了卡），重试
+[23:07:36] g6ph-vo-final6：等待 2 张稳定空闲的卡（第 3 次）
+[23:08:36] g6ph-vo-final6：GPU 4,5
+serve: g6ph-vo-final6 已启动（PID 3311172，GPU 4,5，端口 18640，shim count，日志 results/g6-rt6-b384/5880/vo-final6-b384/server/server.log）
+serve: g6ph-vo-final6 进程已退出，日志末尾：
+W1221 23:08:38.598000 3311172 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1221 23:08:38.599000 3311172 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1221 23:08:38.599000 3311172 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[23:08:40] g6ph-vo-final6：启动失败（多半是别人的任务同时占了卡），重试

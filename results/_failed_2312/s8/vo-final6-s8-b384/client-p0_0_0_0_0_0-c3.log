@@ -1,0 +1,69 @@
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 0 t= 0.5 frames 2 ttft 558.3 ok 'yellow' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 1 t= 1.5 frames 2 ttft 509.5 ok 'orange' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 2 t= 2.5 frames 2 ttft 496.3 ok 'yellow' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 3 t= 3.5 frames 2 ttft 466.0 ok 'orange' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 4 t= 4.5 frames 2 ttft 541.8 ok 'blue' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 5 t= 5.5 frames 2 ttft 327.2 ok 'yellow' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 6 t= 6.5 frames 2 ttft 424.9 ok 'yellow' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 7 t= 7.5 frames 2 ttft 138.2 ok 'yellow' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 8 t= 8.5 frames 2 ttft 527.0 ok 'blue' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 # 9 t= 9.5 frames 2 ttft 331.7 ok 'black' 
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 #10 t=10.5 frames 2 ttft None X '' {"type": "error", "message": "Query processing failed"}
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 #11 t=11.5 frames 2 ttft None X '' {"type": "error", "message": "Query processing failed"}
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 #12 t=12.5 frames 2 ttft None X '' {"type": "error", "message": "Query processing failed"}
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 #13 t=13.5 frames 2 ttft None X '' {"type": "error", "message": "Query processing failed"}
+vws-p0_0_0_0_0_0-s0-cam3-xlong-s0-1797866012 #14 t=14.5 frames 2 ttft None X '' {"type": "error", "message": "Query processing failed"}
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 1013, in _read_ready__data_received
+    data = self._sock.recv(self.max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/chaofan/workspaces/mm_reuse_study/bench/instr_once.py", line 351, in <module>
+    main()
+  File "/home/chaofan/workspaces/mm_reuse_study/bench/instr_once.py", line 334, in main
+    reqs = asyncio.run(run(a, adapter, model, name, instr))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/bench/instr_once.py", line 243, in run_ws
+    await ws.send(json.dumps({"type": "video.frame", "data": base64.b64encode(imgs[i][0]).decode(),
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/websockets/asyncio/connection.py", line 480, in send
+    async with self.send_context():
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/websockets/asyncio/connection.py", line 962, in send_context
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1012 (service restart); then sent 1012 (service restart)
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<run_ws.<locals>.recv() done, defined at /home/chaofan/workspaces/mm_reuse_study/bench/instr_once.py:184> exception=ConnectionClosedError(Close(code=1012, reason=''), Close(code=1012, reason=''), True)>
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 1013, in _read_ready__data_received
+    data = self._sock.recv(self.max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/chaofan/workspaces/mm_reuse_study/bench/instr_once.py", line 185, in recv
+    async for raw in ws:
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/websockets/asyncio/connection.py", line 238, in __aiter__
+    yield await self.recv()
+          ^^^^^^^^^^^^^^^^^
+  File "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/lib/python3.12/site-packages/websockets/asyncio/connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: received 1012 (service restart); then sent 1012 (service restart)

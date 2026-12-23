@@ -1,0 +1,492 @@
+# HELP mstar_requests_total Requests that left the API server, by outcome.
+# TYPE mstar_requests_total counter
+mstar_requests_total{model_name="qwen3_omni",outcome="success",output_modalities="text"} 4.0
+mstar_requests_total{model_name="qwen3_omni",outcome="error",output_modalities="text"} 0.0
+mstar_requests_total{model_name="qwen3_omni",outcome="abort",output_modalities="text"} 0.0
+mstar_requests_total{model_name="qwen3_omni",outcome="timeout",output_modalities="text"} 0.0
+# HELP mstar_requests_created Requests that left the API server, by outcome.
+# TYPE mstar_requests_created gauge
+mstar_requests_created{model_name="qwen3_omni",outcome="success",output_modalities="text"} 1.797958620717097e+09
+mstar_requests_created{model_name="qwen3_omni",outcome="error",output_modalities="text"} 1.7979586207171354e+09
+mstar_requests_created{model_name="qwen3_omni",outcome="abort",output_modalities="text"} 1.7979586207171633e+09
+mstar_requests_created{model_name="qwen3_omni",outcome="timeout",output_modalities="text"} 1.797958620717184e+09
+# HELP mstar_e2e_request_latency_seconds Successful requests: submission to the result leaving the API server.
+# TYPE mstar_e2e_request_latency_seconds histogram
+mstar_e2e_request_latency_seconds_bucket{le="0.05",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_e2e_request_latency_seconds_bucket{le="0.1",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_e2e_request_latency_seconds_bucket{le="0.25",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_e2e_request_latency_seconds_bucket{le="0.5",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_e2e_request_latency_seconds_bucket{le="0.75",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="1.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="1.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="2.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="3.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="5.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="7.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="10.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="15.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="20.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="30.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="60.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="120.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="300.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="600.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="1200.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_bucket{le="+Inf",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_count{model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_e2e_request_latency_seconds_sum{model_name="qwen3_omni",output_modalities="text"} 0.9776000152342021
+# HELP mstar_e2e_request_latency_seconds_created Successful requests: submission to the result leaving the API server.
+# TYPE mstar_e2e_request_latency_seconds_created gauge
+mstar_e2e_request_latency_seconds_created{model_name="qwen3_omni",output_modalities="text"} 1.7979586207172296e+09
+# HELP mstar_time_to_first_output_seconds Successful requests: submission to the first result chunk reaching the API server.
+# TYPE mstar_time_to_first_output_seconds histogram
+mstar_time_to_first_output_seconds_bucket{le="0.01",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_time_to_first_output_seconds_bucket{le="0.025",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_time_to_first_output_seconds_bucket{le="0.05",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_time_to_first_output_seconds_bucket{le="0.075",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_time_to_first_output_seconds_bucket{le="0.1",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_time_to_first_output_seconds_bucket{le="0.15",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_time_to_first_output_seconds_bucket{le="0.2",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_time_to_first_output_seconds_bucket{le="0.3",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_time_to_first_output_seconds_bucket{le="0.5",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_time_to_first_output_seconds_bucket{le="0.75",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="1.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="1.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="2.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="3.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="5.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="7.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="10.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="20.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="30.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="60.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="120.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="300.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="600.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_bucket{le="+Inf",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_count{model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_time_to_first_output_seconds_sum{model_name="qwen3_omni",output_modalities="text"} 0.935574206057936
+# HELP mstar_time_to_first_output_seconds_created Successful requests: submission to the first result chunk reaching the API server.
+# TYPE mstar_time_to_first_output_seconds_created gauge
+mstar_time_to_first_output_seconds_created{model_name="qwen3_omni",output_modalities="text"} 1.797958620717351e+09
+# HELP mstar_request_queue_seconds Successful requests: the conductor taking the request in to admitting it for dispatch (zero unless it queued at max_concurrent_requests).
+# TYPE mstar_request_queue_seconds histogram
+mstar_request_queue_seconds_bucket{le="0.001",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="0.005",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="0.01",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="0.025",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="0.05",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="0.1",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="0.25",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="0.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="1.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="2.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="5.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="10.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="30.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="60.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="120.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="300.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="600.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_bucket{le="+Inf",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_count{model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_queue_seconds_sum{model_name="qwen3_omni",output_modalities="text"} 0.0
+# HELP mstar_request_queue_seconds_created Successful requests: the conductor taking the request in to admitting it for dispatch (zero unless it queued at max_concurrent_requests).
+# TYPE mstar_request_queue_seconds_created gauge
+mstar_request_queue_seconds_created{model_name="qwen3_omni",output_modalities="text"} 1.7979586207177227e+09
+# HELP mstar_requests_in_flight Requests the API server holds: submitted and not yet returned, failed or aborted.
+# TYPE mstar_requests_in_flight gauge
+mstar_requests_in_flight{model_name="qwen3_omni"} 0.0
+# HELP mstar_http_refusals_total HTTP requests answered with an error before they reached the API server (a 4xx, or the Rust frontend's admission cap 503), by route template and status.
+# TYPE mstar_http_refusals_total counter
+# HELP mstar_conductor_status_age_seconds Seconds since the API server received the conductor's last status message (since metrics were enabled, before the first one).
+# TYPE mstar_conductor_status_age_seconds gauge
+mstar_conductor_status_age_seconds{model_name="qwen3_omni"} 0.8071198440156877
+# HELP mstar_conductor_requests Requests the conductor holds, by state.
+# TYPE mstar_conductor_requests gauge
+mstar_conductor_requests{model_name="qwen3_omni",state="waiting"} 0.0
+mstar_conductor_requests{model_name="qwen3_omni",state="running"} 0.0
+mstar_conductor_requests{model_name="qwen3_omni",state="draining"} 0.0
+# HELP mstar_component_in_flight Running requests with a pass on this graph node that the conductor dispatched and whose completion it has not received yet.
+# TYPE mstar_component_in_flight gauge
+mstar_component_in_flight{component="Code2Wav",model_name="qwen3_omni"} 0.0
+mstar_component_in_flight{component="Talker",model_name="qwen3_omni"} 0.0
+mstar_component_in_flight{component="Thinker",model_name="qwen3_omni"} 0.0
+mstar_component_in_flight{component="audio_encoder",model_name="qwen3_omni"} 0.0
+# HELP mstar_routing_predicted_saving_total Per term of the data-parallel replica cost, the saving the mirrors predicted on the replica each request was sent to, in request-equivalents: for prefix, the share of the request's prompt predicted cached there.
+# TYPE mstar_routing_predicted_saving_total counter
+# HELP mstar_kv_pages_used Pages of a paged KV cache not on its free list: held by requests, or kept by the prefix cache (see mstar_kv_pages_cached).
+# TYPE mstar_kv_pages_used gauge
+mstar_kv_pages_used{component="Talker",model_name="qwen3_omni",resource="talker_kv"} 0.0
+mstar_kv_pages_used{component="Thinker",model_name="qwen3_omni",resource="thinker_kv"} 20.0
+# HELP mstar_kv_pages_total Pages of a paged KV cache that requests can hold.
+# TYPE mstar_kv_pages_total gauge
+mstar_kv_pages_total{component="Talker",model_name="qwen3_omni",resource="talker_kv"} 2047.0
+mstar_kv_pages_total{component="Thinker",model_name="qwen3_omni",resource="thinker_kv"} 1023.0
+# HELP mstar_kv_pages_cached Pages of a paged KV cache its prefix cache names, including pages running requests also hold; the cache frees the others on demand.
+# TYPE mstar_kv_pages_cached gauge
+mstar_kv_pages_cached{component="Talker",model_name="qwen3_omni",resource="talker_kv"} 0.0
+mstar_kv_pages_cached{component="Thinker",model_name="qwen3_omni",resource="thinker_kv"} 20.0
+# HELP mstar_kv_pages_lent Pages of a paged KV cache that guaranteed requests lent that aren't free.
+# TYPE mstar_kv_pages_lent gauge
+mstar_kv_pages_lent{component="Talker",model_name="qwen3_omni",resource="talker_kv"} 0.0
+mstar_kv_pages_lent{component="Thinker",model_name="qwen3_omni",resource="thinker_kv"} 0.0
+# HELP mstar_step_seconds Engine steps: from the later of the step's hand-off to the GPU thread and the end of the worker's previous step, to the end of this step's postprocess. In steady state, the interval between step completions.
+# TYPE mstar_step_seconds histogram
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.0005",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.001",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.002",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.003",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.005",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.0075",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.01",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.015",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.02",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.03",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.05",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.075",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.1",model_name="qwen3_omni"} 1.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.25",model_name="qwen3_omni"} 3.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="0.5",model_name="qwen3_omni"} 4.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="1.0",model_name="qwen3_omni"} 4.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="2.5",model_name="qwen3_omni"} 4.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="5.0",model_name="qwen3_omni"} 4.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="10.0",model_name="qwen3_omni"} 4.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="30.0",model_name="qwen3_omni"} 4.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="prefill_vision",le="+Inf",model_name="qwen3_omni"} 4.0
+mstar_step_seconds_count{component="Thinker",graph_walk="prefill_vision",model_name="qwen3_omni"} 4.0
+mstar_step_seconds_sum{component="Thinker",graph_walk="prefill_vision",model_name="qwen3_omni"} 0.5860980190336704
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.0005",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.001",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.002",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.003",model_name="qwen3_omni"} 0.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.005",model_name="qwen3_omni"} 4.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.0075",model_name="qwen3_omni"} 5.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.01",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.015",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.02",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.03",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.05",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.075",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.1",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.25",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="0.5",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="1.0",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="2.5",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="5.0",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="10.0",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="30.0",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_bucket{component="Thinker",graph_walk="thinker_text_decode",le="+Inf",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_count{component="Thinker",graph_walk="thinker_text_decode",model_name="qwen3_omni"} 8.0
+mstar_step_seconds_sum{component="Thinker",graph_walk="thinker_text_decode",model_name="qwen3_omni"} 0.05221993685699999
+# HELP mstar_batch_size Engine steps: rows the step's forward ran.
+# TYPE mstar_batch_size histogram
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="1.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="2.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="4.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="8.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="16.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="32.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="64.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="128.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="256.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="512.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="1024.0",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="prefill_vision",le="+Inf",model_name="qwen3_omni"} 4.0
+mstar_batch_size_count{component="Thinker",graph_walk="prefill_vision",model_name="qwen3_omni"} 4.0
+mstar_batch_size_sum{component="Thinker",graph_walk="prefill_vision",model_name="qwen3_omni"} 4.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="1.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="2.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="4.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="8.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="16.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="32.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="64.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="128.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="256.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="512.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="1024.0",model_name="qwen3_omni"} 8.0
+mstar_batch_size_bucket{component="Thinker",graph_walk="thinker_text_decode",le="+Inf",model_name="qwen3_omni"} 8.0
+mstar_batch_size_count{component="Thinker",graph_walk="thinker_text_decode",model_name="qwen3_omni"} 8.0
+mstar_batch_size_sum{component="Thinker",graph_walk="thinker_text_decode",model_name="qwen3_omni"} 8.0
+# HELP mstar_prefix_cache_query_tokens_total Prompt tokens looked up in the prefix cache, once per request.
+# TYPE mstar_prefix_cache_query_tokens_total counter
+mstar_prefix_cache_query_tokens_total{component="Thinker",model_name="qwen3_omni"} 2612.0
+# HELP mstar_prefix_cache_hit_tokens_total Prompt tokens the prefix cache already held at that lookup.
+# TYPE mstar_prefix_cache_hit_tokens_total counter
+mstar_prefix_cache_hit_tokens_total{component="Thinker",model_name="qwen3_omni"} 0.0
+# HELP mstar_kv_preemptions_total Requests chosen to move to the host or drop when another request's grant, or their own, ran short of KV pages.
+# TYPE mstar_kv_preemptions_total counter
+# HELP mstar_kv_drops_total Preempted requests whose KV was dropped, to be rebuilt from their token ids and any host copies.
+# TYPE mstar_kv_drops_total counter
+# HELP mstar_kv_rebuild_tokens_total Tokens of kept history the rebuild rows prefilled, cache hits included.
+# TYPE mstar_kv_rebuild_tokens_total counter
+# HELP mstar_kv_preempted_again_total Requests preempted a second time.
+# TYPE mstar_kv_preempted_again_total counter
+# HELP mstar_kv_returns_preempted_total Requests preempted again before they sampled a token since they were last preempted. Only requests that keep a rebuild log are counted.
+# TYPE mstar_kv_returns_preempted_total counter
+# HELP mstar_kv_take_backs_total Preempted requests that moved so a guaranteed request could take back pages it lent.
+# TYPE mstar_kv_take_backs_total counter
+# HELP mstar_kv_take_back_waits_total Waits by guaranteed requests to take back pages they lent, since no request holding them could move.
+# TYPE mstar_kv_take_back_waits_total counter
+# HELP mstar_kv_rebuild_cached_pages_total Pages a rebuild row found in the prefix cache.
+# TYPE mstar_kv_rebuild_cached_pages_total counter
+# HELP mstar_component_pending_steps Requests whose next step on this graph node is ready (its inputs arrived) but not in a running step: waiting for a batch slot, or for the worker to schedule the node.
+# TYPE mstar_component_pending_steps gauge
+mstar_component_pending_steps{component="audio_encoder",model_name="qwen3_omni"} 0.0
+mstar_component_pending_steps{component="Code2Wav",model_name="qwen3_omni"} 0.0
+mstar_component_pending_steps{component="Talker",model_name="qwen3_omni"} 0.0
+mstar_component_pending_steps{component="Thinker",model_name="qwen3_omni"} 0.0
+# HELP mstar_rebuild_host_bytes_used Bytes of a worker's rebuild host pool that hold kept prompt ids and host copies, which a request dropped from the KV cache is rebuilt from.
+# TYPE mstar_rebuild_host_bytes_used gauge
+mstar_rebuild_host_bytes_used{component="Thinker",model_name="qwen3_omni"} 0.0
+# HELP mstar_rebuild_host_bytes_total Bytes of a worker's rebuild host pool (the serving config's rebuild_host_mb).
+# TYPE mstar_rebuild_host_bytes_total gauge
+mstar_rebuild_host_bytes_total{component="Thinker",model_name="qwen3_omni"} 6.7108864e+07
+# HELP mstar_transfer_bytes_total Tensor bytes the consumer read from the producer over this edge.
+# TYPE mstar_transfer_bytes_total counter
+mstar_transfer_bytes_total{dst="Thinker",model_name="qwen3_omni",src="api_server",transport="SHM"} 5.8986176e+07
+mstar_transfer_bytes_total{dst="api_server",model_name="qwen3_omni",src="Thinker",transport="SHM"} 32.0
+# HELP mstar_transfers_total Tensors the consumer read from the producer over this edge.
+# TYPE mstar_transfers_total counter
+mstar_transfers_total{dst="Thinker",model_name="qwen3_omni",src="api_server",transport="SHM"} 40.0
+mstar_transfers_total{dst="api_server",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+# HELP mstar_transfer_seconds Consumer-side time to read one edge's tensors from the producer (one observation per edge read; the producer's own write or registration is not included).
+# TYPE mstar_transfer_seconds histogram
+mstar_transfer_seconds_bucket{dst="Thinker",le="1e-05",model_name="qwen3_omni",src="api_server",transport="SHM"} 0.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="2.5e-05",model_name="qwen3_omni",src="api_server",transport="SHM"} 0.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="5e-05",model_name="qwen3_omni",src="api_server",transport="SHM"} 0.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.0001",model_name="qwen3_omni",src="api_server",transport="SHM"} 16.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.00025",model_name="qwen3_omni",src="api_server",transport="SHM"} 24.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.0005",model_name="qwen3_omni",src="api_server",transport="SHM"} 24.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.001",model_name="qwen3_omni",src="api_server",transport="SHM"} 24.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.0025",model_name="qwen3_omni",src="api_server",transport="SHM"} 24.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.005",model_name="qwen3_omni",src="api_server",transport="SHM"} 24.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.01",model_name="qwen3_omni",src="api_server",transport="SHM"} 24.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.025",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.05",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.1",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.25",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="0.5",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="1.0",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="2.5",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="5.0",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="10.0",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_bucket{dst="Thinker",le="+Inf",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_count{dst="Thinker",model_name="qwen3_omni",src="api_server",transport="SHM"} 32.0
+mstar_transfer_seconds_sum{dst="Thinker",model_name="qwen3_omni",src="api_server",transport="SHM"} 0.18331009591929615
+mstar_transfer_seconds_bucket{dst="api_server",le="1e-05",model_name="qwen3_omni",src="Thinker",transport="SHM"} 0.0
+mstar_transfer_seconds_bucket{dst="api_server",le="2.5e-05",model_name="qwen3_omni",src="Thinker",transport="SHM"} 0.0
+mstar_transfer_seconds_bucket{dst="api_server",le="5e-05",model_name="qwen3_omni",src="Thinker",transport="SHM"} 0.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.0001",model_name="qwen3_omni",src="Thinker",transport="SHM"} 0.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.00025",model_name="qwen3_omni",src="Thinker",transport="SHM"} 3.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.0005",model_name="qwen3_omni",src="Thinker",transport="SHM"} 3.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.001",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.0025",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.005",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.01",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.025",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.05",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.1",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.25",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="0.5",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="1.0",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="2.5",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="5.0",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="10.0",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_bucket{dst="api_server",le="+Inf",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_count{dst="api_server",model_name="qwen3_omni",src="Thinker",transport="SHM"} 4.0
+mstar_transfer_seconds_sum{dst="api_server",model_name="qwen3_omni",src="Thinker",transport="SHM"} 0.0011763558723032475
+# HELP mstar_request_preprocess_seconds Successful requests: submission to the data worker handing the request to the conductor, including its wait in the data worker's queue.
+# TYPE mstar_request_preprocess_seconds histogram
+mstar_request_preprocess_seconds_bucket{le="0.0005",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_request_preprocess_seconds_bucket{le="0.001",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_request_preprocess_seconds_bucket{le="0.0025",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_request_preprocess_seconds_bucket{le="0.005",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_request_preprocess_seconds_bucket{le="0.01",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_request_preprocess_seconds_bucket{le="0.025",model_name="qwen3_omni",output_modalities="text"} 1.0
+mstar_request_preprocess_seconds_bucket{le="0.05",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_request_preprocess_seconds_bucket{le="0.1",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_request_preprocess_seconds_bucket{le="0.25",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="0.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="1.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="2.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="5.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="10.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="30.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="60.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="120.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="300.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="600.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_bucket{le="+Inf",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_count{model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_preprocess_seconds_sum{model_name="qwen3_omni",output_modalities="text"} 0.2180541364941746
+# HELP mstar_request_preprocess_seconds_created Successful requests: submission to the data worker handing the request to the conductor, including its wait in the data worker's queue.
+# TYPE mstar_request_preprocess_seconds_created gauge
+mstar_request_preprocess_seconds_created{model_name="qwen3_omni",output_modalities="text"} 1.7979586207174547e+09
+# HELP mstar_request_engine_seconds Successful requests: conductor ingest to conductor finish.
+# TYPE mstar_request_engine_seconds histogram
+mstar_request_engine_seconds_bucket{le="0.05",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_request_engine_seconds_bucket{le="0.1",model_name="qwen3_omni",output_modalities="text"} 0.0
+mstar_request_engine_seconds_bucket{le="0.25",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_request_engine_seconds_bucket{le="0.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="0.75",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="1.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="1.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="2.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="3.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="5.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="7.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="10.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="15.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="20.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="30.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="60.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="120.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="300.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="600.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="1200.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_bucket{le="+Inf",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_count{model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_engine_seconds_sum{model_name="qwen3_omni",output_modalities="text"} 0.7533637920860201
+# HELP mstar_request_engine_seconds_created Successful requests: conductor ingest to conductor finish.
+# TYPE mstar_request_engine_seconds_created gauge
+mstar_request_engine_seconds_created{model_name="qwen3_omni",output_modalities="text"} 1.7979586207175453e+09
+# HELP mstar_request_delivery_seconds Successful requests: conductor finish to the result leaving the API server.
+# TYPE mstar_request_delivery_seconds histogram
+mstar_request_delivery_seconds_bucket{le="0.0005",model_name="qwen3_omni",output_modalities="text"} 1.0
+mstar_request_delivery_seconds_bucket{le="0.001",model_name="qwen3_omni",output_modalities="text"} 3.0
+mstar_request_delivery_seconds_bucket{le="0.0025",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="0.005",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="0.01",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="0.025",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="0.05",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="0.1",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="0.25",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="0.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="1.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="2.5",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="5.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="10.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="30.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="60.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="120.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="300.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="600.0",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_bucket{le="+Inf",model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_count{model_name="qwen3_omni",output_modalities="text"} 4.0
+mstar_request_delivery_seconds_sum{model_name="qwen3_omni",output_modalities="text"} 0.0033188839443027973
+# HELP mstar_request_delivery_seconds_created Successful requests: conductor finish to the result leaving the API server.
+# TYPE mstar_request_delivery_seconds_created gauge
+mstar_request_delivery_seconds_created{model_name="qwen3_omni",output_modalities="text"} 1.7979586207176337e+09
+# HELP mstar_output_chunks_total Result chunks that reached the API server, by modality.
+# TYPE mstar_output_chunks_total counter
+mstar_output_chunks_total{modality="text",model_name="qwen3_omni"} 8.0
+# HELP mstar_output_chunks_created Result chunks that reached the API server, by modality.
+# TYPE mstar_output_chunks_created gauge
+mstar_output_chunks_created{modality="text",model_name="qwen3_omni"} 1.7979586207063134e+09
+# HELP mstar_output_bytes_total Bytes of result chunks that reached the API server, by modality.
+# TYPE mstar_output_bytes_total counter
+mstar_output_bytes_total{modality="text",model_name="qwen3_omni"} 21.0
+# HELP mstar_output_bytes_created Bytes of result chunks that reached the API server, by modality.
+# TYPE mstar_output_bytes_created gauge
+mstar_output_bytes_created{modality="text",model_name="qwen3_omni"} 1.7979586207063441e+09
+# HELP mstar_output_audio_seconds_total Seconds of audio in the result chunks that reached the API server.
+# TYPE mstar_output_audio_seconds_total counter
+mstar_output_audio_seconds_total{model_name="qwen3_omni"} 0.0
+# HELP mstar_output_audio_seconds_created Seconds of audio in the result chunks that reached the API server.
+# TYPE mstar_output_audio_seconds_created gauge
+mstar_output_audio_seconds_created{model_name="qwen3_omni"} 1.7979586180057857e+09
+# HELP mstar_time_to_first_chunk_seconds Successful requests: submission to the first result chunk of each output modality reaching the API server.
+# TYPE mstar_time_to_first_chunk_seconds histogram
+mstar_time_to_first_chunk_seconds_bucket{le="0.01",modality="text",model_name="qwen3_omni"} 0.0
+mstar_time_to_first_chunk_seconds_bucket{le="0.025",modality="text",model_name="qwen3_omni"} 0.0
+mstar_time_to_first_chunk_seconds_bucket{le="0.05",modality="text",model_name="qwen3_omni"} 0.0
+mstar_time_to_first_chunk_seconds_bucket{le="0.075",modality="text",model_name="qwen3_omni"} 0.0
+mstar_time_to_first_chunk_seconds_bucket{le="0.1",modality="text",model_name="qwen3_omni"} 0.0
+mstar_time_to_first_chunk_seconds_bucket{le="0.15",modality="text",model_name="qwen3_omni"} 3.0
+mstar_time_to_first_chunk_seconds_bucket{le="0.2",modality="text",model_name="qwen3_omni"} 3.0
+mstar_time_to_first_chunk_seconds_bucket{le="0.3",modality="text",model_name="qwen3_omni"} 3.0
+mstar_time_to_first_chunk_seconds_bucket{le="0.5",modality="text",model_name="qwen3_omni"} 3.0
+mstar_time_to_first_chunk_seconds_bucket{le="0.75",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="1.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="1.5",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="2.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="3.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="5.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="7.5",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="10.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="20.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="30.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="60.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="120.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="300.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="600.0",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_bucket{le="+Inf",modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_count{modality="text",model_name="qwen3_omni"} 4.0
+mstar_time_to_first_chunk_seconds_sum{modality="text",model_name="qwen3_omni"} 0.935574206057936
+# HELP mstar_time_to_first_chunk_seconds_created Successful requests: submission to the first result chunk of each output modality reaching the API server.
+# TYPE mstar_time_to_first_chunk_seconds_created gauge
+mstar_time_to_first_chunk_seconds_created{modality="text",model_name="qwen3_omni"} 1.7979586207178802e+09
+# HELP mstar_data_worker_preprocess_seconds Requests the data worker preprocessed: from taking the request off its queue to handing it to the conductor.
+# TYPE mstar_data_worker_preprocess_seconds histogram
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.0005",model_name="qwen3_omni"} 0.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.001",model_name="qwen3_omni"} 0.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.0025",model_name="qwen3_omni"} 0.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.005",model_name="qwen3_omni"} 0.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.01",model_name="qwen3_omni"} 0.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.025",model_name="qwen3_omni"} 2.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.05",model_name="qwen3_omni"} 3.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.1",model_name="qwen3_omni"} 3.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.25",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="0.5",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="1.0",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="2.5",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="5.0",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="10.0",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="30.0",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="60.0",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="120.0",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="300.0",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="600.0",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_bucket{input_modalities="image,text",le="+Inf",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_count{input_modalities="image,text",model_name="qwen3_omni"} 4.0
+mstar_data_worker_preprocess_seconds_sum{input_modalities="image,text",model_name="qwen3_omni"} 0.21626793849281967
+# HELP mstar_data_worker_preprocess_seconds_created Requests the data worker preprocessed: from taking the request off its queue to handing it to the conductor.
+# TYPE mstar_data_worker_preprocess_seconds_created gauge
+mstar_data_worker_preprocess_seconds_created{input_modalities="image,text",model_name="qwen3_omni"} 1.7979586203125107e+09
+# HELP mstar_data_worker_preprocess_failures_total Requests whose preprocessing failed in the data worker (media limits, undecodable media, the model's prompt processing, any other error).
+# TYPE mstar_data_worker_preprocess_failures_total counter
+mstar_data_worker_preprocess_failures_total{input_modalities="image,text",model_name="qwen3_omni"} 0.0
+# HELP mstar_data_worker_preprocess_failures_created Requests whose preprocessing failed in the data worker (media limits, undecodable media, the model's prompt processing, any other error).
+# TYPE mstar_data_worker_preprocess_failures_created gauge
+mstar_data_worker_preprocess_failures_created{input_modalities="image,text",model_name="qwen3_omni"} 1.7979586203126924e+09
+# HELP mstar_upload_size_bytes Size of each image, audio or video file a request carried to the data worker, uploaded or inline.
+# TYPE mstar_upload_size_bytes histogram
+mstar_upload_size_bytes_bucket{le="1024.0",modality="image",model_name="qwen3_omni"} 0.0
+mstar_upload_size_bytes_bucket{le="4096.0",modality="image",model_name="qwen3_omni"} 0.0
+mstar_upload_size_bytes_bucket{le="16384.0",modality="image",model_name="qwen3_omni"} 0.0
+mstar_upload_size_bytes_bucket{le="32768.0",modality="image",model_name="qwen3_omni"} 0.0
+mstar_upload_size_bytes_bucket{le="65536.0",modality="image",model_name="qwen3_omni"} 0.0
+mstar_upload_size_bytes_bucket{le="131072.0",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="262144.0",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="524288.0",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="1.048576e+06",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="2.097152e+06",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="4.194304e+06",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="8.388608e+06",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="1.6777216e+07",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="3.3554432e+07",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="6.7108864e+07",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="1.34217728e+08",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="2.68435456e+08",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="1.073741824e+09",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_bucket{le="+Inf",modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_count{modality="image",model_name="qwen3_omni"} 8.0
+mstar_upload_size_bytes_sum{modality="image",model_name="qwen3_omni"} 597342.0
+# HELP mstar_upload_size_bytes_created Size of each image, audio or video file a request carried to the data worker, uploaded or inline.
+# TYPE mstar_upload_size_bytes_created gauge
+mstar_upload_size_bytes_created{modality="image",model_name="qwen3_omni"} 1.7979586203127751e+09
+# HELP mstar_data_worker_queue_depth Requests submitted and waiting for the data worker to take them up.
+# TYPE mstar_data_worker_queue_depth gauge
+mstar_data_worker_queue_depth{model_name="qwen3_omni"} 0.0

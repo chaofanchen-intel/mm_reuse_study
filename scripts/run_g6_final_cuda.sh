@@ -11,6 +11,8 @@
 #     ms-final-syncenc 同上，编码器输出缓存用旧的同步存储（对照）
 #     vo-native        vLLM-Omni 原生（补丁的开关全关 = 上游行为；无 MoE 表）：视频流原生、realtime 原生、聊天
 #     vo-final         vLLM-Omni 最终版：视频流取走帧 ±预热、realtime 单遍渲染 ±预热、聊天；RTX 5880 MoE 表
+#     vo-final6        vo-final + realtime 补丁 V6（图像条目一到就解码、回送不带图片、历史大小缓存）+ 关闭 WebSocket 压缩（2026-12-21）
+#                      WSCOMP=on 保留压缩（只为拆分各项的作用）。额外臂：rt+W5（只有 V5）、rt+Wslim、rt+Wdec
 #   ARMS：要跑的接口（默认按 STATE 全跑）：vws vws+W rt rt+W chat
 #   VO_SHIM=count|time：vLLM-Omni 开测量 shim（server/shim.log，默认 off）；DIAG=1：导出 MM_DIAG_LOG=$d/diag.log（只在打了临时计时补丁时有内容）
 #   Thinker 的两张卡要在同一 NUMA 节点（本机 0/1、2/3、4/5、6/7），ALLOWED_GPUS 按 “Thinker 两张 + 编码器一张” 给。
@@ -19,7 +21,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 source scripts/env_cuda.sh
 EXP="${EXP:-g6-final}"; INSTRS="${INSTRS:-short long xlong}"; SESSIONS="${SESSIONS:-3}"; END="${END:-20}"
-STATE="${STATE:?STATE=ms-native|ms-native-prefix|ms-final|ms-final-nccl|ms-final-syncenc|vo-native|vo-final}"
+STATE="${STATE:?STATE=ms-native|ms-native-prefix|ms-final|ms-final-nccl|ms-final-syncenc|vo-native|vo-final|vo-final6}"
 PORT="${PORT:-18570}"; LOG_STATS="${LOG_STATS:-1}"; TAG="${TAG:-$STATE}"
 WAIT_HOURS=4; GPU_BUSY_MIB=1000
 PY="$ROOT/envs/mstar/bin/python"; BASE="results/$EXP/$MM_MACHINE"
@@ -51,7 +53,7 @@ case $STATE in
         ARMS="${ARMS:-chat}" ;;
       ms-final*)
         export MSTAR_F1=1 MSTAR_F2=1 MSTAR_TOKEN_CACHE=1 MSTAR_KERNEL_TABLES="$ROOT/configs/kernel_tables" \
-          MSTAR_GROUP_IMAGES=16 MSTAR_PREPROCESS_CACHE_MB=4096 MSTAR_MEDIA_KEYS=1 MSTAR_MAX_MEDIA_FILES=64
+          MSTAR_GROUP_IMAGES=${MS_GROUP:-16} MSTAR_PREPROCESS_CACHE_MB=4096 MSTAR_MEDIA_KEYS=1 MSTAR_MAX_MEDIA_FILES=64
         enc=(--encoder-cache-mb 2048)
         cfg=configs/g6final/mstar_final.yaml; side="M* 最终"
         [[ $STATE == ms-final-nccl ]] && { cfg=configs/g6final/mstar_final_nccl.yaml; side="M* 最终(NCCL)"; }
@@ -63,8 +65,11 @@ case $STATE in
     start_with_retry g6f-$TAG 3 "$d" -- scripts/serve_mstar_cuda.sh --name g6f-$TAG --model qwen3_omni \
       --config $cfg --port $PORT "${enc[@]}" "${extra[@]}" --timeout 3600 || exit 1 ;;
   vo-*)
-    if [[ $STATE == vo-final ]]; then export VLLM_TUNED_CONFIG_FOLDER="$ROOT/configs/vllm_tuned"; side="vLLM-Omni 最终"
+    if [[ $STATE == vo-final* ]]; then export VLLM_TUNED_CONFIG_FOLDER="$ROOT/configs/vllm_tuned"; side="vLLM-Omni 最终"
     else unset VLLM_TUNED_CONFIG_FOLDER; side="vLLM-Omni 原生"; fi
+    if [[ $STATE == vo-final6 && "${WSCOMP:-off}" == off ]]; then
+      export VO_EXTRA_ARGS="${VO_EXTRA_ARGS:+$VO_EXTRA_ARGS }--disable-websocket-compression"; side="vLLM-Omni 最终（realtime 改）"
+    fi
     ARMS="${ARMS:-vws vws+W rt rt+W chat}"
     [[ -n "${VO_SIDE:-}" ]] && side="$VO_SIDE"
     [[ $STATE == vo-native ]] && ARMS="${ARMS_NATIVE:-vws rt chat}"
@@ -85,6 +90,11 @@ for instr in $INSTRS; do
         vo-native:rt)  run "$side" rt "$instr" "$s" ;;                        # 原生：渲染两遍、无预热
         vo-final:rt)   run "$side" rt "$instr" "$s" --single-render ;;
         vo-final:rt+W) run "$side" rt "$instr" "$s" --single-render --prewarm ;;
+        vo-final6:rt)   run "$side" rt "$instr" "$s" --single-render --decode-on-arrival --slim-echo --size-cache ;;
+        vo-final6:rt+W) run "$side" rt "$instr" "$s" --single-render --decode-on-arrival --slim-echo --size-cache --prewarm ;;
+        *:rt+W5)    run "$side" rt "$instr" "$s" --single-render --prewarm --arm rt+W5 ;;
+        *:rt+Wslim) run "$side" rt "$instr" "$s" --single-render --prewarm --slim-echo --arm rt+Wslim ;;
+        *:rt+Wdec)  run "$side" rt "$instr" "$s" --single-render --prewarm --decode-on-arrival --arm rt+Wdec ;;
         *:vws)   run "$side" vws "$instr" "$s" $UNI ;;
         *:vws+W) run "$side" vws "$instr" "$s" $UNI --prewarm ;;
         *:rt)    run "$side" rt "$instr" "$s" ;;

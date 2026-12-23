@@ -1,0 +1,63 @@
+{
+  "name": "g6-nsys-ms-nogroup",
+  "framework": "mstar",
+  "machine": "5880",
+  "platform": "cuda",
+  "host": "edgeaihost210",
+  "port": 18564,
+  "base_url": "http://localhost:18564",
+  "gpus": "0,1,2",
+  "gpu_info": [
+    "0, NVIDIA RTX 5880 Ada Generation, 580.196.07",
+    "1, NVIDIA RTX 5880 Ada Generation, 580.196.07",
+    "2, NVIDIA RTX 5880 Ada Generation, 580.196.07"
+  ],
+  "config": "configs/g6final/mstar_final_enc0_pcie.yaml",
+  "config_sha256": "31caf78b4ad85508db722634c9d3f4910214f376fa177b033a0248b6d49b361f",
+  "shim_mode": "off",
+  "framework_commit": "d9fd26d792844a2034362cf8afc2cb967c727ab4",
+  "framework_dirty": true,
+  "framework_diff_sha256": "10f623d89d67fa75b74ca6aff677e8a35ab3254537899576453854f6f8df3e8f",
+  "framework_untracked": 3,
+  "study_env": {
+    "MSTAR_MEDIA_KEYS": "1",
+    "MSTAR_ENCODER_CACHE_LOG": "/home/chaofan/workspaces/mm_reuse_study/results/g6-nsys-r6/5880/ms-nogroup/server/encoder_cache.log",
+    "MSTAR_ENCODER_CACHE_MB": "2048",
+    "MSTAR_GROUP_IMAGES": "0",
+    "MSTAR_KERNEL_TABLES": "/home/chaofan/workspaces/mm_reuse_study/configs/kernel_tables",
+    "MSTAR_MAX_MEDIA_FILES": "64",
+    "MSTAR_EXTRA_ARGS": "--enable-nvtx",
+    "MSTAR_TOKEN_CACHE": "1",
+    "MSTAR_A2": "1",
+    "MSTAR_SPEECH_NODES_EAGER": "1",
+    "MSTAR_PREPROCESS_CACHE_MB": "4096",
+    "MSTAR_F2": "1",
+    "MSTAR_F1": "1"
+  },
+  "device_env": {
+    "CUDA_VISIBLE_DEVICES": "0,1,2"
+  },
+  "command": [
+    "/home/chaofan/.local/opt/nsys-2026.6.1/opt/nvidia/nsight-systems-cli/2026.6.1/bin/nsys",
+    "launch",
+    "--session-new=mm-ms-nogroup",
+    "--trace=cuda,nvtx",
+    "--trace-fork-before-exec=true",
+    "--cuda-graph-trace=node",
+    "/home/chaofan/workspaces/mm_reuse_study/envs/mstar/bin/mstar",
+    "serve",
+    "qwen3_omni",
+    "--config",
+    "configs/g6final/mstar_final_enc0_pcie.yaml",
+    "--port",
+    "18564",
+    "--enable-metrics",
+    "--log-stats-file",
+    "/home/chaofan/workspaces/mm_reuse_study/results/g6-nsys-r6/5880/ms-nogroup/server/request_stats.log",
+    "--enable-nvtx"
+  ],
+  "cwd": "/home/chaofan/workspaces/mm_reuse_study",
+  "pid": 4008207,
+  "started_at": "2026-12-22T22:53:34+0800",
+  "log": "results/g6-nsys-r6/5880/ms-nogroup/server/server.log"
+}
